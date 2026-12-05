@@ -50,9 +50,13 @@ def main(chemin):
             el.screenshot(path=os.path.join(dossier, 't.png'))
             Image.open(os.path.join(dossier, 't.png')).convert('RGB').save(os.path.join(dossier, f'{nom}-instagram-{k}.jpg'), 'JPEG', quality=90, optimize=True)
         # TikTok : textes agrandis tant que la place le permet (jusqu'à +15 %), même taille sur tout le carrousel
-        for f in (1.15, 1.11, 1.07, 1.04, 1.0):
+        # (en dessous de 1, les textes rétrécissent un peu pour que les plus longs tiennent ; au-delà, ils sont trop longs)
+        for f in (1.15, 1.11, 1.07, 1.04, 1.0, 0.97, 0.94, 0.91, 0.88):
             poser(J.tt_carrousel(e, a, 200, f)); Hb, top, bot = y0(pg.evaluate(J.MESURE), 40)
             if bot - top - Hb >= 24: break
+        else:
+            rapport['contenu'].append('TikTok : textes trop longs pour tenir sur la slide, raccourcir la phrase ou le détail le plus long')
+        rapport['tiktok_taille_texte'] = f
         Y0 = round(top + max(0, bot - top - Hb) * 0.4)
         poser(J.tt_carrousel(e, a, Y0, f))
         rapport['tiktok'] = [r for r in pg.evaluate(J.CONTROLE, ['tt']) if r['problemes']]

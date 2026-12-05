@@ -56,13 +56,15 @@ def fr(t):
     t = re.sub(r' ([:])', NB + r'\1', t)
     t = re.sub(r' ([;!?»])', NNB + r'\1', t)
     t = re.sub(r'« ', '«' + NNB, t)
+    # citation courte entre guillemets jamais coupée (« zoos humains », « un acte de justice »)
+    t = re.sub(r'«([^»]{1,24})»', lambda m: '«' + m.group(1).replace(' ', NB) + '»', t)
     for _ in range(2):
         t = re.sub(r'(\d) (\d{3})\b', r'\1' + NNB + r'\2', t)
     t = re.sub(r'(\d) (€|%|ans|min|s|h|m|km|dollars|euros|sièges|semaines|mois|jours|millions|milliards)\b', r'\1' + NB + r'\2', t)
     t = re.sub(r'(\d) (€|%)', r'\1' + NB + r'\2', t)
     t = re.sub(r'(?<![\w’])([àaAÀyY]) ', r'\1' + NB, t)
     t = re.sub(r'(^|[.!?…] )([A-ZÀ-Ý][a-zà-ÿ]{0,2}) ', r'\1\2' + NB, t)
-    t = re.sub(r'(?<![\w’-])([a-zà-ÿ]{2}|ils|les|des|une|aux|par|sur) ', r'\1' + NB, t)
+    t = re.sub(r'(?<![\w’-])([a-zà-ÿ]{2}|ils|les|des|une|aux|par|sur|chaque) ', r'\1' + NB, t)
     t = re.sub(r'([A-ZÀ-Ý][a-zà-ÿ]+)-(?=[A-ZÀ-Ý])', r'\1' + '‑', t)
     t = re.sub(r'(?<![\w’])([A-ZÀ-Ý][\w’-]*[a-zà-ÿ]) (?=[A-ZÀ-Ý][\w’-]*[a-zà-ÿ])', r'\1' + NB, t)
     return t

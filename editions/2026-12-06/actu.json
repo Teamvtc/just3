@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-06",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Marchand",
+   "ic": "swimming",
+   "s": "Léon Marchand gagne le 400 m quatre nages avec un record du monde, son troisième titre aux Mondiaux de Pékin.",
+   "d": "Aux Mondiaux en petit bassin, le Toulousain avait déjà gagné cette semaine le 200 m quatre nages et le 200 m papillon, avec un record du monde à chaque fois.",
+   "src": "AFP, France 24, franceinfo"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Kiev",
+   "ic": "gavel",
+   "s": "L'Union européenne estime que les récentes frappes russes en Ukraine pourraient être des crimes de guerre.",
+   "d": "Kiev a subi cette semaine trois jours d'affilée de frappes en plein jour. Selon la mission de l'ONU en Ukraine, elles comptent parmi les attaques les plus intenses contre la capitale depuis 2022.",
+   "src": "Euronews, Der Spiegel, Radio Svoboda"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Retour",
+   "ic": "heart-handshake",
+   "s": "Les restes de six Amérindiens exhibés dans des « zoos humains » à Paris en 1892 ont été inhumés en Guyane.",
+   "d": "Rapatriés vendredi grâce à une loi votée en juin, ils ont été inhumés samedi à Iracoubo selon les rites kali'nas et arawaks. Emmanuel Macron avait salué « un acte de justice ».",
+   "src": "AFP, Euronews, France-Guyane"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-06",
+ "note": "Édition à blanc (test de la procédure), non publiée.",
+ "fenetre": "2026-12-05 07:00 → 2026-12-06 00:30 (test de nuit)",
+ "candidats": [
+  {
+   "sujet": "La France va diviser par deux les visas touristiques accordés aux Russes",
+   "rubrique": "FRANCE",
+   "note": 74,
+   "retenu": false,
+   "raison": "même thème (Russie) que l'info Monde retenue"
+  },
+  {
+   "sujet": "Léon Marchand, 3e titre aux Mondiaux en petit bassin (400 m 4 nages)",
+   "rubrique": "FRANCE",
+   "note": 68,
+   "retenu": true
+  },
+  {
+   "sujet": "L'UE évoque des crimes de guerre après les frappes russes en Ukraine",
+   "rubrique": "MONDE",
+   "note": 72,
+   "retenu": true
+  },
+  {
+   "sujet": "Explosion dans un centre de recherche nucléaire russe",
+   "rubrique": "MONDE",
+   "note": 55,
+   "retenu": false,
+   "raison": "lieu et bilan non confirmés par deux sources"
+  },
+  {
+   "sujet": "Exécution par l'armée américaine de l'auteur de la tuerie de Fort Hood",
+   "rubrique": "MONDE",
+   "note": 60,
+   "retenu": false,
+   "raison": "date incertaine selon les sources"
+  },
+  {
+   "sujet": "Restitution à la Guyane des restes de six Amérindiens",
+   "rubrique": "LE SMILE",
+   "note": 70,
+   "retenu": true
+  },
+  {
+   "sujet": "Connexion quantique sur 2 000 km (Université de Chicago)",
+   "rubrique": "LE SMILE",
+   "note": 40,
+   "retenu": false,
+   "raison": "étude de novembre 2025, pas une nouveauté"
+  },
+  {
+   "sujet": "Figurines d'oiseaux de 40 000 ans à Hohle Fels",
+   "rubrique": "LE SMILE",
+   "note": 35,
+   "retenu": false,
+   "raison": "découverte annoncée en juillet 2026"
+  }
+ ],
+ "relecture": {
+  "faits": "publiable après corrections : record du monde sur le 400 m ajouté, inhumation faite samedi (et non à venir), sources remplacées par des sources vérifiées",
+  "forme": "2 blocages corrigés : tournure fautive sur Kiev, citation coupée sur Retour ; « à ces Mondiaux » et « à chaque fois » insécables"
+ }
+}
