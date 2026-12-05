@@ -46,6 +46,10 @@ Composition, dans cet ordre :
 2. **MONDE** : le meilleur sujet international.
 3. **LE SMILE** : la meilleure bonne nouvelle, avec un progrès réel et mesurable (science, santé, environnement, solidarité, record utile…). Pas de bonne nouvelle « de communication ».
 
+Règles de Simon (6 décembre) :
+- **Pas de sport dans le compte Actu** : il y a un compte Sport pour ça. Seule exception, un événement qui dépasse le sport et touche tout le pays (finale de Coupe du monde, Jeux olympiques…).
+- **Le smile doit donner le sourire.** Jamais de mort, d'obsèques, de restes humains, de catastrophe ou de deuil, même avec un angle positif (« une réparation », « un hommage »). Le lecteur doit finir sur une note légère et encourageante.
+
 Contraintes de répétition :
 - jamais deux fois le même thème dans la journée ;
 - pas deux bonnes nouvelles sur le même sujet en 7 jours glissants (vérifier les éditions précédentes).
@@ -136,7 +140,11 @@ Commit puis push de `editions/DATE/classement.json` et de tout fichier ajouté d
 
 ## 9. Résumé à Simon
 
-Envoyer un message court (outil SendUserMessage, et notification si disponible) :
-- les 3 infos (mot géant et phrase) et l'heure de publication programmée ;
-- les verdicts des 2 relecteurs et ce qui a été corrigé ;
-- à signaler s'il y en a : actualité d'Anthropic, icône générique faute de mieux (avec une proposition), info remplacée, doute restant, publication annulée.
+Simon veut tout voir au même endroit : le message ET le carrousel. Il peut demander des changements en répondant, jusqu'à 7 h 55 (modifier alors la publication avec `edit_post`, ou la remplacer).
+
+1. Envoyer les 5 slides Instagram (`actu-instagram-1.jpg` à `-5.jpg`) avec l'outil SendUserFile, dans l'ordre, en un seul envoi. TikTok reprend le même contenu en 9:16 : ne pas l'envoyer, sauf s'il le demande.
+2. Envoyer un message court (outil SendUserMessage, et notification si disponible) :
+   - la légende Instagram telle qu'elle est dans Buffer, en bloc de texte ;
+   - l'heure de publication programmée ;
+   - les verdicts des 2 relecteurs et ce qui a été corrigé ;
+   - à signaler s'il y en a : actualité d'Anthropic, icône générique faute de mieux (avec une proposition), info remplacée, doute restant, publication annulée.
