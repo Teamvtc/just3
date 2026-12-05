@@ -58,7 +58,7 @@ Pour chaque info, remplir :
 - `rub` : `FRANCE`, `MONDE` ou `LE SMILE` (exactement).
 - `word` : le **mot géant**, un seul mot, sans point. Viser 8 lettres ou moins, 12 au maximum. On garde le nom propre quand c'est lui l'info (Sarkozy, Buffett…), y compris pour une décision de justice.
 - `s` : la **phrase**, 115 signes au plus. Factuelle, au présent ou au passé composé, sans adjectif de jugement.
-- `d` : le **détail**, 240 signes au plus. Contexte, chiffre clé, prochaine étape. Visez des longueurs proches pour les 3 infos : un texte très court laisse du vide sur la slide.
+- `d` : le **détail**, 240 signes au plus. Contexte, chiffre clé, prochaine étape. Viser des longueurs proches pour les 3 infos : un texte très court laisse du vide sur la slide. Viser aussi 280 signes au plus pour la phrase et le détail réunis : au-delà, le texte rétrécit sur TikTok pour tenir.
 - `src` : 2 ou 3 noms de médias séparés par des virgules (par exemple « Le Monde, Reuters »).
 - `ic` : l'icône (étape 4).
 
