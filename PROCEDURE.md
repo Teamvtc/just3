@@ -55,7 +55,9 @@ Contraintes de répétition :
 - jamais deux fois le même thème dans la journée ;
 - pas deux bonnes nouvelles sur le même sujet en 7 jours glissants (vérifier les éditions précédentes).
 
-Archiver le classement complet, avec les notes, dans `editions/DATE/classement.json`. Il sert à ajuster les poids plus tard.
+Archiver le classement complet, avec les notes, dans `editions/DATE/classement.json`. Il sert à ajuster les poids plus tard, et à proposer des remplaçantes à Simon (étape 9). Pour chaque candidat : `sujet` (une phrase), `rubrique`, `note`, `retenu`, `raison` s'il n'est pas retenu, et `sources` (les médias lus).
+
+**Remplaçantes** : pour chaque rubrique, repérer les **2 meilleurs sujets non retenus qui passent tous les filtres** (confirmés par 2 sources, compatibles avec les 2 autres infos du jour). Leur donner un code : F2, F3 pour France, M2, M3 pour Monde, S2, S3 pour Le smile, et l'écrire dans le champ `code`. Rien d'autre à préparer à ce stade : elles ne sont rédigées et vérifiées que si Simon en choisit une.
 
 ## 3. Rédaction
 
@@ -151,14 +153,27 @@ Simon veut tout voir au même endroit : le message ET les carrousels. Il peut de
    - les deux légendes (Instagram, puis TikTok) telles qu'elles sont dans Buffer, chacune en bloc de texte ;
    - l'heure de publication programmée ;
    - les verdicts des 2 relecteurs et ce qui a été corrigé ;
-   - à signaler s'il y en a : actualité d'Anthropic, icône générique faute de mieux (avec une proposition), info remplacée, doute restant, publication annulée.
+   - à signaler s'il y en a : actualité d'Anthropic, icône générique faute de mieux (avec une proposition), info remplacée, doute restant, publication annulée ;
+   - **les remplaçantes**, en fin de message, sous cette forme (une ligne chacune, 6 lignes au plus) :
+     ```
+     Remplaçantes (réponds par ex. « Monde → M2 ») :
+     F2 · <sujet en une ligne> (note) · écartée : <raison courte>
+     F3 · …
+     M2 · …
+     M3 · …
+     S2 · …
+     S3 · …
+     ```
+     S'il n'y a pas de remplaçante valable pour une rubrique, l'écrire (« Monde : aucune autre info confirmée »). Si un sujet bien noté a été écarté **seulement par une règle de Simon** (sport, smile pas souriant, répétition), l'ajouter en une ligne : c'est sa règle, il peut décider d'une exception. Jamais un sujet écarté parce qu'il n'est pas confirmé.
 4. Si Simon répond **avant 7 h 55** (pas encore publié) : faire le changement, refaire le rendu et ses contrôles automatiques, pousser, attendre le déploiement de Pages, puis `edit_post` sur les deux publications. Renvoyer ensuite les slides modifiées. Pas de nouveau tour de relecteurs pour un petit changement, sauf s'il touche un fait.
+   - **Échange d'info** (« Monde → M2 ») : rédiger la nouvelle info (étape 3), choisir son icône, refaire le rendu, puis la faire vérifier, **elle seule**, par un relecteur faits. Garder la même rubrique et vérifier qu'elle ne répète pas le thème d'une autre info du jour. Prévenir Simon tout de suite : « C'est parti, nouvelles slides vers H h MM. »
+   - Si l'échange ne peut pas être prêt et vérifié avant 7 h 55 : décaler l'heure de publication des deux posts dans Buffer (`edit_post`, `dueAt`), jusqu'à **8 h 30 au plus**, et le lui dire. Sans vérification terminée à 8 h 25, garder l'info d'origine et publier à 8 h 30.
 5. Si Simon répond **après la publication** : les images publiées ne se remplacent plus. Instagram et TikTok gardent leur copie, et Buffer ne modifie pas une publication déjà partie. Lui proposer selon la gravité :
    - **faute légère ou détail** : on laisse. Si c'est dans la légende, il la corrige lui-même dans l'app (Instagram : « … » puis « Modifier » ; TikTok : « … » puis « Modifier la publication », si l'option apparaît, pendant 7 jours) ; lui donner le texte corrigé prêt à coller ;
    - **erreur de fait** : refaire le carrousel corrigé, le lui montrer, et attendre son accord. Lui demander ensuite d'**archiver** la publication Instagram (« … » puis « Archiver », réversible) et de passer la publication TikTok en **« Moi uniquement »** (réversible). Ne jamais supprimer soi-même. Une fois que c'est fait, republier la version corrigée avec `mode: shareNow`, en ajoutant « Version corrigée. » en fin de légende.
    - Dans les deux cas, noter ce qu'il a demandé et ce qui a été fait dans l'entrée du jour de JOURNAL.md.
 6. Si Simon donne une **règle valable pour la suite** (« plus jamais… », « à partir de maintenant… ») : l'ajouter aux « Règles de Simon » de l'étape 2 ou à l'étape concernée, et la noter dans LECONS.md avec « → règle ». Commit, push, et le lui confirmer en une ligne.
-7. Ce qu'il dit aimer ou ne pas aimer va dans la rubrique « Goûts de Simon » de LECONS.md.
+7. Ce qu'il dit aimer ou ne pas aimer va dans la rubrique « Goûts de Simon » de LECONS.md. **Un échange demandé est un indice précieux** : noter ce qu'il a préféré et à quoi (« a pris l'info sur X plutôt que Y »). Quand une préférence revient deux fois, proposer d'en faire une règle de sélection.
 
 ## 10. Le dimanche : bilan de la semaine
 
