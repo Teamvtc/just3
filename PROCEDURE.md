@@ -14,6 +14,7 @@ Règles qui priment sur tout le reste :
 1. Le dépôt doit être dans `/home/claude/just3`. S'il n'y est pas : outil `add_repo` (owner `teamvtc`, repo `just3`, access `push`), puis le clone qu'il indique. Ensuite `git -C /home/claude/just3 pull`.
 2. Date et heure de Paris : `TZ=Europe/Paris date '+%F %H:%M'`. `DATE` = la date du jour au format AAAA-MM-JJ.
 3. Le dossier de l'édition est `editions/DATE/`. Lire les éditions des 7 derniers jours (`editions/*/actu.json`) : elles servent aux règles de répétition.
+4. Lire **LECONS.md en entier** et les 7 dernières entrées de **JOURNAL.md**. Chaque matin démarre sans souvenir des précédents : ces deux fichiers sont la mémoire de JUST 3. Appliquer leurs leçons à toute l'édition.
 
 ## 1. Collecte (fenêtre : de la veille 7 h à aujourd'hui 7 h, heure de Paris)
 
@@ -111,7 +112,7 @@ Ensuite :
 5. Heure de publication : `DATE` à 08:00 heure de Paris, avec le bon décalage (`+01:00` en hiver, `+02:00` en été). Le calculer avec `python3 -c "from zoneinfo import ZoneInfo; import datetime as d; print(d.datetime.fromisoformat('DATE 08:00').replace(tzinfo=ZoneInfo('Europe/Paris')).isoformat())"`.
 6. **Instagram** : `create_post` avec `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.instagram: {type: post, shouldShareToFeed: true, isAiGenerated: true}`. L'étiquette « Infos sur l'IA » de Meta fait office de mention IA. Joindre les 5 images Instagram dans l'ordre, chacune avec un `altText` qui reprend la rubrique, le mot et la phrase.
 7. **TikTok** : `create_post` avec les 5 images TikTok, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.tiktok.title` : « Les 3 infos du JOUR J MOIS » (90 signes au plus).
-8. S'il est déjà plus de 8 h quand tout est prêt (et avant 9 h) : `mode: shareNow`. Après 9 h, ne pas publier et prévenir Simon.
+8. S'il est déjà plus de 8 h quand tout est prêt (et avant 9 h) : `mode: shareNow`. Après 9 h, ne pas publier et prévenir Simon. (Une correction que Simon demande après publication suit l'étape 9, à toute heure.)
 9. Vérifier avec `get_post` que les deux publications sont bien programmées (statut et `dueAt`).
 
 **Légende Instagram** (modèle) :
@@ -134,20 +135,39 @@ Les 3 infos du lundi 7 décembre. Pas plus. 🇫🇷 <phrase 1> 🌍 <phrase 2> 
 
 Ne jamais mettre de mention IA sur les slides : c'est la décision de Simon.
 
-## 8. Archivage
+## 8. Archivage et journal
 
-Commit puis push de `editions/DATE/classement.json` et de tout fichier ajouté depuis. Ne rien supprimer.
+1. Ajouter l'entrée du jour à la fin de **JOURNAL.md**, en suivant le modèle en tête du fichier (6 lignes au plus).
+2. Si l'édition a appris quelque chose (erreur trouvée par un relecteur, info difficile à départager, contrôle automatique qui a bloqué) : l'écrire en une ou deux lignes datées dans la bonne rubrique de **LECONS.md**. Si la même erreur y figure déjà, c'est la deuxième fois : en faire une règle dans cette procédure et noter « → règle » dans LECONS.md.
+3. Commit puis push de `editions/DATE/classement.json`, de JOURNAL.md, de LECONS.md et de tout fichier ajouté depuis. Ne rien supprimer.
 
 ## 9. Résumé à Simon
 
-Simon veut tout voir au même endroit : le message ET le carrousel. Il peut demander des changements en répondant, jusqu'à 7 h 55 (modifier alors la publication avec `edit_post`, ou la remplacer).
+Simon veut tout voir au même endroit : le message ET les carrousels. Il peut demander des changements en répondant dans cette conversation.
 
-1. Envoyer les 5 slides Instagram (`actu-instagram-1.jpg` à `-5.jpg`) avec l'outil SendUserFile, dans l'ordre, en un seul envoi. TikTok reprend le même contenu en 9:16 : ne pas l'envoyer, sauf s'il le demande.
-2. Envoyer un message court (outil SendUserMessage, et notification si disponible) :
-   - la légende Instagram telle qu'elle est dans Buffer, en bloc de texte ;
+1. Envoyer les 5 slides **Instagram** (`actu-instagram-1.jpg` à `-5.jpg`) avec l'outil SendUserFile, dans l'ordre, en un seul envoi.
+2. Puis les 5 slides **TikTok** (`actu-tiktok-1.jpg` à `-5.jpg`), en un second envoi.
+3. Puis un message court (outil SendUserMessage, et notification si disponible) :
+   - les deux légendes (Instagram, puis TikTok) telles qu'elles sont dans Buffer, chacune en bloc de texte ;
    - l'heure de publication programmée ;
    - les verdicts des 2 relecteurs et ce qui a été corrigé ;
    - à signaler s'il y en a : actualité d'Anthropic, icône générique faute de mieux (avec une proposition), info remplacée, doute restant, publication annulée.
-3. Si Simon répond dans la conversation :
-   - **changement sur l'édition du jour** : le faire, refaire le rendu et ses contrôles automatiques, pousser, attendre le déploiement de Pages, puis `edit_post` sur les deux publications (Instagram et TikTok). Renvoyer ensuite les slides modifiées. Pas de nouveau tour de relecteurs pour un petit changement, sauf s'il touche un fait. Après 8 h, c'est publié : lui dire honnêtement ce qui est encore modifiable.
-   - **règle valable pour la suite** (« plus jamais… », « à partir de maintenant… ») : l'ajouter aux « Règles de Simon » de l'étape 2 ou à l'étape concernée, commit, push, et le lui confirmer en une ligne. Chaque matin démarre dans une nouvelle conversation sans souvenir des précédentes : ce fichier est la seule mémoire de l'édition.
+4. Si Simon répond **avant 7 h 55** (pas encore publié) : faire le changement, refaire le rendu et ses contrôles automatiques, pousser, attendre le déploiement de Pages, puis `edit_post` sur les deux publications. Renvoyer ensuite les slides modifiées. Pas de nouveau tour de relecteurs pour un petit changement, sauf s'il touche un fait.
+5. Si Simon répond **après la publication** : les images publiées ne se remplacent plus. Instagram et TikTok gardent leur copie, et Buffer ne modifie pas une publication déjà partie. Lui proposer selon la gravité :
+   - **faute légère ou détail** : on laisse. Si c'est dans la légende, il la corrige lui-même dans l'app (Instagram : « … » puis « Modifier » ; TikTok : « … » puis « Modifier la publication », si l'option apparaît, pendant 7 jours) ; lui donner le texte corrigé prêt à coller ;
+   - **erreur de fait** : refaire le carrousel corrigé, le lui montrer, et attendre son accord. Lui demander ensuite d'**archiver** la publication Instagram (« … » puis « Archiver », réversible) et de passer la publication TikTok en **« Moi uniquement »** (réversible). Ne jamais supprimer soi-même. Une fois que c'est fait, republier la version corrigée avec `mode: shareNow`, en ajoutant « Version corrigée. » en fin de légende.
+   - Dans les deux cas, noter ce qu'il a demandé et ce qui a été fait dans l'entrée du jour de JOURNAL.md.
+6. Si Simon donne une **règle valable pour la suite** (« plus jamais… », « à partir de maintenant… ») : l'ajouter aux « Règles de Simon » de l'étape 2 ou à l'étape concernée, et la noter dans LECONS.md avec « → règle ». Commit, push, et le lui confirmer en une ligne.
+7. Ce qu'il dit aimer ou ne pas aimer va dans la rubrique « Goûts de Simon » de LECONS.md.
+
+## 10. Le dimanche : bilan de la semaine
+
+Seulement le dimanche, après l'étape 9 (l'édition du jour passe d'abord) :
+1. Relire les 7 dernières entrées de JOURNAL.md et LECONS.md.
+2. Statistiques, si le connecteur Buffer les donne : `get_aggregated_post_metrics` sur Instagram et sur TikTok pour les 7 derniers jours, puis le détail des publications (`list_posts`) pour repérer la meilleure et la moins bonne. Comparer avec la semaine précédente.
+3. Mettre à jour LECONS.md : rubrique « Ce qui marche auprès du public », regrouper les leçons qui se répètent, retirer les doublons.
+4. Envoyer à Simon un message de 5 lignes au plus :
+   - les chiffres clés de la semaine ;
+   - l'édition qui a le mieux marché, et une hypothèse sur la raison ;
+   - **une seule** proposition d'amélioration, qui ne sera appliquée qu'avec son accord.
+   Le design ne change jamais sans lui.

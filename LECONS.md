@@ -1,0 +1,42 @@
+# JUST 3 : ce qu'on a appris
+
+À lire **en entier chaque matin avant de commencer** (étape 0 de PROCEDURE.md).
+
+Comment ça marche :
+- Une leçon, c'est ce qu'une erreur, un relecteur ou Simon nous a appris. On l'écrit ici le jour même, en une ou deux lignes, avec la date.
+- Quand Simon la confirme, ou quand la même erreur revient une deuxième fois, elle devient une règle dans PROCEDURE.md. On l'indique ici par « → règle ».
+- Les goûts de Simon (ce qu'il a aimé, ce qu'il n'a pas aimé) ont leur rubrique : ce sont les meilleurs indices pour progresser.
+- Le dimanche, le bilan de la semaine (étape 10) relit cette page, la nettoie et la complète.
+
+## Choix des infos
+
+- 6/12 (essai de nuit) : en Le smile, l'inhumation en Guyane de restes d'Amérindiens exhibés dans des « zoos humains ». Simon : « un peu glauque ». Une réparation historique n'est pas une bonne nouvelle qui fait sourire. → règle (étape 2).
+- 6/12 : l'essai de nuit avait mis Léon Marchand en France. Faut-il du sport dans Actu ? Non, le compte Sport existe, sauf événement national exceptionnel. → règle (étape 2).
+- 6/12 (essai de nuit) : écarté à juste titre, un sujet Monde dont la date n'était pas sûre, et deux « bonnes nouvelles » qui n'étaient pas récentes (étude de 2025, découverte de juillet). Toujours vérifier la date de l'annonce, pas seulement celle de l'article.
+
+## Faits
+
+- 6/12 (essai de nuit) : l'inhumation avait déjà eu lieu la veille, alors que le texte l'annonçait au futur. Vérifier où en est l'événement au moment de la publication (à venir, en cours, terminé).
+- 6/12 (essai de nuit) : le 400 m 4 nages de Marchand était aussi un record du monde, et le premier texte ne le disait pas. Chercher le fait le plus fort d'une info avant de rédiger.
+- 6/12 (essai de nuit) : deux sources citées étaient impossibles à vérifier. N'écrire dans `src` que des médias dont on a lu l'article.
+
+## Écriture
+
+- 6/12 : « ce sont parmi… » est incorrect, il faut écrire « c'est l'un des… ».
+- 6/12 : « 3e » sur les slides passe mal, il faut écrire « troisième ».
+- 6/12 : une courte citation entre guillemets ne doit pas être coupée en fin de ligne. C'est corrigé dans le moteur (`fr()`).
+
+## Mise en page
+
+- 6/12 : avec une phrase et un détail trop longs (plus de 280 signes), le texte TikTok touchait presque les sources. Le moteur réduit maintenant la taille du texte, et signale une erreur si ça ne tient toujours pas. Viser 280 signes au plus.
+- Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
+
+## Goûts de Simon
+
+- Il aime : la densité, le texte qui remplit la slide, les mots géants qui claquent, l'auto-pilote complet (« moins j'en fais, mieux c'est »).
+- Il n'aime pas : le vide (« un peu mou »), le glauque, la mention IA sur les slides, les photos.
+- Décisions de design (décembre 2026) : pas d'anneau sur TikTok, pas de photos, la mention IA reste discrète (étiquette Instagram, légende TikTok, bio).
+
+## Ce qui marche auprès du public
+
+Vide pour l'instant. Le bilan du dimanche le remplira avec les statistiques (portée, enregistrements, partages) dès qu'il y aura quelques semaines de publications.
