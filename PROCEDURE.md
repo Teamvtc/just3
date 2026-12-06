@@ -148,3 +148,6 @@ Simon veut tout voir au même endroit : le message ET le carrousel. Il peut dema
    - l'heure de publication programmée ;
    - les verdicts des 2 relecteurs et ce qui a été corrigé ;
    - à signaler s'il y en a : actualité d'Anthropic, icône générique faute de mieux (avec une proposition), info remplacée, doute restant, publication annulée.
+3. Si Simon répond dans la conversation :
+   - **changement sur l'édition du jour** : le faire, refaire le rendu et ses contrôles automatiques, pousser, attendre le déploiement de Pages, puis `edit_post` sur les deux publications (Instagram et TikTok). Renvoyer ensuite les slides modifiées. Pas de nouveau tour de relecteurs pour un petit changement, sauf s'il touche un fait. Après 8 h, c'est publié : lui dire honnêtement ce qui est encore modifiable.
+   - **règle valable pour la suite** (« plus jamais… », « à partir de maintenant… ») : l'ajouter aux « Règles de Simon » de l'étape 2 ou à l'étape concernée, commit, push, et le lui confirmer en une ligne. Chaque matin démarre dans une nouvelle conversation sans souvenir des précédentes : ce fichier est la seule mémoire de l'édition.
