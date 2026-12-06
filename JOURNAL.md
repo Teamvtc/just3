@@ -21,3 +21,12 @@ Modèle :
 - Publication : brouillons Buffer, supprimés ensuite
 - Simon : le smile est « un peu glauque », et pas de sport dans Actu → deux règles ajoutées le 6/12
 - Leçon : voir LECONS.md, rubriques « Choix des infos » et « Faits »
+
+## 2026-12-06 (dimanche) · Actu · répétition
+
+- Infos : FRANCE « Visas » (visas touristiques des Russes divisés par deux) · MONDE « Exécution » (Nidal Hasan fusillé à Fort Hood) · LE SMILE « Téléthon » (83,8 M€ de promesses pour la 40e édition)
+- Écartées de justesse : incendie de tunnel en Chine (durée courte), vie chère acte VIII (pas de chiffre national), Liste rouge UICN et appli anti-migraine (annonces trop anciennes)
+- Relecteurs : faits BLOQUANT (Téléthon : 90 % = maladies rares, pas « génétiques rares » ; record 2006 mêlait promesses et bilan final) · forme OK (3 retouches de style) · corrigé en une passe
+- Publication : brouillons Buffer (répétition), pour 8 h
+- Simon : rien pour l'instant
+- Leçon : voir LECONS.md (Faits, Écriture, Collecte)
