@@ -28,5 +28,5 @@ Modèle :
 - Écartées de justesse : incendie de tunnel en Chine (durée courte), vie chère acte VIII (pas de chiffre national), Liste rouge UICN et appli anti-migraine (annonces trop anciennes)
 - Relecteurs : faits BLOQUANT (Téléthon : 90 % = maladies rares, pas « génétiques rares » ; record 2006 mêlait promesses et bilan final) · forme OK (3 retouches de style) · corrigé en une passe
 - Publication : brouillons Buffer (répétition), pour 8 h ; plus présents dans Buffer à 10 h, rien n'est parti
-- Simon : ~10 h, OK pour coller les nombres au mot suivant dans le moteur (déjà fait, commit 101d022)
+- Simon : ~10 h, OK pour coller les nombres au mot suivant dans le moteur (déjà fait, commit 101d022) ; brouillons supprimés par sa conversation de conception, pas un bug ; contrôle automatique de publication créé, chaque jour à 8 h 10
 - Leçon : voir LECONS.md (Faits, Écriture, Collecte)
