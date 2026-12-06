@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-06",
+ "note": "Répétition (dimanche) : brouillons Buffer, rien n'est publié.",
+ "fenetre": "2026-12-05 07:00 → 2026-12-06 07:00",
+ "candidats": [
+  {"sujet": "La France divisera par deux les visas touristiques accordés aux Russes en 2027 (annonce de Jean-Noël Barrot à Narva)", "rubrique": "FRANCE", "note": 71, "detail": {"couverture": 22, "impact": 18, "nouveaute": 12, "duree": 11, "clarte": 8}, "retenu": true},
+  {"sujet": "Huitième samedi de manifestations contre la vie chère, heurts à Angers", "rubrique": "FRANCE", "note": 58, "retenu": false, "raison": "aucun chiffre national confirmé par deux sources pour le 5 décembre"},
+  {"sujet": "Lecornu annonce des mesures pour lycéens et étudiants lundi 7 décembre", "rubrique": "FRANCE", "note": 55, "retenu": false, "raison": "annoncé vendredi 4, hors fenêtre ; annonce d'une annonce"},
+  {"sujet": "L'aéroport de Vatry va cesser son activité commerciale (taxe sur les petits colis)", "rubrique": "FRANCE", "note": 45, "retenu": false, "raison": "dépêche du 4 décembre, impact local"},
+  {"sujet": "Exécution de Nidal Hasan par un peloton à Fort Hood, première exécution militaire américaine depuis 1961", "rubrique": "MONDE", "note": 70, "detail": {"couverture": 26, "impact": 16, "nouveaute": 14, "duree": 6, "clarte": 8}, "retenu": true},
+  {"sujet": "Incendie dans un tunnel routier du Fujian (Chine) : 26 morts", "rubrique": "MONDE", "note": 64, "retenu": false, "raison": "couverture plus faible, durée courte"},
+  {"sujet": "Guterres : Ormuz pourrait rouvrir contre la reconnaissance de l'enrichissement iranien (Forum de Doha)", "rubrique": "MONDE", "note": 52, "retenu": false, "raison": "déclaration, pas un fait nouveau"},
+  {"sujet": "John Bolton condamné à six mois de prison", "rubrique": "MONDE", "note": 60, "retenu": false, "raison": "jugement du 4 décembre (heure américaine), hors fenêtre"},
+  {"sujet": "Mike Waltz nommé porte-parole de la Maison-Blanche", "rubrique": "MONDE", "note": 50, "retenu": false, "raison": "impact plus faible"},
+  {"sujet": "Attaque d'un site minier au Baloutchistan (Pakistan) : 8 morts", "rubrique": "MONDE", "note": 50, "retenu": false, "raison": "bilan variable selon les sources"},
+  {"sujet": "Élection présidentielle en Gambie", "rubrique": "MONDE", "note": 40, "retenu": false, "raison": "résultats pas encore connus (événement en cours)"},
+  {"sujet": "Téléthon : 83,8 millions d'euros de promesses de dons pour la quarantième édition", "rubrique": "LE SMILE", "note": 66, "detail": {"couverture": 18, "impact": 16, "nouveaute": 14, "duree": 9, "clarte": 9}, "retenu": true},
+  {"sujet": "Application de biofeedback contre la migraine (NTNU)", "rubrique": "LE SMILE", "note": 40, "retenu": false, "raison": "étude publiée le 9 septembre 2026, pas une nouveauté"},
+  {"sujet": "Liste rouge UICN : le rorqual boréal et l'oryx d'Arabie vont mieux", "rubrique": "LE SMILE", "note": 52, "retenu": false, "raison": "annonce du 3 décembre, hors fenêtre"},
+  {"sujet": "Premier médicament approuvé par la FDA pour le lymphome cérébral primitif", "rubrique": "LE SMILE", "note": 45, "retenu": false, "raison": "annonce du 3 décembre, hors fenêtre"},
+  {"sujet": "Plus grand passage à faune du monde ouvert en Californie", "rubrique": "LE SMILE", "note": 48, "retenu": false, "raison": "ouverture annoncée le 2-3 décembre, hors fenêtre"}
+ ]
+}

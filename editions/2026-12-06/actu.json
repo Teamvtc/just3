@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-06",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Visas",
+   "ic": "barrier-block",
+   "s": "La France va diviser par deux le nombre de visas touristiques accordés aux Russes en 2027, par rapport à 2025.",
+   "d": "Jean-Noël Barrot l'a annoncé samedi en Estonie. Les diplomates de Moscou devront aussi avoir l'accord de Paris pour passer d'un pays de l'espace Schengen à l'autre.",
+   "src": "AFP, i24NEWS"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Exécution",
+   "ic": "gavel",
+   "s": "Samedi, l'armée américaine a fusillé Nidal Hasan, auteur de la tuerie de la base de Fort Hood, au Texas, en 2009.",
+   "d": "C'est la première exécution militaire aux États-Unis depuis 1961. Cet ancien psychiatre de l'armée avait tué treize personnes. La Cour suprême a rejeté ses recours.",
+   "src": "Al Jazeera, Yahoo News"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Téléthon",
+   "ic": "heart",
+   "s": "La quarantième édition du Téléthon a récolté 83,8 millions d'euros de promesses de dons, un peu plus qu'en 2025.",
+   "d": "Après 30 heures d'émission sur France Télévisions, les dons financeront notamment la recherche sur les maladies rares, dont 90 % n'ont aucun traitement.",
+   "src": "AFP, Sud Radio"
+  }
+ ]
+}
