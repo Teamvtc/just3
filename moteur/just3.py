@@ -62,6 +62,8 @@ def fr(t):
         t = re.sub(r'(\d) (\d{3})\b', r'\1' + NNB + r'\2', t)
     t = re.sub(r'(\d) (€|%|ans|min|s|h|m|km|dollars|euros|sièges|semaines|mois|jours|millions|milliards)\b', r'\1' + NB + r'\2', t)
     t = re.sub(r'(\d) (€|%)', r'\1' + NB + r'\2', t)
+    # un petit nombre ne finit jamais seul en bout de ligne (« 13 personnes », « 6 Amérindiens »)
+    t = re.sub(r'(?<![\d,.])(\d{1,3}(?:,\d+)?) (?=[a-zà-ÿA-ZÀ-Ý])', r'\1' + NB, t)
     t = re.sub(r'(?<![\w’])([àaAÀyY]) ', r'\1' + NB, t)
     t = re.sub(r'(^|[.!?…] )([A-ZÀ-Ý][a-zà-ÿ]{0,2}) ', r'\1\2' + NB, t)
     t = re.sub(r'(?<![\w’-])([a-zà-ÿ]{2}|ils|les|des|une|aux|par|sur|chaque) ', r'\1' + NB, t)

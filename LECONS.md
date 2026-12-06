@@ -20,6 +20,7 @@ Comment ça marche :
 
 - 6/12 : un pourcentage doit garder son périmètre exact (« 90 % des maladies rares », pas « des maladies génétiques rares »). Et ne comparer que des mesures comparables : promesses de fin d'émission ≠ bilan définitif.
 - 6/12 : franceinfo, Ouest-France, France 24 et Le Monde refusent souvent la lecture automatique. Les dépêches AFP se lisent en entier via La Libre, Sud Radio ou Boursorama.
+- 6/12 (relu par Claude après la répétition) : les sources affichées étaient « i24NEWS », « Yahoo News », « Sud Radio ». Ce sont des sites qui reprennent la dépêche, ça fait peu sérieux. Créditer l'auteur de l'info (AFP, Reuters, AP) et un média reconnu de la liste fixe qui la traite, pas le site relais où on l'a lue.
 
 - 6/12 (essai de nuit) : l'inhumation avait déjà eu lieu la veille, alors que le texte l'annonçait au futur. Vérifier où en est l'événement au moment de la publication (à venir, en cours, terminé).
 - 6/12 (essai de nuit) : le 400 m 4 nages de Marchand était aussi un record du monde, et le premier texte ne le disait pas. Chercher le fait le plus fort d'une info avant de rédiger.
@@ -27,13 +28,15 @@ Comment ça marche :
 
 ## Écriture
 
-- 6/12 : un nombre en chiffres peut finir seul en bout de ligne (« tué 13 / personnes »). Pour les petits nombres, l'écrire en lettres (« treize »). À signaler à Simon : le moteur pourrait lier nombre et nom.
+- 6/12 : un nombre en chiffres pouvait finir seul en bout de ligne (« tué 13 / personnes »). Corrigé dans le moteur le 6/12 : un nombre de 1 à 3 chiffres reste toujours collé au mot suivant.
 
 - 6/12 : « ce sont parmi… » est incorrect, il faut écrire « c'est l'un des… ».
 - 6/12 : « 3e » sur les slides passe mal, il faut écrire « troisième ».
 - 6/12 : une courte citation entre guillemets ne doit pas être coupée en fin de ligne. C'est corrigé dans le moteur (`fr()`).
 
 ## Mise en page
+
+- 6/12 (répétition) : le texte TikTok est sorti à la plus petite taille autorisée (0,88). Phrases et détails trop longs : viser 100 signes pour la phrase et 200 pour le détail.
 
 - 6/12 : avec une phrase et un détail trop longs (plus de 280 signes), le texte TikTok touchait presque les sources. Le moteur réduit maintenant la taille du texte, et signale une erreur si ça ne tient toujours pas. Viser 280 signes au plus.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
