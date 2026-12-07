@@ -16,6 +16,8 @@ Comment ça marche :
 - 6/12 : l'essai de nuit avait mis Léon Marchand en France. Faut-il du sport dans Actu ? Non, le compte Sport existe, sauf événement national exceptionnel. → règle (étape 2).
 - 6/12 (essai de nuit) : écarté à juste titre, un sujet Monde dont la date n'était pas sûre, et deux « bonnes nouvelles » qui n'étaient pas récentes (étude de 2025, découverte de juillet). Toujours vérifier la date de l'annonce, pas seulement celle de l'article.
 
+- 7/12 : un lundi, aucune bonne nouvelle mesurable dans la fenêtre (dimanche 7 h → lundi 7 h). Repli sur une annonce du 2/12 (électriques dans l'UE), signalée à Simon. Chercher plus tôt les bonnes nouvelles du week-end, et garder une réserve.
+
 ## Faits
 
 - 6/12 : un pourcentage doit garder son périmètre exact (« 90 % des maladies rares », pas « des maladies génétiques rares »). Et ne comparer que des mesures comparables : promesses de fin d'émission ≠ bilan définitif.
@@ -26,6 +28,9 @@ Comment ça marche :
 - 6/12 (essai de nuit) : le 400 m 4 nages de Marchand était aussi un record du monde, et le premier texte ne le disait pas. Chercher le fait le plus fort d'une info avant de rédiger.
 - 6/12 (essai de nuit) : deux sources citées étaient impossibles à vérifier. N'écrire dans `src` que des médias dont on a lu l'article.
 
+- 7/12 : un délai légal lu dans une seule source (« sept jours pour obtenir la confiance ») était contesté ailleurs (point de départ flou). Pour un délai ou une date à venir, vérifier ce qui le déclenche ; sinon écrire « attendue dans les prochains jours ».
+- 7/12 : un chiffre secondaire (France ~31 %) n'était que dans une source : retiré. Le relire avant chaque détail.
+
 ## Écriture
 
 - 6/12 : un nombre en chiffres pouvait finir seul en bout de ligne (« tué 13 / personnes »). Corrigé dans le moteur le 6/12 : un nombre de 1 à 3 chiffres reste toujours collé au mot suivant.
@@ -33,6 +38,8 @@ Comment ça marche :
 - 6/12 : « ce sont parmi… » est incorrect, il faut écrire « c'est l'un des… ».
 - 6/12 : « 3e » sur les slides passe mal, il faut écrire « troisième ».
 - 6/12 : une courte citation entre guillemets ne doit pas être coupée en fin de ligne. C'est corrigé dans le moteur (`fr()`).
+
+- 7/12 : « Il vise… Il dépend… » après « Le gouvernement » : le pronom renvoyait au mauvais sujet. Nommer le sujet (« Le plan ») en début de détail.
 
 ## Mise en page
 

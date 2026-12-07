@@ -30,3 +30,12 @@ Modèle :
 - Publication : brouillons Buffer (répétition), pour 8 h ; plus présents dans Buffer à 10 h, rien n'est parti
 - Simon : ~10 h, OK pour coller les nombres au mot suivant dans le moteur (déjà fait, commit 101d022) ; brouillons supprimés par sa conversation de conception, pas un bug ; contrôle automatique de publication créé, chaque jour à 8 h 10
 - Leçon : voir LECONS.md (Faits, Écriture, Collecte)
+
+## 2026-12-07 (lundi) · Actu
+
+- Infos : FRANCE « Canicules » (plan d'adaptation de 50 Md€) · MONDE « Eisenkot » (gouvernement pour remplacer Nétanyahou) · LE SMILE « Électrique » (électriques devant l'essence dans l'UE)
+- Écartées de justesse : record de migrants dans la Manche (impact), attaque de la mine de Reko Diq (impact local), monarque de Fatu Iva et rougeole −91 % (annonces trop anciennes)
+- Relecteurs : faits BLOQUANT (délai de 7 jours pour Eisenkot contesté) · forme OK (« Il » ambigu, « elles font ») · corrigé en une passe, et chiffre France 31 % retiré (une seule source)
+- Publication : programmée 8 h (Instagram et TikTok)
+- Simon : rien
+- Leçon : voir LECONS.md (Choix des infos, Faits)
