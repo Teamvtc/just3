@@ -37,5 +37,5 @@ Modèle :
 - Écartées de justesse : record de migrants dans la Manche (impact), attaque de la mine de Reko Diq (impact local), monarque de Fatu Iva et rougeole −91 % (annonces trop anciennes)
 - Relecteurs : faits BLOQUANT (délai de 7 jours pour Eisenkot contesté) · forme OK (« Il » ambigu, « elles font ») · corrigé en une passe, et chiffre France 31 % retiré (une seule source)
 - Publication : programmée 8 h (Instagram et TikTok)
-- Simon : rien
-- Leçon : voir LECONS.md (Choix des infos, Faits)
+- Simon : 8 h 42, TikTok « pas très beau ni adapté » (en-tête sous la barre de recherche) → zone sûre recalée et 3 pistes ; il choisit B centré, moteur mis à jour pour demain
+- Leçon : voir LECONS.md (Choix des infos, Faits, Goûts de Simon)

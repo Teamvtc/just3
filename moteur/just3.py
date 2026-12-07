@@ -1,5 +1,6 @@
 # JUST 3 : rendu des slides (Instagram 4:5 et TikTok 9:16) à partir d'un fichier d'édition JSON.
 # Design validé par Simon les 2 et 3 décembre 2026 (voir le document « just3-decisions.md » du projet).
+# TikTok : zone sûre recalée et slides d'info centrées (piste B), validées par Simon le 7 décembre 2026.
 import os, re, json, glob, shutil, subprocess
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -164,33 +165,28 @@ def ig_carrousel(e, a, Y0):
     return [ig_cover(e, a)] + [ig_info(e, a, k, size, Y0) for k in range(3)] + [ig_fin(a)]
 
 # ======================= TikTok 9:16 (540 × 960, rendu en 1080 × 1920) =======================
-# Zone sûre : x 34–450 (68–900 px) ; y 114–718 (228–1436 px) ; au-dessus de 840 px le mot géant peut aller jusqu'à 486 (972 px).
+# Zone sûre (mesurée sur l'iPhone de Simon le 7/12) : x 34–450 (68–900 px) ; y 184–776 (368–1552 px), sous la barre de recherche
+# et le compteur « 1/5 », au-dessus de la légende ; au-dessus de 1 000 px, le mot géant peut aller jusqu'à 486 (972 px).
 W, H = 540, 960
-L, R, RU, TOP, BOT = 34, 450, 486, 114, 718
+L, R, RU, TOP, BOT = 34, 450, 486, 184, 776
 FR = f"position: relative; width: {W}px; height: {H}px; flex: none; overflow: hidden; box-sizing: border-box"
 
 def tt_info(e, a, k, size, Y0, f=1.0):
     i = e['infos'][k]; bg, fg = C[k]
     ytxt = Y0 + round(size * CAP) + 34
     hico = f'<div style="width: 58px; height: 58px; border-radius: 50%; background: color-mix(in srgb, {fg} 13%, transparent); display: flex; align-items: center; justify-content: center">{icon(i["ic"], 36, fg, 2)}</div>'
-    return f'''<div style="{FR}; background: {bg}; color: {fg}">
-<div data-zone="head" style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; height: 58px; display: flex; justify-content: space-between; align-items: center">
-<div style="display: flex; align-items: center; gap: 12px">{hico}<div style="{LAB}; font-size: 15px">{i['rub']}</div></div>
-{bars([fg] * 3, k, w=24, h=5)}
-</div>
-<div data-zone="word" style="position: absolute; left: {L}px; top: {Y0}px; margin-left: -0.022em; font-family: {AN}; font-size: {size}px; text-transform: uppercase; {TRIM}">{i['word']}</div>
-<div data-zone="txt" style="position: absolute; left: {L}px; right: {W - R}px; top: {ytxt}px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: 'Inter Display', Inter, sans-serif; font-size: {31 * f:.1f}px; font-weight: 700; line-height: 1.16; letter-spacing: -0.015em; text-wrap: balance">{fr(i['s'])}</div>
-<div style="font-size: {20 * f:.1f}px; line-height: 1.45; opacity: 0.82; text-wrap: pretty">{fr(i['d'])}</div>
+    return f"""<div style="{FR}; background: {bg}; color: {fg}; text-align: center">
+<div data-zone="head" style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; height: 58px; display: flex; justify-content: center; align-items: center; gap: 12px">{hico}<div style="{LAB}; font-size: 15px">{i['rub']}</div></div>
+<div data-zone="word" style="position: absolute; left: {L}px; right: {W - R}px; top: {Y0}px; font-family: {AN}; font-size: {size}px; text-transform: uppercase; {TRIM}">{i['word']}</div>
+<div data-zone="txt" style="position: absolute; left: {L}px; right: {W - R}px; top: {ytxt}px; display: flex; flex-direction: column; gap: 18px; align-items: center">
+<div style="font-family: 'Inter Display', Inter, sans-serif; font-size: {31.5 * f:.1f}px; font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance">{fr(i['s'])}</div>
+<div style="font-size: {20 * f:.1f}px; line-height: 1.42; opacity: 0.82; text-wrap: pretty">{fr(i['d'])}</div>
 </div>
 <div data-zone="foot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - BOT}px">
-<div style="height: 1px; background: {fg}; opacity: 0.22; margin-bottom: 14px"></div>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
-<div style="font-size: 13px; font-weight: 600"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div>
-{logo_ftr(a['suffixe'], 18)}
-</div></div>
+<div style="height: 1px; background: {fg}; opacity: 0.22; margin: 0 60px 14px"></div>
+<div style="font-size: 13px; font-weight: 600"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
 {GRAIN}
-</div>'''
+</div>"""
 
 def tt_cover(e, a):
     size = min(fit(i['word'], (R - L) - 62 - 14 - 28, 100) for i in e['infos'])
@@ -213,7 +209,7 @@ def tt_fin(a):
 <div style="{CAPS}; font-size: 15px; white-space: nowrap">{lab}</div></div>''' for k, (ic, lab) in enumerate(zip(a['icones'], a['labels'])))
     return f'''<div style="{FR}; background: {HBG}; color: {HINK}">
 <div style="position: absolute; left: {L}px; top: {TOP}px">{logo_hdr(a['suffixe'], 32)}</div>
-<div style="position: absolute; left: 0; right: 0; top: 196px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div style="position: absolute; left: 0; right: 0; top: {TOP + 82}px; display: flex; flex-direction: column; align-items: center; text-align: center">
 <div style="font-family: {AN}; font-size: 38px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase">Bravo{NNB}!</div>
 <div style="margin-top: 20px; font-family: {AN}; font-size: 84px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
 <div style="margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-align: left">{rows}</div>
@@ -238,7 +234,7 @@ CONTROLE = """([fmt]) => [...document.querySelectorAll('body > div > div')].map(
   const R = f.getBoundingClientRect(); const bad = []; const tt = fmt === 'tt';
   const test = (b, lab) => { if (!b.width || !b.height) return;
     const x0 = (b.left - R.left) * 2, x1 = (b.right - R.left) * 2, y0 = (b.top - R.top) * 2, y1 = (b.bottom - R.top) * 2;
-    const ko = tt ? (x0 < 60 || y0 < 220 || y1 > 1440 || x1 > (y1 > 840 ? 900 : 975))
+    const ko = tt ? (x0 < 60 || y0 < 360 || y1 > 1590 || x1 > (y1 > 1000 ? 900 : 975))
                   : (x0 < 60 || y0 < 60 || x1 > 1020 || y1 > 1290);
     if (ko) bad.push(lab.slice(0, 30) + ' [' + [x0, x1, y0, y1].map(Math.round).join(', ') + ']'); };
   const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT); let n2;
