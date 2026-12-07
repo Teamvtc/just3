@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-07",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Canicules",
+   "ic": "temperature-sun",
+   "s": "Le gouvernement veut mobiliser 50 milliards d'euros en cinq ans pour adapter le pays aux canicules.",
+   "d": "Le plan vise écoles, hôpitaux, Ehpad et logements sociaux : environ 10 000 établissements scolaires seraient aidés pour avoir une salle rafraîchie. Il dépend du budget 2027.",
+   "src": "Le Parisien, L'Express"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Eisenkot",
+   "ic": "building-bank",
+   "s": "En Israël, Gadi Eisenkot annonce avoir formé un gouvernement pour remplacer Benyamin Nétanyahou.",
+   "d": "L'ancien chef de l'armée doit encore obtenir la confiance du Parlement, attendue dans les prochains jours. Son gouvernement est minoritaire, mais il peut encore l'élargir.",
+   "src": "Al Jazeera, Times of Israel"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Électrique",
+   "ic": "charging-pile",
+   "s": "Sur un an, l'UE a immatriculé plus de voitures 100 % électriques que de voitures à essence, une première.",
+   "d": "De novembre 2025 à octobre 2026, elles représentent 23 % des voitures neuves, contre 22 % pour l'essence, selon le centre de réflexion Ember. Elles mènent dans 12 pays sur 27.",
+   "src": "Ember, Euronews, Belga"
+  }
+ ]
+}

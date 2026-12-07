@@ -1,0 +1,229 @@
+{
+ "date": "2026-12-07",
+ "compte": "actu",
+ "fenetre": "2026-12-06 07:00 → 2026-12-07 07:00 (Paris)",
+ "candidats": [
+  {
+   "sujet": "Le gouvernement veut mobiliser 50 Md€ sur cinq ans pour adapter la France aux canicules (Barbut, Le Parisien)",
+   "rubrique": "FRANCE",
+   "note": 78,
+   "retenu": true,
+   "sources": [
+    "Le Parisien (via reprises)",
+    "L'Express/6Médias",
+    "Ouest-France",
+    "ICI",
+    "France Épargne"
+   ]
+  },
+  {
+   "sujet": "Record 2026 : plus de 800 migrants traversent la Manche en une journée",
+   "rubrique": "FRANCE",
+   "note": 58,
+   "retenu": false,
+   "code": "F2",
+   "raison": "impact et durée plus faibles",
+   "sources": [
+    "Euronews",
+    "RTBF"
+   ]
+  },
+  {
+   "sujet": "Lecornu présente lundi après-midi ses mesures pour lycéens et étudiants",
+   "rubrique": "FRANCE",
+   "note": 55,
+   "retenu": false,
+   "raison": "annonce après la publication (à venir)",
+   "sources": [
+    "Ouest-France",
+    "L'Express Éducation"
+   ]
+  },
+  {
+   "sujet": "Ouverture du procès de Vincent Bolloré (corruption au Togo)",
+   "rubrique": "FRANCE",
+   "note": 50,
+   "retenu": false,
+   "raison": "commence lundi, pas encore eu lieu",
+   "sources": [
+    "Boursorama/AFP agenda"
+   ]
+  },
+  {
+   "sujet": "Notre-Dame : inauguration des vitraux contemporains en présence de Macron",
+   "rubrique": "FRANCE",
+   "note": 45,
+   "retenu": false,
+   "raison": "a lieu lundi matin, après la fenêtre",
+   "sources": [
+    "Boursorama/AFP agenda",
+    "Euro Weekly News"
+   ]
+  },
+  {
+   "sujet": "Raphaël Glucksmann réunit 12 000 personnes à Paris",
+   "rubrique": "FRANCE",
+   "note": 35,
+   "retenu": false,
+   "raison": "une seule source lue, campagne",
+   "sources": [
+    "franceinfo"
+   ]
+  },
+  {
+   "sujet": "Le Sénat s'oppose au gouvernement sur le photovoltaïque (budget)",
+   "rubrique": "FRANCE",
+   "note": 35,
+   "retenu": false,
+   "raison": "une seule source lue",
+   "sources": [
+    "Boursorama"
+   ]
+  },
+  {
+   "sujet": "Israël : Gadi Eisenkot annonce avoir formé un gouvernement pour remplacer Nétanyahou",
+   "rubrique": "MONDE",
+   "note": 82,
+   "retenu": true,
+   "sources": [
+    "Times of Israel",
+    "Ynet",
+    "Al Jazeera",
+    "franceinfo via Le Soleil"
+   ]
+  },
+  {
+   "sujet": "Pakistan : attaque contre la mine de Reko Diq, huit morts dont trois étrangers",
+   "rubrique": "MONDE",
+   "note": 60,
+   "retenu": false,
+   "code": "M2",
+   "raison": "impact plus local",
+   "sources": [
+    "BBC (via World in Summary)",
+    "Morning Star"
+   ]
+  },
+  {
+   "sujet": "Israël dit avoir tué Nafez Sabih, chef de la branche armée du Hamas, à Gaza",
+   "rubrique": "MONDE",
+   "note": 55,
+   "retenu": false,
+   "code": "M3",
+   "raison": "revendication israélienne, même pays que l'info retenue",
+   "sources": [
+    "BBC (via World in Summary)",
+    "Euronews",
+    "Times of Israel"
+   ]
+  },
+  {
+   "sujet": "Nigeria : au moins 72 morts en trois jours d'attaques dans l'État du Plateau",
+   "rubrique": "MONDE",
+   "note": 50,
+   "retenu": false,
+   "raison": "une seule source (Amnesty via Morning Star)",
+   "sources": [
+    "Morning Star"
+   ]
+  },
+  {
+   "sujet": "John Bolton condamné à six mois de prison",
+   "rubrique": "MONDE",
+   "note": 45,
+   "retenu": false,
+   "raison": "une seule source lue",
+   "sources": [
+    "Euronews"
+   ]
+  },
+  {
+   "sujet": "Hezbollah : manifestations au Liban après des heurts avec les forces de sécurité",
+   "rubrique": "MONDE",
+   "note": 45,
+   "retenu": false,
+   "raison": "événement en cours",
+   "sources": [
+    "France 24 (via World in Summary)",
+    "Times of Israel"
+   ]
+  },
+  {
+   "sujet": "Grand Prix d'Abu Dhabi : victoire de Verstappen",
+   "rubrique": "MONDE",
+   "note": 40,
+   "retenu": false,
+   "raison": "sport (règle de Simon)",
+   "sources": [
+    "Guardian (via World in Summary)"
+   ]
+  },
+  {
+   "sujet": "UE : les voitures 100 % électriques dépassent l'essence sur 12 mois, une première (Ember)",
+   "rubrique": "LE SMILE",
+   "note": 62,
+   "retenu": true,
+   "sources": [
+    "Euronews",
+    "Belga (dhnet)",
+    "Ember"
+   ]
+  },
+  {
+   "sujet": "Monarque de Fatu Iva : un 4e oisillon élevé en captivité, 22 oiseaux au total",
+   "rubrique": "LE SMILE",
+   "note": 55,
+   "retenu": false,
+   "code": "S2",
+   "raison": "annonce du 24-25 novembre, trop ancienne",
+   "sources": [
+    "TNTV",
+    "Zoo de Copenhague (Via Ritzau)",
+    "Good News Network"
+   ]
+  },
+  {
+   "sujet": "Rougeole : décès en baisse de 91 % depuis 2000 (OMS)",
+   "rubrique": "LE SMILE",
+   "note": 50,
+   "retenu": false,
+   "code": "S3",
+   "raison": "rapport du 27 novembre, trop ancien",
+   "sources": [
+    "OMS (via Positive News)",
+    "Positive News"
+   ]
+  },
+  {
+   "sujet": "Le Biou d'Arbois inscrit au patrimoine immatériel de l'Unesco",
+   "rubrique": "LE SMILE",
+   "note": 45,
+   "retenu": false,
+   "raison": "1er décembre, pas de progrès mesurable",
+   "sources": [
+    "Ville d'Arbois"
+   ]
+  },
+  {
+   "sujet": "Lénacapavir générique arrivé en Zambie",
+   "rubrique": "LE SMILE",
+   "note": 45,
+   "retenu": false,
+   "raison": "annonce du 25 novembre",
+   "sources": [
+    "Washington Times",
+    "Wisevoter"
+   ]
+  },
+  {
+   "sujet": "Pérou : deux tombes préhispaniques découvertes à Lima",
+   "rubrique": "LE SMILE",
+   "note": 30,
+   "retenu": false,
+   "raison": "restes humains (règle de Simon)",
+   "sources": [
+    "Euronews"
+   ]
+  }
+ ]
+}
