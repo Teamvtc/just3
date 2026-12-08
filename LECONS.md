@@ -31,6 +31,9 @@ Comment ça marche :
 - 7/12 : un délai légal lu dans une seule source (« sept jours pour obtenir la confiance ») était contesté ailleurs (point de départ flou). Pour un délai ou une date à venir, vérifier ce qui le déclenche ; sinon écrire « attendue dans les prochains jours ».
 - 7/12 : un chiffre secondaire (France ~31 %) n'était que dans une source : retiré. Le relire avant chaque détail.
 
+- 8/12 : « Roman couvre 100 fois plus de ciel que Hubble » : c'était le champ de vue de chaque image. Et « sa mission commence en janvier » : ce sont les observations scientifiques (lancé en août). Deuxième erreur de périmètre après le 6/12. → règle (étape 3)
+- 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
+
 ## Écriture
 
 - 6/12 : un nombre en chiffres pouvait finir seul en bout de ligne (« tué 13 / personnes »). Corrigé dans le moteur le 6/12 : un nombre de 1 à 3 chiffres reste toujours collé au mot suivant.

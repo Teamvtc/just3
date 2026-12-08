@@ -39,3 +39,12 @@ Modèle :
 - Publication : programmée 8 h (Instagram et TikTok)
 - Simon : 8 h 42, TikTok « pas très beau ni adapté » (en-tête sous la barre de recherche) → zone sûre recalée et 3 pistes ; il choisit B centré, moteur mis à jour pour demain
 - Leçon : voir LECONS.md (Choix des infos, Faits, Goûts de Simon)
+
+## 2026-12-08 (mardi) · Actu
+
+- Infos : FRANCE « Étudiants » (60 000 places, 100 000 boursiers) · MONDE « Humanitaire » (appel de l'ONU à 37 Md$) · LE SMILE « Télescope » (premières images de Roman)
+- Écartées de justesse : Otan contre la demande russe de retrait (déjà rejetée le 23/11), procès Bolloré (en cours), vitraux de Notre-Dame (une seule source)
+- Relecteurs : faits BLOQUANT (Roman : « 100 fois plus de ciel » au lieu du champ de vue par image ; « mission en janvier » au lieu des observations scientifiques) · forme OK · corrigé en une passe
+- Publication : programmée 8 h (Instagram et TikTok)
+- Simon : rien
+- Leçon : périmètre d'un chiffre, deuxième fois → règle (étape 3)

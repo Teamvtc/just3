@@ -71,6 +71,7 @@ Pour chaque info, remplir :
 
 Règles :
 - **Dates et chiffres** : publiés seulement si deux sources concordent. Si elles divergent, vérifier d'autres sources, la source officielle d'abord (ministère, organisme, organisateur). Si le doute reste, écrire la phrase sans le chiffre.
+- **Périmètre exact** (règle du 8 décembre) : un chiffre garde le périmètre exact de la source : de qui ou de quoi il parle, sur quelle durée, par unité ou au total (« par image », « des maladies rares »…). De même pour une étape : distinguer lancement, mise en service et début des opérations.
 - **Neutralité** : pas d'étiquette « droite / gauche » sur une info. On rapporte les faits, on ne les commente pas.
 - **Tutoiement** seulement sur la slide de fin, qui est fixe.
 - La typographie française (espaces insécables, apostrophes courbes) est appliquée automatiquement par le moteur : écrire normalement.

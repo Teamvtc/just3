@@ -25,8 +25,7 @@
     "Public Sénat",
     "Euronews"
    ],
-   "code": "F2",
-   "raison": "procès en cours, issue inconnue ; impact plus faible"
+   "raison": "procès en cours, issue inconnue ; impact plus faible — ne passe pas tous les filtres, pas de remplaçante"
   },
   {
    "sujet": "Budget 2027 : le Sénat adopte un budget de la défense en hausse de 6,4 Md€ et sabre le Pass Culture",
@@ -36,8 +35,7 @@
    "sources": [
     "Public Sénat"
    ],
-   "code": "F3",
-   "raison": "étape intermédiaire du budget, vote final le 9 décembre"
+   "raison": "étape intermédiaire du budget, vote final le 9 décembre — ne passe pas tous les filtres, pas de remplaçante"
   },
   {
    "sujet": "Marine Le Pen et Giorgia Meloni à Rome, Le Pen vante le « modèle Meloni »",
@@ -95,8 +93,7 @@
     "Times of Israel",
     "ANI"
    ],
-   "code": "M3",
-   "raison": "déjà traité hier, vote pas encore eu lieu"
+   "raison": "déjà traité hier, vote pas encore eu lieu — ne passe pas tous les filtres, pas de remplaçante"
   },
   {
    "sujet": "Mines et tankers en feu dans le détroit d'Ormuz selon les Gardiens de la révolution",
@@ -162,8 +159,7 @@
    "sources": [
     "Euronews"
    ],
-   "code": "S2",
-   "raison": "patrimoine, progrès moins mesurable ; vitraux controversés"
+   "raison": "patrimoine, progrès moins mesurable ; vitraux controversés — ne passe pas tous les filtres, pas de remplaçante"
   },
   {
    "sujet": "Étude : les feuilles de fraisier pourraient protéger contre Parkinson",
