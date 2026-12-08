@@ -55,6 +55,8 @@ Comment ça marche :
 
 - 7/12 : sur son iPhone, TikTok cachait l'en-tête des slides sous la barre de recherche et le compteur « 1/5 ». Zone sûre recalée sur ses captures (contenu entre 368 et 1 552 px), traits de progression retirés sur TikTok. Il a choisi la piste B « centrée » parmi 3 (plus grand, centré, carte). → design du moteur (7/12)
 
+- 8/12 : « À chaque fois je veux les remplaçantes dans la conversation du jour. » Le bloc des remplaçantes doit être en entier dans la réponse finale, pas seulement dans le message. → règle (étape 9)
+
 - Il aime : la densité, le texte qui remplit la slide, les mots géants qui claquent, l'auto-pilote complet (« moins j'en fais, mieux c'est »).
 - Il n'aime pas : le vide (« un peu mou »), le glauque, la mention IA sur les slides, les photos.
 - Décisions de design (décembre 2026) : pas d'anneau sur TikTok, pas de photos, la mention IA reste discrète (étiquette Instagram, légende TikTok, bio).

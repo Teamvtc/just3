@@ -46,5 +46,5 @@ Modèle :
 - Écartées de justesse : Otan contre la demande russe de retrait (déjà rejetée le 23/11), procès Bolloré (en cours), vitraux de Notre-Dame (une seule source)
 - Relecteurs : faits BLOQUANT (Roman : « 100 fois plus de ciel » au lieu du champ de vue par image ; « mission en janvier » au lieu des observations scientifiques) · forme OK · corrigé en une passe
 - Publication : programmée 8 h (Instagram et TikTok)
-- Simon : rien
+- Simon : 7 h 18, veut chaque jour le bloc des remplaçantes en entier dans la conversation → règle (étape 9)
 - Leçon : périmètre d'un chiffre, deuxième fois → règle (étape 3)
