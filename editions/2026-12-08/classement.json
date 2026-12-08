@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-08",
+ "compte": "actu",
+ "fenetre": "2026-12-07 07:00 → 2026-12-08 07:00 (Paris)",
+ "candidats": [
+  {
+   "sujet": "Lecornu annonce 60 000 places dans le supérieur, 100 000 boursiers de plus et le remplacement de Parcoursup en 2028",
+   "rubrique": "FRANCE",
+   "note": 80,
+   "retenu": true,
+   "sources": [
+    "L'Express Éducation",
+    "20 Minutes",
+    "Thotis",
+    "Public Sénat",
+    "France 24 (titre)"
+   ]
+  },
+  {
+   "sujet": "Ouverture à Paris du procès de Vincent Bolloré pour corruption au Togo",
+   "rubrique": "FRANCE",
+   "note": 62,
+   "retenu": false,
+   "sources": [
+    "Public Sénat",
+    "Euronews"
+   ],
+   "code": "F2",
+   "raison": "procès en cours, issue inconnue ; impact plus faible"
+  },
+  {
+   "sujet": "Budget 2027 : le Sénat adopte un budget de la défense en hausse de 6,4 Md€ et sabre le Pass Culture",
+   "rubrique": "FRANCE",
+   "note": 55,
+   "retenu": false,
+   "sources": [
+    "Public Sénat"
+   ],
+   "code": "F3",
+   "raison": "étape intermédiaire du budget, vote final le 9 décembre"
+  },
+  {
+   "sujet": "Marine Le Pen et Giorgia Meloni à Rome, Le Pen vante le « modèle Meloni »",
+   "rubrique": "FRANCE",
+   "note": 48,
+   "retenu": false,
+   "sources": [
+    "Euronews",
+    "FDD"
+   ],
+   "raison": "déclaration politique, peu factuelle"
+  },
+  {
+   "sujet": "Sondages Lisnard / Le Pen pour 2027",
+   "rubrique": "FRANCE",
+   "note": 0,
+   "retenu": false,
+   "sources": [
+    "Public Sénat",
+    "Euronews"
+   ],
+   "raison": "sondage (filtre éliminatoire)"
+  },
+  {
+   "sujet": "L'ONU lance un appel de 37 Md$ pour aider 148 millions de personnes dans 41 pays en 2027",
+   "rubrique": "MONDE",
+   "note": 76,
+   "retenu": true,
+   "sources": [
+    "AFP (Noovo)",
+    "Forbes Middle East",
+    "GSM (cite Reuters)",
+    "Euronews (titre)"
+   ]
+  },
+  {
+   "sujet": "L'Otan et la Roumanie rejettent la demande russe de retrait des troupes alliées d'Europe de l'Est",
+   "rubrique": "MONDE",
+   "note": 64,
+   "retenu": false,
+   "sources": [
+    "Al Jazeera",
+    "RBC-Ukraine"
+   ],
+   "code": "M2",
+   "raison": "nouveauté faible : demande déjà rejetée par Rutte le 23 novembre"
+  },
+  {
+   "sujet": "Israël : Eisenkot attend le vote de confiance de la Knesset dans la semaine",
+   "rubrique": "MONDE",
+   "note": 60,
+   "retenu": false,
+   "sources": [
+    "Democracy Now",
+    "Times of Israel",
+    "ANI"
+   ],
+   "code": "M3",
+   "raison": "déjà traité hier, vote pas encore eu lieu"
+  },
+  {
+   "sujet": "Mines et tankers en feu dans le détroit d'Ormuz selon les Gardiens de la révolution",
+   "rubrique": "MONDE",
+   "note": 40,
+   "retenu": false,
+   "sources": [
+    "Democracy Now",
+    "House of Saud"
+   ],
+   "raison": "non confirmé de façon indépendante (aucun navire nommé)"
+  },
+  {
+   "sujet": "Gambie : Adama Barrow réélu pour un troisième mandat",
+   "rubrique": "MONDE",
+   "note": 50,
+   "retenu": false,
+   "sources": [
+    "Al Jazeera",
+    "Bloomberg"
+   ],
+   "raison": "hors fenêtre (6 décembre)"
+  },
+  {
+   "sujet": "Reprise des recherches du MH370",
+   "rubrique": "MONDE",
+   "note": 45,
+   "retenu": false,
+   "sources": [
+    "The Star",
+    "Malay Mail"
+   ],
+   "raison": "hors fenêtre (6 décembre)"
+  },
+  {
+   "sujet": "Ford arrêtera la production automobile à Cologne en 2028",
+   "rubrique": "MONDE",
+   "note": 40,
+   "retenu": false,
+   "sources": [
+    "Electrive",
+    "IBTimes"
+   ],
+   "raison": "hors fenêtre (1er décembre)"
+  },
+  {
+   "sujet": "Premières images du télescope spatial Roman de la NASA (300 millions d'étoiles au centre de la Voie lactée)",
+   "rubrique": "LE SMILE",
+   "note": 78,
+   "retenu": true,
+   "sources": [
+    "Al Jazeera",
+    "Astronomy",
+    "UPI (titre)",
+    "ABC News (titre)"
+   ]
+  },
+  {
+   "sujet": "Notre-Dame de Paris dévoile ses six nouveaux vitraux contemporains",
+   "rubrique": "LE SMILE",
+   "note": 55,
+   "retenu": false,
+   "sources": [
+    "Euronews"
+   ],
+   "code": "S2",
+   "raison": "patrimoine, progrès moins mesurable ; vitraux controversés"
+  },
+  {
+   "sujet": "Étude : les feuilles de fraisier pourraient protéger contre Parkinson",
+   "rubrique": "LE SMILE",
+   "note": 40,
+   "retenu": false,
+   "sources": [
+    "Euronews"
+   ],
+   "raison": "une seule source lue, étude préliminaire"
+  }
+ ]
+}

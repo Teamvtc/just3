@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-08",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Étudiants",
+   "ic": "school",
+   "s": "Le gouvernement promet 60 000 places de plus dans le supérieur en deux ans et 100 000 boursiers supplémentaires.",
+   "d": "Sébastien Lecornu a répondu lundi au mouvement des lycéens et des étudiants. Parcoursup sera remplacé en 2028. Ces mesures dépendent du vote du budget 2027.",
+   "src": "20 Minutes, L'Express Éducation"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Humanitaire",
+   "ic": "lifebuoy",
+   "s": "L'ONU demande 37 milliards de dollars pour aider 148 millions de personnes dans 41 pays en 2027.",
+   "d": "Environ 234 millions de personnes auront besoin d'aide en 2027. Cette année, faute de fonds et d'accès, 31 millions des plus vulnérables n'ont reçu aucune aide.",
+   "src": "AFP, Euronews"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Télescope",
+   "ic": "telescope",
+   "s": "La NASA a dévoilé les premières images du télescope spatial Roman, au champ de vue 100 fois plus large que Hubble.",
+   "d": "Sa mosaïque du centre de la Voie lactée compte environ 300 millions d'étoiles. Sa mission scientifique, qui débute en janvier, pourrait révéler 100 000 planètes.",
+   "src": "Al Jazeera, Astronomy"
+  }
+ ]
+}
