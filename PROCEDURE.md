@@ -114,27 +114,34 @@ Ensuite :
 4. Buffer (connecteur) : `get_account` donne l'organisation ; `list_channels` donne les comptes. Instagram `just3.actu` (service instagram) et TikTok `just3.actu` (service tiktok).
 5. Heure de publication : `DATE` à 08:00 heure de Paris, avec le bon décalage (`+01:00` en hiver, `+02:00` en été). Le calculer avec `python3 -c "from zoneinfo import ZoneInfo; import datetime as d; print(d.datetime.fromisoformat('DATE 08:00').replace(tzinfo=ZoneInfo('Europe/Paris')).isoformat())"`.
 6. **Instagram** : `create_post` avec `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.instagram: {type: post, shouldShareToFeed: true, isAiGenerated: true}`. L'étiquette « Infos sur l'IA » de Meta fait office de mention IA. Joindre les 5 images Instagram dans l'ordre, chacune avec un `altText` qui reprend la rubrique, le mot et la phrase.
-7. **TikTok** : `create_post` avec les 5 images TikTok, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.tiktok.title` : « Les 3 infos du JOUR J MOIS » (90 signes au plus).
+7. **TikTok** : `create_post` avec les 5 images TikTok, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.tiktok.title` : « Actu du jour : <sujet 1>, <sujet 2>, <sujet 3> » (90 signes au plus, voir les modèles de légende).
 8. S'il est déjà plus de 8 h quand tout est prêt (et avant 9 h) : `mode: shareNow`. Après 9 h, ne pas publier et prévenir Simon. (Une correction que Simon demande après publication suit l'étape 9, à toute heure.)
 9. Vérifier avec `get_post` que les deux publications sont bien programmées (statut et `dueAt`).
 
-**Légende Instagram** (modèle) :
+**Légende Instagram** (modèle, en test depuis le 9 décembre, décidé avec Simon) :
 ```
-Les 3 infos du lundi 7 décembre. Pas plus.
+Actu du jour en 3 infos : <sujet 1>, <sujet 2>, <sujet 3>.
+Mercredi 9 décembre. Pas plus.
 
 🇫🇷 <phrase de l'info France>
 🌍 <phrase de l'info Monde>
 😊 <phrase de l'info Le smile>
 
+Envoie-le à quelqu'un qui n'a pas le temps de suivre l'actu.
+
 Sources : <toutes les sources, sans doublon>
 
-#actu #info #actualité
+#actudujour #<sujet> #<sujet>
 ```
+- **Première ligne = mots-clés.** La recherche d'Instagram et de TikTok lit surtout le début de la légende. Les 3 sujets sont écrits comme quelqu'un les taperait dans la recherche : noms propres, lieux, mots courants (« étudiants, ONU, télescope Roman »), pas les mots géants des slides s'ils sont trop vagues (« Humanitaire »). 2 à 3 mots chacun au plus.
+- **Hashtags** : 3 au plus. `#actudujour`, puis 2 tirés des sujets du jour (`#ONU`, `#NASA`). Jamais de liste de hashtags génériques.
+- **La ligne « Envoie-le à… »** reste identique chaque jour : les envois en message privé sont le signal qui fait le plus voyager un post vers des non-abonnés.
 
 **Légende TikTok** (modèle, la mention IA est obligatoire ici) :
 ```
-Les 3 infos du lundi 7 décembre. Pas plus. 🇫🇷 <phrase 1> 🌍 <phrase 2> 😊 <phrase 3> Sources : <sources>. Réalisé avec l'aide de l'IA. #actu #info #actualité
+Actu du jour en 3 infos : <sujet 1>, <sujet 2>, <sujet 3>. 🇫🇷 <phrase 1> 🌍 <phrase 2> 😊 <phrase 3> Envoie-le à quelqu'un qui n'a pas le temps de suivre l'actu. Sources : <sources>. Réalisé avec l'aide de l'IA. #actudujour #<sujet> #<sujet>
 ```
+Le titre TikTok (`metadata.tiktok.title`) devient « Actu du jour : <sujet 1>, <sujet 2>, <sujet 3> » (90 signes au plus).
 
 Ne jamais mettre de mention IA sur les slides : c'est la décision de Simon.
 
