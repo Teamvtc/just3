@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-09",
+ "compte": "actu",
+ "fenetre": "2026-12-08 07:00 → 2026-12-09 07:00 (Paris)",
+ "candidats": [
+  {"sujet": "Sébastien Lecornu engage le 49.3 sur la première partie du budget de la Sécurité sociale (nouvelle lecture) ; deux motions de censure débattues vendredi", "rubrique": "FRANCE", "note": 82, "retenu": true, "sources": ["LCP", "Le JDD", "AFP (Imaz Press)", "BFM Business (revue Presse Évasion)"]},
+  {"sujet": "Neige et verglas : vigilance dans une trentaine de départements", "rubrique": "FRANCE", "note": 45, "retenu": false, "raison": "épisode en cours, impact limité dans le temps ; pas de remplaçante", "sources": ["Planet", "L'EnerGeek"]},
+  {"sujet": "BCE : Philip Lane juge une hausse des taux presque certaine le 17 décembre", "rubrique": "FRANCE", "note": 48, "retenu": false, "raison": "déclaration, pas un fait ; une seule source lue (Le Monde via revue de presse)", "sources": ["Le Monde (revue Presse Évasion)"]},
+  {"sujet": "Ouverture à Abou Dhabi de la conférence de l'ONU sur l'eau (8-10 décembre) ; 2,1 milliards de personnes sans eau potable gérée en sécurité", "rubrique": "MONDE", "note": 66, "retenu": true, "sources": ["Reuters (Al-Monitor)", "Democracy Now", "Smart Water Magazine", "Senego"]},
+  {"sujet": "Yémen : la coalition saoudienne intercepte deux missiles de croisière houthis tirés vers Riyad, après des menaces contre la tour Kingdom Centre", "rubrique": "MONDE", "note": 64, "retenu": false, "code": "M2", "raison": "conflit en cours depuis l'été, tirs vers Riyad réguliers ; détails divergents (dégâts sur la tour selon Saudi Gazette, pas selon l'AFP)", "sources": ["AFP (La DH)", "Belga (La DH)", "Saudi Gazette", "Arab News"]},
+  {"sujet": "Gaza : la pluie inonde ou endommage plus de 100 000 tentes", "rubrique": "MONDE", "note": 55, "retenu": false, "raison": "intempéries à répétition depuis le 2 décembre, pas nouveau dans la fenêtre", "sources": ["Democracy Now", "Al Jazeera", "Times of Israel"]},
+  {"sujet": "Tesla et SpaceX renoncent à fusionner", "rubrique": "MONDE", "note": 52, "retenu": false, "raison": "annonce du 7 décembre, hors fenêtre", "sources": ["TechCrunch", "NPR (OPB)", "SCMP"]},
+  {"sujet": "Alexandria Ocasio-Cortez candidate au Sénat en 2028 pour le siège de Chuck Schumer", "rubrique": "MONDE", "note": 47, "retenu": false, "raison": "politique intérieure américaine, élection en 2028, date d'annonce incertaine", "sources": ["Democracy Now", "Bloomberg Government"]},
+  {"sujet": "Stimulation de la moelle épinière : 47 personnes paralysées bougent volontairement leurs jambes (PNAS, Kessler Foundation)", "rubrique": "LE SMILE", "note": 70, "retenu": true, "sources": ["PNAS", "EurekAlert (communiqué Kessler)", "News-Medical", "GlobeNewswire"]},
+  {"sujet": "Membrane au palladium qui détruit plus de 90 % de six PFAS", "rubrique": "LE SMILE", "note": 50, "retenu": false, "raison": "annonce du 19 octobre, trop ancienne", "sources": ["ScienceDaily", "ASU News"]},
+  {"sujet": "Hôpital : un nouveau filtre réduit de 77 % les champignons dans l'air", "rubrique": "LE SMILE", "note": 40, "retenu": false, "raison": "une seule source (communiqué)", "sources": ["Brightsurf"]},
+  {"sujet": "Des astronomes amateurs repèrent avec Claude un candidat planète naine dans les données de Rubin", "rubrique": "LE SMILE", "note": 44, "retenu": false, "raison": "simple candidat non confirmé, sources surtout des blogs IA ; actualité Anthropic", "sources": ["Yahoo Tech", "AI Weekly"]}
+ ]
+}

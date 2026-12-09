@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-09",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Sécu",
+   "ic": "building-bank",
+   "s": "Sébastien Lecornu a engagé le 49.3 sur la partie recettes du budget de la Sécu, adoptée sans vote sauf censure.",
+   "d": "Selon l'AFP, deux motions de censure sont annoncées : l'une du PS, l'autre de LFI, des Écologistes et des communistes. Elles devraient être débattues vendredi.",
+   "src": "AFP, LCP, Le JDD"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Eau",
+   "ic": "droplet",
+   "s": "La conférence de l'ONU sur l'eau s'est ouverte : 2,1 milliards d'humains n'ont pas d'eau potable gérée en sécurité.",
+   "d": "Et 3,4 milliards n'ont pas d'assainissement géré en sécurité. La conférence se tient à Abou Dhabi jusqu'au 10 décembre.",
+   "src": "Reuters, Democracy Now"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Mouvement",
+   "ic": "accessible",
+   "s": "Grâce à un implant qui stimule la moelle épinière, 47 personnes paralysées ont bougé leurs jambes volontairement.",
+   "d": "Le mouvement se fait pendant la stimulation. Selon ses auteurs, c'est la plus grande étude du genre (revue PNAS). Reste à mesurer le gain d'autonomie.",
+   "src": "PNAS, Kessler Foundation"
+  }
+ ]
+}
