@@ -32,6 +32,8 @@ Comment ça marche :
 - 7/12 : un chiffre secondaire (France ~31 %) n'était que dans une source : retiré. Le relire avant chaque détail.
 
 - 8/12 : « Roman couvre 100 fois plus de ciel que Hubble » : c'était le champ de vue de chaque image. Et « sa mission commence en janvier » : ce sont les observations scientifiques (lancé en août). Deuxième erreur de périmètre après le 6/12. → règle (étape 3)
+- 9/12 : « 49.3 sur le budget de la Sécu » : il ne portait que sur la partie recettes (une partie sur trois). Et « certains blessés depuis 38 ans » : c'était le maximum d'un écart (0,5 à 38 ans). Même famille que le périmètre (règle étape 3) : une étape partielle reste partielle, un maximum reste un maximum.
+- 9/12 : smile tiré d'une étude PNAS dont seule la fondation auteure a fait un communiqué (repris tel quel par les sites santé). Publié en créditant « PNAS, Kessler Foundation » et signalé à Simon. Chercher plus tôt un smile repris par un média indépendant.
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 
 ## Écriture
@@ -49,6 +51,7 @@ Comment ça marche :
 - 6/12 (répétition) : le texte TikTok est sorti à la plus petite taille autorisée (0,88). Phrases et détails trop longs : viser 100 signes pour la phrase et 200 pour le détail.
 
 - 6/12 : avec une phrase et un détail trop longs (plus de 280 signes), le texte TikTok touchait presque les sources. Le moteur réduit maintenant la taille du texte, et signale une erreur si ça ne tient toujours pas. Viser 280 signes au plus.
+- 9/12 : avec trois mots géants courts (« Sécu », « Eau », « Jambes »), le texte TikTok ne tenait plus, même à 280 signes. Un mot géant très court est affiché plus grand et prend la place du texte : en compenser au moins un par un mot plus long (« Mouvement »).
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 
 ## Goûts de Simon

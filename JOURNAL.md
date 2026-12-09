@@ -48,3 +48,12 @@ Modèle :
 - Publication : programmée 8 h (Instagram et TikTok)
 - Simon : 7 h 18, veut chaque jour le bloc des remplaçantes en entier dans la conversation → règle (étape 9)
 - Leçon : périmètre d'un chiffre, deuxième fois → règle (étape 3)
+
+## 2026-12-09 (mercredi) · Actu
+
+- Infos : FRANCE « Sécu » (49.3 sur les recettes du budget de la Sécu) · MONDE « Eau » (ouverture de la conférence de l'ONU sur l'eau) · LE SMILE « Mouvement » (47 paralysés bougent leurs jambes sous stimulation)
+- Écartées de justesse : missiles houthis vers Riyad (conflit en cours, détails divergents), Gaza inondée (pas nouveau), Tesla-SpaceX (7/12, hors fenêtre), membrane anti-PFAS (annonce d'octobre)
+- Relecteurs : faits BLOQUANT (49.3 sur une seule partie du texte, motions « annoncées », « 38 ans » = maximum, « plus grande étude » à attribuer) · forme OK (« non plus », « blessés depuis ») · corrigé en une passe
+- Publication : programmée 8 h (Instagram et TikTok)
+- Simon : rien pour l'instant
+- Leçon : périmètre (« une partie » du texte, « au plus 38 ans ») ; mot géant très court (« Eau ») = texte TikTok qui ne tient pas, voir LECONS.md
