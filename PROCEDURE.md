@@ -134,6 +134,7 @@ Sources : <toutes les sources, sans doublon>
 #actudujour #<sujet> #<sujet>
 ```
 - **Première ligne = mots-clés.** La recherche d'Instagram et de TikTok lit surtout le début de la légende. Les 3 sujets sont écrits comme quelqu'un les taperait dans la recherche : noms propres, lieux, mots courants (« étudiants, ONU, télescope Roman »), pas les mots géants des slides s'ils sont trop vagues (« Humanitaire »). 2 à 3 mots chacun au plus.
+- **Typographie des légendes** : apostrophes typographiques (’) comme sur les slides, jamais l'apostrophe droite.
 - **Hashtags** : 3 au plus. `#actudujour`, puis 2 tirés des sujets du jour (`#ONU`, `#NASA`). Jamais de liste de hashtags génériques.
 - **La ligne « Envoie-le à… »** reste identique chaque jour : les envois en message privé sont le signal qui fait le plus voyager un post vers des non-abonnés.
 
