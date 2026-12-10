@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-10",
+ "compte": "actu",
+ "fenetre": "2026-12-09 07:00 → 2026-12-10 07:00 (Paris)",
+ "candidats": [
+  {"sujet": "TF1, Bouygues et RTL Group signent un protocole de négociations exclusives pour le rachat de M6 par TF1 (M6 valorisé 1,9 Md€ avant synergies, finalisation visée au second semestre 2028)", "rubrique": "FRANCE", "note": 80, "retenu": true, "sources": ["Reuters (Boursorama)", "The Media Leader", "franceinfo (titre)", "AFP (Sud Radio, vu par le relecteur)"]},
+  {"sujet": "Mort de Ginette Kolinka, rescapée d'Auschwitz et passeuse de mémoire, à 101 ans", "rubrique": "FRANCE", "note": 74, "retenu": false, "code": "F2", "raison": "forte couverture, mais impact et durée moindres que le rachat de M6", "sources": ["France 24", "franceinfo", "Ouest-France", "L'Express (Orange)"]},
+  {"sujet": "Budget 2027 : échec de la commission mixte paritaire ; le RN ne votera pas la censure sur le budget de la Sécu si les retraites sont indexées", "rubrique": "FRANCE", "note": 55, "retenu": false, "raison": "même thème que l'édition d'hier (budget de la Sécu), suite en cours vendredi, non revérifié", "sources": ["Le Monde (titre)", "20 Minutes (titre)", "Public Sénat"]},
+  {"sujet": "Mobilisation des lycéens et étudiants : nouvelles mesures de Lecornu", "rubrique": "FRANCE", "note": 45, "retenu": false, "raison": "thème déjà traité le 8/12 ; date des annonces non vérifiée", "sources": ["franceinfo (titre)", "France 3 Régions (titre)"]},
+  {"sujet": "Le Met Office prévoit que 2027 sera très probablement l'année la plus chaude jamais mesurée (1,7 °C au-dessus de 1850-1900, record actuel 2024 à 1,55 °C)", "rubrique": "MONDE", "note": 76, "retenu": true, "sources": ["Met Office", "AFP (Yahoo UK)", "Boursorama (AFP)"]},
+  {"sujet": "Les Houthis frappent une tour de Riyad ; la coalition saoudienne intensifie ses frappes au Yémen", "rubrique": "MONDE", "note": 62, "retenu": false, "code": "M2", "raison": "conflit en cours, bilan non stabilisé ; déjà écarté hier pour des tirs similaires", "sources": ["AP", "Al Jazeera"]},
+  {"sujet": "Israël : la Knesset vote jeudi sur un gouvernement Eisenkot", "rubrique": "MONDE", "note": 60, "retenu": false, "raison": "vote à venir, issue inconnue ; déjà traité le 7/12", "sources": ["The Guardian"]},
+  {"sujet": "Marco Rubio appelle à un cessez-le-feu de 90 jours au Soudan", "rubrique": "MONDE", "note": 50, "retenu": false, "raison": "date de l'appel incertaine (2 ou 10 décembre selon les sources), une déclaration", "sources": ["Al Jazeera", "Anadolu"]},
+  {"sujet": "Canada : nouvelle politique étrangère « North Star » pour réduire la dépendance aux États-Unis", "rubrique": "MONDE", "note": 45, "retenu": false, "raison": "une seule source lue", "sources": ["The Guardian (via Daily Kos)"]},
+  {"sujet": "Colombie : attaque de drone manquée contre l'hélicoptère du président De la Espriella", "rubrique": "MONDE", "note": 48, "retenu": false, "raison": "une seule source (AFP, titre), détails non confirmés", "sources": ["AFP (Boursorama, titre)"]},
+  {"sujet": "Iran : journée de fermeture nationale contre la grippe et la pénurie de carburant", "rubrique": "MONDE", "note": 40, "retenu": false, "raison": "une seule source", "sources": ["Al Jazeera"]},
+  {"sujet": "BepiColombo : les sondes MPO (ESA) et Mio (JAXA) se séparent en orbite autour de Mercure, premier signal de chacune", "rubrique": "LE SMILE", "note": 70, "retenu": true, "sources": ["ESA", "India Today", "Space.com (via Daily Kos)"]},
+  {"sujet": "Chiens : les lignées des races modernes remontent au Moyen Âge (Nature)", "rubrique": "LE SMILE", "note": 38, "retenu": false, "raison": "pas un progrès mesurable, une seule source lue", "sources": ["Phys.org"]},
+  {"sujet": "L'Italie construira un module d'habitat pour la base lunaire de la NASA", "rubrique": "LE SMILE", "note": 42, "retenu": false, "raison": "annonce du 8/12, hors fenêtre", "sources": ["Space.com (via Daily Kos)"]},
+  {"sujet": "FDA : premier médicament (Velexbru) contre le lymphome cérébral primitif en rechute", "rubrique": "LE SMILE", "note": 45, "retenu": false, "raison": "approbation début décembre, hors fenêtre ; sujet cancer", "sources": ["The Hill (Yahoo)", "MedicalXpress"]},
+  {"sujet": "JWST : trois exolunes possibles autour d'une planète de la nébuleuse d'Orion", "rubrique": "LE SMILE", "note": 40, "retenu": false, "raison": "non confirmé, date incertaine", "sources": ["Space.com (via Daily Kos)"]}
+ ]
+}

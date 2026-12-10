@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-10",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Télévision",
+   "ic": "device-tv",
+   "s": "TF1 a ouvert des négociations exclusives pour racheter son concurrent M6, valorisé 1,9 milliard d'euros.",
+   "d": "Un premier projet avait été abandonné en 2022 face aux réserves de l'Autorité de la concurrence. Il faudra l'aval des autorités : finalisation visée au second semestre 2028.",
+   "src": "Reuters, The Media Leader"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Chaleur",
+   "ic": "temperature-sun",
+   "s": "Selon le Met Office britannique, 2027 sera très probablement l'année la plus chaude jamais mesurée.",
+   "d": "Environ 1,7 °C au-dessus de la moyenne de 1850 à 1900, contre 1,55 °C pour le record actuel, 2024. Un El Niño très puissant s'ajoute au réchauffement climatique.",
+   "src": "Met Office, AFP"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Mercure",
+   "ic": "satellite",
+   "s": "Après huit ans de voyage, les deux sondes de la mission BepiColombo se sont séparées en orbite autour de Mercure.",
+   "d": "L'européenne MPO et la japonaise Mio ont chacune envoyé un premier signal. Elles doivent commencer à étudier la plus petite planète du Système solaire en avril 2027.",
+   "src": "ESA, India Today"
+  }
+ ]
+}
