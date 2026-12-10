@@ -828,6 +828,10 @@ def avec_musique(sc, total, chemin, musique, decalage=None, bruitages=None, nive
     else:
         seg = x[-i0:-i0 + n]; out[:len(seg)] = seg
         k = int(0.01 * SR); out[:k] *= np.linspace(0, 1, k)[:, None]
+    fin_m = (i0 + len(seg)) if i0 >= 0 else len(seg)          # là où le morceau s'arrête de lui-même dans la vidéo
+    if fin_m < int((total - 0.05) * SR):                     # morceau plus court que la vidéo : jamais d'arrêt net
+        f3 = min(int(0.3 * SR), fin_m)
+        out[fin_m - f3:fin_m] *= (np.linspace(1, 0, f3) ** 1.5)[:, None]
     fin = int((total - 0.05) * SR); fade = int(0.8 * SR)
     if np.abs(out[fin:]).max() > 10 ** (-40 / 20):          # la musique dépasse : fondu terminé 0,05 s avant la fin
         out[fin - fade:fin] *= (np.linspace(1, 0, fade) ** 1.5)[:, None]

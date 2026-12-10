@@ -25,9 +25,9 @@ Fixe pendant tout le test : `--aligne gauche`, sans bruitages, tout le reste ide
 
 **Lecture** :
 - Dans chaque cycle, on **classe** les 6 vidéos de 1 à 6 sur la durée moyenne de visionnage TikTok à 72 h (en cas d'égalité : les vues). Classer à l'intérieur d'un cycle neutralise la croissance du compte : une vidéo de janvier n'est comparée qu'à des vidéos de la même semaine.
-- **Point d'étape après le cycle 3** (chiffres complets le 31/12) : un morceau classé **dernier dans les 3 cycles** est retiré (par hasard, ça n'arrive qu'environ une fois sur 200). Un morceau 5e ou 6e dans les 3 cycles est signalé à Simon, qui décide.
-- **Fin après le cycle 6** (chiffres complets le 18/01) : rang moyen de chaque morceau sur les 6 cycles, plus vues et partages en médiane. Un morceau dans les 2 premiers d'au moins 4 cycles sur 6 est un vrai « bon morceau » ; dans les 2 derniers d'au moins 4 cycles sur 6, un vrai « mauvais ». Le reste est au milieu : on ne peut pas départager.
-- À tout moment, Simon peut retirer un morceau (commentaires négatifs sur la musique, « bad buzz »). Un morceau retiré : on saute ses jours et on passe au suivant de la liste, sans réécrire le calendrier.
+- **Point d'étape après le cycle 3** (chiffres complets le 31/12) : un morceau classé **dernier dans les 3 cycles** est retiré. Par pur hasard, il y a environ 3 % de risque qu'un des 6 morceaux soit dans ce cas : le risque d'écarter à tort un bon morceau est faible.
+- **Fin après le cycle 6** (chiffres complets le 18/01) : rang moyen de chaque morceau sur les 6 cycles, plus vues et partages en médiane. Un morceau dans les 2 premiers d'**au moins 5 cycles sur 6** est un vrai « bon morceau » ; dans les 2 derniers d'au moins 5 cycles sur 6, un vrai « mauvais » (par hasard, environ 1 chance sur 10 qu'un des 6 morceaux reçoive une de ces étiquettes). Avec 4 cycles sur 6, on parle seulement de « tendance ». Le reste est au milieu : on ne peut pas départager.
+- À tout moment, Simon peut retirer un morceau (commentaires négatifs sur la musique, « bad buzz »). Les jours d'un morceau retiré, on publie avec `musiques/essai-2.mp3` (Morning Briefing, hors test, jamais classé) et on classe les 5 morceaux restants dans chaque cycle ; le calendrier n'est pas réécrit.
 - **Honnêteté** : 6 passages par morceau, ça ne détecte que les grosses différences. Le sujet du jour pèse beaucoup ; c'est pour ça qu'on classe dans chaque cycle et qu'on attend 6 cycles.
 
 | Date | Jour | Cycle | Morceau | Option |
@@ -78,9 +78,9 @@ Après le 15/01 et en attendant la décision de Simon : `--musique musiques/essa
 | Morning Light | `essai-3.mp3` | 100 bpm | Calé à −0,59 s ; démarre pile sur un temps. |
 | A Fresh Start | `a-fresh-start.mp3` | 99,5 bpm (remis à 100) | Changement de partie sur le début du Smile ; fin coupée en fondu. |
 | Morning Fingerpicks | `morning-fingerpicks.mp3` | 97 bpm (accéléré de 3 %) | Dernière partie sur « Tu es à jour » ; beaucoup de basses. |
-| Sunny Morning Pick | `sunny-morning-pick.mp3` | 96 bpm (accéléré de 4,2 %) | Dernière partie sur l'écran de fin ; 0,6 s de silence au début ; beaucoup de basses. |
+| Sunny Morning Pick | `sunny-morning-pick.mp3` | 96 bpm (accéléré de 4,2 %) | Calé à −0,13 s : démarre sans silence, dernière partie sur l'écran de fin ; fin très douce (environ 1 s de silence avant la boucle) ; beaucoup de basses. |
 | Sunny Morning Pick 2 | `sunny-morning-pick-2.mp3` | 96 bpm (accéléré de 4,2 %) | Peu de changements sur les coupes ; très chargé en basses. |
-| Sunny Café Groove | `sunny-cafe-groove.mp3` | 95 bpm (accéléré de 5,3 %) | Grand changement de partie sur l'info Monde ; beaucoup de basses. |
+| Sunny Café Groove | `sunny-cafe-groove.mp3` | 95 bpm (accéléré de 5,3 %) | Grand changement de partie sur l'info Monde ; le fichier s'arrête net vers 26,8 s : fondu ajouté, puis environ 0,8 s de silence ; beaucoup de basses. |
 
 ## Résultats (rempli le dimanche)
 
