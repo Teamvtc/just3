@@ -91,7 +91,7 @@ def page(e, accent, effet='surligne', fixe=False, aligne='centre'):
 {GRAIN}</div>''')
 
     fin = f'''<div class="scene" id="s4" style="background: {HBG}; color: {HINK}">
-<div style="position: absolute; left: {L}px; top: {TOP}px">{logo_hdr(a['suffixe'], 32)}</div>
+<div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; display: flex; justify-content: center">{logo_hdr(a['suffixe'], 32)}</div>
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 60}px; bottom: {H - BOTR}px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
 <div id="fbravo" style="font-family: {AN}; font-size: 38px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0">Bravo{NNB}!</div>
 <div style="position: relative; margin-top: 20px; font-family: {AN}; font-size: 78px; text-transform: uppercase; white-space: nowrap; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em">
