@@ -49,7 +49,9 @@ def mots(texte, cls):
     return ' '.join(f'<span class="{cls}" style="display: inline-block; opacity: 0">{p}</span>' for p in texte.split(' '))
 
 
-def page(e, accent, effet='surligne', fixe=False):
+def page(e, accent, effet='surligne', fixe=False, aligne='centre'):
+    """aligne : 'centre' (tout centré), 'phrase' (phrase et sources à gauche), 'gauche' (toute la page d'info à gauche)."""
+    g_ph = aligne in ('phrase', 'gauche'); g_tout = aligne == 'gauche'
     a = COMPTES[e['compte']]
     infos = e['infos']
     size_cover = min(fit(i['word'], (R - L) - 62 - 14 - 28, 86) for i in infos)
@@ -74,18 +76,18 @@ def page(e, accent, effet='surligne', fixe=False):
     for k, i in enumerate(infos):
         bg, fg = C[k]
         y_txt = Y_WORD + round(size_word * CAP) + 36
-        scenes.append(f'''<div class="scene" id="s{k + 1}" style="background: {bg}; color: {fg}; text-align: center">
-<div class="ihead" style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 26}px; height: 58px; display: flex; justify-content: center; align-items: center; gap: 12px">
+        scenes.append(f'''<div class="scene" id="s{k + 1}" style="background: {bg}; color: {fg}; text-align: {'left' if g_tout else 'center'}">
+<div class="ihead" style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 26}px; height: 58px; display: flex; justify-content: {'flex-start' if g_tout else 'center'}; align-items: center; gap: 12px">
 <div class="hico" style="width: 58px; height: 58px; border-radius: 50%; background: color-mix(in srgb, {fg} 13%, transparent); display: flex; align-items: center; justify-content: center; opacity: 0">{icon(i["ic"], 36, fg, 2)}</div>
 <div class="hlab" style="{LAB}; font-size: 15px; white-space: nowrap; opacity: 0">{i['rub']}</div></div>
 <div class="iword" style="position: absolute; left: {L}px; right: {W - R}px; top: {Y_WORD - round(size_word * HLP[0])}px; opacity: 0">
-<span class="iwbox" style="position: relative; display: inline-block; padding: {HLP[0]}em 0.1em {HLP[1]}em; font-size: {size_word}px; font-family: {AN}; {TRIM}; clip-path: {'inset(-60% -20% 0 -20%)' if effet == 'lettres' else 'none'}">
+<span class="iwbox" style="position: relative; display: inline-block; padding: {HLP[0]}em 0.1em {HLP[1]}em; margin-left: {'-0.1em' if g_tout else '0'}; font-size: {size_word}px; font-family: {AN}; {TRIM}; clip-path: {'inset(-60% -20% 0 -20%)' if effet == 'lettres' else 'none'}">
 <span class="iwhl" style="position: absolute; inset: 0; background: color-mix(in srgb, {fg} 11%, {bg}); transform-origin: left center; transform: scaleX(0)"></span>
 <span style="position: relative; display: inline-block; font-family: {AN}; text-transform: uppercase; {TRIM}">{''.join(f'<span class="iwl" style="display: inline-block; {TRIM}">{c}</span>' for c in i['word'])}</span></span></div>
-<div style="position: absolute; left: {L}px; right: {W - R}px; top: {y_txt}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 35px; font-weight: 700; line-height: 1.17; letter-spacing: -0.015em; text-wrap: balance">{mots(fr(i['s']), 'iw' + str(k))}</div>
-<div class="ifoot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - BOTR}px; opacity: 0">
-<div style="height: 1px; background: {fg}; opacity: 0.3; margin: 0 60px 14px"></div>
-<div style="font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: balance"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
+<div style="position: absolute; left: {L}px; right: {W - R}px; top: {y_txt}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 35px; font-weight: 700; line-height: 1.17; letter-spacing: -0.015em; text-align: {'left' if g_ph else 'center'}; text-wrap: {'wrap' if g_ph else 'balance'}">{mots(fr(i['s']), 'iw' + str(k))}</div>
+<div class="ifoot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - BOTR}px; opacity: 0; text-align: {'left' if g_ph else 'center'}">
+<div style="height: 1px; background: {fg}; opacity: 0.3; margin: {'0 0 14px' if g_ph else '0 60px 14px'}"></div>
+<div style="font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: {'pretty' if g_ph else 'balance'}"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
 {GRAIN}</div>''')
 
     fin = f'''<div class="scene" id="s4" style="background: {HBG}; color: {HINK}">
@@ -819,10 +821,10 @@ async def images(html, total, dossier):
     return n
 
 
-def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='sons', effet='surligne', musique=None, decalage=None):
+def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='sons', effet='surligne', musique=None, decalage=None, aligne='centre'):
     installer_polices()
     e = json.load(open(chemin_json))
-    html, sc, total = page(e, accent, effet, fixe=bool(musique))
+    html, sc, total = page(e, accent, effet, fixe=bool(musique), aligne=aligne)
     sortie = sortie or os.path.join(os.path.dirname(os.path.abspath(chemin_json)), f"{e['compte']}-reel.mp4")
     tmp = tempfile.mkdtemp(prefix='reel-')
     try:
@@ -861,7 +863,8 @@ if __name__ == '__main__':
     ap.add_argument('--son', default='sons', choices=['sons', 'papier', 'bois', 'kalimba', 'piano', 'musique', 'design', 'aucun'])
     ap.add_argument('--musique', help='fichier audio à poser sur la vidéo (calé automatiquement sur les temps et les scènes)')
     ap.add_argument('--decalage', type=float, help='forcer le décalage de la musique, en secondes')
+    ap.add_argument('--aligne', default='centre', choices=['centre', 'phrase', 'gauche'], help='alignement du texte des pages d\'info')
     ap.add_argument('--effet', default='surligne', choices=['pop', 'lettres', 'surligne'])
     a = ap.parse_args()
-    s, total, sc, cal = fabriquer(a.edition, a.sortie, a.accent, a.son, a.effet, a.musique, a.decalage)
+    s, total, sc, cal = fabriquer(a.edition, a.sortie, a.accent, a.son, a.effet, a.musique, a.decalage, a.aligne)
     print(json.dumps({'video': s, 'duree_s': round(total, 2), 'scenes': [[round(x, 2), round(y, 2)] for x, y in sc], 'musique': cal}, ensure_ascii=False))
