@@ -6,50 +6,83 @@ Décidé avec Simon le 10/12/2026. Le matin, l'étape 5.5 de PROCEDURE.md lit la
 
 - **Un seul paramètre change à la fois.** Pendant un test, tout le reste est figé (mise en page, rythme, couleurs, légende, heure de publication).
 - Une seule vidéo par jour, la même sur Instagram et TikTok.
-- **Calendrier écrit à l'avance**, en alternance A / B : sur 14 jours, chaque jour de la semaine voit les deux variantes une fois (le vendredi 11 est A, le vendredi 18 est B…). On ne choisit jamais la variante selon l'actu du jour.
-- **Durée : 14 jours par test** (7 vidéos par variante). Pas de conclusion avant.
+- **Calendrier écrit à l'avance**. On ne choisit jamais la variante selon l'actu du jour.
 - **Mesures, toujours au même âge : 72 h après publication.** Chaque matin, l'édition relève la vidéo publiée 3 jours plus tôt (PROCEDURE.md, étape 8.2 bis) avec Buffer `list_posts` et `includeMetrics: true` : TikTok — vues, durée moyenne de visionnage (s), partages (Buffer les fournit, vérifié le 10/12) ; Instagram — ce que Buffer fournit (le 10/12, rien encore pour Instagram : Simon peut noter vues et partages depuis les statistiques de l'appli s'il le souhaite). Abonnés gagnés notés chaque dimanche.
-- **Lecture** : le calendrier forme **7 paires** (le même jour de la semaine, une fois en A, une fois en B). Critère principal : la durée moyenne de visionnage TikTok (la vidéo dure 27,6 s). Une variante gagne si elle remporte **au moins 6 paires sur 7**, que sa **médiane** est au moins 10 % au-dessus de l'autre, et qu'elle n'est pas plus de 10 % derrière en vues et en partages (médianes). Sinon, c'est une égalité : on garde celle que Simon préfère. (6 paires sur 7 par hasard : environ 1 chance sur 8.)
+- Pour comparer deux variantes seulement (test A / B) : alternance sur 14 jours, 7 paires par jour de la semaine ; une variante gagne si elle remporte au moins 6 paires sur 7, avec une médiane au moins 10 % au-dessus.
 - **Honnêteté** : avec un petit compte et une vidéo par jour, le sujet du jour pèse plus que la musique. Seules les grosses différences se verront. C'est une indication, pas une preuve.
 
 ## Mise en page : décidée sans test
 
 Le 10/12 au soir, Simon a choisi **tout à gauche** (`--aligne gauche`) pour de bon : le lecteur indépendant et Claude la préféraient nettement (16/20 contre 12 et 13), et un test de mise en page aurait peu de chances de montrer une différence. La page de fin reste toujours centrée. Ce paramètre est figé pendant tous les tests de musique.
 
-## Test 1 — musiques : essai 3 contre essai 2 (du 11/12 au 24/12)
+## Test en cours — 6 musiques en rotation (du 11/12/2026 au 15/01/2027)
 
-Fixe : `--aligne gauche`, sans bruitages, tout le reste identique.
-A = `musiques/essai-3.mp3` (prompt v2, « Morning Light », acoustique, plus d'accords ; choix de Simon pour démarrer le 11/12) ; B = `musiques/essai-2.mp3` (premier prompt, « Morning Briefing », plus électronique).
-Ce premier test compare deux morceaux, pas deux familles : il donne une direction (plutôt électro ou plutôt acoustique) en attendant les familles de Simon.
+Décidé avec Simon le 10/12 au soir : on compare les **6 morceaux séparément** (pas de familles pour l'instant), assez longtemps pour comparer ce qui est comparable. Ensuite, Simon refera des morceaux proches de ceux qui marchent et écartera ceux qui font fuir.
 
-| Date | Jour | Variante | Option |
+Fixe pendant tout le test : `--aligne gauche`, sans bruitages, tout le reste identique. Seule la musique change.
+
+**Principe** : le calendrier est fait de **6 cycles de 6 jours**. Dans chaque cycle, chaque morceau passe **une fois**, dans un ordre différent à chaque cycle (carré latin : chaque morceau passe une fois à chaque place du cycle, et sur au moins 4 jours de la semaine différents). Au total, chaque morceau passe 6 fois.
+
+**Lecture** :
+- Dans chaque cycle, on **classe** les 6 vidéos de 1 à 6 sur la durée moyenne de visionnage TikTok à 72 h (en cas d'égalité : les vues). Classer à l'intérieur d'un cycle neutralise la croissance du compte : une vidéo de janvier n'est comparée qu'à des vidéos de la même semaine.
+- **Point d'étape après le cycle 3** (chiffres complets le 31/12) : un morceau classé **dernier dans les 3 cycles** est retiré (par hasard, ça n'arrive qu'environ une fois sur 200). Un morceau 5e ou 6e dans les 3 cycles est signalé à Simon, qui décide.
+- **Fin après le cycle 6** (chiffres complets le 18/01) : rang moyen de chaque morceau sur les 6 cycles, plus vues et partages en médiane. Un morceau dans les 2 premiers d'au moins 4 cycles sur 6 est un vrai « bon morceau » ; dans les 2 derniers d'au moins 4 cycles sur 6, un vrai « mauvais ». Le reste est au milieu : on ne peut pas départager.
+- À tout moment, Simon peut retirer un morceau (commentaires négatifs sur la musique, « bad buzz »). Un morceau retiré : on saute ses jours et on passe au suivant de la liste, sans réécrire le calendrier.
+- **Honnêteté** : 6 passages par morceau, ça ne détecte que les grosses différences. Le sujet du jour pèse beaucoup ; c'est pour ça qu'on classe dans chaque cycle et qu'on attend 6 cycles.
+
+| Date | Jour | Cycle | Morceau | Option |
+|---|---|---|---|---|
+| 2026-12-11 | vendredi | 1 | Morning Light | `--musique musiques/essai-3.mp3` |
+| 2026-12-12 | samedi | 1 | A Fresh Start | `--musique musiques/a-fresh-start.mp3` |
+| 2026-12-13 | dimanche | 1 | Sunny Café Groove | `--musique musiques/sunny-cafe-groove.mp3` |
+| 2026-12-14 | lundi | 1 | Morning Fingerpicks | `--musique musiques/morning-fingerpicks.mp3` |
+| 2026-12-15 | mardi | 1 | Sunny Morning Pick 2 | `--musique musiques/sunny-morning-pick-2.mp3` |
+| 2026-12-16 | mercredi | 1 | Sunny Morning Pick | `--musique musiques/sunny-morning-pick.mp3` |
+| 2026-12-17 | jeudi | 2 | Morning Fingerpicks | `--musique musiques/morning-fingerpicks.mp3` |
+| 2026-12-18 | vendredi | 2 | Sunny Morning Pick | `--musique musiques/sunny-morning-pick.mp3` |
+| 2026-12-19 | samedi | 2 | A Fresh Start | `--musique musiques/a-fresh-start.mp3` |
+| 2026-12-20 | dimanche | 2 | Sunny Morning Pick 2 | `--musique musiques/sunny-morning-pick-2.mp3` |
+| 2026-12-21 | lundi | 2 | Morning Light | `--musique musiques/essai-3.mp3` |
+| 2026-12-22 | mardi | 2 | Sunny Café Groove | `--musique musiques/sunny-cafe-groove.mp3` |
+| 2026-12-23 | mercredi | 3 | Sunny Morning Pick 2 | `--musique musiques/sunny-morning-pick-2.mp3` |
+| 2026-12-24 | jeudi | 3 | Sunny Café Groove | `--musique musiques/sunny-cafe-groove.mp3` |
+| 2026-12-25 | vendredi | 3 | Sunny Morning Pick | `--musique musiques/sunny-morning-pick.mp3` |
+| 2026-12-26 | samedi | 3 | Morning Light | `--musique musiques/essai-3.mp3` |
+| 2026-12-27 | dimanche | 3 | Morning Fingerpicks | `--musique musiques/morning-fingerpicks.mp3` |
+| 2026-12-28 | lundi | 3 | A Fresh Start | `--musique musiques/a-fresh-start.mp3` |
+| 2026-12-29 | mardi | 4 | Sunny Café Groove | `--musique musiques/sunny-cafe-groove.mp3` |
+| 2026-12-30 | mercredi | 4 | Morning Light | `--musique musiques/essai-3.mp3` |
+| 2026-12-31 | jeudi | 4 | Sunny Morning Pick 2 | `--musique musiques/sunny-morning-pick-2.mp3` |
+| 2027-01-01 | vendredi | 4 | A Fresh Start | `--musique musiques/a-fresh-start.mp3` |
+| 2027-01-02 | samedi | 4 | Sunny Morning Pick | `--musique musiques/sunny-morning-pick.mp3` |
+| 2027-01-03 | dimanche | 4 | Morning Fingerpicks | `--musique musiques/morning-fingerpicks.mp3` |
+| 2027-01-04 | lundi | 5 | A Fresh Start | `--musique musiques/a-fresh-start.mp3` |
+| 2027-01-05 | mardi | 5 | Morning Fingerpicks | `--musique musiques/morning-fingerpicks.mp3` |
+| 2027-01-06 | mercredi | 5 | Morning Light | `--musique musiques/essai-3.mp3` |
+| 2027-01-07 | jeudi | 5 | Sunny Morning Pick | `--musique musiques/sunny-morning-pick.mp3` |
+| 2027-01-08 | vendredi | 5 | Sunny Café Groove | `--musique musiques/sunny-cafe-groove.mp3` |
+| 2027-01-09 | samedi | 5 | Sunny Morning Pick 2 | `--musique musiques/sunny-morning-pick-2.mp3` |
+| 2027-01-10 | dimanche | 6 | Sunny Morning Pick | `--musique musiques/sunny-morning-pick.mp3` |
+| 2027-01-11 | lundi | 6 | Sunny Morning Pick 2 | `--musique musiques/sunny-morning-pick-2.mp3` |
+| 2027-01-12 | mardi | 6 | Morning Fingerpicks | `--musique musiques/morning-fingerpicks.mp3` |
+| 2027-01-13 | mercredi | 6 | Sunny Café Groove | `--musique musiques/sunny-cafe-groove.mp3` |
+| 2027-01-14 | jeudi | 6 | A Fresh Start | `--musique musiques/a-fresh-start.mp3` |
+| 2027-01-15 | vendredi | 6 | Morning Light | `--musique musiques/essai-3.mp3` |
+
+Après le 15/01 et en attendant la décision de Simon : `--musique musiques/essai-3.mp3` (Morning Light).
+
+## Morceaux en test
+
+| Morceau (titre Suno) | Fichier | Tempo d'origine | Remarques |
 |---|---|---|---|
-| 2026-12-11 | vendredi | A | `--musique musiques/essai-3.mp3` |
-| 2026-12-12 | samedi | B | `--musique musiques/essai-2.mp3` |
-| 2026-12-13 | dimanche | A | `--musique musiques/essai-3.mp3` |
-| 2026-12-14 | lundi | B | `--musique musiques/essai-2.mp3` |
-| 2026-12-15 | mardi | A | `--musique musiques/essai-3.mp3` |
-| 2026-12-16 | mercredi | B | `--musique musiques/essai-2.mp3` |
-| 2026-12-17 | jeudi | A | `--musique musiques/essai-3.mp3` |
-| 2026-12-18 | vendredi | B | `--musique musiques/essai-2.mp3` |
-| 2026-12-19 | samedi | A | `--musique musiques/essai-3.mp3` |
-| 2026-12-20 | dimanche | B | `--musique musiques/essai-2.mp3` |
-| 2026-12-21 | lundi | A | `--musique musiques/essai-3.mp3` |
-| 2026-12-22 | mardi | B | `--musique musiques/essai-2.mp3` |
-| 2026-12-23 | mercredi | A | `--musique musiques/essai-3.mp3` |
-| 2026-12-24 | jeudi | B | `--musique musiques/essai-2.mp3` |
-
-Résultat possible le 27/12 (chiffres à 72 h de la vidéo du 24). Du 25/12 jusqu'au test suivant : la musique que Simon choisit, à défaut `musiques/essai-3.mp3` (hors test).
-
-## Tests suivants — familles de musiques (au plus tôt le lendemain du jour où Simon valide le résultat du test 1, et quand les morceaux sont prêts)
-
-Fixe : `--aligne gauche`, sans bruitages.
-- Simon fait environ 10 morceaux avec Suno, **100 BPM, 4/4**, 27 à 30 s, regroupés en 3 ou 4 **familles** (exemples : guitare ensoleillée, café jazz, piano doux, pop légère).
-- On compare des **familles**, pas des morceaux (un morceau joué une ou deux fois ne prouve rien) : 2 familles par bloc de 14 jours, en alternance A / B, avec les morceaux en rotation dans chaque famille. La famille gagnante affronte ensuite la suivante.
-- Fichiers : `musiques/<famille>-<n>.mp3` (ex. `guitare-1.mp3`). Simon les envoie dans la conversation ; Claude les range dans le dépôt.
-- Calendrier à écrire ici quand les morceaux sont là.
+| Morning Light | `essai-3.mp3` | 100 bpm | Calé à −0,59 s ; démarre pile sur un temps. |
+| A Fresh Start | `a-fresh-start.mp3` | 99,5 bpm (remis à 100) | Changement de partie sur le début du Smile ; fin coupée en fondu. |
+| Morning Fingerpicks | `morning-fingerpicks.mp3` | 97 bpm (accéléré de 3 %) | Dernière partie sur « Tu es à jour » ; beaucoup de basses. |
+| Sunny Morning Pick | `sunny-morning-pick.mp3` | 96 bpm (accéléré de 4,2 %) | Dernière partie sur l'écran de fin ; 0,6 s de silence au début ; beaucoup de basses. |
+| Sunny Morning Pick 2 | `sunny-morning-pick-2.mp3` | 96 bpm (accéléré de 4,2 %) | Peu de changements sur les coupes ; très chargé en basses. |
+| Sunny Café Groove | `sunny-cafe-groove.mp3` | 95 bpm (accéléré de 5,3 %) | Grand changement de partie sur l'info Monde ; beaucoup de basses. |
 
 ## Résultats (rempli le dimanche)
 
-| Date | Variante | TikTok vues | TikTok durée moy. (s) | TikTok partages | Instagram vues | Instagram partages | Remarque |
+| Date | Morceau | TikTok vues | TikTok durée moy. (s) | TikTok partages | Instagram vues | Instagram partages | Remarque |
 |---|---|---|---|---|---|---|---|
