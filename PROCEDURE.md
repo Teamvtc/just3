@@ -1,7 +1,7 @@
 # JUST 3 : procédure de l'édition du matin (compte Actu)
 
 Cette procédure est suivie chaque matin par la tâche planifiée, sans intervention de Simon.
-Début vers 6 h 52 (heure de Paris), **publication programmée à 8 h 00** (carrousel Instagram, et TikTok), **Reel Instagram à 12 h 30** (test lancé le 11 décembre 2026, voir l'étape 7 bis).
+Début vers 6 h 52 (heure de Paris), **publication programmée à 8 h 00**, un seul post par compte et par jour. **Test lancé le 11 décembre 2026, décidé par Simon le 10/12 : les jours impairs (11, 13, 15…), la vidéo sur Instagram (Reel) et sur TikTok ; les jours pairs, le carrousel sur les deux.** Bilan après 6 à 10 jours.
 
 Règles qui priment sur tout le reste :
 - Ne jamais supprimer un fichier existant du dépôt ni d'ailleurs. On ajoute, on ne détruit pas. Seule exception, décidée par Simon le 10 décembre : les vidéos du dossier `reels/` sont retirées 72 h après leur publication (étape 8).
@@ -114,29 +114,17 @@ Ensuite :
 3. Adresse publique des images : `https://teamvtc.github.io/just3/editions/DATE/actu-instagram-K.jpg` et `…/actu-tiktok-K.jpg` (K de 1 à 5).
 4. Buffer (connecteur) : `get_account` donne l'organisation ; `list_channels` donne les comptes. Instagram `just3.actu` (service instagram) et TikTok `just3.actu` (service tiktok).
 5. Heure de publication : `DATE` à 08:00 heure de Paris, avec le bon décalage (`+01:00` en hiver, `+02:00` en été). Le calculer avec `python3 -c "from zoneinfo import ZoneInfo; import datetime as d; print(d.datetime.fromisoformat('DATE 08:00').replace(tzinfo=ZoneInfo('Europe/Paris')).isoformat())"`.
-6. **Instagram** : `create_post` avec `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.instagram: {type: post, shouldShareToFeed: true, isAiGenerated: true}`. L'étiquette « Infos sur l'IA » de Meta fait office de mention IA. Joindre les 5 images Instagram dans l'ordre, chacune avec un `altText` qui reprend la rubrique, le mot et la phrase.
-7. **TikTok** : un seul post par jour, à 8 h. **Test sur 2 semaines à partir du 11 décembre : les jours impairs (11, 13, 15…), la vidéo ; les jours pairs, le carrousel photo** (pour comparer les deux formats sur la même période ; décision avec Simon le 10/12).
+6. **Instagram** : un seul post par jour, à 8 h, **en alternance comme TikTok**.
+   - Jour pair (carrousel) : `create_post` avec `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.instagram: {type: post, shouldShareToFeed: true, isAiGenerated: true}`. L'étiquette « Infos sur l'IA » de Meta fait office de mention IA. Joindre les 5 images Instagram dans l'ordre, chacune avec un `altText` qui reprend la rubrique, le mot et la phrase.
+   - Jour impair (Reel) : même chose avec `assets: [{video: {url: "https://teamvtc.github.io/just3/reels/actu-DATE.mp4", metadata: {thumbnailOffset: 2000}}}]` et `metadata.instagram: {type: reel, shouldShareToFeed: true, isAiGenerated: true}` : le Reel apparaît aussi dans la grille du profil (choix de Simon). Même légende que le carrousel (les 3 phrases et les sources y sont : la vidéo renvoie à la légende). Si la vidéo n'existe pas, publier le carrousel.
+7. **TikTok** : un seul post par jour, à 8 h. **Jours impairs : la vidéo ; jours pairs : le carrousel photo** (test lancé le 11 décembre, bilan après 6 à 10 jours).
    - Jour de carrousel : `create_post` avec les 5 images TikTok, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.tiktok: {title: « Actu du jour : <sujet 1>, <sujet 2>, <sujet 3> » (90 signes au plus)}`.
    - Jour de vidéo : la même chose, avec à la place des images `assets: [{video: {url: "https://teamvtc.github.io/just3/reels/actu-DATE.mp4", metadata: {thumbnailOffset: 2000}}}]` et `metadata.tiktok: {title: …, isAiGenerated: true}`. Si la vidéo n'existe pas, publier le carrousel.
    - Les pièces jointes par adresse web (`url`) fonctionnent ; `upload_asset` n'est pas nécessaire.
 8. S'il est déjà plus de 8 h quand tout est prêt (et avant 9 h) : `mode: shareNow`. Après 9 h, ne pas publier et prévenir Simon. (Une correction que Simon demande après publication suit l'étape 9, à toute heure.)
 9. Vérifier avec `get_post` que les publications sont bien programmées (statut et `dueAt`).
 
-### 7 bis. Le Reel Instagram de 12 h 30 (test lancé le 11 décembre)
-
-1. `create_post` sur le compte Instagram, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` = `DATE` à 12:30 heure de Paris (même calcul qu'à l'étape 7).
-2. `assets: [{video: {url: "https://teamvtc.github.io/just3/reels/actu-DATE.mp4", metadata: {thumbnailOffset: 2000}}}]` (l'image de couverture est prise à 2 s, quand les 3 mots sont affichés).
-3. `metadata.instagram: {type: reel, shouldShareToFeed: false, isAiGenerated: true}`. **`shouldShareToFeed: false`** : le Reel n'apparaît que dans l'onglet Reels, la grille du profil ne montre que les carrousels (choix de Simon).
-4. Légende courte (modèle) :
-```
-Actu du jour en 3 infos : <sujet 1>, <sujet 2>, <sujet 3>.
-Le détail et les sources dans le carrousel de ce matin.
-
-Envoie-le à quelqu’un qui n’a pas le temps de suivre l’actu.
-
-#actudujour #<sujet> #<sujet>
-```
-5. Vérifier avec `get_post`. Le Reel compte dans le bilan du dimanche : comparer sa portée auprès des non-abonnés avec celle du carrousel.
+### 7 bis. (supprimée le 10/12 : plus de Reel à 12 h 30, la vidéo remplace le carrousel un jour sur deux)
 
 **Légende Instagram** (modèle, en test depuis le 9 décembre, décidé avec Simon) :
 ```
@@ -179,7 +167,7 @@ Simon veut tout voir au même endroit : le message ET les carrousels. Il peut de
 
 1. Envoyer les 5 slides **Instagram** (`actu-instagram-1.jpg` à `-5.jpg`) avec l'outil SendUserFile, dans l'ordre, en un seul envoi.
 2. Puis les 5 slides **TikTok** (`actu-tiktok-1.jpg` à `-5.jpg`), en un second envoi.
-2 bis. Puis la vidéo du jour (`reels/actu-DATE.mp4`) et dire en une ligne où elle part (Reel Instagram 12 h 30, et TikTok 8 h les jours impairs).
+2 bis. Puis la vidéo du jour (`reels/actu-DATE.mp4`), et dire en une ligne ce qui part à 8 h : la vidéo (jour impair) ou le carrousel (jour pair). La vidéo est fabriquée chaque jour, même les jours pairs, pour que Simon la voie.
 3. Puis un message court (outil SendUserMessage, et notification si disponible) :
    - les deux légendes (Instagram, puis TikTok) telles qu'elles sont dans Buffer, chacune en bloc de texte ;
    - l'heure de publication programmée ;

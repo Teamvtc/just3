@@ -94,7 +94,7 @@ def page(e, accent, effet='lettres'):
 <div style="position: relative; margin-top: 20px; font-family: {AN}; font-size: 78px; text-transform: uppercase; white-space: nowrap; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em">
 <div id="fhl" style="position: absolute; inset: 0; background: {C[1][0]}; transform-origin: left center; transform: scaleX(0)"></div>
 <div id="fjour" style="position: relative; {TRIM}; opacity: 0">Tu es à jour</div></div>
-<div id="fcar" style="margin-top: 34px; font-size: 21px; font-weight: 600; line-height: 1.35; opacity: 0">Le détail et les sources<br>dans le carrousel du jour</div>
+<div id="fcar" style="margin-top: 34px; font-size: 21px; font-weight: 600; line-height: 1.35; opacity: 0">Le détail et les sources<br>sont dans la légende</div>
 <div id="ffoot" style="margin-top: 58px; opacity: 0"><div style="font-size: 23px; font-weight: 700">Demain, 3 autres. Pas plus.</div>
 <div style="font-family: 'Inter Display', Inter, sans-serif; font-size: 30px; font-weight: 700; margin-top: 10px; letter-spacing: -0.01em">{a['compte']}</div></div>
 </div>
