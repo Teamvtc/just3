@@ -1,10 +1,10 @@
 # JUST 3 : procédure de l'édition du matin (compte Actu)
 
 Cette procédure est suivie chaque matin par la tâche planifiée, sans intervention de Simon.
-Début vers 6 h 52 (heure de Paris), **publication programmée à 8 h 00**.
+Début vers 6 h 52 (heure de Paris), **publication programmée à 8 h 00** (carrousel Instagram, et TikTok), **Reel Instagram à 12 h 30** (test lancé le 11 décembre 2026, voir l'étape 7 bis).
 
 Règles qui priment sur tout le reste :
-- Ne jamais supprimer un fichier existant du dépôt ni d'ailleurs. On ajoute, on ne détruit pas.
+- Ne jamais supprimer un fichier existant du dépôt ni d'ailleurs. On ajoute, on ne détruit pas. Seule exception, décidée par Simon le 10 décembre : les vidéos du dossier `reels/` sont retirées 72 h après leur publication (étape 8).
 - Ne jamais publier une info dont un fait reste douteux. Mieux vaut remplacer l'info, ou ne rien publier et prévenir Simon.
 - Ne jamais modifier le design (moteur/just3.py) pendant une édition : il a été validé par Simon.
 - Ne jamais utiliser « Publier maintenant » avant 8 h. Seule exception, plus bas : si tout est prêt après 8 h.
@@ -93,13 +93,14 @@ Choisir dans `moteur/icones.json` uniquement : ce sont les 535 icônes validées
 2. Lancer `python3 moteur/rendre.py editions/DATE/actu.json`. Il crée `actu-instagram-1..5.jpg`, `actu-tiktok-1..5.jpg` et `actu-controle.json`.
 3. Si le code de sortie n'est pas 0, lire `actu-controle.json`, corriger le texte (en général : raccourcir), relancer.
 4. Regarder soi-même les 10 images (outil Read) avant de passer à la relecture.
+5. **Vidéo du jour (Reel)** : `python3 moteur/reel.py editions/DATE/actu.json reels/actu-DATE.mp4 --accent les2 --son sons --effet lettres` (environ 1 min). Réglages validés avec Simon le 10/12 : la rubrique arrive en grand (icône et nom) puis se range ; pas de musique, seulement des bruitages discrets ; mot géant animé (`lettres`, ou `surligne` si Simon le demande). Regarder la planche `reels/actu-DATE-controle.jpg`. Si le rendu échoue, publier l'édition sans vidéo et le signaler à Simon : la vidéo ne doit jamais retarder le carrousel.
 
 ## 6. Relecture : 2 relecteurs indépendants
 
 Lancer **en parallèle deux sous-agents** (outil Agent), qui ne voient pas le raisonnement de la rédaction :
 
 - **Relecteur faits**. Il reçoit le JSON et la liste des sources. Il revérifie lui-même, par de nouvelles recherches, chaque nom, date, chiffre et fait de chaque phrase et de chaque détail. Il contrôle aussi la présence de 2 sources dont une indépendante, la neutralité, et les filtres de l'étape 2. Il répond `OK` ou `BLOQUANT`, avec les raisons et les corrections.
-- **Relecteur forme**. Il reçoit les chemins des 10 images. Il cherche : texte coupé ou qui se chevauche, lisibilité, icône qui ne colle pas, faute d'orthographe ou de typographie, ton. Il répond `OK` ou `BLOQUANT`, avec les raisons.
+- **Relecteur forme**. Il reçoit les chemins des 10 images, et la planche de contrôle de la vidéo. Il cherche : texte coupé ou qui se chevauche, lisibilité, icône qui ne colle pas, faute d'orthographe ou de typographie, ton. Il répond `OK` ou `BLOQUANT`, avec les raisons.
 
 Ensuite :
 - Faire **une seule passe de correction**, relancer le rendu, et vérifier soi-même la correction.
@@ -108,15 +109,34 @@ Ensuite :
 
 ## 7. Publication
 
-1. Commit puis push des fichiers de `editions/DATE/` : `git add editions/DATE && git commit -m "Édition du DATE" && git -c push.negotiate=true push`.
+1. Commit puis push des fichiers de `editions/DATE/` et de la vidéo : `git add editions/DATE reels && git commit -m "Édition du DATE" && git -c push.negotiate=true push`.
 2. Attendre le déploiement de GitHub Pages : `gh api repos/teamvtc/just3/actions/runs --jq '.workflow_runs[0] | [.status, .conclusion, .created_at] | @tsv'` doit afficher `completed success`, avec une heure postérieure au push. Compter 1 à 2 minutes.
 3. Adresse publique des images : `https://teamvtc.github.io/just3/editions/DATE/actu-instagram-K.jpg` et `…/actu-tiktok-K.jpg` (K de 1 à 5).
 4. Buffer (connecteur) : `get_account` donne l'organisation ; `list_channels` donne les comptes. Instagram `just3.actu` (service instagram) et TikTok `just3.actu` (service tiktok).
 5. Heure de publication : `DATE` à 08:00 heure de Paris, avec le bon décalage (`+01:00` en hiver, `+02:00` en été). Le calculer avec `python3 -c "from zoneinfo import ZoneInfo; import datetime as d; print(d.datetime.fromisoformat('DATE 08:00').replace(tzinfo=ZoneInfo('Europe/Paris')).isoformat())"`.
 6. **Instagram** : `create_post` avec `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.instagram: {type: post, shouldShareToFeed: true, isAiGenerated: true}`. L'étiquette « Infos sur l'IA » de Meta fait office de mention IA. Joindre les 5 images Instagram dans l'ordre, chacune avec un `altText` qui reprend la rubrique, le mot et la phrase.
-7. **TikTok** : `create_post` avec les 5 images TikTok, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.tiktok.title` : « Actu du jour : <sujet 1>, <sujet 2>, <sujet 3> » (90 signes au plus, voir les modèles de légende).
+7. **TikTok** : un seul post par jour, à 8 h. **Test sur 2 semaines à partir du 11 décembre : les jours impairs (11, 13, 15…), la vidéo ; les jours pairs, le carrousel photo** (pour comparer les deux formats sur la même période ; décision avec Simon le 10/12).
+   - Jour de carrousel : `create_post` avec les 5 images TikTok, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.tiktok: {title: « Actu du jour : <sujet 1>, <sujet 2>, <sujet 3> » (90 signes au plus)}`.
+   - Jour de vidéo : la même chose, avec à la place des images `assets: [{video: {url: "https://teamvtc.github.io/just3/reels/actu-DATE.mp4", metadata: {thumbnailOffset: 2000}}}]` et `metadata.tiktok: {title: …, isAiGenerated: true}`. Si la vidéo n'existe pas, publier le carrousel.
+   - Les pièces jointes par adresse web (`url`) fonctionnent ; `upload_asset` n'est pas nécessaire.
 8. S'il est déjà plus de 8 h quand tout est prêt (et avant 9 h) : `mode: shareNow`. Après 9 h, ne pas publier et prévenir Simon. (Une correction que Simon demande après publication suit l'étape 9, à toute heure.)
-9. Vérifier avec `get_post` que les deux publications sont bien programmées (statut et `dueAt`).
+9. Vérifier avec `get_post` que les publications sont bien programmées (statut et `dueAt`).
+
+### 7 bis. Le Reel Instagram de 12 h 30 (test lancé le 11 décembre)
+
+1. `create_post` sur le compte Instagram, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` = `DATE` à 12:30 heure de Paris (même calcul qu'à l'étape 7).
+2. `assets: [{video: {url: "https://teamvtc.github.io/just3/reels/actu-DATE.mp4", metadata: {thumbnailOffset: 2000}}}]` (l'image de couverture est prise à 2 s, quand les 3 mots sont affichés).
+3. `metadata.instagram: {type: reel, shouldShareToFeed: false, isAiGenerated: true}`. **`shouldShareToFeed: false`** : le Reel n'apparaît que dans l'onglet Reels, la grille du profil ne montre que les carrousels (choix de Simon).
+4. Légende courte (modèle) :
+```
+Actu du jour en 3 infos : <sujet 1>, <sujet 2>, <sujet 3>.
+Le détail et les sources dans le carrousel de ce matin.
+
+Envoie-le à quelqu’un qui n’a pas le temps de suivre l’actu.
+
+#actudujour #<sujet> #<sujet>
+```
+5. Vérifier avec `get_post`. Le Reel compte dans le bilan du dimanche : comparer sa portée auprès des non-abonnés avec celle du carrousel.
 
 **Légende Instagram** (modèle, en test depuis le 9 décembre, décidé avec Simon) :
 ```
@@ -150,7 +170,8 @@ Ne jamais mettre de mention IA sur les slides : c'est la décision de Simon.
 
 1. Ajouter l'entrée du jour à la fin de **JOURNAL.md**, en suivant le modèle en tête du fichier (6 lignes au plus).
 2. Si l'édition a appris quelque chose (erreur trouvée par un relecteur, info difficile à départager, contrôle automatique qui a bloqué) : l'écrire en une ou deux lignes datées dans la bonne rubrique de **LECONS.md**. Si la même erreur y figure déjà, c'est la deuxième fois : en faire une règle dans cette procédure et noter « → règle » dans LECONS.md.
-3. Commit puis push de `editions/DATE/classement.json`, de JOURNAL.md, de LECONS.md et de tout fichier ajouté depuis. Ne rien supprimer.
+3. **Rotation des vidéos** : retirer du dossier `reels/` (`git rm`) les vidéos et planches dont la date est antérieure de plus de 3 jours à `DATE`. C'est la seule suppression autorisée.
+4. Commit puis push de `editions/DATE/classement.json`, de JOURNAL.md, de LECONS.md, de la rotation et de tout fichier ajouté depuis. Ne rien supprimer d'autre.
 
 ## 9. Résumé à Simon
 
@@ -158,6 +179,7 @@ Simon veut tout voir au même endroit : le message ET les carrousels. Il peut de
 
 1. Envoyer les 5 slides **Instagram** (`actu-instagram-1.jpg` à `-5.jpg`) avec l'outil SendUserFile, dans l'ordre, en un seul envoi.
 2. Puis les 5 slides **TikTok** (`actu-tiktok-1.jpg` à `-5.jpg`), en un second envoi.
+2 bis. Puis la vidéo du jour (`reels/actu-DATE.mp4`), en dire en une ligne où elle part (Reel Instagram 12 h 30, et TikTok 8 h les jours impairs).
 3. Puis un message court (outil SendUserMessage, et notification si disponible) :
    - les deux légendes (Instagram, puis TikTok) telles qu'elles sont dans Buffer, chacune en bloc de texte ;
    - l'heure de publication programmée ;

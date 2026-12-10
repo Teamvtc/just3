@@ -67,6 +67,9 @@ Comment ça marche :
 - Il n'aime pas : le vide (« un peu mou »), le glauque, la mention IA sur les slides, les photos.
 - Décisions de design (décembre 2026) : pas d'anneau sur TikTok, pas de photos, la mention IA reste discrète (étiquette Instagram, légende TikTok, bio).
 
+- 10/12 (vidéo) : la musique fabriquée par Claude est « horrible, ça donne mal à la tête, très amateur » → pas de musique, seulement des bruitages discrets, en attendant une musique signature faite avec un outil spécialisé. La rubrique mise en avant avec **l'icône et le nom ensemble** marche le mieux (l'icône seule montre le sujet, pas la rubrique). Il aime le dynamisme, mais pas le gadget.
+- 10/12 : il préfère une grille de profil propre (le Reel hors de la grille) et pense que TikTok est plutôt fait pour la vidéo → test en alternance sur 2 semaines.
+
 ## Ce qui marche auprès du public
 
 Vide pour l'instant. Le bilan du dimanche le remplira avec les statistiques (portée, enregistrements, partages) dès qu'il y aura quelques semaines de publications.
