@@ -85,7 +85,7 @@ def page(e, accent, effet='surligne', fixe=False):
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {y_txt}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 35px; font-weight: 700; line-height: 1.17; letter-spacing: -0.015em; text-wrap: balance">{mots(fr(i['s']), 'iw' + str(k))}</div>
 <div class="ifoot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - BOTR}px; opacity: 0">
 <div style="height: 1px; background: {fg}; opacity: 0.3; margin: 0 60px 14px"></div>
-<div style="font-size: 16px; font-weight: 600; line-height: 1.3; text-wrap: balance"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
+<div style="font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: balance"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
 {GRAIN}</div>''')
 
     fin = f'''<div class="scene" id="s4" style="background: {HBG}; color: {HINK}">
@@ -733,10 +733,15 @@ def calage(x, sc):
     fl = (fl - fl.mean()) / (fl.std() + 1e-9)
     F = lambda ts: np.interp(np.asarray(ts, float) * fr, np.arange(len(fl)), fl, left=0, right=0)
     dur = len(m) / SR
+    total = sc[-1][1]
+    # morceau court : on part du début ; morceau long (> 35 s) : on pose sa fin sur la fin de la vidéo (vraie fin, pas une coupe)
+    an = 0.0 if dur <= 35 else total - 0.05 - dur
+    t0, t1 = max(0, -an - 1.3), min(dur, -an + total + 1.3)
     ph = np.arange(0, BEAT, 0.005)
-    o = ph[int(np.argmax([F(np.arange(q, dur, BEAT)).mean() for q in ph]))]   # phase des temps de la musique
-    base = (-o) % BEAT
-    cands = [base + k * BEAT for k in range(-3, 3) if -1.3 <= base + k * BEAT <= 1.3]
+    o = t0 + ph[int(np.argmax([F(np.arange(t0 + q, t1, BEAT)).mean() for q in ph]))]   # un temps de la musique dans la zone utilisée
+    cands = sorted({round(c, 3) for c in (-o + BEAT * k for k in range(int((an - 1.3 + o) // BEAT) - 1, int((an + 1.3 + o) // BEAT) + 2))
+                    if abs(c - an) <= 1.3})
+    ancres = [an]
     coupes = [a for a, _ in sc[1:]]
     e05 = np.array([np.sqrt(np.mean(m[int(q * SR):int((q + 0.5) * SR)] ** 2)) + 1e-9 for q in np.arange(0, dur - 0.5, 0.25)])
     db = 20 * np.log10(e05); haut = np.where(db > np.median(db) - 6)[0]
@@ -744,9 +749,12 @@ def calage(x, sc):
     mes = np.arange(BAR, coupes[-1] + 0.01, BAR)            # débuts de mesure de la vidéo (les coupes en font partie)
     def note(d):
         t = mes - d; t = t[(t > 0) & (t < dur)]
-        return (5 * F(t).mean() if len(t) else -9) + F([c - d for c in coupes]).mean() - 0.8 * abs(d) - (6 if fin_m + d < coupes[-1] else 0)
+        loin = min(abs(d - an) for an in ancres)
+        return (5 * F(t).mean() if len(t) else -9) + F([c - d for c in coupes]).mean() - 0.8 * loin - (6 if fin_m + d < coupes[-1] else 0)
+    notes = sorted((note(c) for c in cands), reverse=True)
     d = max(cands, key=note)
-    return round(float(d), 3), {'phase_temps_musique': round(float(o), 3),
+    conf = 'faible' if len(notes) > 1 and notes[1] > 0 and notes[0] - notes[1] < 0.15 * notes[0] else 'bonne'
+    return round(float(d), 3), {'confiance': conf, 'duree_musique_s': round(dur, 2),'phase_temps_musique': round(float(o % BEAT), 3),
                                 'force_aux_coupes': [round(float(v), 1) for v in F([c - d for c in coupes])],
                                 'candidats': {round(float(c), 2): round(float(note(c)), 1) for c in cands}}
 
@@ -763,8 +771,8 @@ def avec_musique(sc, total, chemin, musique, decalage=None, bruitages=None, nive
     else:
         seg = x[-i0:-i0 + n]; out[:len(seg)] = seg
         k = int(0.01 * SR); out[:k] *= np.linspace(0, 1, k)[:, None]
-    fin = int((total - 0.2) * SR); fade = int(1.2 * SR)
-    if np.abs(out[fin:]).max() > 10 ** (-40 / 20):          # la musique dépasse : fondu terminé 0,2 s avant la fin
+    fin = int((total - 0.05) * SR); fade = int(0.8 * SR)
+    if np.abs(out[fin:]).max() > 10 ** (-40 / 20):          # la musique dépasse : fondu terminé 0,05 s avant la fin
         out[fin - fade:fin] *= (np.linspace(1, 0, fade) ** 1.5)[:, None]
     out[fin:] = 0
     st = [out[:, 0].copy(), out[:, 1].copy()]
@@ -780,7 +788,7 @@ def avec_musique(sc, total, chemin, musique, decalage=None, bruitages=None, nive
         st = [st[0] + g * b[:, 0], st[1] + g * b[:, 1]]
     g = 10 ** ((-14 - lufs_porte(st)) / 20)                        # −14 LUFS, comme le reste du compte
     st = [c * g for c in st]
-    Cc = 10 ** (-1.5 / 20); T = 0.7 * Cc                       # écrêtage doux au-dessus de 70 % du plafond seulement
+    Cc = 10 ** (-2.0 / 20); T = 0.7 * Cc                       # écrêtage doux au-dessus de 70 % du plafond seulement
     st = [np.sign(c) * np.where(np.abs(c) < T, np.abs(c), T + (Cc - T) * np.tanh((np.abs(c) - T) / (Cc - T))) for c in st]
     pcm = np.stack([(np.clip(c, -1, 1) * 32767).astype(np.int16) for c in st], axis=1)
     with wave.open(chemin, 'wb') as w:
