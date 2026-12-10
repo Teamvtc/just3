@@ -1,14 +1,20 @@
-"""JUST 3 · Reel vertical (prototype).
+"""JUST 3 · Reel vertical (prototype, version 2).
 
-Fabrique une courte vidéo 9:16 (1080 × 1920, 30 images/s, avec son) à partir d'une édition :
-    python3 moteur/reel.py editions/AAAA-MM-JJ/actu.json [sortie.mp4]
-Écrit par défaut editions/AAAA-MM-JJ/actu-reel.mp4, et actu-reel-controle.jpg (8 images réparties sur toute la durée).
+Fabrique une vidéo 9:16 (1080 × 1920, 30 images/s, son AAC 48 kHz) à partir d'une édition :
+    python3 moteur/reel.py editions/AAAA-MM-JJ/actu.json [sortie.mp4] [--accent mot|icone|les2] [--son musique|design]
+Écrit aussi <sortie>-controle.jpg (8 images réparties sur toute la durée).
 
-Principe : une page HTML contient toutes les scènes ; une fonction seek(t) place chaque élément
-à l'instant t. Chrome photographie la page image par image, numpy fabrique le son, ffmpeg assemble.
-Le texte est celui des slides (la phrase, sans le détail), avec la typographie de fr().
+Principe : une page HTML contient toutes les scènes ; seek(t) place chaque élément à l'instant t.
+Chrome photographie la page image par image, numpy fabrique le son, ffmpeg assemble.
+Tout est calé sur une pulsation de 100 battements par minute (une mesure = 2,4 s) :
+couverture 1 mesure, chaque info 3 mesures (4 si la phrase est très longue), fin 1,5 mesure.
+
+Mise en avant des rubriques (« voilà ce que tu vas lire : la France, le monde, et l'info qui donne le smile ») :
+  - mot   : le nom de la rubrique arrive en grand au centre, puis se range en haut ;
+  - icone : l'icône arrive en grand au centre, puis se range en haut ;
+  - les2  : l'icône et le nom ensemble.
 """
-import asyncio, json, math, os, re, shutil, subprocess, sys, tempfile, wave
+import argparse, asyncio, json, math, os, shutil, subprocess, sys, tempfile, wave
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,59 +22,61 @@ from just3 import (C, AN, CAP, HBG, HINK, NB, NNB, LAB, TRIM, HLP, GRAIN, COMPTE
                    fit, fr, icon, logo_hdr, date_longue, installer_polices)
 
 FPS = 30
-BOTR = 730          # bas de la zone utile : la légende des Reels couvre plus de bas d'écran que TikTok
-T_COVER, T_FIN, T_SLIDE = 2.2, 3.0, 0.38   # secondes
-Y_WORD = TOP + 118  # position fixe du mot géant sur les 3 scènes (comme sur le carrousel)
+BPM = 100
+BEAT = 60 / BPM          # 0,6 s
+BAR = 4 * BEAT           # 2,4 s
+BOTR = 730               # bas de la zone utile (la légende des Reels couvre plus de bas d'écran que TikTok)
+T_SLIDE = 0.38
+Y_WORD = TOP + 118       # position fixe du mot géant sur les 3 scènes
+CX, CY = (L + R) / 2, 450  # point où la rubrique arrive en grand
 
 
-def duree_info(phrase):
-    """Temps de lecture : entrée 0,7 s, 4,3 mots par seconde, 0,2 s de plus par nombre, 0,4 s de marge."""
-    n = len(phrase.split())
-    nombres = len(re.findall(r'\d[\d  ,.]*', phrase))
-    return max(4.4, 0.7 + n / 4.3 + 0.2 * nombres + 0.4)
+def mesures_info(phrase):
+    return 4 if len(phrase.split()) > 24 else 3
 
 
 def plan(e):
-    t, out = T_COVER, [(0.0, T_COVER)]
+    t, out = BAR, [(0.0, BAR)]
     for i in e['infos']:
-        d = duree_info(i['s'])
+        d = mesures_info(i['s']) * BAR
         out.append((t, t + d)); t += d
-    out.append((t, t + T_FIN))
-    return out, t + T_FIN
+    out.append((t, t + 1.5 * BAR))
+    return out, t + 1.5 * BAR
 
 
 def mots(texte, cls):
-    """Une phrase (déjà passée par fr) en mots animables ; les espaces insécables restent dans le mot."""
     return ' '.join(f'<span class="{cls}" style="display: inline-block; opacity: 0">{p}</span>' for p in texte.split(' '))
 
 
-def page(e):
+def page(e, accent):
     a = COMPTES[e['compte']]
     infos = e['infos']
-    size_cover = min(fit(i['word'], (R - L) - 62 - 14 - 28, 100) for i in infos)
+    size_cover = min(fit(i['word'], (R - L) - 62 - 14 - 28, 92) for i in infos)
     size_word = int(min(fit(i['word'], R - L, 160) for i in infos) * 0.96)
 
-    rows = '\n'.join(f'''<div class="crow" style="display: flex; align-items: center; gap: 14px">
-<div class="cpas" style="width: 62px; height: 62px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none; opacity: 0">{icon(i["ic"], 35, C[k][1], 2.2)}</div>
-<div style="position: relative; padding: {HLP[0]}em 14px {HLP[1]}em; color: {C[k][1]}">
+    rows = '\n'.join(f'''<div class="crow" style="display: flex; align-items: center; gap: 16px">
+<div class="cpas" style="width: 64px; height: 64px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none; opacity: 0">{icon(i["ic"], 36, C[k][1], 2.2)}</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 9px">
+<div class="clab" style="{LAB}; font-size: 15px; color: {HINK}; transform-origin: left center; opacity: 0">{i['rub']}</div>
+<div style="position: relative; padding: {HLP[0]}em 14px {HLP[1]}em; color: {C[k][1]}; font-family: {AN}; font-size: {size_cover}px; line-height: 1.08; text-transform: uppercase">
 <div class="chl" style="position: absolute; inset: 0; background: {C[k][0]}; transform-origin: left center; transform: scaleX(0)"></div>
-<div class="cw" style="position: relative; {TRIM}; opacity: 0">{i['word']}</div></div>
+<div class="cw" style="position: relative; {TRIM}; opacity: 0">{i['word']}</div></div></div>
 </div>''' for k, i in enumerate(infos))
     cover = f'''<div class="scene" id="s0" style="background: {HBG}; color: {HINK}">
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; display: flex; justify-content: space-between; align-items: center">
 {logo_hdr(a['suffixe'], 32)}<div style="{LAB}; font-size: 13px">{date_longue(e['date'])}</div></div>
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 66}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.015em">3 infos. Pas plus.</div>
-<div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 150}px; bottom: {H - BOTR}px; display: flex; flex-direction: column; justify-content: center">
-<div style="font-family: {AN}; font-size: {size_cover}px; line-height: 1.08; text-transform: uppercase; display: flex; flex-direction: column; gap: 22px">{rows}</div></div>
+<div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 140}px; bottom: {H - BOTR}px; display: flex; flex-direction: column; justify-content: center; gap: 26px">{rows}</div>
 {GRAIN}</div>'''
 
     scenes = []
     for k, i in enumerate(infos):
         bg, fg = C[k]
-        hico = f'<div style="width: 58px; height: 58px; border-radius: 50%; background: color-mix(in srgb, {fg} 13%, transparent); display: flex; align-items: center; justify-content: center">{icon(i["ic"], 36, fg, 2)}</div>'
         y_txt = Y_WORD + round(size_word * CAP) + 36
         scenes.append(f'''<div class="scene" id="s{k + 1}" style="background: {bg}; color: {fg}; text-align: center">
-<div class="ihead" style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 26}px; height: 58px; display: flex; justify-content: center; align-items: center; gap: 12px; opacity: 0">{hico}<div style="{LAB}; font-size: 15px">{i['rub']}</div></div>
+<div class="ihead" style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 26}px; height: 58px; display: flex; justify-content: center; align-items: center; gap: 12px">
+<div class="hico" style="width: 58px; height: 58px; border-radius: 50%; background: color-mix(in srgb, {fg} 13%, transparent); display: flex; align-items: center; justify-content: center; opacity: 0">{icon(i["ic"], 36, fg, 2)}</div>
+<div class="hlab" style="{LAB}; font-size: 15px; white-space: nowrap; opacity: 0">{i['rub']}</div></div>
 <div class="iword" style="position: absolute; left: {L}px; right: {W - R}px; top: {Y_WORD}px; font-family: {AN}; font-size: {size_word}px; text-transform: uppercase; {TRIM}; opacity: 0">{i['word']}</div>
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {y_txt}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 35px; font-weight: 700; line-height: 1.17; letter-spacing: -0.015em; text-wrap: balance">{mots(fr(i['s']), 'iw' + str(k))}</div>
 <div class="ifoot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - BOTR}px; opacity: 0">
@@ -103,16 +111,34 @@ body{{margin:0; font-family: Inter, sans-serif}}
 <div id="prog" style="position: absolute; z-index: 10; left: {L + 40}px; right: {W - R + 40}px; top: {TOP}px; display: flex; gap: 8px; opacity: 0">{prog}</div>
 </div>
 <script>
-const P = {json.dumps(sc)};
-const S = {T_SLIDE};
+const P = {json.dumps(sc)}, S = {T_SLIDE}, ACC = {json.dumps(accent)}, CX = {CX}, CY = {CY};
 const cl = (x) => Math.max(0, Math.min(1, x));
 const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
-const eb = (x) => {{ x = cl(x); const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }};
+const eio = (x) => {{ x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }};
+const eb = (x) => {{ x = cl(x); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }};
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const FG = {json.dumps([c[1] for c in C])};
 const op = (el, v) => {{ el.style.opacity = v; }};
+// centre naturel de chaque élément qui arrive en grand (mesuré une fois, scènes au repos)
+const CENT = new Map();
+function centre(el) {{
+  if (!CENT.has(el)) {{ const r = el.getBoundingClientRect(); CENT.set(el, [r.left + r.width / 2, r.top + r.height / 2]); }}
+  return CENT.get(el);
+}}
+// un élément arrive en grand au centre (t0), y reste, puis se range à sa place (t1 → t1 + 0.3)
+function grand(el, t, t0, t1, s0) {{
+  const [x, y] = centre(el), dx = CX - x, dy = CY - y;
+  if (t < t1) {{
+    const p = eb((t - t0) / 0.32);
+    el.style.transform = `translate(${{dx}}px, ${{dy}}px) scale(${{s0 * (0.55 + 0.45 * p)}})`;
+    op(el, eo((t - t0) / 0.12));
+  }} else {{
+    const q = eio((t - t1) / 0.3);
+    el.style.transform = `translate(${{dx * (1 - q)}}px, ${{dy * (1 - q)}}px) scale(${{s0 + (1 - s0) * q}})`;
+    op(el, 1);
+  }}
+}}
 function seek(t) {{
-  // glissement entre scènes, comme un balayage de carrousel
   for (let n = 0; n < 5; n++) {{
     const s = $('#s' + n), a = P[n][0];
     let x = n > 0 ? 1 - eo((t - a) / S) : 0;
@@ -122,29 +148,42 @@ function seek(t) {{
     s.style.transform = `translateX(${{x * 100}}%)`;
     s.style.zIndex = n;
   }}
-  // couverture : logo, date et accroche dès la première image ; les 3 mots à 0,1, 0,5 et 0,9 s
+  // couverture : une rubrique par temps (0,1 / 0,7 / 1,3 s)
   $$('.crow').forEach((r, k) => {{
-    const t0 = 0.1 + 0.4 * k;
-    const p = r.querySelector('.cpas'); op(p, eo((t - t0) / 0.15)); p.style.transform = `scale(${{0.6 + 0.4 * eb((t - t0) / 0.3)}})`;
-    r.querySelector('.chl').style.transform = `scaleX(${{eo((t - t0) / 0.24)}})`;
-    const w = r.querySelector('.cw'); op(w, eo((t - t0) / 0.12)); w.style.transform = `translateX(${{-10 * (1 - eo((t - t0) / 0.25))}}px)`;
+    const t0 = 0.1 + {BEAT} * k;
+    const p = r.querySelector('.cpas'), lab = r.querySelector('.clab');
+    if (ACC !== 'mot') {{
+      op(p, eo((t - t0) / 0.1));
+      const sc = 0.35 + 0.65 * eb((t - t0) / 0.36);
+      const rot = 14 * Math.sin(cl((t - t0) / 0.45) * Math.PI * 2) * (1 - cl((t - t0) / 0.45));
+      p.style.transform = `scale(${{sc}}) rotate(${{rot}}deg)`;
+    }} else {{ op(p, eo((t - t0 - 0.15) / 0.2)); p.style.transform = 'none'; }}
+    if (ACC !== 'icone') {{
+      op(lab, eo((t - t0) / 0.1)); lab.style.transform = `scale(${{1.9 - 0.9 * eb((t - t0) / 0.36)}})`;
+    }} else {{ op(lab, eo((t - t0 - 0.15) / 0.2)); lab.style.transform = 'none'; }}
+    const w0 = t0 + 0.16;
+    r.querySelector('.chl').style.transform = `scaleX(${{eo((t - w0) / 0.24)}})`;
+    const w = r.querySelector('.cw'); op(w, eo((t - w0) / 0.12)); w.style.transform = `translateX(${{-10 * (1 - eo((t - w0) / 0.25))}}px)`;
   }});
-  // infos
+  // infos : la rubrique arrive en grand (temps 1 et demi), se range (temps 2 et demi), le mot tombe sur le temps 3
   for (let k = 0; k < 3; k++) {{
     const a = P[k + 1][0], s = $('#s' + (k + 1));
-    const h = s.querySelector('.ihead'); op(h, eo((t - a - 0.22) / 0.25)); h.style.transform = `translateY(${{-12 * (1 - eo((t - a - 0.22) / 0.3))}}px)`;
-    const w = s.querySelector('.iword'); op(w, eo((t - a - 0.3) / 0.18)); w.style.transform = `scale(${{1.22 - 0.22 * eb((t - a - 0.3) / 0.38)}})`;
-    const ws = $$('.iw' + k), r0 = a + 0.62, step = Math.min(0.075, 1.25 / ws.length);
+    const ic = s.querySelector('.hico'), lab = s.querySelector('.hlab'), hd = s.querySelector('.ihead');
+    const t0 = a + 0.3, t1 = a + 0.9;
+    if (ACC === 'les2') {{ ic.style.opacity = 1; lab.style.opacity = 1; grand(hd, t, t0, t1, 2.5); }}
+    else if (ACC === 'icone') {{ grand(ic, t, t0, t1, 3.4); op(lab, eo((t - t1 - 0.2) / 0.2)); }}
+    else {{ grand(lab, t, t0, t1, 4.4); op(ic, eo((t - t1 - 0.2) / 0.2)); }}
+    const w = s.querySelector('.iword'), tw = a + 2 * {BEAT} - 0.1;
+    op(w, eo((t - tw) / 0.15)); w.style.transform = `scale(${{1.22 - 0.22 * eb((t - tw) / 0.38)}})`;
+    const ws = $$('.iw' + k), r0 = a + 1.45, step = Math.min(0.075, 1.25 / ws.length);
     ws.forEach((el, j) => {{ const p = eo((t - r0 - j * step) / 0.2); op(el, p); el.style.transform = `translateY(${{9 * (1 - p)}}px)`; }});
     op(s.querySelector('.ifoot'), eo((t - r0 - ws.length * step - 0.1) / 0.35));
   }}
-  // barre de progression : une part par info, aux couleurs de la scène (changement à mi-glissement)
   const pr = $('#prog');
   op(pr, Math.min(eo((t - P[1][0] - 0.25) / 0.3), 1 - eo((t - P[3][1]) / 0.25)));
   let cur = 0; for (let k = 1; k < 3; k++) if (t >= P[k + 1][0] + S / 2) cur = k;
   pr.style.color = FG[cur];
   $$('.pf').forEach((f, k) => {{ const [a, b] = P[k + 1]; f.style.transform = `scaleX(${{cl((t - a) / (b - a))}})`; }});
-  // fin : tout est affiché avant la dernière seconde
   const f0 = P[4][0];
   op($('#fbravo'), eo((t - f0 - 0.2) / 0.22)); $('#fbravo').style.transform = `scale(${{0.7 + 0.3 * eb((t - f0 - 0.2) / 0.32)}})`;
   $('#fhl').style.transform = `scaleX(${{eo((t - f0 - 0.4) / 0.26)}})`;
@@ -152,80 +191,192 @@ function seek(t) {{
   op($('#fcar'), eo((t - f0 - 0.7) / 0.25));
   op($('#ffoot'), eo((t - f0 - 0.85) / 0.25));
 }}
+// mesurer les centres naturels avant toute animation
+$$('.scene').forEach((s) => {{ s.style.display = 'block'; s.style.transform = 'none'; }});
+$$('.ihead, .hico, .hlab').forEach(centre);
 seek(0);
 </script></body></html>''', sc, total
 
 
 # ======================= son (fabriqué, aucune musique sous droits) =======================
-SR = 44100
-NOTES = {'C4': 261.63, 'E4': 329.63, 'G4': 392.0, 'C5': 523.25, 'E5': 659.25, 'G5': 783.99, 'C6': 1046.5}
+SR = 48000
+NOTES = {'C5': 523.25, 'E5': 659.25, 'G5': 783.99, 'C6': 1046.5}
 
 
-def son(sc, total, chemin):
+def _t(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def _ma(x, n):
+    return np.convolve(x, np.ones(n) / n, mode='same')
+
+
+def pluck(f, d=0.9, dec=6.5):
+    t = _t(d)
+    env = np.minimum(1, t / 0.004) * np.exp(-t * dec)
+    return env * (np.sin(2 * np.pi * f * t) + 0.32 * np.sin(4 * np.pi * f * t) * np.exp(-t * 4) + 0.1 * np.sin(6 * np.pi * f * t))
+
+
+def bell(f, d=1.6):
+    t = _t(d)
+    return np.sin(2 * np.pi * f * t + 1.6 * np.exp(-t * 3) * np.sin(2 * np.pi * 3.5 * f * t)) * np.exp(-t * 2.6) * np.minimum(1, t / 0.003)
+
+
+def epiano(f, d):
+    t = _t(d + 0.25)
+    sig = np.sin(2 * np.pi * f * t + 2.3 * np.exp(-t * 3.5) * np.sin(2 * np.pi * f * t)) + 0.12 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t * 14)
+    env = (1 - np.exp(-t * 500)) * np.exp(-t * 1.5) * np.clip((d + 0.25 - t) / 0.25, 0, 1)
+    return sig * env
+
+
+def bass(f, d):
+    t = _t(d)
+    sig = np.sin(2 * np.pi * f * t) + 0.65 * np.sin(4 * np.pi * f * t) + 0.4 * np.sin(6 * np.pi * f * t) + 0.18 * np.sin(8 * np.pi * f * t)
+    env = np.minimum(1, t / 0.006) * (0.7 + 0.3 * np.exp(-t * 8)) * np.clip((d - t) / 0.04, 0, 1)
+    return np.tanh(1.4 * sig * env) / np.tanh(1.4)
+
+
+def kick():
+    t = _t(0.35)
+    f = 48 + 95 * np.exp(-t * 32)
+    corps = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9) * (1 - np.exp(-t * 900))
+    rng = np.random.default_rng(5)
+    attaque = (rng.standard_normal(len(t)) - 0) * np.exp(-t * 260) * 0.35   # le « clic » qui s'entend sur un téléphone
+    attaque = attaque - _ma(attaque, 8)
+    return corps + attaque
+
+
+def clap(rng):
+    t = _t(0.22)
+    x = rng.standard_normal(len(t))
+    y = _ma(x, 4) - _ma(x, 22)
+    env = np.zeros(len(t))
+    for d0 in (0, 0.011, 0.022):
+        env += np.where(t >= d0, np.exp(-(t - d0) * 280), 0) * 0.6
+    env += np.where(t >= 0.03, np.exp(-(t - 0.03) * 20), 0) * 0.5
+    return y * env * 3
+
+
+def hat(rng):
+    t = _t(0.06)
+    x = rng.standard_normal(len(t))
+    return (x - _ma(x, 3)) * np.exp(-t * 85) * 0.6
+
+
+def whoosh(rng, d=0.34):
+    t = _t(d)
+    x = rng.standard_normal(len(t))
+    y = _ma(x, 24) * 0.6 + _ma(x, 6) * 0.4 * (t / d)
+    return y * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
+
+
+def thump():
+    t = _t(0.22)
+    f = 110 * np.exp(-t * 9) + 48
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 16)
+
+
+def tick(f):
+    t = _t(0.03)
+    return np.sin(2 * np.pi * f * t) * np.exp(-t * 180)
+
+
+def reverb(x, d=1.1, wet=0.22):
+    rng = np.random.default_rng(11)
+    t = _t(d)
+    ir = rng.standard_normal(len(t)) * np.exp(-t * 4.5)
+    ir /= np.sqrt(np.sum(ir ** 2))
+    n = len(x) + len(ir)
+    y = np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)[:len(x)]
+    return x + wet * y
+
+
+def son(sc, total, chemin, mode):
     n = int((total + 0.3) * SR)
-    out = np.zeros(n)
-    tt = np.arange(n) / SR
+    rng = np.random.default_rng(3)
+    bus = {k: np.zeros(n) for k in ('drums', 'bass', 'keys', 'fx')}
 
-    def add(sig, t0, vol):
-        i = int(t0 * SR)
+    def add(b, sig, t0, vol):
+        i = int(round(t0 * SR))
         j = min(n, i + len(sig))
         if 0 <= i < n:
-            out[i:j] += vol * sig[:j - i]
-
-    def pluck(f, d=0.9, dec=6.5):
-        t = np.arange(int(d * SR)) / SR
-        env = np.minimum(1, t / 0.004) * np.exp(-t * dec)
-        return env * (np.sin(2 * np.pi * f * t) + 0.32 * np.sin(4 * np.pi * f * t) * np.exp(-t * 4) + 0.1 * np.sin(6 * np.pi * f * t))
-
-    def whoosh(d=0.32):
-        rng = np.random.default_rng(3)
-        t = np.arange(int(d * SR)) / SR
-        x = rng.standard_normal(len(t))
-        y = np.convolve(x, np.ones(24) / 24, mode='same') * 0.6 + np.convolve(x, np.ones(6) / 6, mode='same') * 0.4 * (t / d)
-        return y * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
-
-    def tick(f=2200, d=0.03):
-        t = np.arange(int(d * SR)) / SR
-        return np.sin(2 * np.pi * f * t) * np.exp(-t * 180)
-
-    def thump(d=0.22):
-        t = np.arange(int(d * SR)) / SR
-        f = 110 * np.exp(-t * 9) + 48
-        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 16)
-
-    # nappe douce : une harmonie par scène (do, do, la mineur, fa, puis sol)
-    accords = [(261.63, 329.63, 392.0), (261.63, 329.63, 392.0), (220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66)]
-    nappe = np.zeros(n)
-    for j, (a, b) in enumerate(sc):
-        a0, b0 = max(0, a - 0.15), b + 0.25
-        env = np.clip((tt - a0) / 0.35, 0, 1) * np.clip((b0 - tt) / 0.35, 0, 1)
-        if j == 0:
-            env = np.clip((b0 - tt) / 0.35, 0, 1) * np.clip(tt / 0.05, 0, 1)   # présente dès le début
-        for f in accords[j]:
-            for dt in (-0.6, 0.6):
-                nappe += env * (np.sin(2 * np.pi * (f + dt) * tt) + 0.25 * np.sin(4 * np.pi * (f + dt) * tt))
-    out += 0.022 * nappe * (0.85 + 0.15 * np.sin(2 * np.pi * 0.5 * tt))
+            bus[b][i:j] += vol * sig[:j - i]
 
     notes = ['C5', 'E5', 'G5']
-    for k in range(3):                                    # couverture : une note par mot
-        add(pluck(NOTES[notes[k]]), 0.1 + 0.4 * k, 0.32)
-    t, k = sc[1][0], 0                                    # tic-tac très discret pendant les infos
-    while t < sc[3][1] - 0.1:
-        add(tick(2400 if k % 2 == 0 else 1900), t, 0.045)
-        t += 0.5; k += 1
-    for k in range(3):                                    # chaque info : glissement + mot géant
-        a = sc[k + 1][0]
-        add(whoosh(), a - 0.05, 0.16)
-        add(thump(), a + 0.3, 0.34)
-        add(pluck(NOTES[notes[k]] / 2, 1.2, 4.5), a + 0.3, 0.2)
-    f0 = sc[4][0]                                         # fin : arpège montant, plus doux
-    add(whoosh(), f0 - 0.05, 0.14)
-    for j, nm in enumerate(['C5', 'E5', 'G5', 'C6']):
-        add(pluck(NOTES[nm], 1.6, 3.2), f0 + 0.2 + 0.09 * j, 0.135)
-    fade = int(0.25 * SR)
+    rows = [0.1 + BEAT * k for k in range(3)]
+    f0 = sc[4][0]
+
+    if mode == 'musique':
+        # mesures et accords : couverture en do, chaque info la mineur → fa → sol (en boucle), fin en do
+        mes = [(0.0, 'C')]
+        for k in range(3):
+            a, b = sc[k + 1]
+            prog = ['Am', 'F', 'G', 'G']
+            for m in range(int(round((b - a) / BAR))):
+                mes.append((a + m * BAR, prog[m] if m < 3 else 'G'))
+        ACC = {'C': (65.41, (261.63, 329.63, 392.0, 523.25)), 'Am': (55.0 * 2, (261.63, 329.63, 440.0)),
+               'F': (87.31, (261.63, 349.23, 440.0)), 'G': (98.0, (246.94, 293.66, 392.0))}
+        for (m0, ch) in mes:
+            fb, keys = ACC[ch]
+            for bt in (0, 2, 2.5):
+                add('drums', kick(), m0 + bt * BEAT, 0.36)
+            for bt in (1, 3):
+                add('drums', clap(rng), m0 + bt * BEAT, 0.5)
+            for h in range(8):
+                add('drums', hat(rng), m0 + h * BEAT / 2, 0.26 if h % 2 == 0 else 0.15)
+            for (bt, d, ff) in ((0, 0.9, fb), (1.5, 0.4, fb), (2, 0.9, fb), (3.5, 0.4, fb * 1.5)):
+                add('bass', bass(ff, d * BEAT), m0 + bt * BEAT, 0.26)
+            for (bt, d) in ((0, 1.4), (1.5, 0.9), (3, 0.8)):
+                for f in keys:
+                    add('keys', epiano(f, d * BEAT), m0 + bt * BEAT, 0.17)
+        # fin : un accord de do tenu, un coup de grosse caisse, puis l'arpège de la marque
+        add('drums', kick(), f0, 0.42)
+        add('bass', bass(65.41, 1.4 * BAR), f0, 0.26)
+        for f in (261.63, 329.63, 392.0, 523.25):
+            add('keys', epiano(f, 1.3 * BAR), f0, 0.17)
+        for j, nm in enumerate(['C5', 'E5', 'G5', 'C6']):
+            add('keys', bell(NOTES[nm]), f0 + 0.2 + 0.09 * j, 0.24)
+        # signature : une note par rubrique (couverture, puis quand la rubrique arrive en grand)
+        for k in range(3):
+            add('keys', bell(NOTES[notes[k]]), rows[k], 0.34)
+            add('keys', bell(NOTES[notes[k]]), sc[k + 1][0] + 0.3, 0.3)
+            add('fx', whoosh(rng), sc[k + 1][0] - 0.05, 0.16)
+        add('fx', whoosh(rng), f0 - 0.05, 0.1)
+        out = bus['drums'] + bus['bass'] + reverb(bus['keys']) + bus['fx']
+    else:
+        # « habillage » : nappe douce, notes de la marque, glissements, tic-tac sur la pulsation
+        tt = np.arange(n) / SR
+        accords = [(261.63, 329.63, 392.0), (220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66), (261.63, 329.63, 392.0)]
+        nappe = np.zeros(n)
+        for j, (a, b) in enumerate(sc):
+            a0, b0 = max(0, a - 0.15), b + 0.25
+            env = np.clip((tt - a0) / 0.35, 0, 1) * np.clip((b0 - tt) / 0.35, 0, 1)
+            if j == 0:
+                env = np.clip((b0 - tt) / 0.35, 0, 1) * np.clip(tt / 0.05, 0, 1)
+            for f in accords[j]:
+                for dt in (-0.6, 0.6):
+                    nappe += env * (np.sin(2 * np.pi * (f + dt) * tt) + 0.25 * np.sin(4 * np.pi * (f + dt) * tt))
+        bus['bass'] += 0.022 * nappe * (0.85 + 0.15 * np.sin(2 * np.pi * 0.5 * tt))
+        for k in range(3):
+            add('keys', pluck(NOTES[notes[k]]), rows[k], 0.32)
+            a = sc[k + 1][0]
+            add('fx', whoosh(rng), a - 0.05, 0.16)
+            add('keys', pluck(NOTES[notes[k]], 0.7, 7), a + 0.3, 0.2)
+            add('fx', thump(), a + 2 * BEAT, 0.34)
+            add('keys', pluck(NOTES[notes[k]] / 2, 1.2, 4.5), a + 2 * BEAT, 0.2)
+        t, k = sc[1][0], 0
+        while t < sc[3][1] - 0.1:
+            add('fx', tick(2400 if k % 2 == 0 else 1900), t, 0.045)
+            t += BEAT; k += 1
+        add('fx', whoosh(rng), f0 - 0.05, 0.14)
+        for j, nm in enumerate(['C5', 'E5', 'G5', 'C6']):
+            add('keys', pluck(NOTES[nm], 1.6, 3.2), f0 + 0.2 + 0.09 * j, 0.135)
+        out = bus['drums'] + bus['bass'] + bus['keys'] + bus['fx']
+
+    fade = int(0.35 * SR)
     out[-fade:] *= np.linspace(1, 0, fade)
     out = out / max(1e-9, np.max(np.abs(out)))
-    out = np.tanh(2.4 * out) / np.tanh(2.4) * 0.78       # compression douce, crête sous −2 dB
+    out = np.tanh(2.2 * out) / np.tanh(2.2) * 0.78       # compression douce, crête sous −2 dB
     pcm = (np.clip(out, -1, 1) * 32767).astype(np.int16)
     with wave.open(chemin, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
@@ -241,6 +392,7 @@ async def images(html, total, dossier):
         await pg.set_content(html)
         await pg.evaluate('document.fonts.ready')
         await pg.wait_for_timeout(300)
+        await pg.evaluate("CENT.clear(); $$('.scene').forEach((s) => { s.style.display = 'block'; s.style.transform = 'none'; }); $$('.ihead, .hico, .hlab').forEach((el) => { el.style.transform = 'none'; }); $$('.ihead, .hico, .hlab').forEach(centre)")
         n = int(math.ceil(total * FPS))
         for i in range(n):
             await pg.evaluate(f'seek({i / FPS:.4f})')
@@ -249,20 +401,20 @@ async def images(html, total, dossier):
     return n
 
 
-def fabriquer(chemin_json, sortie=None):
+def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='musique'):
     installer_polices()
     e = json.load(open(chemin_json))
-    html, sc, total = page(e)
+    html, sc, total = page(e, accent)
     sortie = sortie or os.path.join(os.path.dirname(os.path.abspath(chemin_json)), f"{e['compte']}-reel.mp4")
     tmp = tempfile.mkdtemp(prefix='reel-')
     try:
         n = asyncio.run(images(html, total, tmp))
-        son(sc, total, os.path.join(tmp, 'son.wav'))
+        son(sc, total, os.path.join(tmp, 'son.wav'), mode_son)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(tmp, '%05d.jpg'),
                         '-i', os.path.join(tmp, 'son.wav'), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
-                        '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', sortie], check=True)
+                        '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', sortie], check=True)
         from PIL import Image
-        idx = [int(n * x) for x in (0.04, 0.1, 0.2, 0.33, 0.47, 0.62, 0.8, 0.97)]
+        idx = [int(n * x) for x in (0.03, 0.1, 0.2, 0.33, 0.47, 0.62, 0.8, 0.97)]
         ims = [Image.open(os.path.join(tmp, f'{i:05d}.jpg')).resize((270, 480)) for i in idx]
         planche = Image.new('RGB', (270 * 8 + 70, 480), 'white')
         for j, im in enumerate(ims):
@@ -274,5 +426,11 @@ def fabriquer(chemin_json, sortie=None):
 
 
 if __name__ == '__main__':
-    s, total, sc = fabriquer(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
-    print(json.dumps({'video': s, 'duree_s': round(total, 2), 'scenes': [[round(a, 2), round(b, 2)] for a, b in sc]}, ensure_ascii=False))
+    ap = argparse.ArgumentParser()
+    ap.add_argument('edition')
+    ap.add_argument('sortie', nargs='?')
+    ap.add_argument('--accent', default='les2', choices=['mot', 'icone', 'les2'])
+    ap.add_argument('--son', default='musique', choices=['musique', 'design'])
+    a = ap.parse_args()
+    s, total, sc = fabriquer(a.edition, a.sortie, a.accent, a.son)
+    print(json.dumps({'video': s, 'duree_s': round(total, 2), 'scenes': [[round(x, 2), round(y, 2)] for x, y in sc]}, ensure_ascii=False))
