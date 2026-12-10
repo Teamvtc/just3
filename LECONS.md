@@ -81,3 +81,4 @@ Vide pour l'instant. Le bilan du dimanche le remplira avec les statistiques (por
 - 10/12 (soir) : mise en page **tout à gauche adoptée sans test** (Simon : inutile de tester ce qu'on sait déjà préférer ; on teste plutôt les musiques). Fin de vidéo : « PAS PLUS. » surligné en bleu tout à la fin, de façon dynamique.
 - 10/12 (soir) : musique de départ **essai-3** (choix de Simon, défaut du moteur), en test A/B contre essai-2 du 11 au 24/12 (TESTS.md).
 - 10/12 (fin de soirée) : test des musiques élargi à **6 morceaux nommés séparément** (pas de familles), en rotation de 6 cycles de 6 jours, du 11/12 au 15/01 (TESTS.md). Simon veut les laisser tourner assez longtemps pour comparer ce qui est comparable.
+- 10/12 (23 h) : Sunny Morning Pick écarté par Simon ; test sur **5 morceaux**, 6 cycles de 5 jours, du 11/12 au 09/01.
