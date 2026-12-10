@@ -1,6 +1,6 @@
 # Tests A/B — JUST 3 (compte Actu)
 
-Décidé avec Simon le 10/12/2026. Le matin, l'étape 5.5 de PROCEDURE.md lit la ligne du jour dans le calendrier ci-dessous et l'applique sans improviser. Le dimanche, l'étape 10 remplit le tableau des résultats.
+Décidé avec Simon le 10/12/2026. Le matin, l'étape 5.5 de PROCEDURE.md lit la ligne du jour dans le calendrier ci-dessous et l'applique sans improviser. Chaque matin, l'étape 8.2 bis ajoute une ligne au tableau des résultats.
 
 ## Règles
 
@@ -77,7 +77,7 @@ Après le 09/01 et en attendant la décision de Simon : `--musique musiques/essa
 
 Écarté avant le test (choix de Simon, 10/12) : Sunny Morning Pick (`sunny-morning-pick.mp3`, gardé dans le dépôt).
 
-## Résultats (rempli le dimanche)
+## Résultats (une ligne chaque matin, chiffres à 72 h)
 
 | Date | Morceau | TikTok vues | TikTok durée moy. (s) | TikTok partages | Instagram vues | Instagram partages | Remarque |
 |---|---|---|---|---|---|---|---|
