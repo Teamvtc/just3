@@ -158,8 +158,9 @@ Ne jamais mettre de mention IA sur les slides : c'est la décision de Simon.
 
 1. Ajouter l'entrée du jour à la fin de **JOURNAL.md**, en suivant le modèle en tête du fichier (6 lignes au plus).
 2. Si l'édition a appris quelque chose (erreur trouvée par un relecteur, info difficile à départager, contrôle automatique qui a bloqué) : l'écrire en une ou deux lignes datées dans la bonne rubrique de **LECONS.md**. Si la même erreur y figure déjà, c'est la deuxième fois : en faire une règle dans cette procédure et noter « → règle » dans LECONS.md.
+2 bis. **Tests A/B — relevé à âge fixe** : relever les chiffres de la vidéo publiée **3 jours avant** `DATE` (72 h, toujours le même âge) : `list_posts` avec `includeMetrics: true`, canaux Instagram et TikTok, `dueAt` de ce jour-là. Ajouter une ligne au tableau « Résultats » de TESTS.md (date, variante d'après le calendrier, TikTok vues / durée moyenne de visionnage / partages, Instagram vues / partages si Buffer les donne, sinon « — »). Si Buffer ne répond pas, écrire « non relevé » et continuer : ça ne bloque jamais l'édition.
 3. **Rotation des vidéos** : retirer du dossier `reels/` (`git rm`) les vidéos et planches dont la date est antérieure de plus de 3 jours à `DATE`. C'est la seule suppression autorisée.
-4. Commit puis push de `editions/DATE/classement.json`, de JOURNAL.md, de LECONS.md, de la rotation et de tout fichier ajouté depuis. Ne rien supprimer d'autre.
+4. Commit puis push de `editions/DATE/classement.json`, de JOURNAL.md, de LECONS.md, de TESTS.md, de la rotation et de tout fichier ajouté depuis. Ne rien supprimer d'autre.
 
 ## 9. Résumé à Simon
 
@@ -199,7 +200,7 @@ Simon veut tout voir au même endroit : le message ET ce qui part à 8 h. Il peu
 Seulement le dimanche, après l'étape 9 (l'édition du jour passe d'abord) :
 1. Relire les 7 dernières entrées de JOURNAL.md et LECONS.md.
 2. Statistiques, si le connecteur Buffer les donne : `get_aggregated_post_metrics` sur Instagram et sur TikTok pour les 7 derniers jours, puis le détail des publications (`list_posts`) pour repérer la meilleure et la moins bonne. Comparer avec la semaine précédente.
-2 bis. Tests A/B : remplir le tableau « Résultats » de TESTS.md pour chaque vidéo publiée depuis au moins 48 h (`list_posts` avec `includeMetrics: true`, canaux Instagram et TikTok) et noter le nombre d'abonnés si Buffer le donne. À la fin d'un test (14 jours), calculer les médianes par variante, appliquer la règle de lecture de TESTS.md, et donner le résultat à Simon ; ne pas changer la variante par défaut sans son accord. Si le compte Instagram atteint 500 abonnés, le dire à Simon : c'est le point d'étape prévu.
+2 bis. Tests A/B : le tableau de TESTS.md est rempli chaque matin (étape 8.2 bis). Le dimanche, noter le nombre d'abonnés si Buffer le donne et dire à Simon où en est le test (sans conclure avant la fin). Quand la dernière vidéo d'un test a ses chiffres à 72 h, appliquer la règle de lecture de TESTS.md et donner le résultat à Simon ; ne pas changer la variante par défaut sans son accord. Si le compte Instagram atteint 500 abonnés, le dire à Simon : c'est le point d'étape prévu.
 3. Mettre à jour LECONS.md : rubrique « Ce qui marche auprès du public », regrouper les leçons qui se répètent, retirer les doublons.
 4. Envoyer à Simon un message de 5 lignes au plus :
    - les chiffres clés de la semaine ;

@@ -45,6 +45,15 @@ def plan(e, fixe=False):
     return out, t + 1.5 * BAR
 
 
+def sans_veuve(t):
+    """Le dernier mot ne reste jamais seul sur sa ligne : il est attaché au précédent."""
+    j = t.rfind(' ')
+    if j < 0:
+        return t
+    k = t.rfind(' ', 0, j)
+    return t if len(t) - k - 1 > 22 else t[:j] + NB + t[j + 1:]   # sauf si le bloc final devient trop long pour une ligne
+
+
 def mots(texte, cls):
     return ' '.join(f'<span class="{cls}" style="display: inline-block; opacity: 0">{p}</span>' for p in texte.split(' '))
 
@@ -84,15 +93,15 @@ def page(e, accent, effet='surligne', fixe=False, aligne='centre'):
 <span class="iwbox" style="position: relative; display: inline-block; padding: {HLP[0]}em 0.1em {HLP[1]}em; margin-left: {'-0.1em' if g_tout else '0'}; font-size: {size_word}px; font-family: {AN}; {TRIM}; clip-path: {'inset(-60% -20% 0 -20%)' if effet == 'lettres' else 'none'}">
 <span class="iwhl" style="position: absolute; inset: 0; background: color-mix(in srgb, {fg} 11%, {bg}); transform-origin: left center; transform: scaleX(0)"></span>
 <span style="position: relative; display: inline-block; font-family: {AN}; text-transform: uppercase; {TRIM}">{''.join(f'<span class="iwl" style="display: inline-block; {TRIM}">{c}</span>' for c in i['word'])}</span></span></div>
-<div style="position: absolute; left: {L}px; right: {W - R}px; top: {y_txt}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 35px; font-weight: 700; line-height: 1.17; letter-spacing: -0.015em; text-align: {'left' if g_ph else 'center'}; text-wrap: {'wrap' if g_ph else 'balance'}">{mots(fr(i['s']), 'iw' + str(k))}</div>
+<div style="position: absolute; left: {L}px; right: {W - R}px; top: {y_txt}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 35px; font-weight: 700; line-height: 1.17; letter-spacing: -0.015em; text-align: {'left' if g_ph else 'center'}; text-wrap: balance">{mots(sans_veuve(fr(i['s'])), 'iw' + str(k))}</div>
 <div class="ifoot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - BOTR}px; opacity: 0; text-align: {'left' if g_ph else 'center'}">
 <div style="height: 1px; background: {fg}; opacity: 0.3; margin: {'0 0 14px' if g_ph else '0 60px 14px'}"></div>
 <div style="font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: {'pretty' if g_ph else 'balance'}"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
 {GRAIN}</div>''')
 
     fin = f'''<div class="scene" id="s4" style="background: {HBG}; color: {HINK}">
-<div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; display: flex; justify-content: center">{logo_hdr(a['suffixe'], 32)}</div>
-<div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 60}px; bottom: {H - BOTR}px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
+<div style="position: absolute; left: {L}px; right: {L}px; top: {TOP}px; display: flex; justify-content: center">{logo_hdr(a['suffixe'], 32)}</div>
+<div style="position: absolute; left: {L}px; right: {L}px; top: {TOP + 60}px; bottom: {H - BOTR}px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
 <div id="fbravo" style="font-family: {AN}; font-size: 38px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0">Bravo{NNB}!</div>
 <div style="position: relative; margin-top: 20px; font-family: {AN}; font-size: 78px; text-transform: uppercase; white-space: nowrap; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em">
 <div id="fhl" style="position: absolute; inset: 0; background: {C[1][0]}; transform-origin: left center; transform: scaleX(0)"></div>
@@ -113,7 +122,7 @@ body{{margin:0; font-family: Inter, sans-serif}}
 {cover}
 {''.join(scenes)}
 {fin}
-<div id="prog" style="position: absolute; z-index: 10; left: {L + 40}px; right: {W - R + 40}px; top: {TOP}px; display: flex; gap: 8px; opacity: 0">{prog}</div>
+<div id="prog" style="position: absolute; z-index: 10; left: {L if g_tout else L + 40}px; right: {W - R if g_tout else W - R + 40}px; top: {TOP}px; display: flex; gap: 8px; opacity: 0">{prog}</div>
 </div>
 <script>
 const P = {json.dumps(sc)}, S = {T_SLIDE}, ACC = {json.dumps(accent)}, EFF = {json.dumps(effet)}, CX = {CX}, CY = {CY};
@@ -812,7 +821,7 @@ async def images(html, total, dossier):
         await pg.wait_for_timeout(300)
         await pg.evaluate("""() => { document.querySelectorAll('.scene').forEach((s) => { s.style.display = 'block'; });
           document.querySelectorAll('.ifoot').forEach((f) => { const ph = f.previousElementSibling; let fs = 35;
-            while (fs > 27 && f.getBoundingClientRect().top - ph.getBoundingClientRect().bottom < 22) { fs -= 1; ph.style.fontSize = fs + 'px'; } }); }""")
+            while (fs > 27 && (f.getBoundingClientRect().top - ph.getBoundingClientRect().bottom < 22 || ph.scrollWidth > ph.clientWidth + 1)) { fs -= 1; ph.style.fontSize = fs + 'px'; } }); }""")
         await pg.evaluate("CENT.clear(); $$('.scene').forEach((s) => { s.style.display = 'block'; s.style.transform = 'none'; }); $$('.ihead, .hico, .hlab').forEach((el) => { el.style.transform = 'none'; }); $$('.ihead, .hico, .hlab').forEach(centre)")
         n = int(math.ceil(total * FPS))
         for i in range(n):
