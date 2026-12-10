@@ -1,6 +1,14 @@
 # JUST 3 : la vidéo du jour (Reel), prototype
 
-État au 9 décembre 2026 : **prototype, rien n'est publié.** À valider avec Simon avant tout passage en production.
+État au 10 décembre 2026 : **prototype v3, rien n'est publié.** Options : `--accent mot|icone|les2` (recommandé : les2), `--son musique|design` (recommandé : musique).
+
+Version 3 (10/12, après les retours de Simon et une relecture) :
+- tout est calé sur 100 battements par minute ;
+- chaque info dure 3 mesures (7,2 s), soit environ 1 s de lecture en plus ;
+- au début de chaque info, la rubrique arrive en grand (icône et nom), puis se range en haut ;
+- l'accent « icône seule » est écarté : l'icône montre le sujet de l'info, pas la rubrique ;
+- la musique est fabriquée et calée sur l'image, à −14 LUFS avec une crête sous −1 dBTP, et réglée pour un haut-parleur de téléphone (attaque aiguë sur la grosse caisse, médiums renforcés) ;
+- la fin s'éteint doucement.
 
 ## Le prototype
 

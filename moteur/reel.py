@@ -51,7 +51,7 @@ def mots(texte, cls):
 def page(e, accent):
     a = COMPTES[e['compte']]
     infos = e['infos']
-    size_cover = min(fit(i['word'], (R - L) - 62 - 14 - 28, 92) for i in infos)
+    size_cover = min(fit(i['word'], (R - L) - 62 - 14 - 28, 86) for i in infos)
     size_word = int(min(fit(i['word'], R - L, 160) for i in infos) * 0.96)
 
     rows = '\n'.join(f'''<div class="crow" style="display: flex; align-items: center; gap: 16px">
@@ -66,7 +66,7 @@ def page(e, accent):
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; display: flex; justify-content: space-between; align-items: center">
 {logo_hdr(a['suffixe'], 32)}<div style="{LAB}; font-size: 13px">{date_longue(e['date'])}</div></div>
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 66}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.015em">3 infos. Pas plus.</div>
-<div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 140}px; bottom: {H - BOTR}px; display: flex; flex-direction: column; justify-content: center; gap: 26px">{rows}</div>
+<div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 140}px; bottom: {H - BOTR}px; display: flex; flex-direction: column; justify-content: center; gap: 20px">{rows}</div>
 {GRAIN}</div>'''
 
     scenes = []
@@ -126,15 +126,15 @@ function centre(el) {{
   return CENT.get(el);
 }}
 // un élément arrive en grand au centre (t0), y reste, puis se range à sa place (t1 → t1 + 0.3)
-function grand(el, t, t0, t1, s0) {{
-  const [x, y] = centre(el), dx = CX - x, dy = CY - y;
+function grand(el, t, t0, t1, s0, tx = CX, ty = CY, ds = 0) {{
+  const [x, y] = centre(el), dx = tx - x, dy = ty - y;
   if (t < t1) {{
     const p = eb((t - t0) / 0.32);
     el.style.transform = `translate(${{dx}}px, ${{dy}}px) scale(${{s0 * (0.55 + 0.45 * p)}})`;
     op(el, eo((t - t0) / 0.12));
   }} else {{
-    const q = eio((t - t1) / 0.3);
-    el.style.transform = `translate(${{dx * (1 - q)}}px, ${{dy * (1 - q)}}px) scale(${{s0 + (1 - s0) * q}})`;
+    const q = eio((t - t1) / 0.3), qs = ds ? eo((t - t1) / ds) : q;
+    el.style.transform = `translate(${{dx * (1 - q)}}px, ${{dy * (1 - q)}}px) scale(${{s0 + (1 - s0) * qs}})`;
     op(el, 1);
   }}
 }}
@@ -142,15 +142,16 @@ function seek(t) {{
   for (let n = 0; n < 5; n++) {{
     const s = $('#s' + n), a = P[n][0];
     let x = n > 0 ? 1 - eo((t - a) / S) : 0;
+    if (x < 0.02) x = 0;
     if (n < 4 && t >= P[n + 1][0]) x = -0.28 * eo((t - P[n + 1][0]) / S);
-    const vis = (n === 0 || t >= a) && (n === 4 || t < P[n + 1][0] + S);
+    const vis = (n === 0 || t >= a) && (n === 4 || 1 - eo((t - P[n + 1][0]) / S) >= 0.02);
     s.style.display = vis ? 'block' : 'none';
     s.style.transform = `translateX(${{x * 100}}%)`;
     s.style.zIndex = n;
   }}
   // couverture : une rubrique par temps (0,1 / 0,7 / 1,3 s)
   $$('.crow').forEach((r, k) => {{
-    const t0 = 0.1 + {BEAT} * k;
+    const t0 = {BEAT} * k;
     const p = r.querySelector('.cpas'), lab = r.querySelector('.clab');
     if (ACC !== 'mot') {{
       op(p, eo((t - t0) / 0.1));
@@ -170,11 +171,12 @@ function seek(t) {{
     const a = P[k + 1][0], s = $('#s' + (k + 1));
     const ic = s.querySelector('.hico'), lab = s.querySelector('.hlab'), hd = s.querySelector('.ihead');
     const t0 = a + 0.3, t1 = a + 0.9;
-    if (ACC === 'les2') {{ ic.style.opacity = 1; lab.style.opacity = 1; grand(hd, t, t0, t1, 2.5); }}
+    if (ACC === 'les2') {{ grand(ic, t, t0, t1, 2.2, CX, CY - 78); grand(lab, t, t0 + 0.06, t1 - 0.05, 4.4, CX, CY + 52, 0.17); }}
     else if (ACC === 'icone') {{ grand(ic, t, t0, t1, 3.4); op(lab, eo((t - t1 - 0.2) / 0.2)); }}
     else {{ grand(lab, t, t0, t1, 4.4); op(ic, eo((t - t1 - 0.2) / 0.2)); }}
-    const w = s.querySelector('.iword'), tw = a + 2 * {BEAT} - 0.1;
-    op(w, eo((t - tw) / 0.15)); w.style.transform = `scale(${{1.22 - 0.22 * eb((t - tw) / 0.38)}})`;
+    const w = s.querySelector('.iword'), tw = a + 2 * {BEAT};
+    const b = P[k + 1][1], lent = 1 + 0.035 * cl((t - tw - 0.4) / (b - tw - 0.4));
+    op(w, eo((t - tw) / 0.1)); w.style.transform = `scale(${{(1.12 - 0.12 * eb((t - tw) / 0.38)) * lent}})`;
     const ws = $$('.iw' + k), r0 = a + 1.45, step = Math.min(0.075, 1.25 / ws.length);
     ws.forEach((el, j) => {{ const p = eo((t - r0 - j * step) / 0.2); op(el, p); el.style.transform = `translateY(${{9 * (1 - p)}}px)`; }});
     op(s.querySelector('.ifoot'), eo((t - r0 - ws.length * step - 0.1) / 0.35));
@@ -199,8 +201,10 @@ seek(0);
 
 
 # ======================= son (fabriqué, aucune musique sous droits) =======================
+from scipy.signal import butter, sosfilt, resample_poly, lfilter
+
 SR = 48000
-NOTES = {'C5': 523.25, 'E5': 659.25, 'G5': 783.99, 'C6': 1046.5}
+NOTES = {'C5': 523.25, 'E5': 659.25, 'G5': 783.99, 'C6': 1046.5, 'E6': 1318.5, 'G6': 1567.98, 'C7': 2093.0}
 
 
 def _t(d):
@@ -211,56 +215,66 @@ def _ma(x, n):
     return np.convolve(x, np.ones(n) / n, mode='same')
 
 
+def _bp(x, lo, hi):
+    return sosfilt(butter(2, [lo, hi], btype='band', fs=SR, output='sos'), x)
+
+
 def pluck(f, d=0.9, dec=6.5):
     t = _t(d)
     env = np.minimum(1, t / 0.004) * np.exp(-t * dec)
     return env * (np.sin(2 * np.pi * f * t) + 0.32 * np.sin(4 * np.pi * f * t) * np.exp(-t * 4) + 0.1 * np.sin(6 * np.pi * f * t))
 
 
-def bell(f, d=1.6):
+def cloche(f, d=1.4):
+    """Timbre de célesta : partiels harmoniques seulement (rien qui frotte avec les accords)."""
     t = _t(d)
-    return np.sin(2 * np.pi * f * t + 1.6 * np.exp(-t * 3) * np.sin(2 * np.pi * 3.5 * f * t)) * np.exp(-t * 2.6) * np.minimum(1, t / 0.003)
+    a = np.minimum(1, t / 0.002)
+    return a * (np.sin(2 * np.pi * f * t) * np.exp(-t * 3.2) + 0.3 * np.sin(4 * np.pi * f * t) * np.exp(-t * 6)
+                + 0.12 * np.sin(6 * np.pi * f * t) * np.exp(-t * 9) + 0.05 * np.sin(8 * np.pi * f * t) * np.exp(-t * 12))
 
 
-def epiano(f, d):
+def epiano(f, d, dec=1.5):
     t = _t(d + 0.25)
     sig = np.sin(2 * np.pi * f * t + 2.3 * np.exp(-t * 3.5) * np.sin(2 * np.pi * f * t)) + 0.12 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t * 14)
-    env = (1 - np.exp(-t * 500)) * np.exp(-t * 1.5) * np.clip((d + 0.25 - t) / 0.25, 0, 1)
+    env = (1 - np.exp(-t * 500)) * np.exp(-t * dec) * np.clip((d + 0.25 - t) / 0.25, 0, 1)
     return sig * env
 
 
-def bass(f, d):
+def bass(f, d, dec=8, tenue=0.7):
     t = _t(d)
     sig = np.sin(2 * np.pi * f * t) + 0.65 * np.sin(4 * np.pi * f * t) + 0.4 * np.sin(6 * np.pi * f * t) + 0.18 * np.sin(8 * np.pi * f * t)
-    env = np.minimum(1, t / 0.006) * (0.7 + 0.3 * np.exp(-t * 8)) * np.clip((d - t) / 0.04, 0, 1)
-    return np.tanh(1.4 * sig * env) / np.tanh(1.4)
+    env = np.minimum(1, t / 0.006) * (tenue + (1 - tenue) * np.exp(-t * dec)) * np.clip((d - t) / 0.04, 0, 1)
+    return np.tanh(2.6 * sig * env) / np.tanh(2.6)     # saturation : la basse s'entend aussi dans les médiums
 
 
-def kick():
+def kick(rng):
     t = _t(0.35)
     f = 48 + 95 * np.exp(-t * 32)
     corps = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9) * (1 - np.exp(-t * 900))
-    rng = np.random.default_rng(5)
-    attaque = (rng.standard_normal(len(t)) - 0) * np.exp(-t * 260) * 0.35   # le « clic » qui s'entend sur un téléphone
-    attaque = attaque - _ma(attaque, 8)
+    attaque = _bp(rng.standard_normal(len(t)), 2000, 4500) * np.exp(-t * 220) * 0.9   # le « clic » audible sur un téléphone
     return corps + attaque
 
 
 def clap(rng):
     t = _t(0.22)
-    x = rng.standard_normal(len(t))
-    y = _ma(x, 4) - _ma(x, 22)
+    y = _bp(rng.standard_normal(len(t)), 900, 4000)
     env = np.zeros(len(t))
     for d0 in (0, 0.011, 0.022):
         env += np.where(t >= d0, np.exp(-(t - d0) * 280), 0) * 0.6
     env += np.where(t >= 0.03, np.exp(-(t - 0.03) * 20), 0) * 0.5
-    return y * env * 3
+    return y * env * 2.2
 
 
 def hat(rng):
     t = _t(0.06)
     x = rng.standard_normal(len(t))
     return (x - _ma(x, 3)) * np.exp(-t * 85) * 0.6
+
+
+def toc(f=1250):
+    """Petit coup sec quand un mot surligné tombe (bloc de bois)."""
+    t = _t(0.09)
+    return (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * 2.01 * f * t)) * np.exp(-t * 55)
 
 
 def whoosh(rng, d=0.34):
@@ -281,20 +295,34 @@ def tick(f):
     return np.sin(2 * np.pi * f * t) * np.exp(-t * 180)
 
 
-def reverb(x, d=1.1, wet=0.22):
-    rng = np.random.default_rng(11)
+def _ir(seed, d=1.1):
+    rng = np.random.default_rng(seed)
     t = _t(d)
     ir = rng.standard_normal(len(t)) * np.exp(-t * 4.5)
-    ir /= np.sqrt(np.sum(ir ** 2))
+    return ir / np.sqrt(np.sum(ir ** 2))
+
+
+def _conv(x, ir):
     n = len(x) + len(ir)
-    y = np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)[:len(x)]
-    return x + wet * y
+    return np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)[:len(x)]
+
+
+def lufs(st):
+    """Volume perçu (ITU BS.1770, filtre K, sans portillonnage : suffisant pour une vidéo courte et dense)."""
+    b1, a1 = [1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, 0.73248077421585]
+    b2, a2 = [1.0, -2.0, 1.0], [1, -1.99004745483398, 0.99007225036621]
+    z = sum(np.mean(lfilter(b2, a2, lfilter(b1, a1, c)) ** 2) for c in st)
+    return -0.691 + 10 * np.log10(max(z, 1e-12))
+
+
+def crete_vraie(st):
+    return max(np.max(np.abs(resample_poly(c, 4, 1))) for c in st)
 
 
 def son(sc, total, chemin, mode):
     n = int((total + 0.3) * SR)
     rng = np.random.default_rng(3)
-    bus = {k: np.zeros(n) for k in ('drums', 'bass', 'keys', 'fx')}
+    bus = {k: np.zeros(n) for k in ('drums', 'bass', 'keys', 'brill', 'fx', 'hatg', 'hatd')}
 
     def add(b, sig, t0, vol):
         i = int(round(t0 * SR))
@@ -303,48 +331,56 @@ def son(sc, total, chemin, mode):
             bus[b][i:j] += vol * sig[:j - i]
 
     notes = ['C5', 'E5', 'G5']
-    rows = [0.1 + BEAT * k for k in range(3)]
+    rows = [BEAT * k for k in range(3)]
     f0 = sc[4][0]
 
     if mode == 'musique':
-        # mesures et accords : couverture en do, chaque info la mineur → fa → sol (en boucle), fin en do
+        # couverture en do, chaque info la mineur → fa → sol, fin en do ; tout est calé sur la mesure
         mes = [(0.0, 'C')]
         for k in range(3):
             a, b = sc[k + 1]
-            prog = ['Am', 'F', 'G', 'G']
             for m in range(int(round((b - a) / BAR))):
-                mes.append((a + m * BAR, prog[m] if m < 3 else 'G'))
-        ACC = {'C': (65.41, (261.63, 329.63, 392.0, 523.25)), 'Am': (55.0 * 2, (261.63, 329.63, 440.0)),
+                mes.append((a + m * BAR, ['Am', 'F', 'G'][m] if m < 3 else 'G'))
+        ACC = {'C': (65.41, (261.63, 329.63, 392.0, 523.25)), 'Am': (110.0, (261.63, 329.63, 440.0)),
                'F': (87.31, (261.63, 349.23, 440.0)), 'G': (98.0, (246.94, 293.66, 392.0))}
         for (m0, ch) in mes:
             fb, keys = ACC[ch]
             for bt in (0, 2, 2.5):
-                add('drums', kick(), m0 + bt * BEAT, 0.36)
+                add('drums', kick(rng), m0 + bt * BEAT, 0.36)
             for bt in (1, 3):
-                add('drums', clap(rng), m0 + bt * BEAT, 0.5)
+                add('brill', clap(rng), m0 + bt * BEAT, 0.5)
             for h in range(8):
-                add('drums', hat(rng), m0 + h * BEAT / 2, 0.26 if h % 2 == 0 else 0.15)
+                add('hatg' if h % 2 == 0 else 'hatd', hat(rng), m0 + h * BEAT / 2, 0.36 if h % 2 == 0 else 0.22)
             for (bt, d, ff) in ((0, 0.9, fb), (1.5, 0.4, fb), (2, 0.9, fb), (3.5, 0.4, fb * 1.5)):
                 add('bass', bass(ff, d * BEAT), m0 + bt * BEAT, 0.26)
             for (bt, d) in ((0, 1.4), (1.5, 0.9), (3, 0.8)):
                 for f in keys:
                     add('keys', epiano(f, d * BEAT), m0 + bt * BEAT, 0.17)
-        # fin : un accord de do tenu, un coup de grosse caisse, puis l'arpège de la marque
-        add('drums', kick(), f0, 0.42)
-        add('bass', bass(65.41, 1.4 * BAR), f0, 0.26)
+        # fin : un dernier temps, puis tout s'éteint doucement (rien de tenu à plat)
+        add('drums', kick(rng), f0, 0.36)
+        add('brill', clap(rng), f0 + BEAT, 0.3)
+        add('bass', bass(65.41, 3.3, dec=1.1, tenue=0.0), f0, 0.3)
         for f in (261.63, 329.63, 392.0, 523.25):
-            add('keys', epiano(f, 1.3 * BAR), f0, 0.17)
-        for j, nm in enumerate(['C5', 'E5', 'G5', 'C6']):
-            add('keys', bell(NOTES[nm]), f0 + 0.2 + 0.09 * j, 0.24)
-        # signature : une note par rubrique (couverture, puis quand la rubrique arrive en grand)
+            add('keys', epiano(f, 3.2, dec=1.05), f0, 0.17)
+        for j, nm in enumerate(['C6', 'E6', 'G6', 'C7']):        # arpège de la marque, une octave plus haut
+            add('keys', cloche(NOTES[nm], 3.0), f0 + 0.2 + 0.09 * j, 0.22)
         for k in range(3):
-            add('keys', bell(NOTES[notes[k]]), rows[k], 0.34)
-            add('keys', bell(NOTES[notes[k]]), sc[k + 1][0] + 0.3, 0.3)
+            add('keys', cloche(NOTES[notes[k]]), rows[k], 0.36)          # une note par rubrique, pile sur le temps
+            add('brill', toc(), rows[k] + 0.16, 0.22)                    # le mot surligné tombe
+            add('keys', cloche(NOTES[notes[k]]), sc[k + 1][0] + 0.3, 0.32)
             add('fx', whoosh(rng), sc[k + 1][0] - 0.05, 0.16)
-        add('fx', whoosh(rng), f0 - 0.05, 0.1)
-        out = bus['drums'] + bus['bass'] + reverb(bus['keys']) + bus['fx']
+        add('fx', whoosh(rng), f0 - 0.05, 0.12)
+        # présence : +3 dB vers 3 kHz sur ce qui doit percer (piano, claps, charleston)
+        for b in ('keys', 'brill', 'hatg', 'hatd'):
+            bus[b] = bus[b] + 0.6 * _bp(bus[b], 2200, 4500)
+        g = bus['drums'] + bus['bass'] + bus['fx'] + bus['brill']
+        L = g + bus['keys'] + 0.24 * _conv(bus['keys'], _ir(11)) + 1.2 * bus['hatg'] + 0.8 * bus['hatd']
+        Rr = g + bus['keys'] + 0.24 * _conv(bus['keys'], _ir(29)) + 0.8 * bus['hatg'] + 1.2 * bus['hatd']
+        # graves de 60 à 120 Hz baissés d'environ 4 dB (ils ne passent pas sur un téléphone et mangent le volume)
+        sos = butter(2, 120, btype='low', fs=SR, output='sos')
+        L, Rr = L - 0.37 * sosfilt(sos, L), Rr - 0.37 * sosfilt(sos, Rr)
+        fin_fondu = 0.5
     else:
-        # « habillage » : nappe douce, notes de la marque, glissements, tic-tac sur la pulsation
         tt = np.arange(n) / SR
         accords = [(261.63, 329.63, 392.0), (220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66), (261.63, 329.63, 392.0)]
         nappe = np.zeros(n)
@@ -371,16 +407,25 @@ def son(sc, total, chemin, mode):
         add('fx', whoosh(rng), f0 - 0.05, 0.14)
         for j, nm in enumerate(['C5', 'E5', 'G5', 'C6']):
             add('keys', pluck(NOTES[nm], 1.6, 3.2), f0 + 0.2 + 0.09 * j, 0.135)
-        out = bus['drums'] + bus['bass'] + bus['keys'] + bus['fx']
+        L = Rr = bus['bass'] + bus['keys'] + bus['fx']
+        fin_fondu = 1.2
 
-    fade = int(0.35 * SR)
-    out[-fade:] *= np.linspace(1, 0, fade)
-    out = out / max(1e-9, np.max(np.abs(out)))
-    out = np.tanh(2.2 * out) / np.tanh(2.2) * 0.78       # compression douce, crête sous −2 dB
-    pcm = (np.clip(out, -1, 1) * 32767).astype(np.int16)
+    st = [np.array(L, dtype=float), np.array(Rr, dtype=float)]
+    fade = int(fin_fondu * SR)
+    for c in st:
+        c[-fade:] *= np.linspace(1, 0, fade) ** 1.5
+    # volume : −14 LUFS visés, compression légère, crête vraie sous −1 dB
+    m = max(np.max(np.abs(c)) for c in st)
+    st = [np.tanh(1.3 * c / m) / np.tanh(1.3) for c in st]
+    gain = 10 ** ((-14 - lufs(st)) / 20)
+    st = [c * gain for c in st]
+    cv = crete_vraie(st)
+    if cv > 10 ** (-1.2 / 20):
+        st = [c * 10 ** (-1.2 / 20) / cv for c in st]
+    pcm = np.stack([(np.clip(c, -1, 1) * 32767).astype(np.int16) for c in st], axis=1)
     with wave.open(chemin, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-        w.writeframes(np.repeat(pcm[:, None], 2, axis=1).tobytes())
+        w.writeframes(pcm.tobytes())
 
 
 # ======================= images, puis assemblage =======================
