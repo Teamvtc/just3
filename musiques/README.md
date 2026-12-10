@@ -9,3 +9,9 @@ Le moteur (`moteur/reel.py --musique FICHIER`) les cale tout seul sur les temps 
 
 Droits : une piste faite avec le plan gratuit de Suno appartient à Suno et reste limitée à un usage non commercial. La musique signature définitive doit être faite pendant un abonnement payant.
 Ne jamais supprimer ces fichiers.
+- `fresh-start.mp3` : « A Fresh Start » (10/12 au soir). Simon l'a envoyé trois fois, sous les noms GUITARE_1, LOFI et PIANO minimaliste : c'est le même fichier. À 99,5 bpm, remis à 100 par le moteur. Calage −0,39 s (fixé dans `calages.json`) : son changement de partie tombe sur le début du Smile.
+- `guitare-2.mp3` : « Sunny Morning Pick » (envoyé comme GUITARE_2). À 96 bpm, accéléré de 4,2 % par le moteur (la hauteur des notes ne change pas). Calage +0,17 s. Beaucoup de basses.
+- `rap-chill-1.mp3` : « Morning Fingerpicks » (envoyé comme RAP_CHILL). À 97 bpm, accéléré de 3 %. Calage −0,72 s. Assez chargé en basses.
+
+`calages.json` : décalage retenu pour chaque morceau, décidé une fois pour toutes (le moteur le lit avant de calculer quoi que ce soit). Le moteur remet aussi tout morceau entre 92 et 108 bpm à 100 bpm.
+

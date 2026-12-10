@@ -735,11 +735,39 @@ def ambiance(sc, total, chemin, theme):
 
 
 # ======================= musique fournie (signature Suno, etc.) =======================
-def lire_audio(chemin):
-    """N'importe quel fichier audio → tableau (n, 2) en 48 kHz."""
-    brut = subprocess.run(['ffmpeg', '-v', 'error', '-i', chemin, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
-                          capture_output=True, check=True).stdout
+def lire_audio(chemin, af=None):
+    """N'importe quel fichier audio → tableau (n, 2) en 48 kHz (af : filtre ffmpeg facultatif)."""
+    cmd = ['ffmpeg', '-v', 'error', '-i', chemin] + (['-af', af] if af else []) + ['-f', 'f32le', '-ac', '2', '-ar', str(SR), '-']
+    brut = subprocess.run(cmd, capture_output=True, check=True).stdout
     return np.frombuffer(brut, np.float32).reshape(-1, 2).astype(float)
+
+
+def tempo_precis(x):
+    """Tempo du morceau (bpm, au 1/20 près), cherché entre 90 et 110 : là où les attaques tombent le mieux sur une grille régulière."""
+    from scipy.signal import stft
+    m = x.mean(1); hop = 480; fr = SR / hop
+    _, _, Z = stft(m, SR, nperseg=2048, noverlap=2048 - hop)
+    M = np.log1p(100 * np.abs(Z))
+    fl = np.r_[0, np.maximum(np.diff(M, axis=1), 0).sum(0)]
+    fl = (fl - fl.mean()) / (fl.std() + 1e-9)
+    dur = len(m) / SR; idx = np.arange(len(fl))
+    def force(bpm):
+        per = 60 / bpm
+        return max(np.interp(np.arange(q, dur - 0.1, per) * fr, idx, fl).mean() for q in np.arange(0, per, 0.01))
+    gros = max(np.arange(90, 110.01, 0.25), key=force)
+    return round(float(max(np.arange(gros - 0.3, gros + 0.31, 0.05), key=force)), 2)
+
+
+def lire_musique(chemin):
+    """Lit la musique et la remet à 100 bpm si elle en est proche (92 à 108) : l'étirement garde la hauteur des notes."""
+    x = lire_audio(chemin)
+    bpm = tempo_precis(x); info = {'tempo_origine': bpm}
+    if 92 <= bpm <= 108 and abs(bpm - 100) > 0.25:
+        x = lire_audio(chemin, f'rubberband=tempo={100 / bpm:.5f}:transients=mixed:channels=together')
+        info['etiree'] = f'×{100 / bpm:.4f}'
+    elif not 92 <= bpm <= 108:
+        info['alerte'] = 'tempo loin de 100 bpm : calage peu fiable'
+    return x, info
 
 
 def calage(x, sc):
@@ -782,10 +810,18 @@ def calage(x, sc):
 
 def avec_musique(sc, total, chemin, musique, decalage=None, bruitages=None, niveau_bruitages=-9.0):
     """Pose la musique calée sur la vidéo (fondu propre à la fin), éventuellement avec de petits bruitages dessous."""
-    x = lire_audio(musique)
+    x, tinfo = lire_musique(musique)
     infos = {}
+    if decalage is None:   # calage décidé une fois pour toutes pour ce morceau (musiques/calages.json), sinon calcul automatique
+        try:
+            fixes = json.load(open(os.path.join(os.path.dirname(os.path.abspath(musique)), 'calages.json')))
+        except (OSError, ValueError):
+            fixes = {}
+        if os.path.basename(musique) in fixes:
+            decalage = float(fixes[os.path.basename(musique)]); infos = {'confiance': 'fixée (calages.json)'}
     if decalage is None:
         decalage, infos = calage(x, sc)
+    infos.update(tinfo)
     n = int(round(total * SR)); out = np.zeros((n, 2)); i0 = int(round(decalage * SR))
     if i0 >= 0:
         seg = x[:max(0, n - i0)]; out[i0:i0 + len(seg)] = seg
