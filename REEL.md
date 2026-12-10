@@ -1,6 +1,6 @@
 # JUST 3 : la vidéo du jour (Reel), prototype
 
-État au 10 décembre 2026 : **prototype v3, rien n'est publié.** Options : `--accent mot|icone|les2` (recommandé : les2), `--son musique|design` (recommandé : musique).
+État au 10 décembre 2026 (soir) : **publié en test un jour sur deux à partir du 11/12.** Réglages : `--accent les2 --effet surligne --musique musiques/essai-2.mp3 --son aucun` (voir PROCEDURE.md, étape 5). La musique fabriquée (`--son musique`) est abandonnée ; les ambiances `papier|bois|kalimba|piano` servent de repli ou de bruitages sous la musique. Ce qui suit décrit les versions précédentes.
 
 Version 3 (10/12, après les retours de Simon et une relecture) :
 - tout est calé sur 100 battements par minute ;

@@ -35,10 +35,11 @@ def mesures_info(phrase):
     return 4 if len(phrase.split()) > 24 else 3
 
 
-def plan(e):
+def plan(e, fixe=False):
+    """fixe=True (musique fournie) : toujours 3 mesures par info, pour rester sur la structure de la musique."""
     t, out = BAR, [(0.0, BAR)]
     for i in e['infos']:
-        d = mesures_info(i['s']) * BAR
+        d = (3 if fixe else mesures_info(i['s'])) * BAR
         out.append((t, t + d)); t += d
     out.append((t, t + 1.5 * BAR))
     return out, t + 1.5 * BAR
@@ -48,7 +49,7 @@ def mots(texte, cls):
     return ' '.join(f'<span class="{cls}" style="display: inline-block; opacity: 0">{p}</span>' for p in texte.split(' '))
 
 
-def page(e, accent, effet='surligne'):
+def page(e, accent, effet='surligne', fixe=False):
     a = COMPTES[e['compte']]
     infos = e['infos']
     size_cover = min(fit(i['word'], (R - L) - 62 - 14 - 28, 86) for i in infos)
@@ -83,8 +84,8 @@ def page(e, accent, effet='surligne'):
 <span style="position: relative; display: inline-block; font-family: {AN}; text-transform: uppercase; {TRIM}">{''.join(f'<span class="iwl" style="display: inline-block; {TRIM}">{c}</span>' for c in i['word'])}</span></span></div>
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {y_txt}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 35px; font-weight: 700; line-height: 1.17; letter-spacing: -0.015em; text-wrap: balance">{mots(fr(i['s']), 'iw' + str(k))}</div>
 <div class="ifoot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - BOTR}px; opacity: 0">
-<div style="height: 1px; background: {fg}; opacity: 0.22; margin: 0 60px 14px"></div>
-<div style="font-size: 13px; font-weight: 600"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
+<div style="height: 1px; background: {fg}; opacity: 0.3; margin: 0 60px 14px"></div>
+<div style="font-size: 16px; font-weight: 600; line-height: 1.3; text-wrap: balance"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
 {GRAIN}</div>''')
 
     fin = f'''<div class="scene" id="s4" style="background: {HBG}; color: {HINK}">
@@ -94,13 +95,12 @@ def page(e, accent, effet='surligne'):
 <div style="position: relative; margin-top: 20px; font-family: {AN}; font-size: 78px; text-transform: uppercase; white-space: nowrap; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em">
 <div id="fhl" style="position: absolute; inset: 0; background: {C[1][0]}; transform-origin: left center; transform: scaleX(0)"></div>
 <div id="fjour" style="position: relative; {TRIM}; opacity: 0">Tu es à jour</div></div>
-<div id="fcar" style="margin-top: 34px; font-size: 21px; font-weight: 600; line-height: 1.35; opacity: 0">Le détail et les sources<br>sont dans la légende</div>
-<div id="ffoot" style="margin-top: 58px; opacity: 0"><div style="font-size: 23px; font-weight: 700">Demain, 3 autres. Pas plus.</div>
+<div id="ffoot" style="margin-top: 64px; opacity: 0"><div style="font-size: 23px; font-weight: 700">Demain, 3 autres. Pas plus.</div>
 <div style="font-family: 'Inter Display', Inter, sans-serif; font-size: 30px; font-weight: 700; margin-top: 10px; letter-spacing: -0.01em">{a['compte']}</div></div>
 </div>
 {GRAIN}</div>'''
 
-    sc, total = plan(e)
+    sc, total = plan(e, fixe)
     prog = ''.join('<div style="flex: 1; height: 5px; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); position: relative; overflow: hidden">'
                    '<div class="pf" style="position: absolute; inset: 0; background: currentColor; transform-origin: left center; transform: scaleX(0)"></div></div>' for _ in range(3))
     return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
@@ -195,7 +195,7 @@ function seek(t) {{
     }}
     const ws = $$('.iw' + k), r0 = a + 1.45, step = Math.min(0.075, 1.25 / ws.length);
     ws.forEach((el, j) => {{ const p = eo((t - r0 - j * step) / 0.2); op(el, p); el.style.transform = `translateY(${{9 * (1 - p)}}px)`; }});
-    op(s.querySelector('.ifoot'), eo((t - r0 - ws.length * step - 0.1) / 0.35));
+    op(s.querySelector('.ifoot'), eo((t - r0 - 0.5) / 0.4));
   }}
   const pr = $('#prog');
   op(pr, Math.min(eo((t - P[1][0] - 0.25) / 0.3), 1 - eo((t - P[3][1] + 0.14) / 0.12)));
@@ -206,8 +206,7 @@ function seek(t) {{
   op($('#fbravo'), eo((t - f0 - 0.2) / 0.22)); $('#fbravo').style.transform = `scale(${{0.7 + 0.3 * eb((t - f0 - 0.2) / 0.32)}})`;
   $('#fhl').style.transform = `scaleX(${{eo((t - f0 - 0.4) / 0.26)}})`;
   op($('#fjour'), eo((t - f0 - 0.4) / 0.12));
-  op($('#fcar'), eo((t - f0 - 0.7) / 0.25));
-  op($('#ffoot'), eo((t - f0 - 0.85) / 0.25));
+  op($('#ffoot'), eo((t - f0 - 0.75) / 0.25));
 }}
 // mesurer les centres naturels avant toute animation
 $$('.scene').forEach((s) => {{ s.style.display = 'block'; s.style.transform = 'none'; }});
@@ -329,6 +328,21 @@ def lufs(st):
     b2, a2 = [1.0, -2.0, 1.0], [1, -1.99004745483398, 0.99007225036621]
     z = sum(np.mean(lfilter(b2, a2, lfilter(b1, a1, c)) ** 2) for c in st)
     return -0.691 + 10 * np.log10(max(z, 1e-12))
+
+
+def lufs_porte(st):
+    """Volume intégré avec portillonnage (blocs de 400 ms, seuils −70 LUFS puis −10 LU), comme les plateformes."""
+    b1, a1 = [1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, 0.73248077421585]
+    b2, a2 = [1.0, -2.0, 1.0], [1, -1.99004745483398, 0.99007225036621]
+    k = [lfilter(b2, a2, lfilter(b1, a1, c)) ** 2 for c in st]
+    n, h = int(0.4 * SR), int(0.1 * SR)
+    z = np.array([sum(np.mean(c[i:i + n]) for c in k) for i in range(0, len(k[0]) - n, h)])
+    l = -0.691 + 10 * np.log10(np.maximum(z, 1e-12))
+    z = z[l > -70]; l = l[l > -70]
+    if not len(z):
+        return -70.0
+    z = z[l > -0.691 + 10 * np.log10(z.mean()) - 10]
+    return -0.691 + 10 * np.log10(z.mean())
 
 
 def crete_vraie(st):
@@ -549,7 +563,7 @@ def page_tournee(rng, d=0.42):
     x = _bp(rng.standard_normal(len(t)), 500, 6500)
     froiss = np.abs(_ma(rng.standard_normal(len(t)), 600)) * 25
     env = (1 - np.exp(-t * 45)) * np.exp(-t * 7) * (0.55 + np.clip(froiss, 0, 0.9))
-    return _fin(x * env)
+    return _fin(_doux(x * env))
 
 
 def tape(rng, grave=1.0, d=0.12):
@@ -557,7 +571,8 @@ def tape(rng, grave=1.0, d=0.12):
     t = _t(d)
     x = sosfilt(butter(2, [180, 1600], 'band', fs=SR, output='sos'), rng.standard_normal(len(t))) * np.exp(-t * 70)
     corps = np.sin(2 * np.pi * 170 * t) * np.exp(-t * 55) * 0.6 * grave
-    return _fin(x * 1.4 + corps, 25)
+    toc_m = (np.sin(2 * np.pi * 950 * t) + 0.4 * np.sin(2 * np.pi * 1180 * t)) * np.exp(-t * 85) * 0.75
+    return _fin(x * 1.4 + corps + toc_m, 25)
 
 
 def feutre_trait(rng, d=0.26):
@@ -566,14 +581,19 @@ def feutre_trait(rng, d=0.26):
     x = _bp(rng.standard_normal(len(t)), 2200, 7000)
     traits = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * (21 + 6 * rng.random()) * t))
     env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.6
-    return _fin(x * traits * env, 30)
+    return _fin(_doux(x * traits * env), 30)
 
 
-def souffle(rng, d=0.45, lo=250, hi=2600):
+def souffle(rng, d=0.45, lo=250, hi=2600, vif=False):
     t = _t(d)
     x = _bp(rng.standard_normal(len(t)), lo, hi)
-    env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.5
+    env = (1 - np.exp(-t * 120)) * np.exp(-t * 9) if vif else np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.5
     return _fin(x * env)
+
+
+def _doux(x):
+    x = x - 0.33 * _bp(x, 3200, 4500)
+    return sosfilt(butter(2, 7500, 'low', fs=SR, output='sos'), x)
 
 
 def shaker(rng, d=0.2):
@@ -637,47 +657,49 @@ def ambiance(sc, total, chemin, theme):
         elif theme == 'bois':
             put(marimba((C5, E5, G5)[k], rng), rows[k], 'note', pk, rev=0.2)
             put(shaker(rng), rows[k] + 0.16, 'trait', delta=-3)
-            put(souffle(rng, 0.42, 300, 3000), a, 'glisse', 0.7, -0.7)
+            put(souffle(rng, 0.42, 300, 3000, True), a, 'glisse', 0.7, -0.7)
             put(marimba((C5, E5, G5)[k], rng), a + 0.3, 'note', rev=0.25)
             put(shaker(rng, 0.26), tw - 0.06, 'trait')
             put(bloc(rng), tw + 0.17, 'mot')
         elif theme == 'kalimba':
             put(kalimba((C5, E5, G5)[k], rng), rows[k], 'note', pk, rev=0.25)
             put(souffle(rng, 0.25, 800, 4000), rows[k] + 0.16, 'trait', delta=-3)
-            put(souffle(rng, 0.45, 300, 2600), a, 'glisse', 0.7, -0.7)
+            put(souffle(rng, 0.45, 300, 2600, True), a, 'glisse', 0.7, -0.7)
             put(kalimba((C5, E5, G5)[k], rng), a + 0.3, 'note', rev=0.3)
-            put(souffle(rng, 0.28, 900, 4500), tw - 0.06, 'trait')
+            put(souffle(rng, 0.28, 900, 4500), tw - 0.06, 'trait', delta=3)
             put(bulle(), tw + 0.17, 'mot', rev=0.2)
         else:  # piano feutré, une octave plus haut pour rester audible sur un téléphone
             put(piano_feutre((C5, E5, G5)[k], rng), rows[k], 'note', pk, rev=0.3)
-            put(souffle(rng, 0.45, 250, 2000), a, 'glisse', 0.7, -0.7)
+            put(souffle(rng, 0.24, 800, 4000), rows[k] + 0.16, 'trait', pk, delta=-1)
+            put(souffle(rng, 0.45, 250, 2000, True), a, 'glisse', 0.7, -0.7)
             put(piano_feutre((C5, E5, G5)[k], rng, 2.4, 0.9), a + 0.3, 'note', rev=0.35)
-            put(souffle(rng, 0.26, 700, 3500), tw - 0.06, 'trait', delta=-3)
+            put(souffle(rng, 0.26, 700, 3500), tw - 0.06, 'trait', delta=2)
             put(piano_feutre((C5, E5, G5)[k] * 1.5, rng, 1.2, 0.45), tw + 0.17, 'mot', rev=0.3, delta=-2)
     # fin
     if theme == 'papier':
         put(page_tournee(rng), f0, 'glisse', 0.7, -0.7); put(tape(rng), f0 + 0.2, 'tape')
         put(feutre_trait(rng, 0.3), f0 + 0.4, 'trait'); put(tape(rng, 1.4), f0 + 0.68, 'mot')
     elif theme == 'bois':
-        put(souffle(rng, 0.42, 300, 3000), f0, 'glisse', 0.7, -0.7)
+        put(souffle(rng, 0.42, 300, 3000, True), f0, 'glisse', 0.7, -0.7)
         for j, f in enumerate((C5, E5, G5, C6)):
             put(marimba(f, rng, 1.8), f0 + 0.2 + 0.11 * j, 'fin', -0.3 + 0.2 * j, rev=0.3, delta=-2)
     elif theme == 'kalimba':
-        put(souffle(rng, 0.45, 300, 2600), f0, 'glisse', 0.7, -0.7)
+        put(souffle(rng, 0.45, 300, 2600, True), f0, 'glisse', 0.7, -0.7)
         for j, f in enumerate((C5, E5, G5, C6)):
             put(kalimba(f, rng, 2.0), f0 + 0.2 + 0.11 * j, 'fin', -0.3 + 0.2 * j, rev=0.35, delta=-2)
         put(bulle(), f0 + 0.68, 'mot', delta=-3)
     else:
-        put(souffle(rng, 0.45, 250, 2000), f0, 'glisse', 0.7, -0.7)
+        put(souffle(rng, 0.45, 250, 2000, True), f0, 'glisse', 0.7, -0.7)
         for j, f in enumerate((C5, E5, G5, C6)):
             put(piano_feutre(f, rng, 3.2, 1.3), f0 + 0.2 + 0.13 * j, 'fin', -0.3 + 0.2 * j, rev=0.4, delta=-2)
     # réverbération de petite pièce (deux réponses différentes à gauche et à droite)
     dur_rev = {'papier': 0.35, 'bois': 0.6, 'kalimba': 0.8, 'piano': 1.0}[theme]
     G += _conv(sec, _ir(13, dur_rev)); D += _conv(sec, _ir(31, dur_rev))
     st = [G, D]
-    fade = int(0.4 * SR)
+    fin = int((total - 0.2) * SR); fade = int(0.4 * SR)
     for c in st:
-        c[-fade:] *= np.linspace(1, 0, fade) ** 1.5
+        c[fin - fade:fin] *= np.linspace(1, 0, fade) ** 1.5
+        c[fin:] = 0
     l0 = lufs(st)
     if l0 < -25:                              # sons très brefs (papier) : on rapproche les crêtes du reste
         g = 10 ** ((-25 - l0) / 20)
@@ -691,6 +713,83 @@ def ambiance(sc, total, chemin, theme):
         w.writeframes(pcm.tobytes())
 
 
+# ======================= musique fournie (signature Suno, etc.) =======================
+def lire_audio(chemin):
+    """N'importe quel fichier audio → tableau (n, 2) en 48 kHz."""
+    brut = subprocess.run(['ffmpeg', '-v', 'error', '-i', chemin, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
+                          capture_output=True, check=True).stdout
+    return np.frombuffer(brut, np.float32).reshape(-1, 2).astype(float)
+
+
+def calage(x, sc):
+    """Décalage (s) à donner à la musique pour que ses temps tombent sur ceux de la vidéo (100 bpm)
+    et que ses changements de partie tombent sur les changements de scène.
+    > 0 : la musique démarre plus tard ; < 0 : on saute le début de la musique."""
+    from scipy.signal import stft
+    m = x.mean(1); hop = 480; fr = SR / hop
+    _, _, Z = stft(m, SR, nperseg=2048, noverlap=2048 - hop)
+    M = np.log1p(100 * np.abs(Z))
+    fl = np.r_[0, np.maximum(np.diff(M, axis=1), 0).sum(0)]
+    fl = (fl - fl.mean()) / (fl.std() + 1e-9)
+    F = lambda ts: np.interp(np.asarray(ts, float) * fr, np.arange(len(fl)), fl, left=0, right=0)
+    dur = len(m) / SR
+    ph = np.arange(0, BEAT, 0.005)
+    o = ph[int(np.argmax([F(np.arange(q, dur, BEAT)).mean() for q in ph]))]   # phase des temps de la musique
+    base = (-o) % BEAT
+    cands = [base + k * BEAT for k in range(-3, 3) if -1.3 <= base + k * BEAT <= 1.3]
+    coupes = [a for a, _ in sc[1:]]
+    e05 = np.array([np.sqrt(np.mean(m[int(q * SR):int((q + 0.5) * SR)] ** 2)) + 1e-9 for q in np.arange(0, dur - 0.5, 0.25)])
+    db = 20 * np.log10(e05); haut = np.where(db > np.median(db) - 6)[0]
+    fin_m = (haut[-1] + 1) * 0.25 if len(haut) else dur          # instant où la musique commence à s'éteindre
+    mes = np.arange(BAR, coupes[-1] + 0.01, BAR)            # débuts de mesure de la vidéo (les coupes en font partie)
+    def note(d):
+        t = mes - d; t = t[(t > 0) & (t < dur)]
+        return (5 * F(t).mean() if len(t) else -9) + F([c - d for c in coupes]).mean() - 0.8 * abs(d) - (6 if fin_m + d < coupes[-1] else 0)
+    d = max(cands, key=note)
+    return round(float(d), 3), {'phase_temps_musique': round(float(o), 3),
+                                'force_aux_coupes': [round(float(v), 1) for v in F([c - d for c in coupes])],
+                                'candidats': {round(float(c), 2): round(float(note(c)), 1) for c in cands}}
+
+
+def avec_musique(sc, total, chemin, musique, decalage=None, bruitages=None, niveau_bruitages=-9.0):
+    """Pose la musique calée sur la vidéo (fondu propre à la fin), éventuellement avec de petits bruitages dessous."""
+    x = lire_audio(musique)
+    infos = {}
+    if decalage is None:
+        decalage, infos = calage(x, sc)
+    n = int(round(total * SR)); out = np.zeros((n, 2)); i0 = int(round(decalage * SR))
+    if i0 >= 0:
+        seg = x[:max(0, n - i0)]; out[i0:i0 + len(seg)] = seg
+    else:
+        seg = x[-i0:-i0 + n]; out[:len(seg)] = seg
+        k = int(0.01 * SR); out[:k] *= np.linspace(0, 1, k)[:, None]
+    fin = int((total - 0.2) * SR); fade = int(1.2 * SR)
+    if np.abs(out[fin:]).max() > 10 ** (-40 / 20):          # la musique dépasse : fondu terminé 0,2 s avant la fin
+        out[fin - fade:fin] *= (np.linspace(1, 0, fade) ** 1.5)[:, None]
+    out[fin:] = 0
+    st = [out[:, 0].copy(), out[:, 1].copy()]
+    lm = lufs_porte(st)
+    if bruitages:
+        tmp = chemin + '.bruitages.wav'
+        ambiance(sc, total, tmp, bruitages)
+        with wave.open(tmp) as w:
+            b = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float).reshape(-1, 2) / 32768
+        os.remove(tmp)
+        b = np.pad(b, ((0, max(0, n - len(b))), (0, 0)))[:n]
+        g = 10 ** ((lm + niveau_bruitages - lufs_porte([b[:, 0], b[:, 1]])) / 20)
+        st = [st[0] + g * b[:, 0], st[1] + g * b[:, 1]]
+    g = 10 ** ((-14 - lufs_porte(st)) / 20)                        # −14 LUFS, comme le reste du compte
+    st = [c * g for c in st]
+    Cc = 10 ** (-1.5 / 20); T = 0.7 * Cc                       # écrêtage doux au-dessus de 70 % du plafond seulement
+    st = [np.sign(c) * np.where(np.abs(c) < T, np.abs(c), T + (Cc - T) * np.tanh((np.abs(c) - T) / (Cc - T))) for c in st]
+    pcm = np.stack([(np.clip(c, -1, 1) * 32767).astype(np.int16) for c in st], axis=1)
+    with wave.open(chemin, 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+    infos['decalage_s'] = decalage
+    return infos
+
+
 # ======================= images, puis assemblage =======================
 async def images(html, total, dossier):
     from playwright.async_api import async_playwright
@@ -700,6 +799,9 @@ async def images(html, total, dossier):
         await pg.set_content(html)
         await pg.evaluate('document.fonts.ready')
         await pg.wait_for_timeout(300)
+        await pg.evaluate("""() => { document.querySelectorAll('.scene').forEach((s) => { s.style.display = 'block'; });
+          document.querySelectorAll('.ifoot').forEach((f) => { const ph = f.previousElementSibling; let fs = 35;
+            while (fs > 27 && f.getBoundingClientRect().top - ph.getBoundingClientRect().bottom < 22) { fs -= 1; ph.style.fontSize = fs + 'px'; } }); }""")
         await pg.evaluate("CENT.clear(); $$('.scene').forEach((s) => { s.style.display = 'block'; s.style.transform = 'none'; }); $$('.ihead, .hico, .hlab').forEach((el) => { el.style.transform = 'none'; }); $$('.ihead, .hico, .hlab').forEach(centre)")
         n = int(math.ceil(total * FPS))
         for i in range(n):
@@ -709,16 +811,23 @@ async def images(html, total, dossier):
     return n
 
 
-def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='sons', effet='surligne'):
+def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='sons', effet='surligne', musique=None, decalage=None):
     installer_polices()
     e = json.load(open(chemin_json))
-    html, sc, total = page(e, accent, effet)
+    html, sc, total = page(e, accent, effet, fixe=bool(musique))
     sortie = sortie or os.path.join(os.path.dirname(os.path.abspath(chemin_json)), f"{e['compte']}-reel.mp4")
     tmp = tempfile.mkdtemp(prefix='reel-')
     try:
         n = asyncio.run(images(html, total, tmp))
-        if mode_son in ('papier', 'bois', 'kalimba', 'piano'):
+        cal = {}
+        if musique:   # musique fournie ; --son papier/bois/kalimba/piano ajoute alors de petits bruitages dessous, --son aucun n'en met pas
+            cal = avec_musique(sc, total, os.path.join(tmp, 'son.wav'), musique, decalage,
+                               mode_son if mode_son in ('papier', 'bois', 'kalimba', 'piano') else None)
+        elif mode_son in ('papier', 'bois', 'kalimba', 'piano'):
             ambiance(sc, total, os.path.join(tmp, 'son.wav'), mode_son)
+        elif mode_son == 'aucun':
+            with wave.open(os.path.join(tmp, 'son.wav'), 'wb') as w:
+                w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(bytes(4 * int(total * SR)))
         else:
             son(sc, total, os.path.join(tmp, 'son.wav'), mode_son)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(tmp, '%05d.jpg'),
@@ -733,7 +842,7 @@ def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='sons', effet='s
         planche.save(sortie.replace('.mp4', '-controle.jpg'), quality=88)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    return sortie, total, sc
+    return sortie, total, sc, cal
 
 
 if __name__ == '__main__':
@@ -741,8 +850,10 @@ if __name__ == '__main__':
     ap.add_argument('edition')
     ap.add_argument('sortie', nargs='?')
     ap.add_argument('--accent', default='les2', choices=['mot', 'icone', 'les2'])
-    ap.add_argument('--son', default='sons', choices=['sons', 'papier', 'bois', 'kalimba', 'piano', 'musique', 'design'])
+    ap.add_argument('--son', default='sons', choices=['sons', 'papier', 'bois', 'kalimba', 'piano', 'musique', 'design', 'aucun'])
+    ap.add_argument('--musique', help='fichier audio à poser sur la vidéo (calé automatiquement sur les temps et les scènes)')
+    ap.add_argument('--decalage', type=float, help='forcer le décalage de la musique, en secondes')
     ap.add_argument('--effet', default='surligne', choices=['pop', 'lettres', 'surligne'])
     a = ap.parse_args()
-    s, total, sc = fabriquer(a.edition, a.sortie, a.accent, a.son, a.effet)
-    print(json.dumps({'video': s, 'duree_s': round(total, 2), 'scenes': [[round(x, 2), round(y, 2)] for x, y in sc]}, ensure_ascii=False))
+    s, total, sc, cal = fabriquer(a.edition, a.sortie, a.accent, a.son, a.effet, a.musique, a.decalage)
+    print(json.dumps({'video': s, 'duree_s': round(total, 2), 'scenes': [[round(x, 2), round(y, 2)] for x, y in sc], 'musique': cal}, ensure_ascii=False))

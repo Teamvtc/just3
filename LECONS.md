@@ -73,3 +73,6 @@ Comment ça marche :
 ## Ce qui marche auprès du public
 
 Vide pour l'instant. Le bilan du dimanche le remplira avec les statistiques (portée, enregistrements, partages) dès qu'il y aura quelques semaines de publications.
+- 10/12 (après-midi, vidéo) : les sources doivent se voir sur chaque page de la vidéo (elles y étaient, mais trop petites et trop tard : agrandies et affichées pendant la phrase). L'écran de fin doit rester léger : ne pas y entasser de texte.
+- 10/12 : Simon a fait deux musiques avec Suno (« Morning Briefing », 100 bpm, do majeur). Suno place les parties 0,2 à 0,3 s trop tôt : le moteur recale tout seul (`--musique`). Il veut un son plus humain et acoustique (accords et mélodie plus riches, feutré, pastel, café, bonne humeur), pas de synthé.
+- 10/12 : le test « un jour sur deux » sur Instagram est une proposition de Simon, pas une décision définitive : lui demander son avis avant de figer un choix de format.

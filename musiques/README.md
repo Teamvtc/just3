@@ -1,0 +1,10 @@
+# Musiques des vidéos
+
+Pistes faites par Simon avec Suno (10/12/2026), 100 bpm, 4/4, pour une vidéo de 27,6 s.
+Le moteur (`moteur/reel.py --musique FICHIER`) les cale tout seul sur les temps et les changements de scène, normalise à −14 LUFS et termine par un fondu 0,2 s avant la fin.
+
+- `essai-1.mp3` : premier essai (décalage retenu +0,21 s).
+- `essai-2.mp3` : deuxième essai (décalage retenu +0,32 s) — utilisé par défaut en attendant le choix de Simon.
+
+Droits : une piste faite avec le plan gratuit de Suno appartient à Suno et reste limitée à un usage non commercial. La musique signature définitive doit être faite pendant un abonnement payant.
+Ne jamais supprimer ces fichiers.
