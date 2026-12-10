@@ -25,7 +25,7 @@ synthesizer, synth pads, arpeggiator, electronic, EDM, lo-fi, lofi hip hop, viny
 ## Variantes de Style
 Good vibe acoustique :
 ```
-Instrumental feel-good acoustic pop, short 30-second jingle, 100 BPM, 4/4, sunny and soft. Live band, natural room sound: ukulele and nylon guitar, upright piano with 7th and 9th chords, upright bass, cajon and brushes, one simple whistle-free melody on vibraphone, hand claps in the last section, ends on a bright major chord.
+Instrumental feel-good acoustic pop, short 30-second jingle, 100 BPM, 4/4, sunny and soft. Live band, natural room sound: ukulele and nylon guitar, upright piano with 7th and 9th chords, upright bass, cajon and brushes, one simple vibraphone melody, hand claps in the last section, ends on a bright major chord.
 ```
 Café feutré :
 ```
