@@ -57,3 +57,12 @@ Modèle :
 - Publication : programmée 8 h (Instagram et TikTok)
 - Simon : rien pour l'instant
 - Leçon : périmètre (« une partie » du texte, « au plus 38 ans ») ; mot géant très court (« Eau ») = texte TikTok qui ne tient pas, voir LECONS.md
+
+## 2026-12-10 (jeudi) · Actu
+
+- Infos : FRANCE « Télévision » (TF1 négocie le rachat de M6) · MONDE « Chaleur » (2027 année la plus chaude selon le Met Office) · LE SMILE « Mercure » (sondes BepiColombo séparées autour de Mercure)
+- Écartées de justesse : mort de Ginette Kolinka (F2, impact et durée moindres), frappe houthie sur Riyad (conflit en cours), vote de la Knesset (issue inconnue)
+- Relecteurs : faits BLOQUANT (« son feu vert » : aucune source ne nomme l'Autorité pour ce rachat, plusieurs autorités ; « rachat visé » → finalisation) · forme BLOQUANT (« 1850- / 1900 » coupé en fin de ligne) · corrigé en une passe
+- Publication : programmée 8 h (Instagram et TikTok) ; upload_asset de Buffer refusé (permissions), images passées par URL comme avant
+- Simon : rien pour l'instant
+- Leçon : une plage de dates « 1850-1900 » peut se couper au trait d'union, écrire « de 1850 à 1900 » ; voir LECONS.md

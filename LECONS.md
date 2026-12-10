@@ -34,6 +34,7 @@ Comment ça marche :
 - 8/12 : « Roman couvre 100 fois plus de ciel que Hubble » : c'était le champ de vue de chaque image. Et « sa mission commence en janvier » : ce sont les observations scientifiques (lancé en août). Deuxième erreur de périmètre après le 6/12. → règle (étape 3)
 - 9/12 : « 49.3 sur le budget de la Sécu » : il ne portait que sur la partie recettes (une partie sur trois). Et « certains blessés depuis 38 ans » : c'était le maximum d'un écart (0,5 à 38 ans). Même famille que le périmètre (règle étape 3) : une étape partielle reste partielle, un maximum reste un maximum.
 - 9/12 : smile tiré d'une étude PNAS dont seule la fondation auteure a fait un communiqué (repris tel quel par les sites santé). Publié en créditant « PNAS, Kessler Foundation » et signalé à Simon. Chercher plus tôt un smile repris par un média indépendant.
+- 10/12 : « Il faudra son feu vert » (de l'Autorité de la concurrence) : les sources parlent de plusieurs autorités (concurrence, Commission européenne, Arcom, AMF). Ne pas désigner une autorité que les sources ne nomment pas ; et c'est la finalisation qui est visée en 2028, pas « le rachat ».
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 
 ## Écriture
@@ -52,6 +53,8 @@ Comment ça marche :
 
 - 6/12 : avec une phrase et un détail trop longs (plus de 280 signes), le texte TikTok touchait presque les sources. Le moteur réduit maintenant la taille du texte, et signale une erreur si ça ne tient toujours pas. Viser 280 signes au plus.
 - 9/12 : avec trois mots géants courts (« Sécu », « Eau », « Jambes »), le texte TikTok ne tenait plus, même à 280 signes. Un mot géant très court est affiché plus grand et prend la place du texte : en compenser au moins un par un mot plus long (« Mouvement »).
+- 10/12 : une plage de dates « 1850-1900 » s'est coupée au trait d'union en fin de ligne (« 1850- / 1900 »). Écrire « de 1850 à 1900 ».
+- 10/12 : `upload_asset` de Buffer refuse (permissions manquantes du connecteur). `create_post` accepte toujours les images par URL (`{image: {url, metadata: {altText}}}`), comme les jours précédents.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 
 ## Goûts de Simon
