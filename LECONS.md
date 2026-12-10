@@ -68,7 +68,7 @@ Comment ça marche :
 - Décisions de design (décembre 2026) : pas d'anneau sur TikTok, pas de photos, la mention IA reste discrète (étiquette Instagram, légende TikTok, bio).
 
 - 10/12 (vidéo) : la musique fabriquée par Claude est « horrible, ça donne mal à la tête, très amateur » → pas de musique, seulement des bruitages discrets, en attendant une musique signature faite avec un outil spécialisé. La rubrique mise en avant avec **l'icône et le nom ensemble** marche le mieux (l'icône seule montre le sujet, pas la rubrique). Il aime le dynamisme, mais pas le gadget.
-- 10/12 : il préfère une grille de profil propre (le Reel hors de la grille) et pense que TikTok est plutôt fait pour la vidéo → test en alternance sur 2 semaines.
+- 10/12 : il préfère une grille de profil propre (le Reel hors de la grille) et pense que TikTok est plutôt fait pour la vidéo → test en alternance sur 2 semaines. (Remplacé le 10/12 au soir : vidéo tous les jours, voir plus bas.)
 
 ## Ce qui marche auprès du public
 

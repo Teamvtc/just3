@@ -176,8 +176,9 @@ function seek(t) {{
   for (let k = 0; k < 3; k++) {{
     const a = P[k + 1][0], s = $('#s' + (k + 1));
     const ic = s.querySelector('.hico'), lab = s.querySelector('.hlab'), hd = s.querySelector('.ihead');
-    const t0 = a + 0.3, t1 = a + 0.9;
-    if (ACC === 'les2') {{ grand(ic, t, t0, t1, 2.2, CX, CY - 78); grand(lab, t, t0 + 0.06, t1 - 0.05, 4.4, CX, CY + 52, 0.17, true); }}
+    const t0 = a + 0.15, t1 = a + 0.9;   // la rubrique arrive pendant que la page entre (pas de page vide)
+    // l'icône se range d'abord, le nom 0,1 s après (jamais sous l'icône encore grande), et tout est en place avant le surlignage du mot
+    if (ACC === 'les2') {{ grand(ic, t, t0, t1 - 0.15, 2.2, CX, CY - 78); grand(lab, t, t0 + 0.06, t1 - 0.05, 4.4, CX, CY + 52, 0.17, true); }}
     else if (ACC === 'icone') {{ grand(ic, t, t0, t1, 3.4); op(lab, eo((t - t1 - 0.2) / 0.2)); }}
     else {{ grand(lab, t, t0, t1, 4.4); op(ic, eo((t - t1 - 0.2) / 0.2)); }}
     const w = s.querySelector('.iword'), tw = a + 2 * {BEAT};
@@ -860,11 +861,15 @@ if __name__ == '__main__':
     ap.add_argument('edition')
     ap.add_argument('sortie', nargs='?')
     ap.add_argument('--accent', default='les2', choices=['mot', 'icone', 'les2'])
-    ap.add_argument('--son', default='sons', choices=['sons', 'papier', 'bois', 'kalimba', 'piano', 'musique', 'design', 'aucun'])
-    ap.add_argument('--musique', help='fichier audio à poser sur la vidéo (calé automatiquement sur les temps et les scènes)')
+    ap.add_argument('--son', default='aucun', choices=['sons', 'papier', 'bois', 'kalimba', 'piano', 'musique', 'design', 'aucun'])
+    ap.add_argument('--musique', default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'musiques', 'essai-2.mp3'),
+                    help='fichier audio à poser sur la vidéo (calé automatiquement sur les temps et les scènes) ; par défaut la musique choisie par Simon')
+    ap.add_argument('--sans-musique', action='store_true', help='ne pas poser de musique')
     ap.add_argument('--decalage', type=float, help='forcer le décalage de la musique, en secondes')
-    ap.add_argument('--aligne', default='centre', choices=['centre', 'phrase', 'gauche'], help='alignement du texte des pages d\'info')
+    ap.add_argument('--aligne', default='gauche', choices=['centre', 'phrase', 'gauche'], help='alignement du texte des pages d\'info')
     ap.add_argument('--effet', default='surligne', choices=['pop', 'lettres', 'surligne'])
     a = ap.parse_args()
+    if a.sans_musique or not os.path.exists(a.musique or ''):
+        a.musique = None
     s, total, sc, cal = fabriquer(a.edition, a.sortie, a.accent, a.son, a.effet, a.musique, a.decalage, a.aligne)
     print(json.dumps({'video': s, 'duree_s': round(total, 2), 'scenes': [[round(x, 2), round(y, 2)] for x, y in sc], 'musique': cal}, ensure_ascii=False))
