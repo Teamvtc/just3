@@ -107,10 +107,10 @@ def page(e, accent, effet='surligne', fixe=False, aligne='centre'):
 <div id="fhl" style="position: absolute; inset: 0; background: {C[1][0]}; transform-origin: left center; transform: scaleX(0)"></div>
 <div id="fjour" style="position: relative; {TRIM}; opacity: 0">Tu es à jour</div></div>
 <div id="ffoot" style="margin-top: 56px; opacity: 0"><div style="font-size: 23px; font-weight: 700">Demain, 3 autres.</div></div>
-<div style="position: relative; margin-top: 12px; font-family: {AN}; font-size: 46px; text-transform: uppercase; white-space: nowrap; color: {C[1][1]}; padding: {HLP[0]}em 10px {HLP[1]}em">
+<div style="position: relative; margin-top: 24px; font-family: {AN}; font-size: 46px; text-transform: uppercase; white-space: nowrap; color: {C[1][1]}; padding: {HLP[0]}em 10px {HLP[1]}em">
 <div id="fpphl" style="position: absolute; inset: 0; background: {C[1][0]}; transform-origin: left center; transform: scaleX(0)"></div>
 <div id="fpp" style="position: relative; {TRIM}; opacity: 0">Pas plus.</div></div>
-<div id="fcompte" style="font-family: 'Inter Display', Inter, sans-serif; font-size: 30px; font-weight: 700; margin-top: 18px; letter-spacing: -0.01em; opacity: 0">{a['compte']}</div>
+<div id="fcompte" style="font-family: 'Inter Display', Inter, sans-serif; font-size: 30px; font-weight: 700; margin-top: 10px; letter-spacing: -0.01em; opacity: 0">{a['compte']}</div>
 </div>
 {GRAIN}</div>'''
 
@@ -225,7 +225,7 @@ function seek(t) {{
   // « PAS PLUS. » surligné en bleu tout à la fin, sur un temps (25,8 s), avec une petite pulsation comme les mots géants
   const pp = f0 + 1.8;
   $('#fpphl').style.transform = `scaleX(${{eo((t - pp) / 0.24)}})`;
-  op($('#fpp'), eo((t - pp) / 0.1));
+  op($('#fpp'), eo((t - f0 - 0.75) / 0.25));   // le texte est là dès « Demain, 3 autres. » ; seul le surlignage arrive à la fin
   const pu = Math.max(0, Math.min(1, (t - pp - 0.2) / 0.3));
   $('#fpphl').parentElement.style.transform = `scale(${{1 + 0.04 * Math.sin(Math.PI * pu)}})`;
 }}
