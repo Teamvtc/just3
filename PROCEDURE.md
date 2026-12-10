@@ -179,7 +179,7 @@ Simon veut tout voir au même endroit : le message ET les carrousels. Il peut de
 
 1. Envoyer les 5 slides **Instagram** (`actu-instagram-1.jpg` à `-5.jpg`) avec l'outil SendUserFile, dans l'ordre, en un seul envoi.
 2. Puis les 5 slides **TikTok** (`actu-tiktok-1.jpg` à `-5.jpg`), en un second envoi.
-2 bis. Puis la vidéo du jour (`reels/actu-DATE.mp4`), en dire en une ligne où elle part (Reel Instagram 12 h 30, et TikTok 8 h les jours impairs).
+2 bis. Puis la vidéo du jour (`reels/actu-DATE.mp4`) et dire en une ligne où elle part (Reel Instagram 12 h 30, et TikTok 8 h les jours impairs).
 3. Puis un message court (outil SendUserMessage, et notification si disponible) :
    - les deux légendes (Instagram, puis TikTok) telles qu'elles sont dans Buffer, chacune en bloc de texte ;
    - l'heure de publication programmée ;
