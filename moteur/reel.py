@@ -48,7 +48,7 @@ def mots(texte, cls):
     return ' '.join(f'<span class="{cls}" style="display: inline-block; opacity: 0">{p}</span>' for p in texte.split(' '))
 
 
-def page(e, accent, effet='lettres'):
+def page(e, accent, effet='surligne'):
     a = COMPTES[e['compte']]
     infos = e['infos']
     size_cover = min(fit(i['word'], (R - L) - 62 - 14 - 28, 86) for i in infos)
@@ -493,6 +493,204 @@ def son(sc, total, chemin, mode):
         w.writeframes(pcm.tobytes())
 
 
+# ======================= ambiances sonores « naturelles » (10/12, à la demande de Simon) =======================
+# Quatre thèmes, sans musique : papier, bois (marimba), kalimba, piano feutré.
+# Mêmes repères que l'image : rubriques de la couverture (0 / 0,6 / 1,2 s), glissement de chaque scène,
+# rubrique en grand (+0,3 s), surlignage du mot (+1,14 s → +1,4 s), mot en place (+1,37 s), fin.
+
+def _fin(x, ms=60):
+    n2 = min(len(x), int(ms / 1000 * SR))
+    x = x.copy(); x[-n2:] *= np.cos(np.linspace(0, np.pi / 2, n2)) ** 2
+    return x
+
+
+def _modal(f, partiels, amps, decs, d, attaque_ms=2, maillet=0.0, rng=None):
+    t = _t(d)
+    s = np.zeros(len(t))
+    for r, a, k in zip(partiels, amps, decs):
+        s += a * np.sin(2 * np.pi * f * r * t) * np.exp(-t * k)
+    s *= np.minimum(1, t / (attaque_ms / 1000))
+    if maillet and rng is not None:
+        m = _bp(rng.standard_normal(len(t)), 300, 2500) * np.exp(-t * 400) * maillet
+        s += m
+    return _fin(s)
+
+
+def marimba(f, rng, d=1.4):
+    return _modal(f, (1, 3.93, 9.24), (1, 0.22, 0.06), (3.0, 11, 28), d, 1.5, 0.35, rng)
+
+
+def kalimba(f, rng, d=1.6):
+    t = _t(d)
+    s = _modal(f, (1, 5.9, 11.4), (1, 0.18, 0.05), (2.4, 13, 30), d, 1.0, 0.0)
+    buzz = _bp(rng.standard_normal(len(t)), 1500, 5000) * np.exp(-t * 300) * 0.12
+    return _fin(s + buzz)
+
+
+def piano_feutre(f, rng, d=2.6, dur=1.0):
+    """Piano au feutre : partiels un peu inharmoniques, aigus atténués, deux cordes légèrement désaccordées."""
+    t = _t(d)
+    s = np.zeros(len(t))
+    B = 0.0004
+    for n in range(1, 9):
+        fn = n * f * np.sqrt(1 + B * n * n)
+        a = (1 / n ** 1.5) * np.exp(-0.45 * (n - 1))
+        k = (1.1 + 0.55 * n) / dur
+        for dt in (-0.5, 0.5):
+            s += a * np.sin(2 * np.pi * (fn + dt) * t) * np.exp(-t * k)
+    s *= np.minimum(1, t / 0.006)
+    marteau = sosfilt(butter(2, 900, 'low', fs=SR, output='sos'), rng.standard_normal(len(t))) * np.exp(-t * 180) * 0.6
+    return _fin(s * 0.5 + marteau)
+
+
+def page_tournee(rng, d=0.42):
+    """Une page qu'on tourne : souffle de papier irrégulier."""
+    t = _t(d)
+    x = _bp(rng.standard_normal(len(t)), 500, 6500)
+    froiss = np.abs(_ma(rng.standard_normal(len(t)), 600)) * 25
+    env = (1 - np.exp(-t * 45)) * np.exp(-t * 7) * (0.55 + np.clip(froiss, 0, 0.9))
+    return _fin(x * env)
+
+
+def tape(rng, grave=1.0, d=0.12):
+    """Un doigt tape sur du papier."""
+    t = _t(d)
+    x = sosfilt(butter(2, [180, 1600], 'band', fs=SR, output='sos'), rng.standard_normal(len(t))) * np.exp(-t * 70)
+    corps = np.sin(2 * np.pi * 170 * t) * np.exp(-t * 55) * 0.6 * grave
+    return _fin(x * 1.4 + corps, 25)
+
+
+def feutre_trait(rng, d=0.26):
+    """Un trait de feutre ou de crayon : frottement par petits coups."""
+    t = _t(d)
+    x = _bp(rng.standard_normal(len(t)), 2200, 7000)
+    traits = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * (21 + 6 * rng.random()) * t))
+    env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.6
+    return _fin(x * traits * env, 30)
+
+
+def souffle(rng, d=0.45, lo=250, hi=2600):
+    t = _t(d)
+    x = _bp(rng.standard_normal(len(t)), lo, hi)
+    env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.5
+    return _fin(x * env)
+
+
+def shaker(rng, d=0.2):
+    t = _t(d)
+    x = _bp(rng.standard_normal(len(t)), 3500, 9000)
+    env = (1 - np.exp(-t * 90)) * np.exp(-t * 16)
+    return _fin(x * env)
+
+
+def bloc(rng, f=620, d=0.25):
+    return _modal(f, (1, 2.57, 4.1), (1, 0.35, 0.1), (32, 50, 70), d, 0.8, 0.25, rng)
+
+
+def bulle(d=0.22):
+    t = _t(d)
+    f = 300 + 320 * (1 - np.exp(-t * 45))
+    return _fin(np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 22) * np.minimum(1, t / 0.003))
+
+
+def ambiance(sc, total, chemin, theme):
+    n = int((total + 0.3) * SR)
+    rng = np.random.default_rng(7)
+    G, D = np.zeros(n), np.zeros(n)          # deux voies (stéréo)
+    sec = np.zeros(n)                        # envoi vers la réverbération
+
+    def add(sig, t0, vol, pan=0.0, pan2=None, rev=0.15):
+        i = int(round(t0 * SR))
+        j = min(n, i + len(sig))
+        if i >= n:
+            return
+        x = vol * sig[:j - i]
+        p = np.linspace(pan, pan if pan2 is None else pan2, len(x))
+        th = (p + 1) * np.pi / 4
+        G[i:j] += x * np.cos(th)
+        D[i:j] += x * np.sin(th)
+        sec[i:j] += x * rev
+
+    rows = [BEAT * k for k in range(3)]
+    f0 = sc[4][0]
+    C4, E4, G4, C5, E5, G5, C6 = 261.63, 329.63, 392.0, 523.25, 659.25, 783.99, 1046.5
+
+    # niveaux visés (dB RMS sur les 250 premières ms) : chaque type de son a sa place, quel que soit le thème
+    NV = {'note': -17, 'glisse': -21, 'trait': -25, 'mot': -20, 'tape': -19, 'fin': -18}
+
+    def put(sig, t0, cat, pan=0.0, pan2=None, rev=0.15, delta=0.0):
+        w = sig[:int(0.25 * SR)]
+        r = np.sqrt(np.mean(w ** 2)) + 1e-9
+        add(sig, t0, 10 ** ((NV[cat] + delta) / 20) / r, pan, pan2, rev)
+
+    for k in range(3):
+        a = sc[k + 1][0]
+        tw = a + 2 * BEAT
+        pk = -0.2 + 0.2 * k
+        if theme == 'papier':
+            put(tape(rng), rows[k], 'tape', pk)
+            put(feutre_trait(rng, 0.22), rows[k] + 0.16, 'trait', pk)
+            put(page_tournee(rng), a, 'glisse', 0.7, -0.7)
+            put(tape(rng, 0.6), a + 0.3, 'tape')
+            put(feutre_trait(rng), tw - 0.06, 'trait')
+            put(tape(rng, 1.4), tw + 0.17, 'mot')
+        elif theme == 'bois':
+            put(marimba((C5, E5, G5)[k], rng), rows[k], 'note', pk, rev=0.2)
+            put(shaker(rng), rows[k] + 0.16, 'trait', delta=-3)
+            put(souffle(rng, 0.42, 300, 3000), a, 'glisse', 0.7, -0.7)
+            put(marimba((C5, E5, G5)[k], rng), a + 0.3, 'note', rev=0.25)
+            put(shaker(rng, 0.26), tw - 0.06, 'trait')
+            put(bloc(rng), tw + 0.17, 'mot')
+        elif theme == 'kalimba':
+            put(kalimba((C5, E5, G5)[k], rng), rows[k], 'note', pk, rev=0.25)
+            put(souffle(rng, 0.25, 800, 4000), rows[k] + 0.16, 'trait', delta=-3)
+            put(souffle(rng, 0.45, 300, 2600), a, 'glisse', 0.7, -0.7)
+            put(kalimba((C5, E5, G5)[k], rng), a + 0.3, 'note', rev=0.3)
+            put(souffle(rng, 0.28, 900, 4500), tw - 0.06, 'trait')
+            put(bulle(), tw + 0.17, 'mot', rev=0.2)
+        else:  # piano feutré, une octave plus haut pour rester audible sur un téléphone
+            put(piano_feutre((C5, E5, G5)[k], rng), rows[k], 'note', pk, rev=0.3)
+            put(souffle(rng, 0.45, 250, 2000), a, 'glisse', 0.7, -0.7)
+            put(piano_feutre((C5, E5, G5)[k], rng, 2.4, 0.9), a + 0.3, 'note', rev=0.35)
+            put(souffle(rng, 0.26, 700, 3500), tw - 0.06, 'trait', delta=-3)
+            put(piano_feutre((C5, E5, G5)[k] * 1.5, rng, 1.2, 0.45), tw + 0.17, 'mot', rev=0.3, delta=-2)
+    # fin
+    if theme == 'papier':
+        put(page_tournee(rng), f0, 'glisse', 0.7, -0.7); put(tape(rng), f0 + 0.2, 'tape')
+        put(feutre_trait(rng, 0.3), f0 + 0.4, 'trait'); put(tape(rng, 1.4), f0 + 0.68, 'mot')
+    elif theme == 'bois':
+        put(souffle(rng, 0.42, 300, 3000), f0, 'glisse', 0.7, -0.7)
+        for j, f in enumerate((C5, E5, G5, C6)):
+            put(marimba(f, rng, 1.8), f0 + 0.2 + 0.11 * j, 'fin', -0.3 + 0.2 * j, rev=0.3, delta=-2)
+    elif theme == 'kalimba':
+        put(souffle(rng, 0.45, 300, 2600), f0, 'glisse', 0.7, -0.7)
+        for j, f in enumerate((C5, E5, G5, C6)):
+            put(kalimba(f, rng, 2.0), f0 + 0.2 + 0.11 * j, 'fin', -0.3 + 0.2 * j, rev=0.35, delta=-2)
+        put(bulle(), f0 + 0.68, 'mot', delta=-3)
+    else:
+        put(souffle(rng, 0.45, 250, 2000), f0, 'glisse', 0.7, -0.7)
+        for j, f in enumerate((C5, E5, G5, C6)):
+            put(piano_feutre(f, rng, 3.2, 1.3), f0 + 0.2 + 0.13 * j, 'fin', -0.3 + 0.2 * j, rev=0.4, delta=-2)
+    # réverbération de petite pièce (deux réponses différentes à gauche et à droite)
+    dur_rev = {'papier': 0.35, 'bois': 0.6, 'kalimba': 0.8, 'piano': 1.0}[theme]
+    G += _conv(sec, _ir(13, dur_rev)); D += _conv(sec, _ir(31, dur_rev))
+    st = [G, D]
+    fade = int(0.4 * SR)
+    for c in st:
+        c[-fade:] *= np.linspace(1, 0, fade) ** 1.5
+    l0 = lufs(st)
+    if l0 < -25:                              # sons très brefs (papier) : on rapproche les crêtes du reste
+        g = 10 ** ((-25 - l0) / 20)
+        st = [np.tanh(g * c / 0.6) * 0.6 for c in st]
+    m = max(np.max(np.abs(c)) for c in st)
+    if m > 10 ** (-3 / 20):
+        st = [c / m * 10 ** (-3 / 20) for c in st]
+    pcm = np.stack([(np.clip(c, -1, 1) * 32767).astype(np.int16) for c in st], axis=1)
+    with wave.open(chemin, 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+
+
 # ======================= images, puis assemblage =======================
 async def images(html, total, dossier):
     from playwright.async_api import async_playwright
@@ -519,7 +717,10 @@ def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='sons', effet='s
     tmp = tempfile.mkdtemp(prefix='reel-')
     try:
         n = asyncio.run(images(html, total, tmp))
-        son(sc, total, os.path.join(tmp, 'son.wav'), mode_son)
+        if mode_son in ('papier', 'bois', 'kalimba', 'piano'):
+            ambiance(sc, total, os.path.join(tmp, 'son.wav'), mode_son)
+        else:
+            son(sc, total, os.path.join(tmp, 'son.wav'), mode_son)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(tmp, '%05d.jpg'),
                         '-i', os.path.join(tmp, 'son.wav'), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
                         '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', sortie], check=True)
@@ -540,7 +741,7 @@ if __name__ == '__main__':
     ap.add_argument('edition')
     ap.add_argument('sortie', nargs='?')
     ap.add_argument('--accent', default='les2', choices=['mot', 'icone', 'les2'])
-    ap.add_argument('--son', default='sons', choices=['sons', 'musique', 'design'])
+    ap.add_argument('--son', default='sons', choices=['sons', 'papier', 'bois', 'kalimba', 'piano', 'musique', 'design'])
     ap.add_argument('--effet', default='surligne', choices=['pop', 'lettres', 'surligne'])
     a = ap.parse_args()
     s, total, sc = fabriquer(a.edition, a.sortie, a.accent, a.son, a.effet)
