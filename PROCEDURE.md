@@ -93,7 +93,7 @@ Choisir dans `moteur/icones.json` uniquement : ce sont les 535 icônes validées
 2. Lancer `python3 moteur/rendre.py editions/DATE/actu.json`. Il crée `actu-instagram-1..5.jpg`, `actu-tiktok-1..5.jpg` et `actu-controle.json`.
 3. Si le code de sortie n'est pas 0, lire `actu-controle.json`, corriger le texte (en général : raccourcir), relancer.
 4. Regarder soi-même les 10 images (outil Read) avant de passer à la relecture.
-5. **Vidéo du jour (Reel)** : `python3 moteur/reel.py editions/DATE/actu.json reels/actu-DATE.mp4 --accent les2 --son sons --effet lettres` (environ 1 min). Réglages validés avec Simon le 10/12 : la rubrique arrive en grand (icône et nom) puis se range ; pas de musique, seulement des bruitages discrets ; mot géant animé (`lettres`, ou `surligne` si Simon le demande). Regarder la planche `reels/actu-DATE-controle.jpg`. Si le rendu échoue, publier l'édition sans vidéo et le signaler à Simon : la vidéo ne doit jamais retarder le carrousel.
+5. **Vidéo du jour (Reel)** : `python3 moteur/reel.py editions/DATE/actu.json reels/actu-DATE.mp4 --accent les2 --son sons --effet surligne` (environ 1 min). Réglages validés avec Simon le 10/12 : la rubrique arrive en grand (icône et nom) puis se range ; pas de musique, seulement des bruitages discrets ; mot géant surligné comme sur la couverture (`surligne`, recommandé après relecture ; `lettres` a été écarté). Regarder la planche `reels/actu-DATE-controle.jpg`. Si le rendu échoue, publier l'édition sans vidéo et le signaler à Simon : la vidéo ne doit jamais retarder le carrousel.
 
 ## 6. Relecture : 2 relecteurs indépendants
 

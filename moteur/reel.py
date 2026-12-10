@@ -52,7 +52,7 @@ def page(e, accent, effet='lettres'):
     a = COMPTES[e['compte']]
     infos = e['infos']
     size_cover = min(fit(i['word'], (R - L) - 62 - 14 - 28, 86) for i in infos)
-    size_word = int(min(fit(i['word'], R - L, 160) for i in infos) * 0.96)
+    size_word = int(min(fit(i['word'], R - L, 160) for i in infos) * (0.9 if effet == 'surligne' else 0.96))
 
     rows = '\n'.join(f'''<div class="crow" style="display: flex; align-items: center; gap: 16px">
 <div class="cpas" style="width: 64px; height: 64px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none; opacity: 0">{icon(i["ic"], 36, C[k][1], 2.2)}</div>
@@ -78,7 +78,7 @@ def page(e, accent, effet='lettres'):
 <div class="hico" style="width: 58px; height: 58px; border-radius: 50%; background: color-mix(in srgb, {fg} 13%, transparent); display: flex; align-items: center; justify-content: center; opacity: 0">{icon(i["ic"], 36, fg, 2)}</div>
 <div class="hlab" style="{LAB}; font-size: 15px; white-space: nowrap; opacity: 0">{i['rub']}</div></div>
 <div class="iword" style="position: absolute; left: {L}px; right: {W - R}px; top: {Y_WORD - round(size_word * HLP[0])}px; opacity: 0">
-<span class="iwbox" style="position: relative; display: inline-block; padding: {HLP[0]}em 0.12em {HLP[1]}em; font-size: {size_word}px; clip-path: {'inset(-60% -20% 0 -20%)' if effet == 'lettres' else 'none'}">
+<span class="iwbox" style="position: relative; display: inline-block; padding: {HLP[0]}em 0.1em {HLP[1]}em; font-size: {size_word}px; font-family: {AN}; {TRIM}; clip-path: {'inset(-60% -20% 0 -20%)' if effet == 'lettres' else 'none'}">
 <span class="iwhl" style="position: absolute; inset: 0; background: color-mix(in srgb, {fg} 11%, {bg}); transform-origin: left center; transform: scaleX(0)"></span>
 <span style="position: relative; display: inline-block; font-family: {AN}; text-transform: uppercase; {TRIM}">{''.join(f'<span class="iwl" style="display: inline-block; {TRIM}">{c}</span>' for c in i['word'])}</span></span></div>
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {y_txt}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 35px; font-weight: 700; line-height: 1.17; letter-spacing: -0.015em; text-wrap: balance">{mots(fr(i['s']), 'iw' + str(k))}</div>
@@ -129,15 +129,16 @@ function centre(el) {{
   return CENT.get(el);
 }}
 // un élément arrive en grand au centre (t0), y reste, puis se range à sa place (t1 → t1 + 0.3)
-function grand(el, t, t0, t1, s0, tx = CX, ty = CY, ds = 0) {{
+function grand(el, t, t0, t1, s0, tx = CX, ty = CY, ds = 0, enL = false) {{
   const [x, y] = centre(el), dx = tx - x, dy = ty - y;
   if (t < t1) {{
     const p = eb((t - t0) / 0.32);
     el.style.transform = `translate(${{dx}}px, ${{dy}}px) scale(${{s0 * (0.55 + 0.45 * p)}})`;
     op(el, eo((t - t0) / 0.12));
   }} else {{
-    const q = eio((t - t1) / 0.3), qs = ds ? eo((t - t1) / ds) : q;
-    el.style.transform = `translate(${{dx * (1 - q)}}px, ${{dy * (1 - q)}}px) scale(${{s0 + (1 - s0) * qs}})`;
+    const u = cl((t - t1) / 0.3), q = eio(u), qs = ds ? eo((t - t1) / ds) : q;
+    const qx = enL ? eio(u / 0.45) : q, qy = enL ? eio((u - 0.3) / 0.7) : q;
+    el.style.transform = `translate(${{dx * (1 - qx)}}px, ${{dy * (1 - qy)}}px) scale(${{s0 + (1 - s0) * qs}})`;
     op(el, 1);
   }}
 }}
@@ -174,11 +175,11 @@ function seek(t) {{
     const a = P[k + 1][0], s = $('#s' + (k + 1));
     const ic = s.querySelector('.hico'), lab = s.querySelector('.hlab'), hd = s.querySelector('.ihead');
     const t0 = a + 0.3, t1 = a + 0.9;
-    if (ACC === 'les2') {{ grand(ic, t, t0, t1, 2.2, CX, CY - 78); grand(lab, t, t0 + 0.06, t1 - 0.05, 4.4, CX, CY + 52, 0.17); }}
+    if (ACC === 'les2') {{ grand(ic, t, t0, t1, 2.2, CX, CY - 78); grand(lab, t, t0 + 0.06, t1 - 0.05, 4.4, CX, CY + 52, 0.17, true); }}
     else if (ACC === 'icone') {{ grand(ic, t, t0, t1, 3.4); op(lab, eo((t - t1 - 0.2) / 0.2)); }}
     else {{ grand(lab, t, t0, t1, 4.4); op(ic, eo((t - t1 - 0.2) / 0.2)); }}
     const w = s.querySelector('.iword'), tw = a + 2 * {BEAT};
-    const b = P[k + 1][1], lent = 1 + 0.035 * cl((t - tw - 0.4) / (b - tw - 0.4));
+    const lent = 1;
     const bx = w.querySelector('.iwbox'), hl = w.querySelector('.iwhl'), ls = [...w.querySelectorAll('.iwl')];
     if (EFF === 'pop') {{
       op(w, eo((t - tw) / 0.1)); bx.style.transform = `scale(${{(1.12 - 0.12 * eb((t - tw) / 0.38)) * lent}})`;
@@ -188,7 +189,7 @@ function seek(t) {{
       ls.forEach((l, j) => {{ const p = eb((t - tw - 0.028 * j) / 0.34); l.style.transform = `translateY(${{125 * (1 - p)}}%)`; }});
     }} else {{
       // un surlignage balaie derrière le mot, comme sur la couverture
-      op(w, t >= tw - 0.06 ? 1 : 0); bx.style.transform = `scale(${{lent}})`;
+      op(w, t >= tw - 0.06 ? 1 : 0); const pu = cl((t - tw - 0.2) / 0.14); bx.style.transform = `scale(${{t < tw + 0.2 ? 1 : 1 + 0.03 * Math.sin(Math.PI * pu)}})`;
       hl.style.transform = `scaleX(${{eo((t - tw + 0.06) / 0.26)}})`;
       ls.forEach((l, j) => {{ const p = eo((t - tw - 0.012 * j) / 0.16); l.style.opacity = p; l.style.transform = `translateX(${{-8 * (1 - p)}}px)`; }});
     }}
@@ -197,7 +198,7 @@ function seek(t) {{
     op(s.querySelector('.ifoot'), eo((t - r0 - ws.length * step - 0.1) / 0.35));
   }}
   const pr = $('#prog');
-  op(pr, Math.min(eo((t - P[1][0] - 0.25) / 0.3), 1 - eo((t - P[3][1]) / 0.25)));
+  op(pr, Math.min(eo((t - P[1][0] - 0.25) / 0.3), 1 - eo((t - P[3][1] + 0.14) / 0.12)));
   let cur = 0; for (let k = 1; k < 3; k++) if (t >= P[k + 1][0] + S / 2) cur = k;
   pr.style.color = FG[cur];
   $$('.pf').forEach((f, k) => {{ const [a, b] = P[k + 1]; f.style.transform = `scaleX(${{cl((t - a) / (b - a))}})`; }});
@@ -350,25 +351,45 @@ def son(sc, total, chemin, mode):
     f0 = sc[4][0]
 
     if mode == 'sons':
-        def pop(f0=720, f1=480, d=0.12):
+        def fin_douce(x, ms=60):
+            n2 = int(ms / 1000 * SR)
+            x = x.copy(); x[-n2:] *= np.cos(np.linspace(0, np.pi / 2, n2)) ** 2
+            return x
+        def pop(f0=720, f1=480, d=0.4):
             t = _t(d)
             f = f1 + (f0 - f1) * np.exp(-t * 40)
-            return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 32) * np.minimum(1, t / 0.002)
-        def coup():
-            t = _t(0.16)
-            corps = np.sin(2 * np.pi * np.cumsum(90 + 60 * np.exp(-t * 30)) / SR) * np.exp(-t * 22)
-            tc = toc(900)
-            corps[:len(tc)] += 0.6 * tc
-            return 0.8 * corps
+            ph = 2 * np.pi * np.cumsum(f) / SR
+            corps = (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)) * np.exp(-t * 26)
+            papier = _bp(rng.standard_normal(len(t)), 1500, 6000) * np.exp(-t * 120) * 0.35
+            return fin_douce((corps + papier) * np.minimum(1, t / 0.002))
+        def coup(d=0.5):
+            t = _t(d)
+            corps = np.sin(2 * np.pi * np.cumsum(95 + 70 * np.exp(-t * 30)) / SR) * np.exp(-t * 12)
+            bois = (np.sin(2 * np.pi * 820 * t) + 0.5 * np.sin(2 * np.pi * 1650 * t)) * np.exp(-t * 38)
+            grain = _bp(rng.standard_normal(len(t)), 300, 3000) * np.exp(-t * 60) * 0.6
+            return fin_douce(0.8 * corps + 0.55 * bois + grain)
+        def feutre(d=0.26):
+            t = _t(d)
+            x = _bp(rng.standard_normal(len(t)), 2500, 7000)
+            env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.7 * (0.7 + 0.3 * np.sin(2 * np.pi * 38 * t))
+            return fin_douce(x * env, 30)
+        def glisse(d=0.45):
+            t = _t(d)
+            x = rng.standard_normal(len(t))
+            y = _bp(x, 400, 5000) * 0.7 + _ma(x, 30) * 0.5
+            return fin_douce(y * (1 - np.exp(-t * 70)) * np.exp(-t * 6.5))
         for k in range(3):
-            add('keys', pop(760 + 60 * k, 520 + 40 * k), rows[k], 0.5)          # une rubrique arrive sur la couverture
+            add('keys', pop(760 + 60 * k, 520 + 40 * k), rows[k], 0.42)          # une rubrique arrive sur la couverture
+            add('fx', feutre(0.24), rows[k] + 0.16, 0.16)                        # son mot est surligné
             a = sc[k + 1][0]
-            add('fx', whoosh(rng), a - 0.05, 0.22)                              # on passe à l'info suivante
-            add('keys', pop(640, 430, 0.16), a + 0.3, 0.55)                     # la rubrique arrive en grand
-            add('drums', coup(), a + 2 * BEAT, 0.6)                             # le mot géant se pose
-        add('fx', whoosh(rng), f0 - 0.05, 0.2)
+            add('fx', glisse(), a, 0.55)                                         # on passe à l'info suivante
+            add('keys', pop(640, 430), a + 0.3, 0.45)                            # la rubrique arrive en grand
+            add('fx', feutre(), a + 2 * BEAT - 0.06, 0.2)                        # la bande passe derrière le mot
+            add('drums', coup(), a + 2 * BEAT + 0.17, 0.5)                       # le mot est en place
+        add('fx', glisse(), f0, 0.5)
         add('keys', pop(760, 520), f0 + 0.2, 0.45)
-        add('drums', coup(), f0 + 0.4, 0.45)
+        add('fx', feutre(0.3), f0 + 0.4, 0.18)
+        add('drums', coup(), f0 + 0.62, 0.5)
         L = Rr = bus['drums'] + bus['keys'] + bus['fx']
         st = [np.array(L, dtype=float), np.array(Rr, dtype=float)]
         m = max(np.max(np.abs(c)) for c in st)
@@ -490,7 +511,7 @@ async def images(html, total, dossier):
     return n
 
 
-def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='sons', effet='lettres'):
+def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='sons', effet='surligne'):
     installer_polices()
     e = json.load(open(chemin_json))
     html, sc, total = page(e, accent, effet)
@@ -520,7 +541,7 @@ if __name__ == '__main__':
     ap.add_argument('sortie', nargs='?')
     ap.add_argument('--accent', default='les2', choices=['mot', 'icone', 'les2'])
     ap.add_argument('--son', default='sons', choices=['sons', 'musique', 'design'])
-    ap.add_argument('--effet', default='lettres', choices=['pop', 'lettres', 'surligne'])
+    ap.add_argument('--effet', default='surligne', choices=['pop', 'lettres', 'surligne'])
     a = ap.parse_args()
     s, total, sc = fabriquer(a.edition, a.sortie, a.accent, a.son, a.effet)
     print(json.dumps({'video': s, 'duree_s': round(total, 2), 'scenes': [[round(x, 2), round(y, 2)] for x, y in sc]}, ensure_ascii=False))
