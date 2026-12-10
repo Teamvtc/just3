@@ -880,7 +880,7 @@ if __name__ == '__main__':
     ap.add_argument('sortie', nargs='?')
     ap.add_argument('--accent', default='les2', choices=['mot', 'icone', 'les2'])
     ap.add_argument('--son', default='aucun', choices=['sons', 'papier', 'bois', 'kalimba', 'piano', 'musique', 'design', 'aucun'])
-    ap.add_argument('--musique', default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'musiques', 'essai-2.mp3'),
+    ap.add_argument('--musique', default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'musiques', 'essai-3.mp3'),
                     help='fichier audio à poser sur la vidéo (calé automatiquement sur les temps et les scènes) ; par défaut la musique choisie par Simon')
     ap.add_argument('--sans-musique', action='store_true', help='ne pas poser de musique')
     ap.add_argument('--decalage', type=float, help='forcer le décalage de la musique, en secondes')

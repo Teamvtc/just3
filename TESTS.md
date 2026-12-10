@@ -16,30 +16,30 @@ Décidé avec Simon le 10/12/2026. Le matin, l'étape 5.5 de PROCEDURE.md lit la
 
 Le 10/12 au soir, Simon a choisi **tout à gauche** (`--aligne gauche`) pour de bon : le lecteur indépendant et Claude la préféraient nettement (16/20 contre 12 et 13), et un test de mise en page aurait peu de chances de montrer une différence. La page de fin reste toujours centrée. Ce paramètre est figé pendant tous les tests de musique.
 
-## Test 1 — musiques : essai 2 contre essai 3 (du 11/12 au 24/12)
+## Test 1 — musiques : essai 3 contre essai 2 (du 11/12 au 24/12)
 
 Fixe : `--aligne gauche`, sans bruitages, tout le reste identique.
-A = `musiques/essai-2.mp3` (premier prompt, « Morning Briefing », plus électronique) ; B = `musiques/essai-3.mp3` (prompt v2, « Morning Light », acoustique, plus d'accords).
+A = `musiques/essai-3.mp3` (prompt v2, « Morning Light », acoustique, plus d'accords ; choix de Simon pour démarrer le 11/12) ; B = `musiques/essai-2.mp3` (premier prompt, « Morning Briefing », plus électronique).
 Ce premier test compare deux morceaux, pas deux familles : il donne une direction (plutôt électro ou plutôt acoustique) en attendant les familles de Simon.
 
 | Date | Jour | Variante | Option |
 |---|---|---|---|
-| 2026-12-11 | vendredi | A | `--musique musiques/essai-2.mp3` |
-| 2026-12-12 | samedi | B | `--musique musiques/essai-3.mp3` |
-| 2026-12-13 | dimanche | A | `--musique musiques/essai-2.mp3` |
-| 2026-12-14 | lundi | B | `--musique musiques/essai-3.mp3` |
-| 2026-12-15 | mardi | A | `--musique musiques/essai-2.mp3` |
-| 2026-12-16 | mercredi | B | `--musique musiques/essai-3.mp3` |
-| 2026-12-17 | jeudi | A | `--musique musiques/essai-2.mp3` |
-| 2026-12-18 | vendredi | B | `--musique musiques/essai-3.mp3` |
-| 2026-12-19 | samedi | A | `--musique musiques/essai-2.mp3` |
-| 2026-12-20 | dimanche | B | `--musique musiques/essai-3.mp3` |
-| 2026-12-21 | lundi | A | `--musique musiques/essai-2.mp3` |
-| 2026-12-22 | mardi | B | `--musique musiques/essai-3.mp3` |
-| 2026-12-23 | mercredi | A | `--musique musiques/essai-2.mp3` |
-| 2026-12-24 | jeudi | B | `--musique musiques/essai-3.mp3` |
+| 2026-12-11 | vendredi | A | `--musique musiques/essai-3.mp3` |
+| 2026-12-12 | samedi | B | `--musique musiques/essai-2.mp3` |
+| 2026-12-13 | dimanche | A | `--musique musiques/essai-3.mp3` |
+| 2026-12-14 | lundi | B | `--musique musiques/essai-2.mp3` |
+| 2026-12-15 | mardi | A | `--musique musiques/essai-3.mp3` |
+| 2026-12-16 | mercredi | B | `--musique musiques/essai-2.mp3` |
+| 2026-12-17 | jeudi | A | `--musique musiques/essai-3.mp3` |
+| 2026-12-18 | vendredi | B | `--musique musiques/essai-2.mp3` |
+| 2026-12-19 | samedi | A | `--musique musiques/essai-3.mp3` |
+| 2026-12-20 | dimanche | B | `--musique musiques/essai-2.mp3` |
+| 2026-12-21 | lundi | A | `--musique musiques/essai-3.mp3` |
+| 2026-12-22 | mardi | B | `--musique musiques/essai-2.mp3` |
+| 2026-12-23 | mercredi | A | `--musique musiques/essai-3.mp3` |
+| 2026-12-24 | jeudi | B | `--musique musiques/essai-2.mp3` |
 
-Résultat possible le 27/12 (chiffres à 72 h de la vidéo du 24). Du 25/12 jusqu'au test suivant : la musique que Simon choisit, à défaut `musiques/essai-2.mp3` (hors test).
+Résultat possible le 27/12 (chiffres à 72 h de la vidéo du 24). Du 25/12 jusqu'au test suivant : la musique que Simon choisit, à défaut `musiques/essai-3.mp3` (hors test).
 
 ## Tests suivants — familles de musiques (au plus tôt le lendemain du jour où Simon valide le résultat du test 1, et quand les morceaux sont prêts)
 
