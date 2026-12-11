@@ -84,3 +84,4 @@ Vide pour l'instant. Le bilan du dimanche le remplira avec les statistiques (por
 - 10/12 (fin de soirée) : test des musiques élargi à **6 morceaux nommés séparément** (pas de familles), en rotation de 6 cycles de 6 jours, du 11/12 au 15/01 (TESTS.md). Simon veut les laisser tourner assez longtemps pour comparer ce qui est comparable.
 - 10/12 (23 h) : Sunny Morning Pick écarté par Simon ; test sur **5 morceaux**, 6 cycles de 5 jours, du 11/12 au 09/01.
 - 11/12 : **couverture de la vidéo minimaliste** : pastille + mot surligné, sans « France / Monde / Le smile » (ça surchargeait le début). Le nom de la rubrique n'apparaît que sur les pages d'info.
+- 11/12 → **règle** : toute modification d'une version à l'autre (surtout la couverture et le graphisme) doit être montrée à Simon et validée **avant** d'être appliquée, sauf demande explicite de sa part. (Origine : les noms de rubriques ajoutés sur la couverture sans son accord.)

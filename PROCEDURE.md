@@ -1,5 +1,7 @@
 # JUST 3 : procédure de l'édition du matin (compte Actu)
 
+**Règle de validation (Simon, 11/12/2026)** : aucun changement d'une version à l'autre (graphisme, mise en page, couverture, textes fixes, animations, son) sans l'avoir montré à Simon (avant / après) et obtenu son accord, sauf s'il l'a demandé explicitement. Le matin, on n'invente aucun changement : la procédure et le moteur tels qu'ils sont.
+
 Cette procédure est suivie chaque matin par la tâche planifiée, sans intervention de Simon.
 Début vers 6 h 52 (heure de Paris), **publication programmée à 8 h 00**, un seul post par compte et par jour. **Décidé par Simon le 10/12 : la vidéo tous les jours, sur Instagram (Reel, visible dans la grille) et sur TikTok ; plus de carrousel publié**, sauf en secours si la vidéo échoue. Ça vaut au moins jusqu'à 500 abonnés sur Instagram (seuil fixé par Simon le 10/12) ; à 500, faire le point avec lui avant tout changement de format. **Tests A/B en cours : voir TESTS.md.** Les slides restent fabriquées chaque jour : elles servent au site, aux relectures et au secours.
 
