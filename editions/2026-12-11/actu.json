@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-11",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Armées",
+   "ic": "drone",
+   "s": "Emmanuel Macron estime que l'IA ouvre un « cinquième âge de la guerre » et appelle à transformer vite les armées.",
+   "d": "Pour les 150 ans de l'École de guerre, il juge insuffisant le doublement du budget engagé depuis 2017. Il exige un « contrôle humain » sur les armes dotées d'IA.",
+   "src": "France 24, franceinfo"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Eisenkot",
+   "ic": "checkbox",
+   "s": "Gadi Eisenkot est devenu Premier ministre d'Israël après un vote de la Knesset qui écarte Benyamin Nétanyahou.",
+   "d": "Le vote : 58 voix contre 50 et 11 abstentions. Nétanyahou passe dans l'opposition. Eisenkot promet une commission d'enquête sur l'attaque du 7 octobre 2023.",
+   "src": "Al Jazeera, Axios"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Opération",
+   "ic": "ribbon-health",
+   "s": "Au Japon, 195 femmes ont renoncé à opérer leur cancer du sein : à 3 ans, la survie sans métastase atteint 98,5 %.",
+   "d": "Leur cancer HER2 positif, précoce, n'était plus détectable après traitement : une radiothérapie a remplacé la chirurgie. Étude présentée à San Antonio, à confirmer.",
+   "src": "AACR, OncoDaily"
+  }
+ ]
+}
