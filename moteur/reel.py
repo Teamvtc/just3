@@ -68,8 +68,7 @@ def page(e, accent, effet='surligne', fixe=False, aligne='centre'):
 
     rows = '\n'.join(f'''<div class="crow" style="display: flex; align-items: center; gap: 16px">
 <div class="cpas" style="width: 64px; height: 64px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none; opacity: 0">{icon(i["ic"], 36, C[k][1], 2.2)}</div>
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 9px">
-<div class="clab" style="{LAB}; font-size: 15px; color: {HINK}; transform-origin: left center; opacity: 0">{i['rub']}</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start">
 <div style="position: relative; padding: {HLP[0]}em 14px {HLP[1]}em; color: {C[k][1]}; font-family: {AN}; font-size: {size_cover}px; line-height: 1.08; text-transform: uppercase">
 <div class="chl" style="position: absolute; inset: 0; background: {C[k][0]}; transform-origin: left center; transform: scaleX(0)"></div>
 <div class="cw" style="position: relative; {TRIM}; opacity: 0">{i['word']}</div></div></div>
@@ -170,16 +169,14 @@ function seek(t) {{
   // couverture : une rubrique par temps (0,1 / 0,7 / 1,3 s)
   $$('.crow').forEach((r, k) => {{
     const t0 = {BEAT} * k;
-    const p = r.querySelector('.cpas'), lab = r.querySelector('.clab');
+    const p = r.querySelector('.cpas');
     if (ACC !== 'mot') {{
       op(p, eo((t - t0) / 0.1));
       const sc = 0.35 + 0.65 * eb((t - t0) / 0.36);
       const rot = 14 * Math.sin(cl((t - t0) / 0.45) * Math.PI * 2) * (1 - cl((t - t0) / 0.45));
       p.style.transform = `scale(${{sc}}) rotate(${{rot}}deg)`;
     }} else {{ op(p, eo((t - t0 - 0.15) / 0.2)); p.style.transform = 'none'; }}
-    if (ACC !== 'icone') {{
-      op(lab, eo((t - t0) / 0.1)); lab.style.transform = `scale(${{1.9 - 0.9 * eb((t - t0) / 0.36)}})`;
-    }} else {{ op(lab, eo((t - t0 - 0.15) / 0.2)); lab.style.transform = 'none'; }}
+    // couverture minimaliste (Simon, 11/12) : pastille + mot, sans le nom de la rubrique (il apparaît sur les pages d'info)
     const w0 = t0 + 0.16;
     r.querySelector('.chl').style.transform = `scaleX(${{eo((t - w0) / 0.24)}})`;
     const w = r.querySelector('.cw'); op(w, eo((t - w0) / 0.12)); w.style.transform = `translateX(${{-10 * (1 - eo((t - w0) / 0.25))}}px)`;
