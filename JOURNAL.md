@@ -66,3 +66,11 @@ Modèle :
 - Publication : programmée 8 h (Instagram et TikTok) ; upload_asset de Buffer refusé (permissions), images passées par URL comme avant
 - Simon : rien pour l'instant
 - Leçon : une plage de dates « 1850-1900 » peut se couper au trait d'union, écrire « de 1850 à 1900 » ; voir LECONS.md
+
+## 2026-12-11 (vendredi) · Actu
+
+- Infos : FRANCE « Armées » (Macron : l'IA ouvre un « cinquième âge de la guerre ») · MONDE « Eisenkot » (Premier ministre d'Israël, Nétanyahou écarté) · LE SMILE « Opération » (cancer du sein : 195 Japonaises renoncent à la chirurgie)
+- Écartées de justesse : croissance abaissée à 0,2 % (9/12 midi, hors fenêtre), cages des poules pondeuses (proposition du 9/12), motions de censure (examinées le 11/12, issue inconnue)
+- Relecteurs : faits BLOQUANT (smile : « 98,5 % restent sans métastase » = survie sans métastase estimée à 3 ans ; « ont évité » → « ont renoncé à » ; tumeur « plus détectable », pas « disparue » ; France : « promet » → « exige » un contrôle humain) · forme OK · corrigé en une passe
+- Publication : vidéo programmée 8 h (Instagram Reel dans la grille, TikTok) ; test musiques cycle 1, Morning Light ; relevé 72 h : pas de vidéo le 8/12 (carrousel), premier relevé le 14/12
+- Simon : rien pour l'instant

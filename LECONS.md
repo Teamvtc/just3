@@ -35,6 +35,7 @@ Comment ça marche :
 - 9/12 : « 49.3 sur le budget de la Sécu » : il ne portait que sur la partie recettes (une partie sur trois). Et « certains blessés depuis 38 ans » : c'était le maximum d'un écart (0,5 à 38 ans). Même famille que le périmètre (règle étape 3) : une étape partielle reste partielle, un maximum reste un maximum.
 - 9/12 : smile tiré d'une étude PNAS dont seule la fondation auteure a fait un communiqué (repris tel quel par les sites santé). Publié en créditant « PNAS, Kessler Foundation » et signalé à Simon. Chercher plus tôt un smile repris par un média indépendant.
 - 10/12 : « Il faudra son feu vert » (de l'Autorité de la concurrence) : les sources parlent de plusieurs autorités (concurrence, Commission européenne, Arcom, AMF). Ne pas désigner une autorité que les sources ne nomment pas ; et c'est la finalisation qui est visée en 2028, pas « le rachat ».
+- 11/12 : un résultat d'essai clinique se cite avec son indicateur exact (« survie sans métastase à 3 ans », pas « restent sans métastase ») et son périmètre (patientes qui ont *renoncé* à l'opération, dont certaines opérées plus tard). Smile tiré d'un congrès médical : communiqué de l'AACR + OncoDaily + publication JCO, sans grand média généraliste ; signalé à Simon.
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 
 ## Écriture
