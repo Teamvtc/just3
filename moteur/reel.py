@@ -921,7 +921,7 @@ if __name__ == '__main__':
                     help='fichier audio à poser sur la vidéo (calé automatiquement sur les temps et les scènes) ; par défaut la musique choisie par Simon')
     ap.add_argument('--sans-musique', action='store_true', help='ne pas poser de musique')
     ap.add_argument('--decalage', type=float, help='forcer le décalage de la musique, en secondes')
-    ap.add_argument('--marge', type=int, default=60, help="marge gauche en px CSS (1 px CSS = 2 px vidéo) ; 60 = 120 px, validé par Simon le 12/12 (TikTok et Instagram rognent ~50 px de chaque côté sur les écrans allongés)")
+    ap.add_argument('--marge', type=int, default=L, help="marge gauche en px CSS (1 px CSS = 2 px vidéo) ; 34 (68 px) pour Instagram ; 60 (120 px) pour la version TikTok, validé par Simon le 12/12 pour TikTok seulement")
     ap.add_argument('--aligne', default='gauche', choices=['centre', 'phrase', 'gauche'], help='alignement du texte des pages d\'info')
     ap.add_argument('--effet', default='surligne', choices=['pop', 'lettres', 'surligne'])
     a = ap.parse_args()
