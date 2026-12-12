@@ -74,3 +74,12 @@ Modèle :
 - Relecteurs : faits BLOQUANT (smile : « 98,5 % restent sans métastase » = survie sans métastase estimée à 3 ans ; « ont évité » → « ont renoncé à » ; tumeur « plus détectable », pas « disparue » ; France : « promet » → « exige » un contrôle humain) · forme OK · corrigé en une passe
 - Publication : vidéo programmée 8 h (Instagram Reel dans la grille, TikTok) ; test musiques cycle 1, Morning Light ; relevé 72 h : pas de vidéo le 8/12 (carrousel), premier relevé le 14/12
 - Simon : rien pour l'instant
+
+## 2026-12-12 (samedi) · Actu
+
+- Infos : FRANCE « Censure » (Lecornu survit à deux motions) · MONDE « Trêves » (deux trêves des fêtes en Ukraine) · LE SMILE « Gorgées » (NHS : de l'eau jusqu'à l'anesthésie)
+- Écartées de justesse : EDF six EPR2 et TIME/Amodei (10/12, hors fenêtre), Macron narcotrafic Antilles (F2, régional), chambre funéraire de Sahourê (règle du smile)
+- Relecteurs : faits BLOQUANT (date de l'échange de prisonniers donnée par le seul Kremlin → « selon le Kremlin » ; « un hôpital » → « un groupe hospitalier ») · forme OK (1702 sans espace : rendu du moteur) · corrigé en une passe
+- Publication : vidéo programmée 8 h (Instagram Reel dans la grille, TikTok) ; test musiques cycle 1, A Fresh Start ; relevé 72 h : 9/12 en carrousel, rien à relever
+- Simon : rien pour l'instant
+- Leçon : TikTok refusé à 274 et 279 signes ; une info à la phrase de 4 lignes doit avoir un détail plus court, voir LECONS.md

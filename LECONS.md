@@ -36,6 +36,7 @@ Comment ça marche :
 - 9/12 : smile tiré d'une étude PNAS dont seule la fondation auteure a fait un communiqué (repris tel quel par les sites santé). Publié en créditant « PNAS, Kessler Foundation » et signalé à Simon. Chercher plus tôt un smile repris par un média indépendant.
 - 10/12 : « Il faudra son feu vert » (de l'Autorité de la concurrence) : les sources parlent de plusieurs autorités (concurrence, Commission européenne, Arcom, AMF). Ne pas désigner une autorité que les sources ne nomment pas ; et c'est la finalisation qui est visée en 2028, pas « le rachat ».
 - 11/12 : un résultat d'essai clinique se cite avec son indicateur exact (« survie sans métastase à 3 ans », pas « restent sans métastase ») et son périmètre (patientes qui ont *renoncé* à l'opération, dont certaines opérées plus tard). Smile tiré d'un congrès médical : communiqué de l'AACR + OncoDaily + publication JCO, sans grand média généraliste ; signalé à Simon.
+- 12/12 : une date à venir annoncée par une seule partie (échange de prisonniers « les 15 et 16 décembre », Kremlin seul) s'attribue : « selon le Kremlin ». Même famille que le délai d'Eisenkot (7/12).
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 
 ## Écriture
@@ -56,6 +57,7 @@ Comment ça marche :
 - 9/12 : avec trois mots géants courts (« Sécu », « Eau », « Jambes »), le texte TikTok ne tenait plus, même à 280 signes. Un mot géant très court est affiché plus grand et prend la place du texte : en compenser au moins un par un mot plus long (« Mouvement »).
 - 10/12 : une plage de dates « 1850-1900 » s'est coupée au trait d'union en fin de ligne (« 1850- / 1900 »). Écrire « de 1850 à 1900 ».
 - 10/12 : `upload_asset` de Buffer refuse (permissions manquantes du connecteur). `create_post` accepte toujours les images par URL (`{image: {url, metadata: {altText}}}`), comme les jours précédents.
+- 12/12 : le contrôle TikTok a bloqué à 274 signes : c'est la hauteur du bloc le plus haut qui compte (phrase sur 4 lignes + détail sur 4 lignes). Avec un mot géant de 6-7 lettres, viser 250 signes pour l'info la plus longue.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 
 ## Goûts de Simon
