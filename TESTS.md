@@ -19,7 +19,7 @@ Le 10/12 au soir, Simon a choisi **tout à gauche** (`--aligne gauche`) pour de 
 
 Décidé avec Simon le 10/12 au soir : on compare les **5 morceaux séparément** (pas de familles pour l'instant), assez longtemps pour comparer ce qui est comparable. Ensuite, Simon refera des morceaux proches de ceux qui marchent et écartera ceux qui font fuir. (Sunny Morning Pick a été écarté par Simon avant le début.)
 
-Fixe pendant tout le test : `--aligne gauche`, sans bruitages, tout le reste identique. Seule la musique change. (Seul écart : le 11/12, la couverture affichait encore les noms des rubriques ; Simon les a fait retirer à partir du 12/12. Ça touche les 5 morceaux de la même façon sauf Morning Light au cycle 1 : à garder en tête pour ce cycle-là.)
+Fixe pendant tout le test : `--aligne gauche`, sans bruitages, tout le reste identique. Seule la musique change. (Seul écart : le 11/12, la couverture affichait encore les noms des rubriques ; Simon les a fait retirer à partir du 12/12. Ça touche les 5 morceaux de la même façon sauf Morning Light au cycle 1 : à garder en tête pour ce cycle-là. Le 13/12, marge gauche portée de 68 à 120 px (validé par Simon) : les vidéos du 11 et du 12/12 (Morning Light, A Fresh Start) ont l'ancienne marge.)
 
 **Principe** : **6 cycles de 5 jours**. Dans chaque cycle, chaque morceau passe **une fois**, dans un ordre qui change d'un cycle à l'autre : chaque morceau passe à chacune des 5 places du cycle et sur au moins 5 jours de la semaine différents. Au total, chaque morceau passe 6 fois.
 
