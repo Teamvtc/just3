@@ -1,0 +1,228 @@
+{
+ "date": "2026-12-12",
+ "fenetre": "2026-12-11 07:00 → 2026-12-12 07:00 (Paris)",
+ "candidats": [
+  {
+   "sujet": "Le gouvernement Lecornu survit à deux motions de censure sur le budget de la Sécu (172 et 125 voix), nouveau 49.3 aussitôt",
+   "rubrique": "FRANCE",
+   "note": 78,
+   "retenu": true,
+   "sources": [
+    "LCP",
+    "Public Sénat",
+    "AFP (Boursorama, DH)"
+   ]
+  },
+  {
+   "sujet": "Macron aux Antilles : brigade nautique, radars et contrôles à 100 % contre le narcotrafic",
+   "rubrique": "FRANCE",
+   "note": 61,
+   "retenu": false,
+   "sources": [
+    "AFP (Boursorama)",
+    "CNews",
+    "Outre-mer La 1ère"
+   ],
+   "raison": "impact surtout régional, mesures sans chiffres ni calendrier",
+   "code": "F2"
+  },
+  {
+   "sujet": "Lecornu engage le 49.3 sur les recettes du budget de l'État 2027 (nouvelle lecture)",
+   "rubrique": "FRANCE",
+   "note": 55,
+   "retenu": false,
+   "sources": [
+    "Boursorama",
+    "Public Sénat"
+   ],
+   "raison": "même thème que l'info retenue",
+   "code": "F3"
+  },
+  {
+   "sujet": "EDF autorise la décision finale d'investissement pour six EPR2 (100 Md€)",
+   "rubrique": "FRANCE",
+   "note": 72,
+   "retenu": false,
+   "sources": [
+    "GlobeNewswire (EDF)",
+    "The Standard",
+    "Tesla Mag"
+   ],
+   "raison": "annonce du 10/12, hors fenêtre"
+  },
+  {
+   "sujet": "Manifestations « Débranchons CNews » du 12/12",
+   "rubrique": "FRANCE",
+   "note": 30,
+   "retenu": false,
+   "sources": [
+    "Contre-attaque"
+   ],
+   "raison": "événement à venir, issue inconnue"
+  },
+  {
+   "sujet": "Fin de Groland sur Canal+",
+   "rubrique": "FRANCE",
+   "note": 25,
+   "retenu": false,
+   "sources": [
+    "Revue de presse médias"
+   ],
+   "raison": "impact faible"
+  },
+  {
+   "sujet": "Trump annonce deux trêves en Ukraine pour les fêtes, confirmées par le Kremlin et soutenues par Zelensky ; échange de 3 404 prisonniers",
+   "rubrique": "MONDE",
+   "note": 82,
+   "retenu": true,
+   "sources": [
+    "Al Jazeera",
+    "Euronews",
+    "CBS News",
+    "AP",
+    "TASS"
+   ]
+  },
+  {
+   "sujet": "Le Sénat américain adopte le budget fédéral jusqu'au 19 mars 2027 (82-14), shutdown évité",
+   "rubrique": "MONDE",
+   "note": 62,
+   "retenu": false,
+   "sources": [
+    "Anadolu"
+   ],
+   "raison": "impact moindre pour un public français",
+   "code": "M2"
+  },
+  {
+   "sujet": "L'UE adopte un 22e paquet de sanctions contre la Russie",
+   "rubrique": "MONDE",
+   "note": 60,
+   "retenu": false,
+   "sources": [
+    "Anadolu"
+   ],
+   "raison": "date d'adoption à confirmer (fenêtre)"
+  },
+  {
+   "sujet": "Le Maryland décrète l'état d'urgence face à des cyberattaques menées avec l'IA, une première aux États-Unis",
+   "rubrique": "MONDE",
+   "note": 50,
+   "retenu": false,
+   "sources": [
+    "Anadolu"
+   ],
+   "raison": "impact local, une seule source lue"
+  },
+  {
+   "sujet": "Trump prolonge la trêve commerciale avec la Chine avant le G20 de Miami",
+   "rubrique": "MONDE",
+   "note": 65,
+   "retenu": false,
+   "sources": [
+    "Al Jazeera",
+    "ITV",
+    "SCMP"
+   ],
+   "raison": "annonce du 10/12, hors fenêtre"
+  },
+  {
+   "sujet": "Dario Amodei (Anthropic) personnalité de l'année du magazine TIME",
+   "rubrique": "MONDE",
+   "note": 58,
+   "retenu": false,
+   "sources": [
+    "TNW",
+    "NBC",
+    "GMA"
+   ],
+   "raison": "annonce du 10/12, hors fenêtre"
+  },
+  {
+   "sujet": "Fusillade dans une mosquée de Milwaukee",
+   "rubrique": "MONDE",
+   "note": 40,
+   "retenu": false,
+   "sources": [
+    "Anadolu"
+   ],
+   "raison": "fait divers nominatif"
+  },
+  {
+   "sujet": "Explosion dans un centre russe de recherche nucléaire, deux scientifiques tués",
+   "rubrique": "MONDE",
+   "note": 35,
+   "retenu": false,
+   "sources": [
+    "The Standard"
+   ],
+   "raison": "non confirmé"
+  },
+  {
+   "sujet": "Le NHS anglais autorise la plupart des patients à boire de l'eau jusqu'à l'anesthésie ; séjours raccourcis",
+   "rubrique": "LE SMILE",
+   "note": 66,
+   "retenu": true,
+   "sources": [
+    "BBC",
+    "Daily Mail",
+    "The Sun"
+   ]
+  },
+  {
+   "sujet": "Égypte : découverte de la vraie chambre funéraire du pharaon Sahourê à Abousir",
+   "rubrique": "LE SMILE",
+   "note": 60,
+   "retenu": false,
+   "sources": [
+    "Ahram Online",
+    "Archaeology Magazine",
+    "Le Progrès égyptien"
+   ],
+   "raison": "règle de Simon : funéraire (pas de mort ni de restes humains dans le smile)"
+  },
+  {
+   "sujet": "Nemolizumab : 83 % des démangeaises liées au cancer résolues (JAMA Dermatology)",
+   "rubrique": "LE SMILE",
+   "note": 45,
+   "retenu": false,
+   "sources": [
+    "Mount Sinai (EurekAlert)"
+   ],
+   "raison": "communiqué universitaire seul, sans grand média"
+  },
+  {
+   "sujet": "Novo Nordisk et les NIH lancent un essai du sémaglutide contre le Covid long",
+   "rubrique": "LE SMILE",
+   "note": 40,
+   "retenu": false,
+   "sources": [
+    "Boursorama",
+    "Quartz"
+   ],
+   "raison": "lancement d'essai, pas de progrès mesurable"
+  },
+  {
+   "sujet": "BepiColombo : sondes séparées autour de Mercure",
+   "rubrique": "LE SMILE",
+   "note": 50,
+   "retenu": false,
+   "sources": [
+    "ESA",
+    "Reuters"
+   ],
+   "raison": "déjà publié le 10/12"
+  },
+  {
+   "sujet": "Rougeole : décès au plus bas (OMS)",
+   "rubrique": "LE SMILE",
+   "note": 55,
+   "retenu": false,
+   "sources": [
+    "OMS",
+    "Positive News"
+   ],
+   "raison": "annonce du 27/11, hors fenêtre"
+  }
+ ]
+}
