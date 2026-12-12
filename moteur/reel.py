@@ -921,9 +921,11 @@ if __name__ == '__main__':
                     help='fichier audio à poser sur la vidéo (calé automatiquement sur les temps et les scènes) ; par défaut la musique choisie par Simon')
     ap.add_argument('--sans-musique', action='store_true', help='ne pas poser de musique')
     ap.add_argument('--decalage', type=float, help='forcer le décalage de la musique, en secondes')
+    ap.add_argument('--marge', type=int, default=L, help="marge gauche en px CSS (1 px CSS = 2 px vidéo) ; 34 aujourd'hui, 60 proposé le 12/12 pour TikTok, en attente de Simon")
     ap.add_argument('--aligne', default='gauche', choices=['centre', 'phrase', 'gauche'], help='alignement du texte des pages d\'info')
     ap.add_argument('--effet', default='surligne', choices=['pop', 'lettres', 'surligne'])
     a = ap.parse_args()
+    L = a.marge   # marge gauche de toute la vidéo (variable globale du module)
     if a.sans_musique or not os.path.exists(a.musique or ''):
         a.musique = None
     s, total, sc, cal = fabriquer(a.edition, a.sortie, a.accent, a.son, a.effet, a.musique, a.decalage, a.aligne)
