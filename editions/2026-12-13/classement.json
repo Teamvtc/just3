@@ -1,0 +1,175 @@
+{
+ "date": "2026-12-13",
+ "classement": [
+  {
+   "sujet": "Budget 2027 : Roland Lescure annonce 4 800 postes en moins (ministères et opérateurs)",
+   "rubrique": "FRANCE",
+   "note": 72,
+   "retenu": true,
+   "sources": [
+    "AFP (Boursorama)",
+    "Belga (La Libre)"
+   ]
+  },
+  {
+   "code": "F2",
+   "sujet": "Macron inaugure le nouveau CHU de Guadeloupe (716 M€) et annonce 20 M€ pour la régie de l'eau",
+   "rubrique": "FRANCE",
+   "note": 62,
+   "retenu": false,
+   "raison": "impact surtout régional",
+   "sources": [
+    "Outremers360",
+    "AFP (Orange)",
+    "CNews"
+   ]
+  },
+  {
+   "code": "F3",
+   "sujet": "Plusieurs milliers de manifestants contre CNews dans plusieurs villes",
+   "rubrique": "FRANCE",
+   "note": 50,
+   "retenu": false,
+   "raison": "impact et durée faibles",
+   "sources": [
+    "AFP (Boursorama)",
+    "Belga (La Libre)"
+   ]
+  },
+  {
+   "sujet": "Marine Le Pen en visite à Mayotte, discours sur l'immigration",
+   "rubrique": "FRANCE",
+   "note": 40,
+   "retenu": false,
+   "raison": "déplacement de campagne, peu de nouveauté",
+   "sources": [
+    "Belga (La Libre)"
+   ]
+  },
+  {
+   "sujet": "Moniteur de ski mort à Tignes, possible avalanche",
+   "rubrique": "FRANCE",
+   "note": 25,
+   "retenu": false,
+   "raison": "fait divers",
+   "sources": [
+    "La Libre"
+   ]
+  },
+  {
+   "sujet": "Puigdemont, amnistié, rentre à Barcelone après neuf ans d'exil",
+   "rubrique": "MONDE",
+   "note": 76,
+   "retenu": true,
+   "sources": [
+    "AP (Noovo)",
+    "HuffPost",
+    "Al Jazeera",
+    "Euronews",
+    "France 24"
+   ]
+  },
+  {
+   "sujet": "Belgique : le roi accepte la démission du gouvernement De Wever, faute d'accord budgétaire",
+   "rubrique": "MONDE",
+   "note": 80,
+   "retenu": false,
+   "raison": "même thème que l'info France (budget) : règle de répétition",
+   "sources": [
+    "AFP (La Libre)",
+    "Belga (L'Avenir)",
+    "La DH"
+   ]
+  },
+  {
+   "code": "M2",
+   "sujet": "Serbie : explosions dans l'usine d'explosifs de Barič, 11 morts et environ 1 770 blessés, trois jours de deuil national",
+   "rubrique": "MONDE",
+   "note": 74,
+   "retenu": false,
+   "raison": "survenue vers 3 h 30 samedi, juste avant la fenêtre ; bilans provisoires qui varient",
+   "sources": [
+    "AFP (La Libre)",
+    "Le Courrier des Balkans",
+    "RTBF"
+   ]
+  },
+  {
+   "sujet": "Allemagne : manifestations contre le premier ministre-président AfD (Saxe-Anhalt)",
+   "rubrique": "MONDE",
+   "note": 55,
+   "retenu": false,
+   "raison": "élection du 8/12, peu de nouveauté",
+   "sources": [
+    "RTBF",
+    "Al Jazeera"
+   ]
+  },
+  {
+   "sujet": "États-Unis : budget fédéral prolongé jusqu'au 19 mars, shutdown évité",
+   "rubrique": "MONDE",
+   "note": 55,
+   "retenu": false,
+   "raison": "même thème que France (budget)",
+   "sources": [
+    "Al Jazeera",
+    "RTBF"
+   ]
+  },
+  {
+   "sujet": "Malaisie : mise en service de l'East Coast Rail Link (665 km)",
+   "rubrique": "MONDE",
+   "note": 50,
+   "retenu": false,
+   "raison": "lancement samedi matin heure de Malaisie, hors fenêtre ; impact lointain",
+   "sources": [
+    "Reuters (via brief)",
+    "Malay Mail"
+   ]
+  },
+  {
+   "sujet": "G20 à Miami",
+   "rubrique": "MONDE",
+   "note": 50,
+   "retenu": false,
+   "raison": "sommet en cours, issue inconnue",
+   "sources": [
+    "AFP (Boursorama)"
+   ]
+  },
+  {
+   "sujet": "Drépanocytose : la thérapie génique risto-cel supprime les crises sévères chez 49 patients (essai BEACON, ASH)",
+   "rubrique": "LE SMILE",
+   "note": 62,
+   "retenu": true,
+   "sources": [
+    "STAT",
+    "ASH (EurekAlert)",
+    "HCPLive"
+   ]
+  },
+  {
+   "code": "S2",
+   "sujet": "Wisdom, l'oiseau sauvage le plus âgé connu (au moins 75 ans), de retour sur l'atoll de Midway",
+   "rubrique": "LE SMILE",
+   "note": 45,
+   "retenu": false,
+   "raison": "annonce du 9-11/12, hors fenêtre ; pas un progrès mesurable",
+   "sources": [
+    "USFWS",
+    "Popular Science",
+    "FOX Weather"
+   ]
+  },
+  {
+   "sujet": "Myélome : des immunothérapies courtes font disparaître la maladie chez 92 % (ASH)",
+   "rubrique": "LE SMILE",
+   "note": 45,
+   "retenu": false,
+   "raison": "cancer déjà en smile le 11/12 ; sources spécialisées seulement",
+   "sources": [
+    "ASH"
+   ]
+  }
+ ]
+}
