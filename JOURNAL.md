@@ -83,3 +83,12 @@ Modèle :
 - Publication : vidéo programmée 8 h (Instagram Reel dans la grille, TikTok) ; test musiques cycle 1, A Fresh Start ; relevé 72 h : 9/12 en carrousel, rien à relever
 - Simon : rien pour l'instant
 - Leçon : TikTok refusé à 274 et 279 signes ; une info à la phrase de 4 lignes doit avoir un détail plus court, voir LECONS.md
+
+## 2026-12-13 (dimanche) · Actu
+
+- Infos : FRANCE « Économies » (4 800 postes en moins, budget 2027) · MONDE « Puigdemont » (retour à Barcelone après l'amnistie) · LE SMILE « Génétique » (drépanocytose : plus de crises sévères dans l'essai BEACON)
+- Écartées de justesse : chute du gouvernement belge (même thème budget que France), explosion de Barič en Serbie (3 h 30, juste avant la fenêtre), CHU de Guadeloupe (F2, régional)
+- Relecteurs : faits BLOQUANT (smile : « supprimé chez 49 » trop absolu, un patient mort de la chimiothérapie préparatoire → « essai », « résultats provisoires », « traitement risqué » ; Monde : « ratée » = jugement, Al Jazeera publié avant l'arrivée → HuffPost ; France : « effort » et non « économies », « État et opérateurs ») · forme OK · corrigé en une passe
+- Publication : vidéo programmée 8 h (Instagram Reel dans la grille, TikTok) ; test musiques cycle 1, Morning Fingerpicks ; relevé 72 h : 10/12 en carrousel, rien à relever (premier relevé le 14/12)
+- Simon : rien pour l'instant
+- Leçon : smile tiré d'un essai médical : vérifier les décès liés au traitement ; une source publiée avant l'événement ne le confirme pas, voir LECONS.md

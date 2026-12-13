@@ -16,6 +16,7 @@ Comment ça marche :
 - 6/12 : l'essai de nuit avait mis Léon Marchand en France. Faut-il du sport dans Actu ? Non, le compte Sport existe, sauf événement national exceptionnel. → règle (étape 2).
 - 6/12 (essai de nuit) : écarté à juste titre, un sujet Monde dont la date n'était pas sûre, et deux « bonnes nouvelles » qui n'étaient pas récentes (étude de 2025, découverte de juillet). Toujours vérifier la date de l'annonce, pas seulement celle de l'article.
 
+- 13/12 : la chute du gouvernement belge (meilleur sujet Monde) a été écartée parce que l'info France parlait aussi de budget : deux budgets le même jour = même thème. Un dimanche, le smile est encore maigre (troisième smile d'affilée tiré de la santé ou d'un congrès).
 - 7/12 : un lundi, aucune bonne nouvelle mesurable dans la fenêtre (dimanche 7 h → lundi 7 h). Repli sur une annonce du 2/12 (électriques dans l'UE), signalée à Simon. Chercher plus tôt les bonnes nouvelles du week-end, et garder une réserve.
 
 ## Faits
@@ -37,6 +38,8 @@ Comment ça marche :
 - 10/12 : « Il faudra son feu vert » (de l'Autorité de la concurrence) : les sources parlent de plusieurs autorités (concurrence, Commission européenne, Arcom, AMF). Ne pas désigner une autorité que les sources ne nomment pas ; et c'est la finalisation qui est visée en 2028, pas « le rachat ».
 - 11/12 : un résultat d'essai clinique se cite avec son indicateur exact (« survie sans métastase à 3 ans », pas « restent sans métastase ») et son périmètre (patientes qui ont *renoncé* à l'opération, dont certaines opérées plus tard). Smile tiré d'un congrès médical : communiqué de l'AACR + OncoDaily + publication JCO, sans grand média généraliste ; signalé à Simon.
 - 12/12 : une date à venir annoncée par une seule partie (échange de prisonniers « les 15 et 16 décembre », Kremlin seul) s'attribue : « selon le Kremlin ». Même famille que le délai d'Eisenkot (7/12) : deuxième fois → règle (étape 3).
+- 13/12 : smile tiré d'un essai médical (risto-cel, drépanocytose) : un des 49 patients est mort de la chimiothérapie préparatoire. Le relecteur a bloqué « a supprimé les crises chez 49 » : écrire « dans un essai », « résultats provisoires », et dire le risque (« traitement risqué ») sans parler de mort. Pour un smile médical, chercher d'abord les décès et effets graves ; s'il y en a, préférer une autre bonne nouvelle.
+- 13/12 : une source publiée avant l'événement (Al Jazeera, « attendu samedi ») ne confirme pas qu'il a eu lieu : citer une source parue après. Et « déclaration d'indépendance ratée » : « ratée » est un jugement, écrire « unilatérale ».
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 
 ## Écriture
@@ -75,7 +78,7 @@ Comment ça marche :
 
 ## Ce qui marche auprès du public
 
-Vide pour l'instant. Le bilan du dimanche le remplira avec les statistiques (portée, enregistrements, partages) dès qu'il y aura quelques semaines de publications.
+- Bilan du 13/12 (première semaine, 7 au 12/12, chiffres Buffer) : TikTok 244 vues au total (3 à 4 vues par jour du 7 au 9/12, puis 75 à 80 à partir du 10/12, carrousel compris) ; Instagram 147 vues, portée 3 à 4 avec les carrousels, 9 puis 27 avec les Reels (11 et 12/12). Partages : 3 (TikTok 10/12) et 2 (TikTok 12/12). Abonnés : non fournis par Buffer. Une semaine, c'est trop peu pour conclure.
 - 10/12 (après-midi, vidéo) : les sources doivent se voir sur chaque page de la vidéo (elles y étaient, mais trop petites et trop tard : agrandies et affichées pendant la phrase). L'écran de fin doit rester léger : ne pas y entasser de texte.
 - 10/12 : Simon a fait deux musiques avec Suno (« Morning Briefing », 100 bpm, do majeur). Suno place les parties 0,2 à 0,3 s trop tôt : le moteur recale tout seul (`--musique`). Il veut un son plus humain et acoustique (accords et mélodie plus riches, feutré, pastel, café, bonne humeur), pas de synthé.
 - 10/12 : le test « un jour sur deux » sur Instagram est une proposition de Simon, pas une décision définitive : lui demander son avis avant de figer un choix de format.
