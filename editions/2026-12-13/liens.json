@@ -1,0 +1,58 @@
+[
+ [
+  {
+   "media": "Acteurs publics",
+   "titre": "Postes créés et supprimés : ce que prévoyait le budget 2027 en octobre",
+   "url": "https://acteurspublics.fr/articles/budget-2027-le-gouvernement-projette-la-creation-nette-de-8-000-postes-de-fonctionnaires-de-letat/",
+   "abonnes": true
+  },
+  {
+   "media": "Force ouvrière",
+   "titre": "Le point de vue d'un syndicat de fonctionnaires sur les coupes",
+   "url": "https://www.force-ouvriere.fr/fonction-publique-de-plus-en-plus-une-variable-d-ajustement-20377"
+  },
+  {
+   "media": "Public Sénat",
+   "titre": "Présidentielle : la proposition de Gabriel Attal sur le nombre de fonctionnaires",
+   "url": "https://www.publicsenat.fr/actualites/politique/reduction-de-nombre-de-fonctionnaires-le-virage-a-180-degres-de-gabriel-attal"
+  }
+ ],
+ [
+  {
+   "media": "Equinox",
+   "titre": "De 2017 à l'amnistie : pourquoi il peut rentrer maintenant",
+   "url": "https://www.equinoxmagazine.fr/?p=264419"
+  },
+  {
+   "media": "Ara · quotidien catalan",
+   "titre": "L'éditorial d'un grand journal catalan sur ce retour",
+   "url": "https://en.ara.cat/editorial/the-return-of-puigdemont_129_5920745.html",
+   "anglais": true
+  },
+  {
+   "media": "Bloomberg",
+   "titre": "Ce que ce retour change pour la politique espagnole",
+   "url": "https://uk.news.yahoo.com/catalan-pariah-returns-spain-plans-193814190.html",
+   "anglais": true
+  }
+ ],
+ [
+  {
+   "media": "National Geographic",
+   "titre": "Après les premières guérisons, rendre ces traitements accessibles",
+   "url": "https://www.nationalgeographic.com/health/article/gene-therapy-sickle-cell-future-crispr",
+   "abonnes": true,
+   "anglais": true
+  },
+  {
+   "media": "Fréquence Médicale",
+   "titre": "Thérapie génique chez l'enfant : les résultats et leurs limites",
+   "url": "https://www.frequencemedicale.com/generaliste/actualites/15417-Drepanocytose-la-therapie-cellulaire-efficace-dans-une-population-pediatrique"
+  },
+  {
+   "media": "Haute Autorité de santé",
+   "titre": "En France, qui peut recevoir ce type de traitement",
+   "url": "https://www.has-sante.fr/upload/docs/evamed/CT-20799_CASGEVY_PIC_INS_AvisDef_CT20799_EPI802.pdf"
+  }
+ ]
+]

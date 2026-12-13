@@ -110,6 +110,20 @@ Ensuite :
 - Si un problème de **fait** reste douteux après correction : remplacer l'info par le sujet suivant du classement, puis faire revérifier cette seule info par un relecteur faits.
 - **Limite : 7 h 50.** Si l'édition n'est pas propre à cette heure, ne rien publier. Prévenir Simon (étape 9) en expliquant ce qui bloque.
 
+## 6 bis. « Pour creuser » (pour le site, tous les jours depuis le 14/12, décidé par Simon le 13/12)
+
+Une fois les 3 infos définitives (après la relecture), choisir pour chaque info **3 articles pour aller plus loin** et les écrire dans `editions/DATE/liens.json`, dans l'ordre des infos :
+```json
+[[{"media": "…", "titre": "…", "url": "https://…", "abonnes": true, "anglais": true}, …], […], […]]
+```
+- **Ce qu'on cherche** : des articles qui expliquent ou approfondissent (décryptage, analyse, enquête, entretien, avis officiel, étude), pas la même dépêche que les sources. Des **médias et des sensibilités différents** pour une même info ; un point de vue (syndicat, éditorial, tribune) seulement s'il est annoncé comme tel dans le titre (« Le point de vue de… », « L'éditorial de… »).
+- **Jamais** : presse à scandale (Daily Mail, The Sun…), sites militants ou complotistes, réseaux sociaux, contenus sans auteur identifiable.
+- **Vérifier chaque lien** avec WebFetch : la page existe, parle bien du sujet, et ce n'est pas une page d'accueil. Si une page refuse WebFetch, ne la garder que si le résultat de recherche montre clairement l'article.
+- **`titre`** : écrit par nous, descriptif et neutre, 80 signes au plus (ce que le lecteur va trouver), pas le titre racoleur de l'article. `media` : le nom du média tel qu'il s'écrit. `abonnes: true` si l'article est réservé aux abonnés, `anglais: true` s'il est en anglais (sinon, ne pas mettre ces champs).
+- Faute de 3 bons articles, en mettre 2, voire 1 : jamais de remplissage.
+- **Ça ne retarde jamais la publication** : s'il est plus de 7 h 45, programmer d'abord les posts (étape 7), puis faire cette étape.
+- Rien ne change sur Instagram ni sur TikTok : ces liens servent au site (maquette en attente de validation, rien n'est publié sur just3.fr sans l'accord de Simon).
+
 ## 7. Publication
 
 1. Commit puis push des fichiers de `editions/DATE/` et de la vidéo : `git add editions/DATE reels && git commit -m "Édition du DATE" && git -c push.negotiate=true push`.
@@ -163,7 +177,7 @@ Ne jamais mettre de mention IA sur les slides : c'est la décision de Simon.
 2. Si l'édition a appris quelque chose (erreur trouvée par un relecteur, info difficile à départager, contrôle automatique qui a bloqué) : l'écrire en une ou deux lignes datées dans la bonne rubrique de **LECONS.md**. Si la même erreur y figure déjà, c'est la deuxième fois : en faire une règle dans cette procédure et noter « → règle » dans LECONS.md.
 2 bis. **Tests A/B — relevé à âge fixe** : relever les chiffres de la vidéo publiée **3 jours avant** `DATE` (72 h, toujours le même âge) : `list_posts` avec `includeMetrics: true`, canaux Instagram et TikTok, `dueAt` de ce jour-là. Ajouter une ligne au tableau « Résultats » de TESTS.md (date, variante d'après le calendrier, TikTok vues / durée moyenne de visionnage / partages, Instagram vues / partages si Buffer les donne, sinon « — »). Si Buffer ne répond pas, écrire « non relevé » et continuer : ça ne bloque jamais l'édition.
 3. **Rotation des vidéos** : retirer du dossier `reels/` (`git rm`) les vidéos et planches dont la date est antérieure de plus de 3 jours à `DATE`. C'est la seule suppression autorisée.
-4. Commit puis push de `editions/DATE/classement.json`, de JOURNAL.md, de LECONS.md, de TESTS.md, de la rotation et de tout fichier ajouté depuis. Ne rien supprimer d'autre.
+4. Commit puis push de `editions/DATE/classement.json`, de `editions/DATE/liens.json`, de JOURNAL.md, de LECONS.md, de TESTS.md, de la rotation et de tout fichier ajouté depuis. Ne rien supprimer d'autre.
 
 ## 9. Résumé à Simon
 
@@ -197,6 +211,13 @@ Simon veut tout voir au même endroit : le message ET ce qui part à 8 h. Il peu
    - Dans les deux cas, noter ce qu'il a demandé et ce qui a été fait dans l'entrée du jour de JOURNAL.md.
 6. Si Simon donne une **règle valable pour la suite** (« plus jamais… », « à partir de maintenant… ») : l'ajouter aux « Règles de Simon » de l'étape 2 ou à l'étape concernée, et la noter dans LECONS.md avec « → règle ». Commit, push, et le lui confirmer en une ligne.
 7. Ce qu'il dit aimer ou ne pas aimer va dans la rubrique « Goûts de Simon » de LECONS.md. **Un échange demandé est un indice précieux** : noter ce qu'il a préféré et à quoi (« a pris l'info sur X plutôt que Y »). Quand une préférence revient deux fois, proposer d'en faire une règle de sélection.
+
+## 9 bis. Corrections
+
+La méthode du site promet : « chaque correction est signalée sous l'info concernée, avec sa date ». Quand Simon transmet une erreur signalée (par exemple un message reçu sur contact@just3.fr) :
+1. Vérifier l'erreur par de nouvelles recherches. Si elle n'est pas confirmée, le dire à Simon avec les sources, et ne rien changer.
+2. Si elle est confirmée : ajouter à l'info concernée, dans `editions/DATE/actu.json`, le champ `"corr": {"date": "14 décembre", "texte": "<ce qui était faux et ce qui est juste, en une phrase>"}`. Ne pas réécrire le texte publié : la correction s'affiche dessous, sur le site.
+3. Les images déjà publiées sur Instagram et TikTok ne peuvent pas être modifiées. Proposer à Simon le texte d'une correction à mettre lui-même dans la légende (Instagram permet de modifier la légende) ou en commentaire épinglé.
 
 ## 10. Le dimanche : bilan de la semaine
 
