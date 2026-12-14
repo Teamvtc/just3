@@ -17,6 +17,7 @@ Comment ça marche :
 - 6/12 (essai de nuit) : écarté à juste titre, un sujet Monde dont la date n'était pas sûre, et deux « bonnes nouvelles » qui n'étaient pas récentes (étude de 2025, découverte de juillet). Toujours vérifier la date de l'annonce, pas seulement celle de l'article.
 
 - 13/12 : la chute du gouvernement belge (meilleur sujet Monde) a été écartée parce que l'info France parlait aussi de budget : deux budgets le même jour = même thème. Un dimanche, le smile est encore maigre (troisième smile d'affilée tiré de la santé ou d'un congrès).
+- 14/12 : deuxième lundi sans bonne nouvelle mesurable dans la fenêtre : repli sur Wisdom, l'albatros (communiqué USFWS du 11/12, limite des 72 h). Le lundi, chercher le smile en premier et sur 72 h dès le début.
 - 7/12 : un lundi, aucune bonne nouvelle mesurable dans la fenêtre (dimanche 7 h → lundi 7 h). Repli sur une annonce du 2/12 (électriques dans l'UE), signalée à Simon. Chercher plus tôt les bonnes nouvelles du week-end, et garder une réserve.
 
 ## Faits
@@ -28,6 +29,7 @@ Comment ça marche :
 - 6/12 (essai de nuit) : l'inhumation avait déjà eu lieu la veille, alors que le texte l'annonçait au futur. Vérifier où en est l'événement au moment de la publication (à venir, en cours, terminé).
 - 6/12 (essai de nuit) : le 400 m 4 nages de Marchand était aussi un record du monde, et le premier texte ne le disait pas. Chercher le fait le plus fort d'une info avant de rédiger.
 - 6/12 (essai de nuit) : deux sources citées étaient impossibles à vérifier. N'écrire dans `src` que des médias dont on a lu l'article.
+- 14/12 : « Le Figaro » mis dans `src` d'après un titre vu dans un autre article, sans l'avoir lu ; le relecteur ne l'a pas trouvé. Deuxième fois après le 6/12 → règle (étape 3). Et « le gouvernement refuse » allait trop loin : le ministre avait énoncé une règle (« ne sera pas homologuée »), pas rejeté une demande reçue.
 
 - 7/12 : un délai légal lu dans une seule source (« sept jours pour obtenir la confiance ») était contesté ailleurs (point de départ flou). Pour un délai ou une date à venir, vérifier ce qui le déclenche ; sinon écrire « attendue dans les prochains jours ».
 - 7/12 : un chiffre secondaire (France ~31 %) n'était que dans une source : retiré. Le relire avant chaque détail.

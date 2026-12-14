@@ -1,0 +1,173 @@
+[
+ {
+  "sujet": "Le gouvernement exclut d'homologuer les hausses de péages prêtées à Vinci (jusqu'à 61,8 %)",
+  "rubrique": "FRANCE",
+  "note": 68,
+  "retenu": true,
+  "sources": [
+   "Le Parisien (via reprises)",
+   "L'Automobiliste",
+   "Presse-citron",
+   "franceinfo (Amiel, non lu)"
+  ]
+ },
+ {
+  "sujet": "Premier grand meeting de David Lisnard à Lyon, 15 000 personnes selon les organisateurs",
+  "rubrique": "FRANCE",
+  "note": 55,
+  "retenu": false,
+  "code": "F2",
+  "raison": "meeting de campagne d'un seul candidat, impact moindre",
+  "sources": [
+   "L'Express via 6Médias",
+   "Lyon Mag",
+   "AFP via La Libre"
+  ]
+ },
+ {
+  "sujet": "Budget 2027 : quatre motions de censure lundi, puis nouveaux 49.3",
+  "rubrique": "FRANCE",
+  "note": 60,
+  "retenu": false,
+  "raison": "événement en cours (issue inconnue), budget déjà traité 3 fois cette semaine",
+  "sources": [
+   "AFP via Boursorama",
+   "Public Sénat"
+  ]
+ },
+ {
+  "sujet": "Marine Le Pen à Mayotte multiplie les promesses",
+  "rubrique": "FRANCE",
+  "note": 40,
+  "retenu": false,
+  "raison": "campagne, une seule dépêche lue en titre",
+  "sources": [
+   "AFP via La Libre (titre)"
+  ]
+ },
+ {
+  "sujet": "Mort de l'ancien Premier ministre canadien Paul Martin, 88 ans",
+  "rubrique": "MONDE",
+  "note": 64,
+  "retenu": true,
+  "sources": [
+   "AP",
+   "Reuters",
+   "Encyclopédie canadienne"
+  ]
+ },
+ {
+  "sujet": "Israël veut rouvrir son ambassade à Dublin, premier appel Lapid-Safadi depuis 2023",
+  "rubrique": "MONDE",
+  "note": 62,
+  "retenu": false,
+  "code": "M2",
+  "raison": "troisième sujet sur le gouvernement Eisenkot en 7 jours",
+  "sources": [
+   "PA",
+   "TheJournal.ie",
+   "Times of Israel",
+   "AFP"
+  ]
+ },
+ {
+  "sujet": "Colombie : deux attaques de drones tuent 6 soldats près du Venezuela",
+  "rubrique": "MONDE",
+  "note": 58,
+  "retenu": false,
+  "code": "M3",
+  "raison": "impact moindre",
+  "sources": [
+   "AP",
+   "Al Jazeera"
+  ]
+ },
+ {
+  "sujet": "Transnistrie : Vitali Neagu en tête de la présidentielle (72,8 %, résultats partiels)",
+  "rubrique": "MONDE",
+  "note": 54,
+  "retenu": false,
+  "raison": "résultats préliminaires, sources surtout russes, publiés à la limite de la fenêtre",
+  "sources": [
+   "RBC",
+   "RIA",
+   "Nasha Niva",
+   "Reuters (vote)"
+  ]
+ },
+ {
+  "sujet": "Poutine annonce le missile Sarmat en service de combat",
+  "rubrique": "MONDE",
+  "note": 45,
+  "retenu": false,
+  "raison": "affirmation d'une seule partie, invérifiable",
+  "sources": [
+   "Bloomberg",
+   "Militarnyi"
+  ]
+ },
+ {
+  "sujet": "Crash d'un hélicoptère militaire en Indonésie, 6 morts",
+  "rubrique": "MONDE",
+  "note": 40,
+  "retenu": false,
+  "raison": "impact limité, heure à la limite de la fenêtre",
+  "sources": [
+   "Al Jazeera/AFP",
+   "The Star"
+  ]
+ },
+ {
+  "sujet": "G20 à Miami",
+  "rubrique": "MONDE",
+  "note": 50,
+  "retenu": false,
+  "raison": "en cours, issue inconnue",
+  "sources": [
+   "Al Jazeera"
+  ]
+ },
+ {
+  "sujet": "Wisdom, l'albatros d'au moins 75 ans, de retour à Midway",
+  "rubrique": "LE SMILE",
+  "note": 52,
+  "retenu": true,
+  "sources": [
+   "USFWS",
+   "Popular Science",
+   "FOX Weather"
+  ]
+ },
+ {
+  "sujet": "Lac Manly réapparu dans la Vallée de la Mort",
+  "rubrique": "LE SMILE",
+  "note": 30,
+  "retenu": false,
+  "raison": "phénomène météo récurrent, pas un progrès, orage avec dégâts ; 9/12",
+  "sources": [
+   "NPS",
+   "AccuWeather"
+  ]
+ },
+ {
+  "sujet": "Plus de poissons natifs dans les rivières anglaises (2000-2023)",
+  "rubrique": "LE SMILE",
+  "note": 45,
+  "retenu": false,
+  "raison": "annonce du 7/12, au-delà de 72 h",
+  "sources": [
+   "Queen Mary University",
+   "Good News Network"
+  ]
+ },
+ {
+  "sujet": "Cancer du sein : cryoablation au lieu de la chirurgie (essai CRYSTAL-SIX)",
+  "rubrique": "LE SMILE",
+  "note": 35,
+  "retenu": false,
+  "raison": "trop proche du smile du 11/12, résultats de congrès, annonce début décembre",
+  "sources": [
+   "Good News Network"
+  ]
+ }
+]

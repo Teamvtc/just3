@@ -92,3 +92,12 @@ Modèle :
 - Publication : vidéo programmée 8 h (Instagram Reel dans la grille, TikTok) ; test musiques cycle 1, Morning Fingerpicks ; relevé 72 h : 10/12 en carrousel, rien à relever (premier relevé le 14/12)
 - Simon : rien pour l'instant
 - Leçon : smile tiré d'un essai médical : vérifier les décès liés au traitement ; une source publiée avant l'événement ne le confirme pas, voir LECONS.md
+
+## 2026-12-14 (lundi) · Actu
+
+- Infos : FRANCE « Péages » (l'État exclut d'homologuer les hausses prêtées à Vinci) · MONDE « Martin » (mort de l'ex-Premier ministre canadien) · LE SMILE « Albatros » (Wisdom, 75 ans au moins, de retour à Midway)
+- Écartées de justesse : Israël rouvre l'ambassade à Dublin (M2, troisième sujet Eisenkot en 7 jours), meeting Lisnard (F2, un seul candidat), motions de censure (en cours), Transnistrie (résultats partiels)
+- Relecteurs : faits BLOQUANT (« refuse » → « exclut d'homologuer » ; hausses « non confirmées par Vinci » ; Le Figaro cité sans avoir été lu → L'Automobiliste ; « elle parade » → « nouveau partenaire potentiel ») · forme OK · corrigé en une passe
+- Publication : premier jour de l'alternance, carrousel programmé 8 h (Instagram et TikTok) ; relevé 72 h : vidéo du 11/12 notée dans TESTS.md
+- Simon : rien pour l'instant
+- Leçon : smile du lundi encore en repli (Wisdom, communiqué du 11/12) ; source affichée sans lecture, deuxième fois → règle (étape 3)

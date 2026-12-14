@@ -85,3 +85,4 @@ Décidé par Simon le 13/12 : alternance sur les deux comptes, carrousel les jou
 
 | Date | Morceau | TikTok vues | TikTok durée moy. (s) | TikTok partages | Instagram vues | Instagram partages | Remarque |
 |---|---|---|---|---|---|---|---|
+| 2026-12-11 | Morning Light | 81 | 4,25 | 0 | 39 | 0 | Chiffres Buffer mis à jour le 13/12 (environ 60 h, pas 72 h). Instagram : durée moy. 25,8 s, portée 12. Vidéo de 27,6 s. |
