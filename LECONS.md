@@ -102,3 +102,5 @@ Comment ça marche :
 - 14/12 au soir (Simon) : une agence et un média qui reprend sa dépêche comptent pour DEUX sources (« ce n'est pas à moi de refaire le travail des agences ») ; pas de règle anti-tabloïd. → règle : ne pas reproposer ces deux règles.
 - 14/12 au soir (Simon) : « 3 infos. Pas plus. » en haut de la couverture des carrousels, comme sur la vidéo (« simple, efficace, minimaliste » ; ça dit tout de suite de quoi on parle). Fait dans moteur/just3.py.
 - 14/12 au soir (Simon) : à partir du 15/12, TikTok carrousel 8 h + vidéo 18 h, Instagram carrousel 8 h + Reel test en brouillon (le connecteur Buffer ne coche pas « Trial reel » : Simon le fait).
+- 14/12 au soir : Simon veut du 100 % automatique. Reel test programmé par GitHub Actions (dépôt just3-site, API Buffer avec trialReelGraduationStrategy = manual, clé dans le secret BUFFER_API_KEY). Essai en brouillon réussi le 14/12 (Buffer garde bien « manual »). Le matin : écrire editions/DATE/legende-instagram.txt.
+- 14/12 au soir : site en ligne sur just3.fr (dépôt teamvtc/just3-site, reconstruit seul chaque matin après 8 h). DNS OVH : 4 A vers GitHub + www en CNAME ; MX et _domainkey intacts.
