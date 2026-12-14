@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-14",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Péages",
+   "ic": "road",
+   "s": "Le gouvernement exclut d'homologuer des hausses de péages jusqu'à 61,8 % que Vinci aurait demandées pour 2027.",
+   "d": "Révélées par Le Parisien, non confirmées par Vinci. Le ministre des Transports prévoit une hausse moyenne de 2,5 % au 1er février.",
+   "src": "Le Parisien, L'Automobiliste"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Martin",
+   "ic": "leaf-maple",
+   "s": "L'ancien Premier ministre canadien Paul Martin est mort à 88 ans, ont annoncé ses fils dimanche soir.",
+   "d": "Premier ministre de 2003 à 2006, il avait, aux Finances, ramené le Canada à l'excédent budgétaire. Son gouvernement a légalisé le mariage homosexuel en 2005.",
+   "src": "AP, Reuters"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Albatros",
+   "ic": "feather",
+   "s": "Wisdom, albatros d'au moins 75 ans et plus vieil oiseau sauvage bagué connu, est revenue sur l'atoll de Midway.",
+   "d": "Baguée en 1956, elle aurait pondu 50 à 60 œufs, selon le service américain de la faune. Elle a été vue avec un nouveau partenaire potentiel.",
+   "src": "USFWS, Popular Science"
+  }
+ ]
+}
