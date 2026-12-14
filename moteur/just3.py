@@ -112,13 +112,15 @@ def ig_cover(e, a):
 <div style="background: {C[k][0]}; color: {C[k][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">{i['word']}</div></div>
 </div>''' for k, i in enumerate(e['infos']))
     return f'''<div style="{SL}; background: {HBG}; color: {HINK}; padding: 44px; display: flex; flex-direction: column; justify-content: space-between">
+<div>
 <div style="display: flex; justify-content: space-between; align-items: center">
 {logo_hdr(a['suffixe'])}
 <div style="{LAB}; font-size: 13px">{date_longue(e['date'])}</div>
 </div>
+<div style="margin-top: 26px; font-family: 'Inter Display', Inter, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.015em">3 infos. Pas plus.</div>
+</div>
 <div style="font-family: {AN}; font-size: {size}px; line-height: 1.08; text-transform: uppercase; display: flex; flex-direction: column; gap: 10px">{rows}</div>
-<div style="display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600">
-<div>3 infos, pas plus</div>
+<div style="display: flex; justify-content: flex-end; align-items: center">
 {arrow(HINK)}
 </div>
 {GRAIN}
@@ -199,9 +201,9 @@ def tt_cover(e, a):
     return f'''<div style="{FR}; background: {HBG}; color: {HINK}">
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; display: flex; justify-content: space-between; align-items: center">
 {logo_hdr(a['suffixe'], 32)}<div style="{LAB}; font-size: 13px">{date_longue(e['date'])}</div></div>
-<div style="position: absolute; left: {L}px; right: {W - R}px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: {TOP + 40}px 0 {H - BOT + 40}px">
+<div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 66}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.015em">3 infos. Pas plus.</div>
+<div style="position: absolute; left: {L}px; right: {W - R}px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: {TOP + 140}px 0 {H - BOT + 40}px">
 <div style="font-family: {AN}; font-size: {size}px; line-height: 1.08; text-transform: uppercase; display: flex; flex-direction: column; gap: 22px">{rows}</div></div>
-<div style="position: absolute; left: {L}px; bottom: {H - BOT}px; font-size: 17px; font-weight: 600">3 infos, pas plus</div>
 {GRAIN}
 </div>'''
 
