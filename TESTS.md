@@ -79,7 +79,7 @@ Après le 03/02 et en attendant la décision de Simon : `--musique musiques/essa
 
 ## Carrousel ou vidéo (à partir du 14/12)
 
-Décidé par Simon le 13/12 : alternance sur les deux comptes, carrousel les jours pairs, vidéo les jours impairs. Les retours de ses proches préfèrent le carrousel (on lit à son rythme) ; la vidéo reste testée pour la découverte du compte. Le relevé à 72 h couvre aussi les carrousels. Comparaison au bout de 3 semaines environ (vers le 04/01) : vues, partages, enregistrements et abonnements gagnés, en médiane par format, plateforme par plateforme. La durée de visionnage ne sert qu'à départager les musiques entre elles.
+Décidé par Simon le 13/12 : alternance sur les deux comptes, carrousel les jours pairs, vidéo les jours impairs. **Depuis le 15/12 (décision de Simon le 14/12), Instagram publie le carrousel tous les jours : la comparaison ne se fait plus que sur TikTok.** Les retours de ses proches préfèrent le carrousel (on lit à son rythme) ; la vidéo reste testée pour la découverte du compte. Le relevé à 72 h couvre aussi les carrousels. Comparaison au bout de 3 semaines environ (vers le 04/01) : vues, partages, enregistrements et abonnements gagnés, en médiane par format, plateforme par plateforme. La durée de visionnage ne sert qu'à départager les musiques entre elles.
 
 ## Résultats (une ligne chaque matin, chiffres à 72 h)
 
