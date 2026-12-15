@@ -1,0 +1,147 @@
+[
+ {
+  "sujet": "La Commission européenne laisse la France poursuivre son projet d'interdire les réseaux sociaux aux moins de 15 ans",
+  "rubrique": "FRANCE",
+  "note": 80,
+  "retenu": true,
+  "sources": [
+   "AFP via Sud Radio",
+   "Toute l'Europe",
+   "France Mag"
+  ]
+ },
+ {
+  "sujet": "Budget 2027 : quatre motions de censure rejetées lundi, nouveaux 49.3 sur les dépenses",
+  "rubrique": "FRANCE",
+  "note": 72,
+  "retenu": false,
+  "code": "F2",
+  "raison": "quatrième sujet budget en une semaine, nouvelles motions mercredi",
+  "sources": [
+   "Toute l'Europe"
+  ]
+ },
+ {
+  "sujet": "Hôpitaux : la crainte d'une triple épidémie (grippe, Covid, bronchiolite) pendant les fêtes",
+  "rubrique": "FRANCE",
+  "note": 58,
+  "retenu": false,
+  "code": "F3",
+  "raison": "une crainte plus qu'un fait nouveau, articles à lire avant tout échange",
+  "sources": [
+   "AFP via France 24 (titre)",
+   "Sud Radio (titre)"
+  ]
+ },
+ {
+  "sujet": "Marine Le Pen en visite à La Réunion",
+  "rubrique": "FRANCE",
+  "note": 38,
+  "retenu": false,
+  "raison": "campagne d'un seul parti",
+  "sources": [
+   "Outre-mer La 1ère (titre)"
+  ]
+ },
+ {
+  "sujet": "Un policier blessé par balle à Paris",
+  "rubrique": "FRANCE",
+  "note": 35,
+  "retenu": false,
+  "raison": "fait divers",
+  "sources": [
+   "TF1 INFO (titre)"
+  ]
+ },
+ {
+  "sujet": "La BCE choisit les futurs billets en euros : oiseaux et cours d'eau",
+  "rubrique": "MONDE",
+  "note": 82,
+  "retenu": true,
+  "sources": [
+   "BCE",
+   "AFP via Boursorama",
+   "L'Express avec 6Médias via Orange"
+  ]
+ },
+ {
+  "sujet": "Accord commercial États-Unis-Inde signé au G20 de Miami, 500 milliards de dollars d'achats prévus sur 5 ans",
+  "rubrique": "MONDE",
+  "note": 78,
+  "retenu": false,
+  "code": "M2",
+  "raison": "pas encore en vigueur, texte définitif à signer, taux de douane divergents (17 ou 18 %)",
+  "sources": [
+   "Al Jazeera (avec Reuters)",
+   "franceinfo (titre)"
+  ]
+ },
+ {
+  "sujet": "Israël : le gouvernement approuve une commission d'enquête d'État sur le 7 octobre",
+  "rubrique": "MONDE",
+  "note": 75,
+  "retenu": false,
+  "code": "M3",
+  "raison": "troisième sujet Eisenkot en 9 jours",
+  "sources": [
+   "Al Jazeera (titre)",
+   "Times of Israel (titre)",
+   "NPR (titre)"
+  ]
+ },
+ {
+  "sujet": "Chine : séisme de magnitude 5,8 dans le Gansu, au moins 62 morts",
+  "rubrique": "MONDE",
+  "note": 68,
+  "retenu": false,
+  "raison": "bilan encore provisoire",
+  "sources": [
+   "Weather.com (titre)",
+   "France 24 (titre)"
+  ]
+ },
+ {
+  "sujet": "Otaries d'Australie : premier essai de vaccin contre la grippe aviaire",
+  "rubrique": "LE SMILE",
+  "note": 58,
+  "retenu": true,
+  "sources": [
+   "The Guardian",
+   "ABC",
+   "Nature World News"
+  ]
+ },
+ {
+  "sujet": "Allemagne : 58,6 % de l'électricité consommée en 2026 est renouvelable, un record",
+  "rubrique": "LE SMILE",
+  "note": 60,
+  "retenu": false,
+  "code": "S2",
+  "raison": "annonce du 9/12, au-delà de 72 h ; estimation provisoire",
+  "sources": [
+   "DPA via Yahoo",
+   "ESG News"
+  ]
+ },
+ {
+  "sujet": "Bontebok : l'antilope passée de 17 à près de 11 000 individus",
+  "rubrique": "LE SMILE",
+  "note": 45,
+  "retenu": false,
+  "raison": "décision du 8/12, demande portée par un lobby de la chasse",
+  "sources": [
+   "Gigantum",
+   "NewsBreak"
+  ]
+ },
+ {
+  "sujet": "Feux de végétation : émissions mondiales au plus bas depuis 2003",
+  "rubrique": "LE SMILE",
+  "note": 50,
+  "retenu": false,
+  "raison": "chiffre annuel dans une seule source ; été très destructeur en Espagne",
+  "sources": [
+   "GSM Global News"
+  ]
+ }
+]

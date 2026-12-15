@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-15",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Réseaux",
+   "ic": "device-mobile",
+   "s": "Bruxelles laisse la France poursuivre son projet d'interdire les réseaux sociaux aux moins de 15 ans.",
+   "d": "Le Parlement français doit encore voter le texte, qui prévoit une dérogation dès 13 ans avec l'accord des parents. Le Conseil constitutionnel a censuré une première version en août.",
+   "src": "AFP, Toute l'Europe"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Billets",
+   "ic": "cash",
+   "s": "La BCE a choisi les futurs billets en euros, avec des oiseaux et des cours d'eau d'Europe.",
+   "d": "Près de 10 millions de personnes ont répondu à une enquête en ligne. Selon la BCE, les nouveaux billets arriveront au début des années 2030. Les actuels resteront valables.",
+   "src": "BCE, AFP"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Otaries",
+   "ic": "vaccine",
+   "s": "En Australie, 15 otaries d'une espèce menacée participent à un essai inédit de vaccin contre la grippe aviaire.",
+   "d": "Parmi elles, des petits, tenus en douceur par des soigneurs pendant la piqûre. Deux doses sont prévues, puis des prises de sang pour voir si leur immunité réagit.",
+   "src": "The Guardian, ABC"
+  }
+ ]
+}
