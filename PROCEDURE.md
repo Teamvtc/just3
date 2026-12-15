@@ -188,7 +188,7 @@ Simon veut tout voir au même endroit : le message ET ce qui part à 8 h. Il peu
 
 1. Chaque jour : envoyer les 5 slides Instagram (`actu-instagram-1.jpg` à `-5.jpg`) en un envoi avec l'outil SendUserFile, puis les deux vidéos (`reels/actu-DATE.mp4` pour le Reel test Instagram, `reels/actu-DATE-tiktok.mp4` pour TikTok) en un second envoi. Les slides TikTok ne sont pas envoyées (mêmes textes que les slides Instagram). C'est ce qui part à 8 h. Dire en une ligne la variante du jour d'après TESTS.md (par exemple « Test musiques : cycle 1, A Fresh Start »).
 2. Si la vidéo a échoué, le dire : ce jour-là, seuls les carrousels partent.
-   Reel test Instagram : **en pause depuis le 15/12** (Instagram refuse les Reels test sous 200 abonnés). Ne rien en dire dans le message, sauf si Simon a décidé autre chose (voir LECONS.md).
+   Une ligne : « Reel Instagram de 18 h : programmé automatiquement (Reel classique hors grille jusqu'à 200 abonnés, puis Reel test). »
 3. Puis un message court (outil SendUserMessage, et notification si disponible) :
    - les deux légendes (Instagram, puis TikTok) telles qu'elles sont dans Buffer, chacune en bloc de texte ;
    - l'heure de publication programmée ;
@@ -237,7 +237,7 @@ La méthode du site promet : « chaque correction est signalée sous l'info conc
 Seulement le dimanche, après l'étape 9 (l'édition du jour passe d'abord) :
 1. Relire les 7 dernières entrées de JOURNAL.md et LECONS.md.
 2. Statistiques, si le connecteur Buffer les donne : `get_aggregated_post_metrics` sur Instagram et sur TikTok pour les 7 derniers jours, puis le détail des publications (`list_posts`) pour repérer la meilleure et la moins bonne. Comparer avec la semaine précédente.
-2 bis. Tests A/B : le tableau de TESTS.md est rempli chaque matin (étape 8.2 bis). Le dimanche, noter le nombre d'abonnés si Buffer le donne et dire à Simon où en est le test (sans conclure avant la fin). Quand la dernière vidéo d'un test a ses chiffres à 72 h, appliquer la règle de lecture de TESTS.md et donner le résultat à Simon ; ne pas changer la variante par défaut sans son accord. Si le compte Instagram atteint 200 abonnés, le dire à Simon : on peut relancer le Reel test (workflow reel-test de just3-site, en pause depuis le 15/12). À 500 abonnés, le dire aussi : c'est le point d'étape prévu.
+2 bis. Tests A/B : le tableau de TESTS.md est rempli chaque matin (étape 8.2 bis). Le dimanche, noter le nombre d'abonnés si Buffer le donne et dire à Simon où en est le test (sans conclure avant la fin). Quand la dernière vidéo d'un test a ses chiffres à 72 h, appliquer la règle de lecture de TESTS.md et donner le résultat à Simon ; ne pas changer la variante par défaut sans son accord. Si le compte Instagram atteint 200 abonnés, le dire à Simon : on peut repasser au Reel test, montré seulement aux non-abonnés (dans just3-site, `.github/workflows/reel-test.yml`, mettre `TRIAL: 'oui'`). À 500 abonnés, le dire aussi : c'est le point d'étape prévu.
 3. Mettre à jour LECONS.md : rubrique « Ce qui marche auprès du public », regrouper les leçons qui se répètent, retirer les doublons.
 4. Envoyer à Simon un message de 5 lignes au plus :
    - les chiffres clés de la semaine ;
