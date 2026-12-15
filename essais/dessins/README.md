@@ -13,6 +13,8 @@ Un bandeau dessiné en haut de chaque slide d'info. Il **plonge dans un thème o
 - Animaux : petite silhouette dans un paysage, pas de gros plan détaillé.
 - Jamais : personne réelle reconnaissable, logo, marque, personnage connu, visuel officiel recopié, scène choquante, symbole qui prend parti. Attention aux lectures involontaires (une seule silhouette sombre parmi des blanches, drapeau qui semble visé…).
 
+Version du 15/12 au soir validée par Simon : « C'est très bien comme ça ! C'est top ». Les 4 maquettes du 12 au 15/12 sont l'étalon. Chaque dessin passe devant deux relecteurs : voir RELECTEURS.md.
+
 ## Technique
 - Bandeau de 540 × 176. Laisser libres les zones des pastilles : x < 160 et x > 400 pour y < 68 (un fond y passe, pas l'objet principal).
 - Fond : `svg('r'|'b'|'j', dessin, n)` (rose foncé France, bleu Monde, jaune Le smile) ; formes simples, aplats, peu de contours. Vraies couleurs permises quand elles identifient (drapeau, pièces).

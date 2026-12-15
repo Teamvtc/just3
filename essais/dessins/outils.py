@@ -66,7 +66,9 @@ def treves(n):
     ch+=D('M-96 -38L-70 -58H76L94 -38Z',k)+D('M-46 -57Q-44 -86 -20 -88H24Q46 -86 50 -57Z',k)+L('M44 -74H128',k,9)+R(124,-82,16,16,k,3)
     ch+=D('M-38 -86Q-8 -97 34 -87Q10 -82 -38 -82Z','#fff')+D('M-88 -58Q-66 -66 -47 -59Z','#fff')+D('M54 -59Q66 -65 86 -58Z','#fff')+L('M62 -79H112','#fff',3.5)
     b+=G(ch,262,158,1.0)+D('M130 158Q200 148 270 154T400 152V176H130Z','#fff')
-    for _ in range(60): b+=C(random.randint(4,536),random.randint(4,160),random.choice([1.4,1.9,2.5]),'#fff')
+    for _ in range(70):
+        x,y=random.randint(4,536),random.randint(4,160)
+        if not (160<x<400 and y>62): b+=C(x,y,random.choice([1.4,1.9,2.5]),'#fff')
     return svg('b',b,n)
 def gorgees(n):
     q=P['j']; dr,dk='#3E9C93','#1F5F59'
@@ -75,7 +77,7 @@ def gorgees(n):
     for x in (231,339): b+=C(x,76,19,'#fff')+C(x,76,15,'#CDEDEA')+L(f'M{x-7} 82L{x+6} 69','#fff',3)
     b+=R(272,94,6,26,'#fff',3)+R(292,94,6,26,'#fff',3)+R(180,138,103,16,dk,0,'opacity=".35"')+R(287,138,103,16,dk,0,'opacity=".35"')
     v=D('M-12 -34H12L9.500 0H-9.500Z','#fff')+D('M-11 -22H11L9.500 0H-9.500Z','#4FB3E8')+L('M-12 -34L-9.500 0H9.500L12 -34',q['ink'],2.4)
-    b+=R(424,114,88,7,q['ink'],3.5)+L('M434 121V166M502 121V166M434 146H502',q['ink'],4.5)+G(v,468,113,1.05)
+    b+=R(424,114,88,7,q['ink'],3.5)+L('M434 121V166M502 121V166M434 146H502',q['ink'],4.5)+G(v,468,113,.66)
     return svg('j',b,n)
 def economies(n):
     q=P['r']
@@ -88,11 +90,11 @@ def economies(n):
         for i in range(nb):
             y=152-i*9; o+=D(f'M{x-21} {y-6}V{y}Q{x} {y+8} {x+21} {y}V{y-6}Z','#D99A1C')+f'<ellipse cx="{x}" cy="{y-6}" rx="21" ry="5.5" fill="#FFC93C"/>'
         return o
-    b+=pile(374,8)+pile(419,5)+pile(464,3)+pile(509,1)
+    b+=pile(380,7)+pile(426,4)+pile(472,2)
     return svg('r',b,n)
 def puigdemont(n):
     # Barcelone : la basilique en silhouette, la ville et la mer
-    b=C(392,92,34,'#FFE9A8')+C(392,92,52,'#FFE9A8','opacity=".35"')
+    b=C(392,92,34,'#FFE9A8')
     random.seed(3); x=0
     while x<540: w=random.randint(16,34); hh=random.randint(18,48); b+=R(x,150-hh,w+1,hh,'#8DBFE0'); x+=w
     c,d='#1B4D78','#2F6E9E'
@@ -109,9 +111,9 @@ def puigdemont(n):
     return svg('b',b,n)
 def genetique(n):
     # double hélice en relief, d'un bord à l'autre
-    cy,am,per=117,44,214; N=220; seg=[]
+    cy,am,per=122,42,214; N=220; seg=[]
     f=lambda x,ph:(cy+am*math.sin(2*math.pi*x/per+ph), math.cos(2*math.pi*x/per+ph))
-    b=''.join(C(x,y,r,'#fff','opacity=".5"') for x,y,r in ((70,36,10),(150,150,7),(318,24,8),(410,156,11),(505,40,7)))
+    b=''
     for j in range(30):
         x=-8+j*19.5; y1,z1=f(x,0); y2,z2=f(x,math.pi); m=(y1+y2)/2
         if abs(y1-y2)<20: continue
@@ -125,10 +127,10 @@ def genetique(n):
     return svg('j',b,n)
 def peages(n):
     q=P['r']
-    b=D('M0 100Q130 70 270 92T540 78V176H0Z','#8E3560','opacity=".6"')+D('M0 146H540V176H0Z',q['ink'],'opacity=".85"')+''.join(R(x,163,26,3.5,'#F2A9C6',1.5) for x in range(6,540,56))
+    b=D('M0 100Q130 70 270 92T540 78V176H0Z','#8E3560','opacity=".6"')+D('M0 146H540V176H0Z',q['ink'],'opacity=".85"')
     b+=D('M66 70H486L506 94H46Z','#fff')+R(46,94,460,8,q['mid'])
     for x in (60,190,332,462): b+=R(x,102,30,48,'#FFE9F2',3)+R(x+6,109,18,15,q['ink'],3)
-    for x in (140,276,412): b+=R(x-30,74,60,15,q['ink'],4)+T(x,86,'PÉAGE',12,'#fff',"Inter","middle",800)
+    for x in (276,): b+=R(x-30,74,60,15,q['ink'],4)+T(x,86,'PÉAGE',12,'#fff',"Inter","middle",800)
     b+=''.join(R(226+i*15,122,15,7,'#E2364C' if i%2==0 else '#fff') for i in range(7))+R(221,116,9,34,q['ink'],3)
     def car(c): return D('M-27 -24Q-23 -46 -14 -46H14Q23 -46 27 -24Z',c)+D('M-20 -26Q-17 -40 -11 -40H11Q17 -40 20 -26Z',q['ink'])+R(-35,-26,70,27,c,9)+R(-31,-18,12,8,'#E2364C',3)+R(19,-18,12,8,'#E2364C',3)+R(-12,-13,24,8,'#fff',2)+R(-30,-1,13,9,q['ink'],3)+R(17,-1,13,9,q['ink'],3)
     b+=G(car('#8CCBF2'),140,158,.94)+G(car('#FFC93C'),412,158,.94)
@@ -140,8 +142,7 @@ def albatros(n):
     b+=L('M36 146q12 -5 24 0t24 0M180 160q12 -5 24 0t24 0M440 160q12 -5 24 0t24 0','#fff',2.8,'opacity=".8"')
     al=D('M-96 -20Q-58 -34 -26 -14Q-12 -5 -4 -4L10 -7Q20 -34 62 -50Q84 -57 104 -50Q70 -38 50 -18Q36 -3 26 3Q16 12 -6 10Q-20 6 -34 0Q-62 -16 -96 -20Z',O)
     al+=D('M-34 10L-18 2Q4 -6 26 -8Q36 -10 40 -2Q42 6 32 9Q8 18 -20 13Z','#fff')+D('M39 -5L54 0Q57 3 55 7L50 4L40 4Z','#F08A3C')+C(34,-3,1.9,O)
-    b+=G(al,262,84,1.12,-2)
-    for x,y,s in ((196,42,.17),(176,56,.12),(356,60,.15)): b+=G(D('M-96 -20Q-58 -34 -26 -14Q-12 -5 -4 -4L10 -7Q20 -34 62 -50Q84 -57 104 -50Q70 -38 50 -18Q36 -3 26 3Q16 12 -6 10Q-20 6 -34 0Q-62 -16 -96 -20Z',O),x,y,s)
+    b+=G(al,278,92,1.0,-2)
     return svg('j',b,n)
 def reseaux(n):
     q=P['r']
