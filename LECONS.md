@@ -85,6 +85,8 @@ Comment ça marche :
 
 - 15/12 : a pris l'info « 58,6 % d'électricité renouvelable en Allemagne, record » (annonce du 9/12) plutôt que « 15 otaries vaccinées en Australie » (récente) pour Le smile. Première fois : à confirmer avant d'en faire une règle.
 
+- 15/12 au soir (Simon), dessins en haut des slides d'info (maquettes seulement) : « le but, c'est pas de deviner le sujet », c'est « mettre une ambiance, un background, une thématique », « questionner, intriguer, plus que donner des réponses ». Les détails gâchent. Aimés : billets, énergie, réseaux, parlement canadien, hémicycle avec « 172 ». Refusés : flèche, coche, « NON », pause, dates, étiquettes. Chaque info doit avoir son image. → essai à blanc du 16 au 22/12 (étape 9 ter, règles dans essais/dessins/README.md). Photos de presse : écartées (droits ; citer la source ne suffit pas).
+
 ## Ce qui marche auprès du public
 
 - Bilan du 13/12 (première semaine, 7 au 12/12, chiffres Buffer) : TikTok 244 vues au total (3 à 4 vues par jour du 7 au 9/12, puis 75 à 80 à partir du 10/12, carrousel compris) ; Instagram 147 vues, portée 3 à 4 avec les carrousels, 9 puis 27 avec les Reels (11 et 12/12). Partages : 3 (TikTok 10/12) et 2 (TikTok 12/12). Abonnés : non fournis par Buffer. Une semaine, c'est trop peu pour conclure.

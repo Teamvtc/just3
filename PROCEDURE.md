@@ -223,6 +223,15 @@ La méthode du site promet : « chaque correction est signalée sous l'info conc
 2. Si elle est confirmée : ajouter à l'info concernée, dans `editions/DATE/actu.json`, le champ `"corr": {"date": "14 décembre", "texte": "<ce qui était faux et ce qui est juste, en une phrase>"}`. Ne pas réécrire le texte publié : la correction s'affiche dessous, sur le site.
 3. Les images déjà publiées sur Instagram et TikTok ne peuvent pas être modifiées. Proposer à Simon le texte d'une correction à mettre lui-même dans la légende (Instagram permet de modifier la légende) ou en commentaire épinglé.
 
+## 9 ter. Essai à blanc des dessins (du 16 au 22/12 seulement, demandé par Simon le 15/12)
+
+**Après** l'étape 9, quand tout est programmé et le résumé envoyé : jamais avant, et jamais au détriment de l'édition. **Rien n'est publié, ni dans Buffer ni sur le site, et le moteur ne change pas.**
+1. Lire `essais/dessins/README.md` (règles de Simon) et regarder les maquettes des jours précédents (`essais/dessins/*/maquette.jpg`).
+2. Dessiner un bandeau sur mesure pour chacune des 3 infos dans `essais/dessins/DATE/dessins.py`, puis `python3 essais/dessins/rendre_essai.py DATE f1 f2 f3`. Regarder la maquette, enlever les détails inutiles, corriger les recouvrements.
+3. Un relecteur indépendant regarde la maquette : ambiance juste, rien d'explicatif, dessin propre, aucun contresens ni lecture choquante, note sur 10. Au-dessous de 7 : une seule correction, sinon un modèle de secours.
+4. Envoyer `maquette.jpg` à Simon, avec une ligne : notes, modèles de secours utilisés, temps passé. Commit et push de `essais/dessins/DATE/`.
+5. Ses remarques vont dans `essais/dessins/README.md`. Le 22/12, faire le point avec lui (21 dessins) : adopter, ajuster ou arrêter. Sans réponse de sa part, l'essai s'arrête et le design publié reste le même.
+
 ## 10. Le dimanche : bilan de la semaine
 
 Seulement le dimanche, après l'étape 9 (l'édition du jour passe d'abord) :
