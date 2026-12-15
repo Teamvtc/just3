@@ -104,23 +104,25 @@
   "sujet": "Otaries d'Australie : premier essai de vaccin contre la grippe aviaire",
   "rubrique": "LE SMILE",
   "note": 58,
-  "retenu": true,
+  "retenu": false,
   "sources": [
    "The Guardian",
    "ABC",
    "Nature World News"
-  ]
+  ],
+  "raison": "choisie d'abord, échangée par Simon contre S2 à 7 h 15"
  },
  {
   "sujet": "Allemagne : 58,6 % de l'électricité consommée en 2026 est renouvelable, un record",
   "rubrique": "LE SMILE",
   "note": 60,
-  "retenu": false,
+  "retenu": true,
   "code": "S2",
-  "raison": "annonce du 9/12, au-delà de 72 h ; estimation provisoire",
+  "raison": "choisie par Simon (S2), malgré l'annonce du 9/12",
   "sources": [
    "DPA via Yahoo",
-   "ESG News"
+   "Clean Energy Wire",
+   "BDEW"
   ]
  },
  {

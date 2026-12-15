@@ -35,16 +35,15 @@
  ],
  [
   {
-   "media": "ABC News (Australie)",
-   "titre": "Pourquoi l'Australie teste ce vaccin, après des essais aux États-Unis",
-   "url": "https://www.abc.net.au/news/2026-12-13/us-bird-flu-vaccine-to-be-trialled-in-sa-sea-lions/107494100",
+   "media": "Clean Energy Wire",
+   "titre": "Vent, soleil, énergies fossiles : le détail des chiffres allemands de 2026",
+   "url": "https://www.cleanenergywire.org/news/renewables-cover-record-59-percent-german-electricity-use-2026",
    "anglais": true
   },
   {
-   "media": "The Guardian (via inkl)",
-   "titre": "Quinze otaries vaccinées à Seal Bay : le déroulé de l'essai",
-   "url": "https://www.inkl.com/news/fifteen-australian-sea-lions-to-be-given-h5-bird-flu-vaccine-in-trial-on-kangaroo-island",
-   "abonnes": true,
+   "media": "ESG News",
+   "titre": "Ce qui a fait progresser l'éolien en mer et le solaire en Allemagne",
+   "url": "https://esgnews.com/germany-renewables-share-2026-record/",
    "anglais": true
   }
  ]

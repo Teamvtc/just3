@@ -66,6 +66,8 @@ Comment ça marche :
 - 10/12 : une plage de dates « 1850-1900 » s'est coupée au trait d'union en fin de ligne (« 1850- / 1900 »). Écrire « de 1850 à 1900 ».
 - 10/12 : `upload_asset` de Buffer refuse (permissions manquantes du connecteur). `create_post` accepte toujours les images par URL (`{image: {url, metadata: {altText}}}`), comme les jours précédents.
 - 12/12 : le contrôle TikTok a bloqué à 274 signes : c'est la hauteur du bloc le plus haut qui compte (phrase sur 4 lignes + détail sur 4 lignes). Avec un mot géant de 6-7 lettres, viser 250 signes pour l'info la plus longue.
+- 15/12 : l'icône `building-wind-turbine` (« Éolienne ») ressemble à un avion une fois affichée : prendre `bolt` (électricité) ou `solar-panel` en attendant l'avis de Simon.
+- 15/12 : pour un échange d'info, le Reel test lit `reels/actu-DATE.mp4` : y recopier aussi la nouvelle vidéo, en plus du fichier `-v2`.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 
 ## Goûts de Simon
@@ -80,6 +82,8 @@ Comment ça marche :
 
 - 10/12 (vidéo) : la musique fabriquée par Claude est « horrible, ça donne mal à la tête, très amateur » → pas de musique, seulement des bruitages discrets, en attendant une musique signature faite avec un outil spécialisé. La rubrique mise en avant avec **l'icône et le nom ensemble** marche le mieux (l'icône seule montre le sujet, pas la rubrique). Il aime le dynamisme, mais pas le gadget.
 - 10/12 : il préfère une grille de profil propre (le Reel hors de la grille) et pense que TikTok est plutôt fait pour la vidéo → test en alternance sur 2 semaines. (Remplacé le 10/12 au soir : vidéo tous les jours, voir plus bas.)
+
+- 15/12 : a pris l'info « 58,6 % d'électricité renouvelable en Allemagne, record » (annonce du 9/12) plutôt que « 15 otaries vaccinées en Australie » (récente) pour Le smile. Première fois : à confirmer avant d'en faire une règle.
 
 ## Ce qui marche auprès du public
 
