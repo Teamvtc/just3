@@ -179,18 +179,27 @@ def ig_info(e, a, k, size, Y0):
 {GRAIN}
 </div>'''
 
+def fin_blocs(a, taille, demain, rond, label, ecart):
+    """Dernière slide (Simon, 15/12 au soir) : tout est gardé, mais en deux blocs alignés à gauche comme la couverture :
+    la félicitation, puis « demain » avec les 3 rubriques. Le site est à part, en pied de page, comme les sources."""
+    rub = ''.join(f'''<div style="display: flex; align-items: center; gap: {round(rond * 0.27)}px"><div style="width: {rond}px; height: {rond}px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none">{icon(ic, round(rond * 0.58), C[k][1], 2)}</div>
+<div style="{CAPS}; font-size: {label}px; white-space: nowrap">{lab}</div></div>''' for k, (ic, lab) in enumerate(zip(a['icones'], a['labels'])))
+    haut = f'''<div style="display: flex; flex-direction: column; align-items: flex-start; gap: {round(taille * 0.23)}px">
+<div style="font-family: {AN}; font-size: {taille}px; text-transform: uppercase; {TRIM}">Bravo{NNB}!</div>
+<div style="font-family: {AN}; font-size: {taille}px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div></div>'''
+    bas = f'''<div><div style="font-family: 'Inter Display', Inter, sans-serif; font-size: {demain}px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 20px">Demain, 3 autres. Pas plus.</div>
+<div style="display: flex; gap: {ecart}px">{rub}</div></div>'''
+    pied = f'''<div><div style="height: 1px; background: {HINK}; opacity: 0.18; margin-bottom: 16px"></div>
+<div style="font-size: 16px; font-weight: 600"><span style="opacity: 0.6">Pour creuser{NNB}: </span>just3.fr</div></div>'''
+    return haut, bas, pied
+
 def ig_fin(a):
-    # 15/12 au soir (Simon) : les 3 pastilles restent (elles redisent le concept) ; un seul message et une seule ligne en bas
-    cols = ''.join(f'''<div style="width: 128px; display: flex; flex-direction: column; align-items: center; gap: 12px">
-<div style="width: 54px; height: 54px; border-radius: 27px; background: {C[k][0]}; display: flex; align-items: center; justify-content: center">{icon(ic, 30, C[k][1], 2)}</div>
-<div style="{CAPS}; text-align: center; line-height: 1.35; white-space: nowrap">{lab}</div></div>''' for k, (ic, lab) in enumerate(zip(a['icones'], a['labels'])))
+    haut, bas, pied = fin_blocs(a, 88, 27, 48, 14, 26)
     return f'''<div style="{SL}; background: {HBG}; color: {HINK}; padding: 44px; display: flex; flex-direction: column; justify-content: space-between; font-family: Inter, sans-serif">
 <div>{logo_hdr(a['suffixe'])}</div>
-<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
-<div style="font-family: {AN}; font-size: 84px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
-<div style="margin-top: 46px; display: flex; gap: 6px; justify-content: center; align-items: flex-start">{cols}</div>
-</div>
-<div style="text-align: center; font-size: 19px; font-weight: 600"><span style="opacity: 0.6">Pour creuser{NNB}: </span>just3.fr</div>
+{haut}
+{bas}
+{pied}
 {GRAIN}
 </div>'''
 
@@ -259,17 +268,14 @@ def tt_cover(e, a):
 </div>'''
 
 def tt_fin(a):
-    # 15/12 au soir (Simon) : les 3 pastilles restent (elles redisent le concept) ; un seul message et une seule ligne en bas
-    rows = ''.join(f'''<div style="display: flex; align-items: center; gap: 16px">
-<div style="width: 56px; height: 56px; border-radius: 28px; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none">{icon(ic, 31, C[k][1], 2)}</div>
-<div style="{CAPS}; font-size: 15px; white-space: nowrap">{lab}</div></div>''' for k, (ic, lab) in enumerate(zip(a['icones'], a['labels'])))
+    haut, bas, pied = fin_blocs(a, 82, 29, 44, 13, 17)
     return f'''<div style="{FR}; background: {HBG}; color: {HINK}">
-<div style="position: absolute; left: {L}px; top: {TOP}px">{logo_hdr(a['suffixe'], 32)}</div>
-<div style="position: absolute; left: 0; right: 0; top: {TOP + 120}px; display: flex; flex-direction: column; align-items: center; text-align: center">
-<div style="font-family: {AN}; font-size: 84px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
-<div style="margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-align: left">{rows}</div>
+<div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; bottom: {H - BOT}px; display: flex; flex-direction: column; justify-content: space-between">
+<div>{logo_hdr(a['suffixe'], 32)}</div>
+{haut}
+{bas}
+{pied}
 </div>
-<div style="position: absolute; left: 0; right: 0; bottom: {H - BOT}px; text-align: center; font-size: 21px; font-weight: 600"><span style="opacity: 0.6">Pour creuser{NNB}: </span>just3.fr</div>
 {GRAIN}
 </div>'''
 
