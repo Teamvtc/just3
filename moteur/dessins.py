@@ -7,7 +7,9 @@ Les trois noms sont des fonctions f(n) -> SVG, cherchées dans editions/DATE/des
 puis dans ce fichier (modèles de secours). Écrit editions/DATE/dessin-1.svg à dessin-3.svg, que rendre.py et
 reel.py utilisent tout seuls. S'il en manque un seul, ils sortent le design sans dessin."""
 import math,random
-W,H=540,176
+W,H=540,176          # zone de dessin ; le décor (ciel, sol) déborde de 60 de chaque côté
+X0,LARG=-60,660     # largeur totale visible : de x = -60 à x = 600
+LB,HB=540,144       # taille du bandeau à l'écran (Simon, 15/12 : bandeau plus fin)
 P={'r':dict(a='#7C2450',b='#D9739F',ink='#3A0A22',mid='#B54A7C',soft='#F2A9C6',pale='#FFE9F2'),
    'b':dict(a='#8CCBF2',b='#D6EEFF',ink='#0B2E4A',mid='#2F7FB3',soft='#6AAFD9',pale='#EFF8FF'),
    'j':dict(a='#FFE27A',b='#FFF6C9',ink='#3D3400',mid='#B59A1E',soft='#E3C94F',pale='#FFFBE6')}
@@ -18,8 +20,14 @@ D=lambda d,c,e='':f'<path d="{d}" fill="{c}" {e}/>'
 L=lambda d,c,w,e='':f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" {e}/>'
 G=lambda b,x=0,y=0,s=1,r=0,e='':f'<g transform="translate({x} {y}) rotate({r}) scale({s})" {e}>{b}</g>'
 def svg(p,b,n):
+    """Assemble le dessin. Les décors tracés de x = 0 à x = 540 (sols, collines) sont prolongés tout seuls sur les côtés."""
+    import re
+    b=re.sub(r'd="M0 (\d+)',r'd="M-60 \1L0 \1',b); b=re.sub(r'540 (\d+)V',r'540 \1L600 \1V',b)
+    b=b.replace('H540','H600').replace('V176H0Z','V176H-60Z')
+    b=re.sub(r'<rect x="0" y="([\d.]+)" width="540"',r'<rect x="-60" y="\1" width="660"',b)
     q=P[p]
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="display:block"><defs><linearGradient id="g{n}" x1="0" y1="0" x2="{1 if p=="r" else 0}" y2="1"><stop offset="0" stop-color="{q["a"]}"/><stop offset="1" stop-color="{q["b"]}"/></linearGradient></defs><rect width="{W}" height="{H}" fill="url(#g{n})"/>{b}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{LB}" height="{HB}" viewBox="{X0} 0 {LARG} {H}" style="display:block"><defs><linearGradient id="g{n}" x1="0" y1="0" x2="{1 if p=="r" else 0}" y2="1"><stop offset="0" stop-color="{q["a"]}"/><stop offset="1" stop-color="{q["b"]}"/></linearGradient></defs><rect x="{X0}" width="{LARG}" height="{H}" fill="url(#g{n})"/>{b}</svg>'
+
 def energie(n):
     q=P['j']
     def t(x,y,s,r):
@@ -65,7 +73,7 @@ def treves(n):
     k,k2='#3F5566','#2B3D4B'; random.seed(11)
     b=D('M0 112Q90 84 190 104T380 92T540 104V176H0Z','#B9DDF5')+D('M0 130Q150 108 300 126T540 118V176H0Z','#DDF0FC')
     def sapin(x,y,s,c='#6FA3C2'): return G(D('M0 -58L17 -26H9L22 -2H-22L-9 -26H-17Z',c)+D('M0 -58L7 -44Q0 -40 -7 -44Z','#fff')+R(-2.5,-2,5,8,'#4B6C82'),x,y,s)
-    b+=''.join(sapin(x,y,s) for x,y,s in [(22,128,.7),(56,126,.95),(88,124,.65),(420,118,.7),(452,120,1),(488,118,.75),(520,119,.9)])
+    b+=''.join(sapin(x,y,s) for x,y,s in [(-34,126,.9),(-8,124,.6),(22,128,.7),(56,126,.95),(88,124,.65),(420,118,.7),(452,120,1),(488,118,.75),(520,119,.9),(552,118,.7),(580,120,1)])
     b+=D('M0 152Q160 138 320 148T540 142V176H0Z','#fff')
     ch=D('M-92 -18Q-92 -36 -74 -36H74Q92 -36 92 -18Q92 -2 74 -2H-74Q-92 -2 -92 -18Z',k2)+''.join(C(x,-18,11,k)+C(x,-18,4,'#9DB3C2') for x in (-70,-42,-14,14,42,70))
     ch+=D('M-96 -38L-70 -58H76L94 -38Z',k)+D('M-46 -57Q-44 -86 -20 -88H24Q46 -86 50 -57Z',k)+L('M44 -74H128',k,9)+R(124,-82,16,16,k,3)
@@ -100,8 +108,8 @@ def economies(n):
 def puigdemont(n):
     # Barcelone : la basilique en silhouette, la ville et la mer
     b=C(392,92,34,'#FFE9A8')
-    random.seed(3); x=0
-    while x<540: w=random.randint(16,34); hh=random.randint(18,48); b+=R(x,150-hh,w+1,hh,'#8DBFE0'); x+=w
+    random.seed(3); x=-60
+    while x<600: w=random.randint(16,34); hh=random.randint(18,48); b+=R(x,150-hh,w+1,hh,'#8DBFE0'); x+=w
     c,d='#1B4D78','#2F6E9E'
     def tour(x,h,w,col):
         t=D(f'M{x-w} 152V{152-h*.45:.0f}Q{x-w*.95:.1f} {152-h*.85:.0f} {x} {152-h}Q{x+w*.95:.1f} {152-h*.85:.0f} {x+w} {152-h*.45:.0f}V152Z',col)
@@ -110,21 +118,21 @@ def puigdemont(n):
     b+=tour(268,134,13,d)+tour(240,106,9,d)+tour(296,106,9,d)
     for x,h in ((208,98),(225,114),(311,114),(328,98)): b+=tour(x,h,7.5,c)
     b+=D('M196 152V116L232 100L268 78L304 100L340 116V152Z',c)+D('M258 152V128Q268 112 278 128V152ZM228 152V134Q235 122 242 134V152ZM294 152V134Q301 122 308 134V152Z','#BFE0F5')+C(268,104,6.5,'#BFE0F5')
-    for x,s in ((62,1),(104,.8),(452,.85),(500,1.05)):
+    for x,s in ((-18,.9),(62,1),(104,.8),(452,.85),(500,1.05),(560,.8)):
         b+=G(L('M0 0Q4 -26 0 -50','#16405F',4)+''.join(L(f'M0 -50Q{dx*.5} {-62+abs(dy)*.1} {dx} {dy-50}','#16405F',4.2) for dx,dy in ((-20,4),(20,4),(-15,-9),(15,-9),(-9,10),(9,10))),x,154,s)
     b+=R(0,151,540,25,'#2F7FB3')+L('M30 163q10 -4 20 0t20 0M190 167q10 -4 20 0t20 0M340 162q10 -4 20 0t20 0M470 167q10 -4 20 0t20 0','#BFE0F5',2.4)
     return svg('b',b,n)
 def genetique(n):
     # double hélice en relief, d'un bord à l'autre
-    cy,am,per=122,42,214; N=220; seg=[]
+    cy,am,per=122,42,214; N=260; seg=[]
     f=lambda x,ph:(cy+am*math.sin(2*math.pi*x/per+ph), math.cos(2*math.pi*x/per+ph))
     b=''
-    for j in range(30):
-        x=-8+j*19.5; y1,z1=f(x,0); y2,z2=f(x,math.pi); m=(y1+y2)/2
+    for j in range(36):
+        x=-70+j*19.5; y1,z1=f(x,0); y2,z2=f(x,math.pi); m=(y1+y2)/2
         if abs(y1-y2)<20: continue
         for y,z,c in ((y1,z1,'#F08A3C'),(y2,z2,'#2F9C8F')): seg.append((-.2+z*.1,L(f'M{x:.1f} {m:.1f}V{y:.1f}',c,6.5)))
     for ph,av,ar in ((0,'#5B4B00','#A8912A'),(math.pi,'#E0A800','#C9AE3F')):
-        X=[-20+i*580/N for i in range(N+1)]
+        X=[-80+i*700/N for i in range(N+1)]
         for a,c in zip(X,X[1:]):
             y1,z=f(a,ph); y2,_=f(c,ph); t=(z+1)/2
             seg.append((z,L(f'M{a:.1f} {y1:.1f}L{c:.1f} {y2:.1f}',av if z>-.05 else ar,round(8+6*t,1))))
@@ -160,6 +168,34 @@ def reseaux(n):
     return svg('r',b,n)
 
 
+# ---------- modèles neutres, un par rubrique : utilisables pour n'importe quel sujet ----------
+def france(n):
+    """Village français au pied des collines, drapeau sur la mairie."""
+    q=P['r']; c='#FFE9F2'
+    b=D('M0 112Q130 78 270 100T540 88V176H0Z','#8E3560','opacity=".55"')+D('M0 150Q180 132 330 146T540 140V176H0Z',q['ink'],'opacity=".7"')
+    m=lambda x,w,h,t:R(x,148-h,w,h,c)+D(f'M{x-5} {148-h}L{x+w/2} {148-h-t}L{x+w+5} {148-h}Z',q['mid'])+R(x+w/2-4,134,8,14,q['ink'])
+    b+=m(160,34,30,16)+m(392,36,28,17)+m(352,32,38,17)+m(202,36,42,18)
+    b+=R(244,82,96,66,'#fff')+D('M238 82L292 54L346 82Z',q['mid'])+''.join(R(x,y,11,15,q['ink'],2) for x in (256,322) for y in (92,120))+R(283,118,18,30,q['ink'],2)+C(292,71,6,'#fff')+''.join(R(x,92,11,15,q['ink'],2) for x in (286.5,))
+    b+=L('M292 54V14','#fff',3)+R(293.5,15,13,24,'#2B4FA8')+R(306.5,15,13,24,'#fff')+R(319.5,15,13,24,'#E2364C')
+    return svg('r',b,n)
+
+def monde(n):
+    """Globe et méridiens, sans pays mis en avant."""
+    q=P['b']
+    b=''.join(C(x,y,2,'#fff') for x,y in ((206,34),(176,96),(392,40),(420,104),(228,140),(372,150),(-20,120),(60,140),(500,130),(570,96),(470,80)))
+    b+=f'<circle cx="300" cy="90" r="66" fill="{q["mid"]}"/>'+''.join(f'<ellipse cx="300" cy="90" rx="{a}" ry="66" fill="none" stroke="#D6EEFF" stroke-width="3.5"/>' for a in (24,50))+L('M300 24V156M234 90H366M243 57H357M243 123H357','#D6EEFF',3.5)+f'<circle cx="300" cy="90" r="66" fill="none" stroke="{q["ink"]}" stroke-width="5"/>'
+    b+=f'<ellipse cx="300" cy="90" rx="104" ry="26" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" transform="rotate(-18 300 90)"/>'
+    return svg('b',b,n)
+
+def sourire(n):
+    """Lever de soleil sur les collines fleuries."""
+    q=P['j']
+    b=''.join(L(f'M{300+78*math.cos(a):.1f} {118-78*math.sin(a):.1f}L{300+94*math.cos(a):.1f} {118-94*math.sin(a):.1f}','#FFC93C',7) for a in [math.pi*k/8 for k in range(0,9)])+C(300,118,62,'#FFC93C')
+    b+=D('M0 128Q120 96 260 124T540 108V176H0Z','#A9BF52')+D('M0 152Q170 126 330 150T540 140V176H0Z','#8FA63A')
+    f=lambda x,y,c:L(f'M{x} {y}v14','#5F7326',2.5)+''.join(C(x+5*math.cos(t),y+5*math.sin(t),3.6,c) for t in [k*1.2566 for k in range(5)])+C(x,y,2.8,'#FFC93C')
+    b+=''.join(f(x,y,c) for x,y,c in ((-30,146,'#fff'),(40,150,'#E5679A'),(96,140,'#fff'),(160,150,'#fff'),(214,142,'#E5679A'),(402,150,'#fff'),(452,142,'#E5679A'),(512,148,'#fff'),(570,146,'#E5679A')))
+    return svg('j',b,n)
+
 def charger(dossier):
     """Les 3 dessins de l'édition, ou None s'il en manque un (le moteur garde alors le design sans dessin)."""
     import os
@@ -167,10 +203,11 @@ def charger(dossier):
     return [open(x, encoding='utf-8').read() for x in f] if all(os.path.exists(x) for x in f) else None
 
 def prolonger(im, haut):
-    """Ajoute du ciel au-dessus du dessin (TikTok et vidéo : le haut de l'écran est couvert par l'interface)."""
-    a = f'height="{H}" viewBox="0 0 {W} {H}"'; r = f'<rect width="{W}" height="{H}" fill="url(#g'
+    """Ajoute `haut` pixels de ciel au-dessus du dessin (TikTok et vidéo : le haut de l'écran est couvert par l'interface)."""
+    a = f'height="{HB}" viewBox="{X0} 0 {LARG} {H}"'; r = f'<rect x="{X0}" width="{LARG}" height="{H}" fill="url(#g'
     assert im.count(a) == 1 and im.count(r) == 1, 'dessin non conforme : utiliser la fonction svg()'
-    return im.replace(a, f'height="{H + haut}" viewBox="0 {-haut} {W} {H + haut}"').replace(r, f'<rect y="{-haut}" width="{W}" height="{H + haut}" fill="url(#g')
+    u = round(haut * LARG / LB, 1)
+    return im.replace(a, f'height="{HB + haut}" viewBox="{X0} {-u} {LARG} {H + u}"').replace(r, f'<rect x="{X0}" y="{-u}" width="{LARG}" height="{H + u}" fill="url(#g')
 
 def main(date, noms):
     import os, sys, importlib.util
@@ -185,6 +222,16 @@ def main(date, noms):
         prolonger(im, 10)   # vérifie la conformité
         open(os.path.join(dos, f'dessin-{k}.svg'), 'w', encoding='utf-8').write(im)
         print(f'dessin-{k}.svg : {n} ({"sur mesure" if mesure else "modèle de secours"})')
+    # les mêmes en images (1620 × 432), pour le site
+    import just3
+    from playwright.sync_api import sync_playwright
+    just3.installer_polices()
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(args=['--no-sandbox']); pg = b.new_page(viewport={'width': LB, 'height': HB}, device_scale_factor=3)
+        for k, im in enumerate(charger(dos), 1):
+            pg.set_content(just3.plain(im)); pg.evaluate('document.fonts.ready')
+            pg.screenshot(path=os.path.join(dos, f'dessin-{k}.jpg'), type='jpeg', quality=90)
+        b.close()
 
 if __name__ == '__main__':
     import sys

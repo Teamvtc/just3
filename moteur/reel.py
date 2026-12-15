@@ -29,9 +29,9 @@ BOTR = 730               # bas de la zone utile (la légende des Reels couvre pl
 T_SLIDE = 0.38
 Y_WORD = TOP + 118       # position fixe du mot géant sur les 3 scènes
 CX, CY = (L + R) / 2, 450  # point où la rubrique arrive en grand
-# avec dessin (Simon, 15/12 ; à partir du 16/12) : bandeau de 176 px, prolongé de ciel sous l'interface de l'appli
-DES_HAUT = 146
-DES_BAS = DES_HAUT + 176
+# avec dessin (Simon, 15/12 ; à partir du 16/12) : bandeau de 144 px, prolongé de ciel sous l'interface de l'appli
+DES_HAUT = 158
+DES_BAS = DES_HAUT + 144
 Y_WORD_DES = DES_BAS + 51
 
 
@@ -72,7 +72,7 @@ def page(e, accent, effet='surligne', fixe=False, aligne='centre'):
         from dessins import prolonger
     y_word, y_head, y_fin = (Y_WORD_DES, TOP, 736) if des else (Y_WORD, TOP + 26, BOTR)
     size_cover = min(fit(i['word'], (R - L) - 62 - 14 - 28, 86) for i in infos)
-    size_word = int(min(fit(i['word'], R - L, 114 if des else 160) for i in infos) * (0.9 if effet == 'surligne' else 0.96))
+    size_word = int(min(fit(i['word'], R - L, 120 if des else 160) for i in infos) * (0.9 if effet == 'surligne' else 0.96))
 
     rows = '\n'.join(f'''<div class="crow" style="display: flex; align-items: center; gap: 16px">
 <div class="cpas" style="width: 64px; height: 64px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none; opacity: 0">{icon(i["ic"], 36, C[k][1], 2.2)}</div>

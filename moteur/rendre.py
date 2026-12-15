@@ -57,7 +57,7 @@ def main(chemin):
             return f
         # Instagram : position du mot géant commune aux 3 slides, bloc centré (biais 0,42)
         if e.get('dessins'):
-            rapport['instagram_taille_texte'] = sous_dessin(J.ig_carrousel, J.HD, 26, (1.0, 0.97, 0.94, 0.91, 0.88))
+            rapport['instagram_taille_texte'] = sous_dessin(J.ig_carrousel, J.HD, 26, (1.08, 1.04, 1.0, 0.97, 0.94, 0.91, 0.88))
         else:
             poser(J.ig_carrousel(e, a, 124)); Hb, top, bot = y0(pg.evaluate(J.MESURE), 34)
             Y0 = round(top + max(0, bot - top - Hb) * 0.42)

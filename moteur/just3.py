@@ -127,9 +127,9 @@ def ig_cover(e, a):
 </div>'''
 
 # ---------- slides d'info avec dessin (Simon, 15/12/2026 ; publiées à partir du 16/12) ----------
-# e['dessins'] = les 3 SVG de 540 × 176, chargés par rendre.py. Sans eux, tout est comme avant.
-HD = 176            # hauteur du dessin
-TT_HAUT = 150       # TikTok : ciel ajouté au-dessus, sous la barre de recherche
+# e['dessins'] = les 3 SVG de 540 × 144, chargés par rendre.py. Sans eux, tout est comme avant.
+HD = 144            # hauteur du bandeau (176 au premier essai, affiné le 15/12 à la demande de Simon)
+TT_HAUT = 160       # TikTok : ciel ajouté au-dessus, sous la barre de recherche
 def rubrique_dessin(i, bg, fg, h=44):
     return f'<div style="display: flex; align-items: center; gap: 8px; background: {bg}; border-radius: {h / 2}px; padding: 0 17px 0 10px; height: {h}px">{icon(i["ic"], 26, fg, 2)}<div style="{LAB}; font-size: 13px">{i["rub"]}</div></div>'
 
@@ -138,8 +138,8 @@ def ig_info_dessin(e, a, k, size, Y0, f=1.0):
     ytxt = Y0 + round(size * CAP) + 26
     return f'''<div style="{SL}; background: {bg}; color: {fg}">
 <div data-deco style="position: absolute; left: 0; top: 0; width: 540px; height: {HD}px; overflow: hidden">{e['dessins'][k]}</div>
-<div data-zone="head" style="position: absolute; left: 30px; right: 30px; top: 24px; height: 44px; display: flex; justify-content: space-between; align-items: center">
-{rubrique_dessin(i, bg, fg)}
+<div data-zone="head" style="position: absolute; left: 30px; right: 30px; top: 24px; height: 40px; display: flex; justify-content: space-between; align-items: center">
+{rubrique_dessin(i, bg, fg, 40)}
 <div style="background: {bg}; border-radius: 12px; padding: 9px 11px">{bars([fg] * 3, k)}</div>
 </div>
 <div data-zone="word" style="position: absolute; left: 44px; top: {Y0}px; margin-left: -0.022em; font-family: {AN}; font-size: {size}px; text-transform: uppercase; {TRIM}">{i['word']}</div>
@@ -180,23 +180,20 @@ def ig_info(e, a, k, size, Y0):
 </div>'''
 
 def ig_fin(a):
-    cols = ''.join(f'''<div style="width: 128px; display: flex; flex-direction: column; align-items: center; gap: 12px">
-<div style="width: 54px; height: 54px; border-radius: 27px; background: {C[k][0]}; display: flex; align-items: center; justify-content: center">{icon(ic, 30, C[k][1], 2)}</div>
-<div style="{CAPS}; text-align: center; line-height: 1.35; white-space: nowrap">{lab}</div></div>''' for k, (ic, lab) in enumerate(zip(a['icones'], a['labels'])))
+    # allégée le 15/12 à la demande de Simon : sans les 3 pastilles de rubriques
     return f'''<div style="{SL}; background: {HBG}; color: {HINK}; padding: 44px; display: flex; flex-direction: column; justify-content: space-between; font-family: Inter, sans-serif">
 <div>{logo_hdr(a['suffixe'])}</div>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center">
 <div style="font-family: {AN}; font-size: 34px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase">Bravo{NNB}!</div>
 <div style="margin-top: 18px; font-family: {AN}; font-size: 80px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
-<div style="margin-top: 40px; display: flex; gap: 6px; justify-content: center; align-items: flex-start">{cols}</div>
 </div>
-<div style="text-align: center"><div style="font-size: 16px; font-weight: 600">Demain, 3 autres. Pas plus.</div><div style="font-size: 13px; font-weight: 600; margin-top: 6px; letter-spacing: 0.02em"><span style="opacity: 0.6">Pour creuser : </span>just3.fr</div></div>
+<div style="text-align: center"><div style="font-size: 19px; font-weight: 600">Demain, 3 autres. Pas plus.</div><div style="font-size: 16px; font-weight: 600; margin-top: 6px; letter-spacing: 0.02em"><span style="opacity: 0.6">Pour creuser : </span>just3.fr</div></div>
 {GRAIN}
 </div>'''
 
 def ig_carrousel(e, a, Y0, f=1.0):
     if e.get('dessins'):
-        size = min(fit(i['word'], 452, 136) for i in e['infos'])
+        size = min(fit(i['word'], 452, 146) for i in e['infos'])
         return [ig_cover(e, a)] + [ig_info_dessin(e, a, k, size, Y0, f) for k in range(3)] + [ig_fin(a)]
     size = min(fit(i['word'], 452, 190) for i in e['infos'])
     return [ig_cover(e, a)] + [ig_info(e, a, k, size, Y0) for k in range(3)] + [ig_fin(a)]
@@ -214,7 +211,7 @@ def tt_info_dessin(e, a, k, size, Y0, f=1.0):
     ytxt = Y0 + round(size * CAP) + 28
     return f"""<div style="{FR}; background: {bg}; color: {fg}; text-align: center">
 <div data-deco style="position: absolute; left: 0; top: 0; width: {W}px; height: {TT_HAUT + HD}px; overflow: hidden">{prolonger(e['dessins'][k], TT_HAUT)}</div>
-<div data-zone="head" style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 2}px; height: 42px; display: flex; align-items: center">{rubrique_dessin(i, bg, fg, 42)}</div>
+<div data-zone="head" style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 2}px; height: 40px; display: flex; align-items: center">{rubrique_dessin(i, bg, fg, 40)}</div>
 <div data-zone="word" style="position: absolute; left: {L}px; right: {W - R}px; top: {Y0}px; font-family: {AN}; font-size: {size}px; text-transform: uppercase; {TRIM}">{i['word']}</div>
 <div data-zone="txt" style="position: absolute; left: {L}px; right: {W - R}px; top: {ytxt}px; display: flex; flex-direction: column; gap: 14px; align-items: center">
 <div style="font-family: 'Inter Display', Inter, sans-serif; font-size: {29 * f:.1f}px; font-weight: 700; line-height: 1.16; letter-spacing: -0.015em; text-wrap: balance">{fr(i['s'])}</div>
@@ -259,17 +256,13 @@ def tt_cover(e, a):
 </div>'''
 
 def tt_fin(a):
-    rows = ''.join(f'''<div style="display: flex; align-items: center; gap: 16px">
-<div style="width: 56px; height: 56px; border-radius: 28px; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none">{icon(ic, 31, C[k][1], 2)}</div>
-<div style="{CAPS}; font-size: 15px; white-space: nowrap">{lab}</div></div>''' for k, (ic, lab) in enumerate(zip(a['icones'], a['labels'])))
     return f'''<div style="{FR}; background: {HBG}; color: {HINK}">
 <div style="position: absolute; left: {L}px; top: {TOP}px">{logo_hdr(a['suffixe'], 32)}</div>
-<div style="position: absolute; left: 0; right: 0; top: {TOP + 82}px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div style="position: absolute; left: 0; right: 0; top: {TOP}px; bottom: {H - BOT + 170}px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
 <div style="font-family: {AN}; font-size: 38px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase">Bravo{NNB}!</div>
 <div style="margin-top: 20px; font-family: {AN}; font-size: 84px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
-<div style="margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-align: left">{rows}</div>
 </div>
-<div style="position: absolute; left: 0; right: 0; bottom: {H - BOT}px; text-align: center"><div style="font-size: 18px; font-weight: 600">Demain, 3 autres. Pas plus.</div><div style="font-size: 14px; font-weight: 600; margin-top: 7px; letter-spacing: 0.02em"><span style="opacity: 0.6">Pour creuser : </span>just3.fr</div></div>
+<div style="position: absolute; left: 0; right: 0; bottom: {H - BOT}px; text-align: center"><div style="font-size: 21px; font-weight: 600">Demain, 3 autres. Pas plus.</div><div style="font-size: 17px; font-weight: 600; margin-top: 7px; letter-spacing: 0.02em"><span style="opacity: 0.6">Pour creuser : </span>just3.fr</div></div>
 {GRAIN}
 </div>'''
 
