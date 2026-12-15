@@ -180,14 +180,17 @@ def ig_info(e, a, k, size, Y0):
 </div>'''
 
 def ig_fin(a):
-    # allégée le 15/12 à la demande de Simon : sans les 3 pastilles de rubriques
+    # 15/12 au soir (Simon) : les 3 pastilles restent (elles redisent le concept) ; un seul message et une seule ligne en bas
+    cols = ''.join(f'''<div style="width: 128px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="width: 54px; height: 54px; border-radius: 27px; background: {C[k][0]}; display: flex; align-items: center; justify-content: center">{icon(ic, 30, C[k][1], 2)}</div>
+<div style="{CAPS}; text-align: center; line-height: 1.35; white-space: nowrap">{lab}</div></div>''' for k, (ic, lab) in enumerate(zip(a['icones'], a['labels'])))
     return f'''<div style="{SL}; background: {HBG}; color: {HINK}; padding: 44px; display: flex; flex-direction: column; justify-content: space-between; font-family: Inter, sans-serif">
 <div>{logo_hdr(a['suffixe'])}</div>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center">
-<div style="font-family: {AN}; font-size: 34px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase">Bravo{NNB}!</div>
-<div style="margin-top: 18px; font-family: {AN}; font-size: 80px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
+<div style="font-family: {AN}; font-size: 84px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
+<div style="margin-top: 46px; display: flex; gap: 6px; justify-content: center; align-items: flex-start">{cols}</div>
 </div>
-<div style="text-align: center"><div style="font-size: 19px; font-weight: 600">Demain, 3 autres. Pas plus.</div><div style="font-size: 16px; font-weight: 600; margin-top: 6px; letter-spacing: 0.02em"><span style="opacity: 0.6">Pour creuser : </span>just3.fr</div></div>
+<div style="text-align: center; font-size: 19px; font-weight: 600"><span style="opacity: 0.6">Pour creuser{NNB}: </span>just3.fr</div>
 {GRAIN}
 </div>'''
 
@@ -256,13 +259,17 @@ def tt_cover(e, a):
 </div>'''
 
 def tt_fin(a):
+    # 15/12 au soir (Simon) : les 3 pastilles restent (elles redisent le concept) ; un seul message et une seule ligne en bas
+    rows = ''.join(f'''<div style="display: flex; align-items: center; gap: 16px">
+<div style="width: 56px; height: 56px; border-radius: 28px; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none">{icon(ic, 31, C[k][1], 2)}</div>
+<div style="{CAPS}; font-size: 15px; white-space: nowrap">{lab}</div></div>''' for k, (ic, lab) in enumerate(zip(a['icones'], a['labels'])))
     return f'''<div style="{FR}; background: {HBG}; color: {HINK}">
 <div style="position: absolute; left: {L}px; top: {TOP}px">{logo_hdr(a['suffixe'], 32)}</div>
-<div style="position: absolute; left: 0; right: 0; top: {TOP}px; bottom: {H - BOT + 170}px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
-<div style="font-family: {AN}; font-size: 38px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase">Bravo{NNB}!</div>
-<div style="margin-top: 20px; font-family: {AN}; font-size: 84px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
+<div style="position: absolute; left: 0; right: 0; top: {TOP + 120}px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div style="font-family: {AN}; font-size: 84px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
+<div style="margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-align: left">{rows}</div>
 </div>
-<div style="position: absolute; left: 0; right: 0; bottom: {H - BOT}px; text-align: center"><div style="font-size: 21px; font-weight: 600">Demain, 3 autres. Pas plus.</div><div style="font-size: 17px; font-weight: 600; margin-top: 7px; letter-spacing: 0.02em"><span style="opacity: 0.6">Pour creuser : </span>just3.fr</div></div>
+<div style="position: absolute; left: 0; right: 0; bottom: {H - BOT}px; text-align: center; font-size: 21px; font-weight: 600"><span style="opacity: 0.6">Pour creuser{NNB}: </span>just3.fr</div>
 {GRAIN}
 </div>'''
 
