@@ -188,7 +188,7 @@ Simon veut tout voir au même endroit : le message ET ce qui part à 8 h. Il peu
 
 1. Chaque jour : envoyer les 5 slides Instagram (`actu-instagram-1.jpg` à `-5.jpg`) en un envoi avec l'outil SendUserFile, puis les deux vidéos (`reels/actu-DATE.mp4` pour le Reel test Instagram, `reels/actu-DATE-tiktok.mp4` pour TikTok) en un second envoi. Les slides TikTok ne sont pas envoyées (mêmes textes que les slides Instagram). C'est ce qui part à 8 h. Dire en une ligne la variante du jour d'après TESTS.md (par exemple « Test musiques : cycle 1, A Fresh Start »).
 2. Si la vidéo a échoué, le dire : ce jour-là, seuls les carrousels partent.
-   Une ligne sur le Reel test : « Reel test Instagram : programmé automatiquement à 18 h (non-abonnés seulement). »
+   Reel test Instagram : **en pause depuis le 15/12** (Instagram refuse les Reels test sous 200 abonnés). Ne rien en dire dans le message, sauf si Simon a décidé autre chose (voir LECONS.md).
 3. Puis un message court (outil SendUserMessage, et notification si disponible) :
    - les deux légendes (Instagram, puis TikTok) telles qu'elles sont dans Buffer, chacune en bloc de texte ;
    - l'heure de publication programmée ;
