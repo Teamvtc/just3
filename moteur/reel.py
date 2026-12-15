@@ -121,7 +121,7 @@ def page(e, accent, effet='surligne', fixe=False, aligne='centre'):
 <div style="position: relative; margin-top: 24px; font-family: {AN}; font-size: 46px; text-transform: uppercase; white-space: nowrap; color: {C[1][1]}; padding: {HLP[0]}em 10px {HLP[1]}em">
 <div id="fpphl" style="position: absolute; inset: 0; background: {C[1][0]}; transform-origin: left center; transform: scaleX(0)"></div>
 <div id="fpp" style="position: relative; {TRIM}; opacity: 0">Pas plus.</div></div>
-<div id="fcompte" style="font-family: 'Inter Display', Inter, sans-serif; font-size: 30px; font-weight: 700; margin-top: 10px; letter-spacing: -0.01em; opacity: 0">{a['compte']}</div>
+<div id="fsite" style="font-size: 22px; font-weight: 600; margin-top: 16px; opacity: 0"><span style="opacity: 0.6">Pour creuser{NNB}: </span>just3.fr</div>
 </div>
 {GRAIN}</div>'''
 
@@ -237,7 +237,7 @@ function seek(t) {{
   op($('#fbravo'), eo((t - f0 - 0.2) / 0.22)); $('#fbravo').style.transform = `scale(${{0.7 + 0.3 * eb((t - f0 - 0.2) / 0.32)}})`;
   $('#fhl').style.transform = `scaleX(${{eo((t - f0 - 0.4) / 0.26)}})`;
   op($('#fjour'), eo((t - f0 - 0.4) / 0.12));
-  op($('#ffoot'), eo((t - f0 - 0.75) / 0.25)); op($('#fcompte'), eo((t - f0 - 0.75) / 0.25));
+  op($('#ffoot'), eo((t - f0 - 0.75) / 0.25)); op($('#fsite'), eo((t - f0 - 0.75) / 0.25));
   // « PAS PLUS. » surligné en bleu tout à la fin, sur un temps (25,8 s), avec une petite pulsation comme les mots géants
   const pp = f0 + 1.8;
   $('#fpphl').style.transform = `scaleX(${{eo((t - pp) / 0.24)}})`;

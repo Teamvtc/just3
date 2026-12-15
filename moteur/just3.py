@@ -190,7 +190,7 @@ def ig_fin(a):
 <div style="margin-top: 18px; font-family: {AN}; font-size: 80px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
 <div style="margin-top: 40px; display: flex; gap: 6px; justify-content: center; align-items: flex-start">{cols}</div>
 </div>
-<div style="text-align: center"><div style="font-size: 16px; font-weight: 600">Demain, 3 autres. Pas plus.</div><div style="font-size: 13px; font-weight: 600; opacity: 0.6; margin-top: 6px; letter-spacing: 0.02em">{a['compte']}</div></div>
+<div style="text-align: center"><div style="font-size: 16px; font-weight: 600">Demain, 3 autres. Pas plus.</div><div style="font-size: 13px; font-weight: 600; margin-top: 6px; letter-spacing: 0.02em"><span style="opacity: 0.6">Pour creuser : </span>just3.fr</div></div>
 {GRAIN}
 </div>'''
 
@@ -269,7 +269,7 @@ def tt_fin(a):
 <div style="margin-top: 20px; font-family: {AN}; font-size: 84px; text-transform: uppercase; white-space: nowrap; background: {C[1][0]}; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">Tu es à jour</div></div>
 <div style="margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-align: left">{rows}</div>
 </div>
-<div style="position: absolute; left: 0; right: 0; bottom: {H - BOT}px; text-align: center"><div style="font-size: 18px; font-weight: 600">Demain, 3 autres. Pas plus.</div><div style="font-size: 14px; font-weight: 600; opacity: 0.6; margin-top: 7px; letter-spacing: 0.02em">{a['compte']}</div></div>
+<div style="position: absolute; left: 0; right: 0; bottom: {H - BOT}px; text-align: center"><div style="font-size: 18px; font-weight: 600">Demain, 3 autres. Pas plus.</div><div style="font-size: 14px; font-weight: 600; margin-top: 7px; letter-spacing: 0.02em"><span style="opacity: 0.6">Pour creuser : </span>just3.fr</div></div>
 {GRAIN}
 </div>'''
 

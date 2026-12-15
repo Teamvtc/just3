@@ -115,3 +115,4 @@ Comment ça marche :
 - 14/12 au soir : site en ligne sur just3.fr (dépôt teamvtc/just3-site, reconstruit seul chaque matin après 8 h). DNS OVH : 4 A vers GitHub + www en CNAME ; MX et _domainkey intacts.
 - 15/12 : le Reel test de 18 h a échoué. Instagram refuse les Reels test aux comptes professionnels de moins de 200 abonnés. Automatisation mise en pause (workflow reel-test de just3-site, planification commentée). À relancer à 200 abonnés : le relevé du dimanche (étape 10) doit le signaler à Simon.
 - 15/12, 21 h (Simon, option B) : jusqu'à 200 abonnés, Reel CLASSIQUE à 18 h, hors grille (shouldShareToFeed false), programmé par le même workflow GitHub (TRIAL: 'non'). Essai en brouillon réussi. À 200 abonnés : TRIAL: 'oui' (Reel test).
+- 15/12, 22 h 38 (Simon valide) : dernière slide et fin de vidéo sans @just3.actu (« ça surcharge pour rien »), remplacé par « Pour creuser : just3.fr » ; même ligne dans les légendes (« (lien en bio) » sur Instagram).
