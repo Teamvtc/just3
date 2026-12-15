@@ -101,3 +101,12 @@ Modèle :
 - Publication : premier jour de l'alternance, carrousel programmé 8 h (Instagram et TikTok) ; relevé 72 h : vidéo du 11/12 notée dans TESTS.md
 - Simon : rien pour l'instant
 - Leçon : smile du lundi encore en repli (Wisdom, communiqué du 11/12) ; source affichée sans lecture, deuxième fois → règle (étape 3)
+
+## 2026-12-15 (mardi) · Actu
+
+- Infos : FRANCE « Réseaux » (Bruxelles laisse la France interdire les réseaux avant 15 ans) · MONDE « Billets » (futurs billets en euros, oiseaux et cours d'eau) · LE SMILE « Otaries » (essai de vaccin contre la grippe aviaire)
+- Écartées de justesse : motions de censure rejetées (4e sujet budget en une semaine), accord États-Unis-Inde (texte définitif à signer), enquête d'État sur le 7 octobre (3e sujet Eisenkot), feux au plus bas depuis 2003 (une seule source), renouvelables en Allemagne (9/12, trop ancien)
+- Relecteurs : faits BLOQUANT (aucune erreur trouvée, mais calendrier des billets et protocole des otaries non retrouvés ; vérifiés dans le communiqué de la BCE et l'article du Guardian) · forme BLOQUANT (« Le Parlement » → « français », « les premiers » → « les nouveaux billets », « leurs défenses » → « leur immunité ») · corrigé en une passe, phrases et vidéos inchangées
+- Publication : programmée, carrousels 8 h (Instagram, TikTok), vidéo TikTok 18 h ; légende et vidéo déposées pour le Reel test ; cycle 1, Sunny Morning Pick 2 ; relevé 72 h : vidéo du 12/12 notée dans TESTS.md
+- Simon : rien pour l'instant
+- Leçon : donner au relecteur faits les adresses des articles lus, voir LECONS.md

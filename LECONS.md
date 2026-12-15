@@ -42,6 +42,7 @@ Comment ça marche :
 - 12/12 : une date à venir annoncée par une seule partie (échange de prisonniers « les 15 et 16 décembre », Kremlin seul) s'attribue : « selon le Kremlin ». Même famille que le délai d'Eisenkot (7/12) : deuxième fois → règle (étape 3).
 - 13/12 : smile tiré d'un essai médical (risto-cel, drépanocytose) : un des 49 patients est mort de la chimiothérapie préparatoire. Le relecteur a bloqué « a supprimé les crises chez 49 » : écrire « dans un essai », « résultats provisoires », et dire le risque (« traitement risqué ») sans parler de mort. Pour un smile médical, chercher d'abord les décès et effets graves ; s'il y en a, préférer une autre bonne nouvelle.
 - 13/12 : une source publiée avant l'événement (Al Jazeera, « attendu samedi ») ne confirme pas qu'il a eu lieu : citer une source parue après. Et « déclaration d'indépendance ratée » : « ratée » est un jugement, écrire « unilatérale ».
+- 15/12 : le relecteur faits n'avait reçu que les noms des sources : il a bloqué des détails justes, faute de retrouver les pages. Lui donner les adresses (URL) des articles lus, info par info. Et « feux au plus bas depuis 2003 » : les reprises dataient de juillet (premier semestre), le chiffre annuel n'était que dans une source.
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 
 ## Écriture
@@ -53,6 +54,8 @@ Comment ça marche :
 - 6/12 : une courte citation entre guillemets ne doit pas être coupée en fin de ligne. C'est corrigé dans le moteur (`fr()`).
 
 - 7/12 : « Il vise… Il dépend… » après « Le gouvernement » : le pronom renvoyait au mauvais sujet. Nommer le sujet (« Le plan ») en début de détail.
+
+- 15/12 : le détail doit se comprendre seul : « les premiers » et « les petits » renvoyaient à la phrase du dessus, « Le Parlement » après « Bruxelles » pouvait être l'européen. Répéter le nom (« les nouveaux billets », « Le Parlement français »).
 
 ## Mise en page
 
