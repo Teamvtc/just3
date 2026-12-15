@@ -110,18 +110,23 @@ def page(e, accent, effet='surligne', fixe=False, aligne='centre'):
 <div style="font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: {'pretty' if g_ph else 'balance'}"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
 {GRAIN}</div>''')
 
+    # fin au modèle de la dernière slide (version B, Simon, 15/12 au soir) ; en vidéo seulement, « Pas plus. » se surligne en bleu à la toute fin
+    t_fin = min(82, int(fit('Tu es à jour', R - L - 28, 82)))
+    rond = 44 if L <= 40 else 40
+    rubs = ''.join(f'''<div class="frub" style="display: flex; align-items: center; gap: {12 if L <= 40 else 9}px; opacity: 0"><div style="width: {rond}px; height: {rond}px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none">{icon(ic, round(rond * 0.58), C[k][1], 2)}</div>
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.72; white-space: nowrap">{lab}</div></div>''' for k, (ic, lab) in enumerate(zip(a['icones'], a['labels'])))
     fin = f'''<div class="scene" id="s4" style="background: {HBG}; color: {HINK}">
-<div style="position: absolute; left: {L}px; right: {L}px; top: {TOP}px; display: flex; justify-content: center">{logo_hdr(a['suffixe'], 32)}</div>
-<div style="position: absolute; left: {L}px; right: {L}px; top: {TOP + 60}px; bottom: {H - BOTR}px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
-<div id="fbravo" style="font-family: {AN}; font-size: 38px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0">Bravo{NNB}!</div>
-<div style="position: relative; margin-top: 20px; font-family: {AN}; font-size: 78px; text-transform: uppercase; white-space: nowrap; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em">
+<div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; bottom: {H - BOTR}px; display: flex; flex-direction: column; justify-content: space-between">
+<div>{logo_hdr(a['suffixe'], 32)}</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: {round(t_fin * 0.23)}px">
+<div id="fbravo" style="font-family: {AN}; font-size: {t_fin}px; text-transform: uppercase; {TRIM}; transform-origin: left center; opacity: 0">Bravo{NNB}!</div>
+<div style="position: relative; font-family: {AN}; font-size: {t_fin}px; text-transform: uppercase; white-space: nowrap; color: {C[1][1]}; padding: {HLP[0]}em 14px {HLP[1]}em">
 <div id="fhl" style="position: absolute; inset: 0; background: {C[1][0]}; transform-origin: left center; transform: scaleX(0)"></div>
-<div id="fjour" style="position: relative; {TRIM}; opacity: 0">Tu es à jour</div></div>
-<div id="ffoot" style="margin-top: 56px; opacity: 0"><div style="font-size: 23px; font-weight: 700">Demain, 3 autres.</div></div>
-<div style="position: relative; margin-top: 24px; font-family: {AN}; font-size: 46px; text-transform: uppercase; white-space: nowrap; color: {C[1][1]}; padding: {HLP[0]}em 10px {HLP[1]}em">
-<div id="fpphl" style="position: absolute; inset: 0; background: {C[1][0]}; transform-origin: left center; transform: scaleX(0)"></div>
-<div id="fpp" style="position: relative; {TRIM}; opacity: 0">Pas plus.</div></div>
-<div id="fsite" style="font-size: 22px; font-weight: 600; margin-top: 16px; opacity: 0"><span style="opacity: 0.6">Pour creuser{NNB}: </span>just3.fr</div>
+<div id="fjour" style="position: relative; {TRIM}; opacity: 0">Tu es à jour</div></div></div>
+<div><div id="ffoot" style="font-family: 'Inter Display', Inter, sans-serif; font-size: 29px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 20px; white-space: nowrap; opacity: 0">Demain, 3 autres. <span id="fpp" style="position: relative; display: inline-block; margin-left: 4px"><span id="fpphl" style="position: absolute; inset: -3px -7px -4px -6px; background: {C[1][0]}; transform-origin: left center; transform: scaleX(0)"></span><span id="fppt" style="position: relative">Pas plus.</span></span></div>
+<div style="display: flex; gap: {17 if L <= 40 else 12}px">{rubs}</div></div>
+<div id="fsite" style="opacity: 0"><div style="height: 1px; background: {HINK}; opacity: 0.18; margin-bottom: 14px"></div>
+<div style="font-size: 18px; font-weight: 600"><span style="opacity: 0.6">Pour creuser{NNB}: </span>just3.fr</div></div>
 </div>
 {GRAIN}</div>'''
 
@@ -237,13 +242,15 @@ function seek(t) {{
   op($('#fbravo'), eo((t - f0 - 0.2) / 0.22)); $('#fbravo').style.transform = `scale(${{0.7 + 0.3 * eb((t - f0 - 0.2) / 0.32)}})`;
   $('#fhl').style.transform = `scaleX(${{eo((t - f0 - 0.4) / 0.26)}})`;
   op($('#fjour'), eo((t - f0 - 0.4) / 0.12));
-  op($('#ffoot'), eo((t - f0 - 0.75) / 0.25)); op($('#fsite'), eo((t - f0 - 0.75) / 0.25));
-  // « PAS PLUS. » surligné en bleu tout à la fin, sur un temps (25,8 s), avec une petite pulsation comme les mots géants
+  op($('#ffoot'), eo((t - f0 - 0.75) / 0.25));
+  $$('.frub').forEach((r, k) => {{ const p = eo((t - f0 - 0.9 - 0.1 * k) / 0.22); op(r, p); r.style.transform = `translateY(${{8 * (1 - p)}}px)`; }});
+  op($('#fsite'), eo((t - f0 - 1.2) / 0.25));
+  // le clin d'œil : « Pas plus. » se surligne en bleu tout à la fin, sur un temps (25,8 s), avec une petite pulsation ; même police que le reste
   const pp = f0 + 1.8;
   $('#fpphl').style.transform = `scaleX(${{eo((t - pp) / 0.24)}})`;
-  op($('#fpp'), eo((t - f0 - 0.75) / 0.25));   // le texte est là dès « Demain, 3 autres. » ; seul le surlignage arrive à la fin
+  $('#fppt').style.color = t >= pp + 0.08 ? '{C[1][1]}' : 'inherit';
   const pu = Math.max(0, Math.min(1, (t - pp - 0.2) / 0.3));
-  $('#fpphl').parentElement.style.transform = `scale(${{1 + 0.04 * Math.sin(Math.PI * pu)}})`;
+  $('#fpp').style.transform = `scale(${{1 + 0.05 * Math.sin(Math.PI * pu)}})`;
 }}
 // mesurer les centres naturels avant toute animation
 $$('.scene').forEach((s) => {{ s.style.display = 'block'; s.style.transform = 'none'; }});
