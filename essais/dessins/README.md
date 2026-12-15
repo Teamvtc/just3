@@ -1,3 +1,5 @@
+> **Remplacé le 15/12 au soir par `DESSINS.md` (à la racine)** : Simon a décidé de publier les dessins dès le 16/12, sans semaine d'essai. Ce dossier ne sert plus que pour les maquettes étalons.
+
 # Dessins d'ambiance : essai à blanc (16 au 22 décembre 2026)
 
 **Rien de tout ça n'est publié** tant que Simon n'a pas validé. Le moteur (`moteur/`) ne change pas.

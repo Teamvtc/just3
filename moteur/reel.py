@@ -29,6 +29,10 @@ BOTR = 730               # bas de la zone utile (la légende des Reels couvre pl
 T_SLIDE = 0.38
 Y_WORD = TOP + 118       # position fixe du mot géant sur les 3 scènes
 CX, CY = (L + R) / 2, 450  # point où la rubrique arrive en grand
+# avec dessin (Simon, 15/12 ; à partir du 16/12) : bandeau de 176 px, prolongé de ciel sous l'interface de l'appli
+DES_HAUT = 146
+DES_BAS = DES_HAUT + 176
+Y_WORD_DES = DES_BAS + 51
 
 
 def mesures_info(phrase):
@@ -63,8 +67,12 @@ def page(e, accent, effet='surligne', fixe=False, aligne='centre'):
     g_ph = aligne in ('phrase', 'gauche'); g_tout = aligne == 'gauche'
     a = COMPTES[e['compte']]
     infos = e['infos']
+    des = e.get('dessins')
+    if des:
+        from dessins import prolonger
+    y_word, y_head, y_fin = (Y_WORD_DES, TOP, 736) if des else (Y_WORD, TOP + 26, BOTR)
     size_cover = min(fit(i['word'], (R - L) - 62 - 14 - 28, 86) for i in infos)
-    size_word = int(min(fit(i['word'], R - L, 160) for i in infos) * (0.9 if effet == 'surligne' else 0.96))
+    size_word = int(min(fit(i['word'], R - L, 114 if des else 160) for i in infos) * (0.9 if effet == 'surligne' else 0.96))
 
     rows = '\n'.join(f'''<div class="crow" style="display: flex; align-items: center; gap: 16px">
 <div class="cpas" style="width: 64px; height: 64px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none; opacity: 0">{icon(i["ic"], 36, C[k][1], 2.2)}</div>
@@ -84,17 +92,20 @@ def page(e, accent, effet='surligne', fixe=False, aligne='centre'):
     scenes = []
     for k, i in enumerate(infos):
         bg, fg = C[k]
-        y_txt = Y_WORD + round(size_word * CAP) + 36
+        y_txt = y_word + round(size_word * CAP) + (30 if des else 36)
+        fond = f'''<div class="ides" style="position: absolute; left: 0; top: 0; width: {W}px; height: {DES_BAS}px; overflow: hidden"><div class="idin" style="transform-origin: 50% 100%">{prolonger(des[k], DES_HAUT)}</div></div>
+<div class="ipil" style="position: absolute; left: {L - 8}px; top: {y_head}px; height: 40px; border-radius: 20px; background: {bg}; opacity: 0"></div>''' if des else ''
+        dh = 30 if des else 58
         scenes.append(f'''<div class="scene" id="s{k + 1}" style="background: {bg}; color: {fg}; text-align: {'left' if g_tout else 'center'}">
-<div class="ihead" style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 26}px; height: 58px; display: flex; justify-content: {'flex-start' if g_tout else 'center'}; align-items: center; gap: 12px">
-<div class="hico" style="width: 58px; height: 58px; border-radius: 50%; background: color-mix(in srgb, {fg} 13%, transparent); display: flex; align-items: center; justify-content: center; opacity: 0">{icon(i["ic"], 36, fg, 2)}</div>
-<div class="hlab" style="{LAB}; font-size: 15px; white-space: nowrap; opacity: 0">{i['rub']}</div></div>
-<div class="iword" style="position: absolute; left: {L}px; right: {W - R}px; top: {Y_WORD - round(size_word * HLP[0])}px; opacity: 0">
+{fond}<div class="ihead" style="position: absolute; left: {L}px; right: {W - R}px; top: {y_head + (5 if des else 0)}px; height: {dh}px; display: flex; justify-content: {'flex-start' if g_tout else 'center'}; align-items: center; gap: {6 if des else 12}px">
+<div class="hico" style="width: {dh}px; height: {dh}px; border-radius: 50%; background: color-mix(in srgb, {fg} 13%, {bg if des else 'transparent'}); display: flex; align-items: center; justify-content: center; opacity: 0">{icon(i["ic"], 23 if des else 36, fg, 2)}</div>
+<div class="hlab" style="{LAB}; font-size: {13 if des else 15}px; white-space: nowrap; opacity: 0">{i['rub']}</div></div>
+<div class="iword" style="position: absolute; left: {L}px; right: {W - R}px; top: {y_word - round(size_word * HLP[0])}px; opacity: 0">
 <span class="iwbox" style="position: relative; display: inline-block; padding: {HLP[0]}em 0.1em {HLP[1]}em; margin-left: {'-0.1em' if g_tout else '0'}; font-size: {size_word}px; font-family: {AN}; {TRIM}; clip-path: {'inset(-60% -20% 0 -20%)' if effet == 'lettres' else 'none'}">
 <span class="iwhl" style="position: absolute; inset: 0; background: color-mix(in srgb, {fg} 11%, {bg}); transform-origin: left center; transform: scaleX(0)"></span>
 <span style="position: relative; display: inline-block; font-family: {AN}; text-transform: uppercase; {TRIM}">{''.join(f'<span class="iwl" style="display: inline-block; {TRIM}">{c}</span>' for c in i['word'])}</span></span></div>
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {y_txt}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 35px; font-weight: 700; line-height: 1.17; letter-spacing: -0.015em; text-align: {'left' if g_ph else 'center'}; text-wrap: balance">{mots(sans_veuve(fr(i['s'])), 'iw' + str(k))}</div>
-<div class="ifoot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - BOTR}px; opacity: 0; text-align: {'left' if g_ph else 'center'}">
+<div class="ifoot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - y_fin}px; opacity: 0; text-align: {'left' if g_ph else 'center'}">
 <div style="height: 1px; background: {fg}; opacity: 0.3; margin: {'0 0 14px' if g_ph else '0 60px 14px'}"></div>
 <div style="font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: {'pretty' if g_ph else 'balance'}"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
 {GRAIN}</div>''')
@@ -125,16 +136,16 @@ body{{margin:0; font-family: Inter, sans-serif}}
 {cover}
 {''.join(scenes)}
 {fin}
-<div id="prog" style="position: absolute; z-index: 10; left: {L if g_tout else L + 40}px; right: {W - R if g_tout else W - R + 40}px; top: {TOP}px; display: flex; gap: 8px; opacity: 0">{prog}</div>
+<div id="prog" style="position: absolute; z-index: 10; left: {L if g_tout else L + 40}px; right: {W - R if g_tout else W - R + 40}px; top: {DES_BAS + 12 if des else TOP}px; display: flex; gap: 8px; opacity: 0">{prog}</div>
 </div>
 <script>
-const P = {json.dumps(sc)}, S = {T_SLIDE}, ACC = {json.dumps(accent)}, EFF = {json.dumps(effet)}, CX = {CX}, CY = {CY};
+const P = {json.dumps(sc)}, S = {T_SLIDE}, ACC = {json.dumps(accent)}, EFF = {json.dumps(effet)}, CX = {CX}, CY = {540 if des else CY}, G1 = {4 if des else 2.2}, G2 = {5 if des else 4.4};
 const cl = (x) => Math.max(0, Math.min(1, x));
 const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
 const eio = (x) => {{ x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }};
 const eb = (x) => {{ x = cl(x); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }};
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-const FG = {json.dumps([c[1] for c in C])};
+const FG = {json.dumps([c[1] for c in C])}, DES = {json.dumps(bool(des))};
 const op = (el, v) => {{ el.style.opacity = v; }};
 // centre naturel de chaque élément qui arrive en grand (mesuré une fois, scènes au repos)
 const CENT = new Map();
@@ -190,7 +201,7 @@ function seek(t) {{
     const ic = s.querySelector('.hico'), lab = s.querySelector('.hlab'), hd = s.querySelector('.ihead');
     const t0 = a + 0.15, t1 = a + 0.9;   // la rubrique arrive pendant que la page entre (pas de page vide)
     // l'icône se range d'abord, le nom 0,1 s après (jamais sous l'icône encore grande), et tout est en place avant le surlignage du mot
-    if (ACC === 'les2') {{ grand(ic, t, t0, t1 - 0.15, 2.2, CX, CY - 78); grand(lab, t, t0 + 0.06, t1 - 0.05, 4.4, CX, CY + 52, 0.17, true); }}
+    if (ACC === 'les2') {{ grand(ic, t, t0, t1 - 0.15, G1, CX, CY - 78); grand(lab, t, t0 + 0.06, t1 - 0.05, G2, CX, CY + 52, 0.17, true); }}
     else if (ACC === 'icone') {{ grand(ic, t, t0, t1, 3.4); op(lab, eo((t - t1 - 0.2) / 0.2)); }}
     else {{ grand(lab, t, t0, t1, 4.4); op(ic, eo((t - t1 - 0.2) / 0.2)); }}
     const w = s.querySelector('.iword'), tw = a + 2 * {BEAT};
@@ -216,6 +227,11 @@ function seek(t) {{
   op(pr, Math.min(eo((t - P[1][0] - 0.25) / 0.3), 1 - eo((t - P[3][1] + 0.14) / 0.12)));
   let cur = 0; for (let k = 1; k < 3; k++) if (t >= P[k + 1][0] + S / 2) cur = k;
   pr.style.color = FG[cur];
+  if (DES) {{
+    // le dessin avance très lentement pendant la page ; l'étiquette de la rubrique se pose dessus une fois rangée
+    $$('.idin').forEach((d, k) => {{ const [a, b] = P[k + 1]; d.style.transform = `scale(${{1 + 0.035 * cl((t - a) / (b - a))}})`; }});
+    $$('.ipil').forEach((d, k) => {{ const lab = $('#s' + (k + 1) + ' .hlab'), x = lab.offsetLeft + lab.offsetWidth; d.style.width = (x + 20) + 'px'; op(d, eo((t - P[k + 1][0] - 1.05) / 0.2)); }});
+  }}
   $$('.pf').forEach((f, k) => {{ const [a, b] = P[k + 1]; f.style.transform = `scaleX(${{cl((t - a) / (b - a))}})`; }});
   const f0 = P[4][0];
   op($('#fbravo'), eo((t - f0 - 0.2) / 0.22)); $('#fbravo').style.transform = `scale(${{0.7 + 0.3 * eb((t - f0 - 0.2) / 0.32)}})`;
@@ -870,7 +886,7 @@ async def images(html, total, dossier):
         await pg.wait_for_timeout(300)
         await pg.evaluate("""() => { document.querySelectorAll('.scene').forEach((s) => { s.style.display = 'block'; });
           document.querySelectorAll('.ifoot').forEach((f) => { const ph = f.previousElementSibling; let fs = 35;
-            while (fs > 27 && (f.getBoundingClientRect().top - ph.getBoundingClientRect().bottom < 22 || ph.scrollWidth > ph.clientWidth + 1)) { fs -= 1; ph.style.fontSize = fs + 'px'; } }); }""")
+            while (fs > 24 && (f.getBoundingClientRect().top - ph.getBoundingClientRect().bottom < 22 || ph.scrollWidth > ph.clientWidth + 1)) { fs -= 1; ph.style.fontSize = fs + 'px'; } }); }""")
         await pg.evaluate("CENT.clear(); $$('.scene').forEach((s) => { s.style.display = 'block'; s.style.transform = 'none'; }); $$('.ihead, .hico, .hlab').forEach((el) => { el.style.transform = 'none'; }); $$('.ihead, .hico, .hlab').forEach(centre)")
         n = int(math.ceil(total * FPS))
         for i in range(n):
@@ -880,9 +896,12 @@ async def images(html, total, dossier):
     return n
 
 
-def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='sons', effet='surligne', musique=None, decalage=None, aligne='centre'):
+def fabriquer(chemin_json, sortie=None, accent='les2', mode_son='sons', effet='surligne', musique=None, decalage=None, aligne='centre', dessin=True):
     installer_polices()
     e = json.load(open(chemin_json))
+    if dessin:
+        import dessins
+        e['dessins'] = dessins.charger(os.path.dirname(os.path.abspath(chemin_json)))   # None s'il en manque un : vidéo sans dessin
     html, sc, total = page(e, accent, effet, fixe=bool(musique), aligne=aligne)
     sortie = sortie or os.path.join(os.path.dirname(os.path.abspath(chemin_json)), f"{e['compte']}-reel.mp4")
     tmp = tempfile.mkdtemp(prefix='reel-')
@@ -927,9 +946,10 @@ if __name__ == '__main__':
     ap.add_argument('--marge', type=int, default=L, help="marge gauche en px CSS (1 px CSS = 2 px vidéo) ; 34 (68 px) pour Instagram ; 60 (120 px) pour la version TikTok, validé par Simon le 12/12 pour TikTok seulement")
     ap.add_argument('--aligne', default='gauche', choices=['centre', 'phrase', 'gauche'], help='alignement du texte des pages d\'info')
     ap.add_argument('--effet', default='surligne', choices=['pop', 'lettres', 'surligne'])
+    ap.add_argument('--sans-dessin', action='store_true', help='ignorer les dessins de l\'édition')
     a = ap.parse_args()
     L = a.marge   # marge gauche de toute la vidéo (variable globale du module)
     if a.sans_musique or not os.path.exists(a.musique or ''):
         a.musique = None
-    s, total, sc, cal = fabriquer(a.edition, a.sortie, a.accent, a.son, a.effet, a.musique, a.decalage, a.aligne)
+    s, total, sc, cal = fabriquer(a.edition, a.sortie, a.accent, a.son, a.effet, a.musique, a.decalage, a.aligne, not a.sans_dessin)
     print(json.dumps({'video': s, 'duree_s': round(total, 2), 'scenes': [[round(x, 2), round(y, 2)] for x, y in sc], 'musique': cal}, ensure_ascii=False))

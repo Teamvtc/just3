@@ -27,6 +27,9 @@ def main(chemin):
     e = json.load(open(chemin))
     a = J.COMPTES[e['compte']]
     dossier = os.path.dirname(os.path.abspath(chemin)); nom = e['compte']
+    import dessins
+    if '--sans-dessin' not in sys.argv:
+        e['dessins'] = dessins.charger(dossier)   # None s'il en manque un : design sans dessin
     rapport = {'contenu': verifier_contenu(e, a), 'instagram': [], 'tiktok': []}
     J.installer_polices()
     from playwright.sync_api import sync_playwright
@@ -41,30 +44,48 @@ def main(chemin):
         def y0(m, marge):
             Hb = max(x['cap'] + 34 + x['txt'] for x in m); top = max(x['head'] for x in m) + marge; bot = min(x['foot'] for x in m) - marge
             return Hb, top, bot
+        def sous_dessin(carrousel, bas, ecart, tailles):
+            # avec dessin : le texte rétrécit un peu si besoin, puis le bloc est posé sous le dessin, un peu plus haut que le centre
+            haut = bas + 40
+            for f in tailles:
+                poser(carrousel(e, a, haut, f)); m = pg.evaluate(J.MESURE)
+                Hb = max(x['cap'] + ecart + x['txt'] for x in m); reste = min(x['foot'] for x in m) - 18 - haut - Hb
+                if reste >= 0: break
+            else:
+                rapport['contenu'].append('textes trop longs pour tenir sous le dessin : raccourcir la phrase ou le détail le plus long')
+            poser(carrousel(e, a, haut + round(max(0, reste) * 0.35), f))
+            return f
         # Instagram : position du mot géant commune aux 3 slides, bloc centré (biais 0,42)
-        poser(J.ig_carrousel(e, a, 124)); Hb, top, bot = y0(pg.evaluate(J.MESURE), 34)
-        Y0 = round(top + max(0, bot - top - Hb) * 0.42)
-        poser(J.ig_carrousel(e, a, Y0))
+        if e.get('dessins'):
+            rapport['instagram_taille_texte'] = sous_dessin(J.ig_carrousel, J.HD, 26, (1.0, 0.97, 0.94, 0.91, 0.88))
+        else:
+            poser(J.ig_carrousel(e, a, 124)); Hb, top, bot = y0(pg.evaluate(J.MESURE), 34)
+            Y0 = round(top + max(0, bot - top - Hb) * 0.42)
+            poser(J.ig_carrousel(e, a, Y0))
         rapport['instagram'] = [r for r in pg.evaluate(J.CONTROLE, ['ig']) if r['problemes']]
         for k, el in enumerate(pg.query_selector_all('body > div > div'), 1):
             el.screenshot(path=os.path.join(dossier, 't.png'))
             Image.open(os.path.join(dossier, 't.png')).convert('RGB').save(os.path.join(dossier, f'{nom}-instagram-{k}.jpg'), 'JPEG', quality=90, optimize=True)
         # TikTok : textes agrandis tant que la place le permet (jusqu'à +15 %), même taille sur tout le carrousel
         # (en dessous de 1, les textes rétrécissent un peu pour que les plus longs tiennent ; au-delà, ils sont trop longs)
-        for f in (1.15, 1.11, 1.07, 1.04, 1.0, 0.97, 0.94, 0.91, 0.88):
-            poser(J.tt_carrousel(e, a, 200, f)); Hb, top, bot = y0(pg.evaluate(J.MESURE), 40)
-            if bot - top - Hb >= 24: break
+        if e.get('dessins'):
+            rapport['tiktok_taille_texte'] = sous_dessin(J.tt_carrousel, J.TT_HAUT + J.HD, 28, (1.08, 1.04, 1.0, 0.97, 0.94, 0.91, 0.88))
         else:
-            rapport['contenu'].append('TikTok : textes trop longs pour tenir sur la slide, raccourcir la phrase ou le détail le plus long')
-        rapport['tiktok_taille_texte'] = f
-        Y0 = round(top + max(0, bot - top - Hb) * 0.4)
-        poser(J.tt_carrousel(e, a, Y0, f))
+            for f in (1.15, 1.11, 1.07, 1.04, 1.0, 0.97, 0.94, 0.91, 0.88):
+                poser(J.tt_carrousel(e, a, 200, f)); Hb, top, bot = y0(pg.evaluate(J.MESURE), 40)
+                if bot - top - Hb >= 24: break
+            else:
+                rapport['contenu'].append('TikTok : textes trop longs pour tenir sur la slide, raccourcir la phrase ou le détail le plus long')
+            rapport['tiktok_taille_texte'] = f
+            Y0 = round(top + max(0, bot - top - Hb) * 0.4)
+            poser(J.tt_carrousel(e, a, Y0, f))
         rapport['tiktok'] = [r for r in pg.evaluate(J.CONTROLE, ['tt']) if r['problemes']]
         for k, el in enumerate(pg.query_selector_all('body > div > div'), 1):
             el.screenshot(path=os.path.join(dossier, 't.png'))
             Image.open(os.path.join(dossier, 't.png')).convert('RGB').save(os.path.join(dossier, f'{nom}-tiktok-{k}.jpg'), 'JPEG', quality=90, optimize=True)
         b.close()
     os.remove(os.path.join(dossier, 't.png'))
+    rapport['dessins'] = bool(e.get('dessins'))
     rapport['ok'] = not (rapport['contenu'] or rapport['instagram'] or rapport['tiktok'])
     json.dump(rapport, open(os.path.join(dossier, f'{nom}-controle.json'), 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(rapport, ensure_ascii=False, indent=1))

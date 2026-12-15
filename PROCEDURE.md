@@ -9,6 +9,7 @@ Règles qui priment sur tout le reste :
 - Ne jamais supprimer un fichier existant du dépôt ni d'ailleurs. On ajoute, on ne détruit pas. Seule exception, décidée par Simon le 10 décembre : les vidéos du dossier `reels/` sont retirées 72 h après leur publication (étape 8).
 - Ne jamais publier une info dont un fait reste douteux. Mieux vaut remplacer l'info, ou ne rien publier et prévenir Simon.
 - Ne jamais modifier le design (moteur/just3.py) pendant une édition : il a été validé par Simon.
+- **Dessins d'ambiance, publiés tous les jours à partir du 16/12** (décision explicite de Simon le 15/12 au soir : Instagram, TikTok et vidéo) : un dessin en haut de chacune des 3 slides d'info. Règles, fabrication et relecteurs : **DESSINS.md**, à lire en entier à l'étape 0. Ils font désormais partie du design validé ; ils ne retardent jamais la publication.
 - Ne jamais utiliser « Publier maintenant » avant 8 h. Seule exception, plus bas : si tout est prêt après 8 h.
 
 ## 0. Mise en route
@@ -94,21 +95,24 @@ Choisir dans `moteur/icones.json` uniquement : ce sont les 535 icônes validées
      {"rub": "MONDE", "word": "…", "ic": "…", "s": "…", "d": "…", "src": "…, …"},
      {"rub": "LE SMILE", "word": "…", "ic": "…", "s": "…", "d": "…", "src": "…, …"}]}
    ```
+1 bis. **Dessins** : suivre DESSINS.md. Dessiner un bandeau sur mesure par info dans `editions/DATE/dessins.py`, puis `python3 moteur/dessins.py DATE f1 f2 f3` (écrit `dessin-1.svg` à `dessin-3.svg`). À faire **avant** les rendus : les slides et les vidéos les prennent toutes seules.
 2. Lancer `python3 moteur/rendre.py editions/DATE/actu.json`. Il crée `actu-instagram-1..5.jpg`, `actu-tiktok-1..5.jpg` et `actu-controle.json`.
+   `"dessins": true` doit apparaître dans le résultat (sinon il manque un fichier `dessin-K.svg`).
 3. Si le code de sortie n'est pas 0, lire `actu-controle.json`, corriger le texte (en général : raccourcir), relancer.
 4. Regarder soi-même les 10 images (outil Read) avant de passer à la relecture.
 5. **Vidéo du jour, tous les jours depuis le 15/12** : **deux rendus, mêmes options sauf la marge** : pour Instagram `python3 moteur/reel.py editions/DATE/actu.json reels/actu-DATE.mp4 --accent les2 --effet surligne --musique musiques/essai-3.mp3 --son aucun --aligne gauche` ; pour TikTok la même commande avec `reels/actu-DATE-tiktok.mp4` et `--marge 60` en plus (TikTok rogne environ 50 px de chaque côté sur les iPhone : marge gauche de 120 px au lieu de 68, validé par Simon le 12/12 **pour TikTok seulement**). Environ 1 min 30 chacun. La musique (ligne du jour de TESTS.md) est la même pour les deux. **Avant de lancer, lire TESTS.md : la ligne du jour fixe la variante à tester (en ce moment, la musique : par exemple `--musique musiques/a-fresh-start.mp3` à la place de `essai-3`) ; l'appliquer telle quelle et ne rien changer d'autre.** Sans ligne pour le jour, garder la commande ci-dessus. Pas de bruitages (choix de Simon le 10/12). Si le fichier de musique manque ou si le rendu échoue, publier le carrousel en secours (étapes 7.6 et 7.7) et le signaler à Simon : jamais de vidéo muette. Réglages validés avec Simon le 10/12 : texte des pages d'info aligné à gauche (rubrique, mot géant, phrase, sources) ; la rubrique arrive en grand (icône et nom) puis se range ; mot géant surligné comme sur la couverture ; sources visibles en bas de chaque page d'info ; écran de fin léger et toujours centré (Bravo, Tu es à jour, Demain 3 autres, « Pas plus. » surligné en bleu tout à la fin, le compte : ne rien y ajouter). Musique : piste Suno faite par Simon, calée automatiquement par le moteur sur les temps et les changements de scène (le décalage retenu s'affiche dans la sortie ; les morceaux de `musiques/calages.json` ont un calage fixé une fois pour toutes (`confiance: fixée`) : ne rien dire ; avec une autre musique, si `confiance` vaut `faible`, le dire à Simon en une ligne) ; avec une musique, chaque info dure 3 mesures (7,2 s), donc phrase de 24 mots au plus. Ne jamais utiliser `--son musique` (musique fabriquée, refusée par Simon). Regarder la planche `reels/actu-DATE-controle.jpg`. La vidéo ne doit jamais retarder la publication : si elle n'est pas prête à temps, carrousel en secours.
 
-## 6. Relecture : 2 relecteurs indépendants
+## 6. Relecture : 4 relecteurs indépendants
 
-Lancer **en parallèle deux sous-agents** (outil Agent), qui ne voient pas le raisonnement de la rédaction :
+Lancer **en parallèle quatre sous-agents** (outil Agent), qui ne voient pas le raisonnement de la rédaction : les deux ci-dessous, et les deux relecteurs des dessins (« idée » et « dessin », grilles et règle de décision dans DESSINS.md) :
 
-- **Relecteur faits**. Il reçoit le JSON et la liste des sources. Il revérifie lui-même, par de nouvelles recherches, chaque nom, date, chiffre et fait de chaque phrase et de chaque détail. Il contrôle aussi la présence de 2 sources dont une indépendante, la neutralité, et les filtres de l'étape 2. Il répond `OK` ou `BLOQUANT`, avec les raisons et les corrections.
+- **Relecteur faits**. Il reçoit le JSON et la liste des sources, **avec les adresses (URL) des articles lus, info par info** (leçon du 15/12). Il revérifie lui-même, par de nouvelles recherches, chaque nom, date, chiffre et fait de chaque phrase et de chaque détail. Il contrôle aussi la présence de 2 sources dont une indépendante, la neutralité, et les filtres de l'étape 2. Il répond `OK` ou `BLOQUANT`, avec les raisons et les corrections.
 - **Relecteur forme**. Il reçoit les chemins des 10 images, et la planche de contrôle de la vidéo. Il cherche : texte coupé ou qui se chevauche, lisibilité, icône qui ne colle pas, faute d'orthographe ou de typographie, ton. Il répond `OK` ou `BLOQUANT`, avec les raisons.
 
 Ensuite :
 - Faire **une seule passe de correction**, relancer le rendu (slides avec la commande de l’étape 5.2, vidéo avec exactement la commande de l’étape 5.5 : mêmes options), et vérifier soi-même la correction.
 - Si un problème de **fait** reste douteux après correction : remplacer l'info par le sujet suivant du classement, puis faire revérifier cette seule info par un relecteur faits.
+- **Dessins : limite 7 h 35**, ensuite modèle de secours ou édition sans dessin (DESSINS.md). Un problème de dessin n'empêche jamais de publier.
 - **Limite : 7 h 50.** Si l'édition n'est pas propre à cette heure, ne rien publier. Prévenir Simon (étape 9) en expliquant ce qui bloque.
 
 ## 6 bis. « Pour creuser » (pour le site, tous les jours depuis le 14/12, décidé par Simon le 13/12)
@@ -192,7 +196,7 @@ Simon veut tout voir au même endroit : le message ET ce qui part à 8 h. Il peu
 3. Puis un message court (outil SendUserMessage, et notification si disponible) :
    - les deux légendes (Instagram, puis TikTok) telles qu'elles sont dans Buffer, chacune en bloc de texte ;
    - l'heure de publication programmée ;
-   - les verdicts des 2 relecteurs et ce qui a été corrigé ;
+   - les verdicts des 4 relecteurs et ce qui a été corrigé ; pour les dessins, les notes et les modèles de secours utilisés, en une ligne (il peut demander un autre dessin comme il demande une autre info) ;
    - à signaler s'il y en a : actualité d'Anthropic, icône générique faute de mieux (avec une proposition), info remplacée, doute restant, publication annulée ;
    - **les remplaçantes**, en fin de message, sous cette forme (une ligne chacune, 6 lignes au plus) :
      ```
@@ -207,7 +211,7 @@ Simon veut tout voir au même endroit : le message ET ce qui part à 8 h. Il peu
      S'il n'y a pas de remplaçante valable pour une rubrique, l'écrire (« Monde : aucune autre info confirmée »). Si un sujet bien noté a été écarté **seulement par une règle de Simon** (sport, smile pas souriant, répétition), l'ajouter en une ligne : c'est sa règle, il peut décider d'une exception. Jamais un sujet écarté parce qu'il n'est pas confirmé.
    - **Règle de Simon (8 décembre)** : chaque jour, le bloc des remplaçantes figure en entier dans la conversation du jour : dans le message ET recopié tel quel dans la réponse finale de la session, jamais seulement résumé en phrase. On l'écrit aussi quand il est presque vide.
 4. Si Simon répond **avant 7 h 55** (pas encore publié) : faire le changement, refaire le rendu (slides, puis vidéo avec exactement la commande de l'étape 5.5 : mêmes options) et ses contrôles automatiques ; enregistrer les nouvelles vidéos sous un nouveau nom (`reels/actu-DATE-v2.mp4` et `reels/actu-DATE-tiktok-v2.mp4`, puis `-v3`…) pour que Buffer reprenne bien la nouvelle ; pousser, attendre le déploiement de Pages, puis `edit_post` sur les deux publications avec la nouvelle adresse. Renvoyer ensuite la vidéo modifiée. Pas de nouveau tour de relecteurs pour un petit changement, sauf s'il touche un fait.
-   - **Échange d'info** (« Monde → M2 ») : rédiger la nouvelle info (étape 3), choisir son icône, refaire le rendu, puis la faire vérifier, **elle seule**, par un relecteur faits. Garder la même rubrique et vérifier qu'elle ne répète pas le thème d'une autre info du jour. Prévenir Simon tout de suite : « C'est parti, nouvelle vidéo vers H h MM. »
+   - **Échange d'info** (« Monde → M2 ») : rédiger la nouvelle info (étape 3), choisir son icône, refaire son dessin (étape 5.1 bis), refaire le rendu, puis la faire vérifier, **elle seule**, par un relecteur faits. Garder la même rubrique et vérifier qu'elle ne répète pas le thème d'une autre info du jour. Prévenir Simon tout de suite : « C'est parti, nouvelle vidéo vers H h MM. »
    - Si l'échange ne peut pas être prêt et vérifié avant 7 h 55 : décaler l'heure de publication des deux posts dans Buffer (`edit_post`, `dueAt`), jusqu'à **8 h 30 au plus**, et le lui dire. Sans vérification terminée à 8 h 25, garder l'info d'origine et publier à 8 h 30.
 5. Si Simon répond **après la publication** : une vidéo publiée ne se remplace plus. Instagram et TikTok gardent leur copie, et Buffer ne modifie pas une publication déjà partie. Lui proposer selon la gravité :
    - **faute légère ou détail** : on laisse. Si c'est dans la légende, il la corrige lui-même dans l'app (Instagram : « … » puis « Modifier » ; TikTok : « … » puis « Modifier la publication », si l'option apparaît, pendant 7 jours) ; lui donner le texte corrigé prêt à coller ;
@@ -222,15 +226,6 @@ La méthode du site promet : « chaque correction est signalée sous l'info conc
 1. Vérifier l'erreur par de nouvelles recherches. Si elle n'est pas confirmée, le dire à Simon avec les sources, et ne rien changer.
 2. Si elle est confirmée : ajouter à l'info concernée, dans `editions/DATE/actu.json`, le champ `"corr": {"date": "14 décembre", "texte": "<ce qui était faux et ce qui est juste, en une phrase>"}`. Ne pas réécrire le texte publié : la correction s'affiche dessous, sur le site.
 3. Les images déjà publiées sur Instagram et TikTok ne peuvent pas être modifiées. Proposer à Simon le texte d'une correction à mettre lui-même dans la légende (Instagram permet de modifier la légende) ou en commentaire épinglé.
-
-## 9 ter. Essai à blanc des dessins (du 16 au 22/12 seulement, demandé par Simon le 15/12)
-
-**Après** l'étape 9, quand tout est programmé et le résumé envoyé : jamais avant, et jamais au détriment de l'édition. **Rien n'est publié, ni dans Buffer ni sur le site, et le moteur ne change pas.**
-1. Lire `essais/dessins/README.md` (règles de Simon) et regarder les maquettes des jours précédents (`essais/dessins/*/maquette.jpg`).
-2. Dessiner un bandeau sur mesure pour chacune des 3 infos dans `essais/dessins/DATE/dessins.py`, puis `python3 essais/dessins/rendre_essai.py DATE f1 f2 f3`. Regarder la maquette, enlever les détails inutiles, corriger les recouvrements.
-3. Lancer **deux relecteurs indépendants en parallèle** (l'idée, le dessin) avec les grilles et la règle de décision de `essais/dessins/RELECTEURS.md`.
-4. Envoyer `maquette.jpg` à Simon, avec une ligne : notes, modèles de secours utilisés, temps passé. Commit et push de `essais/dessins/DATE/`.
-5. Ses remarques vont dans `essais/dessins/README.md`. Le 22/12, faire le point avec lui (21 dessins) : adopter, ajuster ou arrêter. Sans réponse de sa part, l'essai s'arrête et le design publié reste le même.
 
 ## 10. Le dimanche : bilan de la semaine
 

@@ -85,7 +85,7 @@ Comment ça marche :
 
 - 15/12 : a pris l'info « 58,6 % d'électricité renouvelable en Allemagne, record » (annonce du 9/12) plutôt que « 15 otaries vaccinées en Australie » (récente) pour Le smile. Première fois : à confirmer avant d'en faire une règle.
 
-- 15/12 au soir (Simon), dessins en haut des slides d'info (maquettes seulement) : « le but, c'est pas de deviner le sujet », c'est « mettre une ambiance, un background, une thématique », « questionner, intriguer, plus que donner des réponses ». Les détails gâchent. Aimés : billets, énergie, réseaux, parlement canadien, hémicycle avec « 172 ». Refusés : flèche, coche, « NON », pause, dates, étiquettes. Chaque info doit avoir son image. → essai à blanc du 16 au 22/12 (étape 9 ter, règles dans essais/dessins/README.md). Photos de presse : écartées (droits ; citer la source ne suffit pas).
+- 15/12 au soir (Simon), dessins en haut des slides d'info (maquettes seulement) : « le but, c'est pas de deviner le sujet », c'est « mettre une ambiance, un background, une thématique », « questionner, intriguer, plus que donner des réponses ». Les détails gâchent. Aimés : billets, énergie, réseaux, parlement canadien, hémicycle avec « 172 ». Refusés : flèche, coche, « NON », pause, dates, étiquettes. Chaque info doit avoir son image. → règle : publiés dès le 16/12 sur Instagram, TikTok et en vidéo (DESSINS.md), sans semaine d'essai : « il ne faut pas perdre de temps sur un projet comme ça, il faut itérer rapidement ». Photos de presse : écartées (droits ; citer la source ne suffit pas).
 
 ## Ce qui marche auprès du public
 

@@ -126,6 +126,36 @@ def ig_cover(e, a):
 {GRAIN}
 </div>'''
 
+# ---------- slides d'info avec dessin (Simon, 15/12/2026 ; publiées à partir du 16/12) ----------
+# e['dessins'] = les 3 SVG de 540 × 176, chargés par rendre.py. Sans eux, tout est comme avant.
+HD = 176            # hauteur du dessin
+TT_HAUT = 150       # TikTok : ciel ajouté au-dessus, sous la barre de recherche
+def rubrique_dessin(i, bg, fg, h=44):
+    return f'<div style="display: flex; align-items: center; gap: 8px; background: {bg}; border-radius: {h / 2}px; padding: 0 17px 0 10px; height: {h}px">{icon(i["ic"], 26, fg, 2)}<div style="{LAB}; font-size: 13px">{i["rub"]}</div></div>'
+
+def ig_info_dessin(e, a, k, size, Y0, f=1.0):
+    i = e['infos'][k]; bg, fg = C[k]
+    ytxt = Y0 + round(size * CAP) + 26
+    return f'''<div style="{SL}; background: {bg}; color: {fg}">
+<div data-deco style="position: absolute; left: 0; top: 0; width: 540px; height: {HD}px; overflow: hidden">{e['dessins'][k]}</div>
+<div data-zone="head" style="position: absolute; left: 30px; right: 30px; top: 24px; height: 44px; display: flex; justify-content: space-between; align-items: center">
+{rubrique_dessin(i, bg, fg)}
+<div style="background: {bg}; border-radius: 12px; padding: 9px 11px">{bars([fg] * 3, k)}</div>
+</div>
+<div data-zone="word" style="position: absolute; left: 44px; top: {Y0}px; margin-left: -0.022em; font-family: {AN}; font-size: {size}px; text-transform: uppercase; {TRIM}">{i['word']}</div>
+<div data-zone="txt" style="position: absolute; left: 44px; right: 44px; top: {ytxt}px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Inter Display', Inter, sans-serif; font-size: {26.5 * f:.1f}px; font-weight: 700; line-height: 1.18; letter-spacing: -0.015em; text-wrap: balance">{fr(i['s'])}</div>
+<div style="font-size: {17.5 * f:.1f}px; line-height: 1.42; opacity: 0.82; text-wrap: pretty">{fr(i['d'])}</div>
+</div>
+<div data-zone="foot" style="position: absolute; left: 44px; right: 44px; bottom: 38px">
+<div style="height: 1px; background: {fg}; opacity: 0.22; margin-bottom: 12px"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+<div style="font-size: 13px; font-weight: 600"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div>
+{logo_ftr(a['suffixe'])}
+</div></div>
+{GRAIN}
+</div>'''
+
 def ig_info(e, a, k, size, Y0):
     i = e['infos'][k]; bg, fg = C[k]
     ytxt = Y0 + round(size * CAP) + 34
@@ -164,7 +194,10 @@ def ig_fin(a):
 {GRAIN}
 </div>'''
 
-def ig_carrousel(e, a, Y0):
+def ig_carrousel(e, a, Y0, f=1.0):
+    if e.get('dessins'):
+        size = min(fit(i['word'], 452, 136) for i in e['infos'])
+        return [ig_cover(e, a)] + [ig_info_dessin(e, a, k, size, Y0, f) for k in range(3)] + [ig_fin(a)]
     size = min(fit(i['word'], 452, 190) for i in e['infos'])
     return [ig_cover(e, a)] + [ig_info(e, a, k, size, Y0) for k in range(3)] + [ig_fin(a)]
 
@@ -174,6 +207,24 @@ def ig_carrousel(e, a, Y0):
 W, H = 540, 960
 L, R, RU, TOP, BOT = 34, 450, 486, 184, 776
 FR = f"position: relative; width: {W}px; height: {H}px; flex: none; overflow: hidden; box-sizing: border-box"
+
+def tt_info_dessin(e, a, k, size, Y0, f=1.0):
+    from dessins import prolonger
+    i = e['infos'][k]; bg, fg = C[k]
+    ytxt = Y0 + round(size * CAP) + 28
+    return f"""<div style="{FR}; background: {bg}; color: {fg}; text-align: center">
+<div data-deco style="position: absolute; left: 0; top: 0; width: {W}px; height: {TT_HAUT + HD}px; overflow: hidden">{prolonger(e['dessins'][k], TT_HAUT)}</div>
+<div data-zone="head" style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 2}px; height: 42px; display: flex; align-items: center">{rubrique_dessin(i, bg, fg, 42)}</div>
+<div data-zone="word" style="position: absolute; left: {L}px; right: {W - R}px; top: {Y0}px; font-family: {AN}; font-size: {size}px; text-transform: uppercase; {TRIM}">{i['word']}</div>
+<div data-zone="txt" style="position: absolute; left: {L}px; right: {W - R}px; top: {ytxt}px; display: flex; flex-direction: column; gap: 14px; align-items: center">
+<div style="font-family: 'Inter Display', Inter, sans-serif; font-size: {29 * f:.1f}px; font-weight: 700; line-height: 1.16; letter-spacing: -0.015em; text-wrap: balance">{fr(i['s'])}</div>
+<div style="font-size: {19 * f:.1f}px; line-height: 1.4; opacity: 0.82; text-wrap: pretty">{fr(i['d'])}</div>
+</div>
+<div data-zone="foot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - BOT}px">
+<div style="height: 1px; background: {fg}; opacity: 0.22; margin: 0 60px 12px"></div>
+<div style="font-size: 14px; font-weight: 600"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div>
+{GRAIN}
+</div>"""
 
 def tt_info(e, a, k, size, Y0, f=1.0):
     i = e['infos'][k]; bg, fg = C[k]
@@ -223,6 +274,9 @@ def tt_fin(a):
 </div>'''
 
 def tt_carrousel(e, a, Y0, f=1.0):
+    if e.get('dessins'):
+        size = min(fit(i['word'], R - L, 118) for i in e['infos'])
+        return [tt_cover(e, a)] + [tt_info_dessin(e, a, k, size, Y0, f) for k in range(3)] + [tt_fin(a)]
     size = min(fit(i['word'], RU - L, 220) for i in e['infos'])
     return [tt_cover(e, a)] + [tt_info(e, a, k, size, Y0, f) for k in range(3)] + [tt_fin(a)]
 
