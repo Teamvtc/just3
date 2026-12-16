@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-16",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Piratage",
+   "ic": "shield-lock",
+   "s": "Face aux cyberattaques, le Parlement a adopté une loi qui oblige des milliers d'organisations à mieux se protéger.",
+   "d": "Plus de 18 000, selon la ministre du Numérique, dans la santé ou l'énergie par exemple. Elles devront signaler leurs incidents. La loi arrive avec plus de deux ans de retard sur le calendrier européen.",
+   "src": "AFP, Banque des Territoires"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Voitures",
+   "ic": "car",
+   "s": "Les eurodéputés veulent que des voitures neuves à moteur thermique puissent encore être vendues après 2035.",
+   "d": "Objectif voté : réduire le CO2 des voitures neuves de 95 % au lieu de 100 %, ou de 87,5 % avec des compensations. Rien ne change pour l'instant : il faut encore négocier avec les 27 États.",
+   "src": "AFP, Euronews, Ouest-France"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Loutres",
+   "ic": "paw",
+   "s": "Au pays de Galles, des traces de loutres ont été trouvées sur 93 % des sites visités, contre 20 % en 1977.",
+   "d": "Elles avaient disparu d'une grande partie du pays. Moins de pollution et une protection légale ont aidé leur retour, selon l'agence galloise de la nature. Plus de 1 000 sites ont été visités.",
+   "src": "Nation.Cymru, Nature World News"
+  }
+ ]
+}
