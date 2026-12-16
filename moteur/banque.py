@@ -18,10 +18,12 @@ Chaque élément est une fonction qui renvoie du SVG. Avec ses réglages par dé
 d'origine ; `q=P['r']`, `P['b']` ou `P['j']` le recolore aux teintes d'une autre rubrique. Point d'ancrage
 (0, 0) : au sol, au milieu (« bas »), sauf indication « centre » ou « absolu » dans banque.json.
 
-    python3 moteur/banque.py cherche loutre rivière     # éléments qui correspondent, et s'ils peuvent être le sujet principal
-    python3 moteur/banque.py planche /tmp/planche.png [r|b|j]   # tous les éléments sur une image (recolorés à la rubrique)
+    python3 moteur/banque.py cherche loutre rivière     # éléments qui correspondent, leur taille, et ce qu'on a le droit d'en faire
+    python3 moteur/banque.py planche /tmp/p.png r loutre roseau   # ces éléments sur une image, recolorés à la rubrique (r, b ou j)
+    python3 moteur/banque.py controle AAAA-MM-JJ loutre:principal roseau:decor   # avant les rendus : règles respectées ?
     python3 moteur/banque.py recents AAAA-MM-JJ         # les dessins des 7 éditions d'avant, pour le relecteur « dessin »
-    python3 moteur/banque.py note AAAA-MM-JJ loutre:principal roseau:decor   # après la publication
+    python3 moteur/banque.py note AAAA-MM-JJ loutre:principal roseau:decor       # après la publication
+    python3 moteur/banque.py mesure                     # tailles des éléments dans banque.json (après un ajout)
     python3 moteur/banque.py verifie                    # cohérence banque.py / banque.json
 """
 import os, re, sys, json, math, random, datetime, unicodedata
@@ -36,7 +38,9 @@ DELAI_PRINCIPAL = 30   # jours avant qu'un élément puisse redevenir le sujet p
 
 # ---------------------------------------------------------------- outils
 def placer(el, x=0, y=0, s=1, r=0, miroir=False, e=''):
-    """Pose un élément : position, échelle, rotation (degrés), miroir gauche-droite."""
+    """Pose un élément : position, échelle, rotation (degrés), miroir gauche-droite (refusé s'il y a du texte)."""
+    if miroir and '<text' in el:
+        raise ValueError('miroir impossible : cet élément contient du texte, qui serait écrit à l’envers')
     return f'<g transform="translate({x} {y}) rotate({r}) scale({-s if miroir else s} {s})" {e}>{el}</g>'
 
 
@@ -103,7 +107,7 @@ def neige(seed=11, n=70, evite=(160, 400, 62), zone=(4, 536, 4, 160)):
 
 # ---- animaux
 def loutre(brun='#7A4E2D', clair='#E9CFA6', fonce='#33241A'):
-    """Loutre qui nage, tête hors de l'eau, dos et queue derrière (à gauche). Ancrage : tête ; l'eau doit passer devant vers y = +6."""
+    """Loutre qui nage, tête hors de l'eau, dos et queue derrière (à gauche, jusqu'à x = -150). Ancrage : centre de la tête ; l'eau doit passer devant vers y = +6."""
     t = C(-28, -18, 5.5, brun) + C(28, -18, 5.5, brun) + D('M-34 14V4Q-40 -31 0 -32Q40 -31 34 4V14Z', brun)
     t += f'<ellipse cx="0" cy="-6" rx="21" ry="12" fill="{clair}"/>' + f'<ellipse cx="0" cy="-13" rx="7.5" ry="4.5" fill="{fonce}"/>'
     t += C(-18, -20, 3, fonce) + C(18, -20, 3, fonce) + L('M0 -8V-4M-6 -2Q-3 1 0 -4Q3 1 6 -2', fonce, 1.8)
@@ -112,7 +116,7 @@ def loutre(brun='#7A4E2D', clair='#E9CFA6', fonce='#33241A'):
     return corps + placer(t, 0, 0, 1.25)
 
 
-def albatros(c='#33363B', bec='#F08A3C'):
+def albatros_vol(c='#33363B', bec='#F08A3C'):
     """Grand oiseau marin en vol plané (albatros, goéland). Ancrage : centre."""
     b = D('M-96 -20Q-58 -34 -26 -14Q-12 -5 -4 -4L10 -7Q20 -34 62 -50Q84 -57 104 -50Q70 -38 50 -18Q36 -3 26 3Q16 12 -6 10Q-20 6 -34 0Q-62 -16 -96 -20Z', c)
     return b + D('M-34 10L-18 2Q4 -6 26 -8Q36 -10 40 -2Q42 6 32 9Q8 18 -20 13Z', '#fff') + D('M39 -5L54 0Q57 3 55 7L50 4L40 4Z', bec) + C(34, -3, 1.9, c)
@@ -362,7 +366,7 @@ def char(q=None, clair=None, fonce=None):
 
 
 def neige_sur_char():
-    """Neige posée sur le char (à superposer au même endroit que char()). Ancrage : celui de char()."""
+    """Neige posée sur le char : à poser aux mêmes x, y, échelle que char(). Ancrage : absolu (coordonnées de char)."""
     return D('M-38 -86Q-8 -97 34 -87Q10 -82 -38 -82Z', '#fff') + D('M-88 -58Q-66 -66 -47 -59Z', '#fff') + D('M54 -59Q66 -65 86 -58Z', '#fff') + L('M62 -79H112', '#fff', 3.5)
 
 
@@ -381,10 +385,11 @@ def panneau_solaire(q=None, c='#1F4E79'):
 
 # ---- numérique
 def smartphone(q=None, coeur_c='#E2364C'):
-    """Smartphone avec deux publications (une vidéo, un cœur). Ancrage : centre."""
+    """Smartphone avec deux publications (une vidéo, un cœur), 132 × 250 : à poser vers l'échelle 0,5. Ancrage : centre."""
     q = _q(q, 'r')
     pub = lambda y, k: R(-52, y, 104, 66, '#fff', 9) + C(-39, y + 13, 6.5, q['mid']) + R(-28, y + 9, 46, 7, q['soft'], 3.5) + R(-43, y + 26, 86, 30, (q['soft'], melange(q['soft'], '#FFFFFF', .3))[k], 5)
-    return R(-66, -96, 132, 250, q['ink'], 21) + R(-58, -88, 116, 234, q['pale'], 14) + R(-18, -86, 36, 8, q['ink'], 4) + pub(-70, 0) + pub(4, 1) + D('M-8 -42L10 -32L-8 -22Z', '#fff') + placer(coeur(coeur_c), 0, 44, .95)
+    b = R(-66, -96, 132, 250, q['ink'], 21) + R(-58, -88, 116, 234, q['pale'], 14) + R(-18, -86, 36, 8, q['ink'], 4) + pub(-70, 0) + pub(4, 1) + D('M-8 -42L10 -32L-8 -22Z', '#fff') + placer(coeur(coeur_c), 0, 44, .95)
+    return placer(b, 0, -29)   # origine au centre (le téléphone fait 250 de haut : le prendre à l'échelle 0,5 environ)
 
 
 # ---- maison, objets
@@ -401,82 +406,135 @@ def verre_eau(q=None, eau='#4FB3E8'):
 
 
 # ================================================================ INDEX ET COMMANDES
+# Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
+# pour qu'aucun élément ne prenne leur nom.
+_PETITS = {'de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'un', 'une', 'en', 'et', 'sur', 'pour', 'aux', 'au', 'a', 'par', 'dans'}
+_GRANDS_ENSEMBLES = {'helice_adn', 'gare_peage', 'hemicycle', 'parlement_tour', 'basilique'}   # presque des scènes entières : jamais sujet principal hors secours
+_MAX_PRINCIPAUX = 3
+
+
 def _norm(s):
-    return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn').replace('œ', 'oe')
+    return ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('œ', 'oe')) if unicodedata.category(c) != 'Mn')
 
 
-def charger_index():
+def _mots(s):
+    """Mots d'un texte, sans accents, sans les petits mots, sans s ni x final."""
+    out = []
+    for m in re.split(r"[\s'’\-_,;.]+", _norm(s)):
+        if m and m not in _PETITS:
+            out.append(m[:-1] if len(m) > 3 and m[-1] in 'sx' else m)
+    return out
+
+
+def _correspond(x, c):
+    return x == c or (len(x) >= 5 and len(c) >= 5 and (x.startswith(c) or c.startswith(x)))
+
+
+def _charger():
     with open(INDEX, encoding='utf-8') as f:
         return json.load(f)
 
 
-def ecrire_index(ix):
+def _ecrire(ix):
     ix['elements'] = dict(sorted(ix['elements'].items()))
     with open(INDEX, 'w', encoding='utf-8') as f:
         json.dump(ix, f, ensure_ascii=False, indent=1)
         f.write('\n')
 
 
-def dernier_principal(e):
-    d = [u['date'] for u in e.get('utilisations', []) if u.get('role') == 'principal']
+def _dernier(e, role='principal'):
+    d = [u['date'] for u in e.get('utilisations', []) if u.get('role') == role]
     return max(d) if d else None
 
 
-def cherche(mots, date=None):
-    ix = charger_index()['elements']; m = [_norm(x) for x in mots]
+def _desc(nom):
+    import inspect
+    f = globals().get(nom)
+    return (inspect.getdoc(f) or '').split('\n')[0] if f else '(fonction absente)'
+
+
+def _statut(nom, e, jour):
+    """Ce qu'on a le droit de faire avec l'élément ce jour-là."""
+    dp = _dernier(e)
+    if nom in _GRANDS_ENSEMBLES:
+        t = 'grand ensemble tiré d’un modèle : en morceau ou en décor seulement'
+    elif dp and dp < str(jour) and (jour - datetime.date.fromisoformat(dp)).days < DELAI_PRINCIPAL:
+        t = f"décor seulement (modifié) jusqu'au {datetime.date.fromisoformat(dp) + datetime.timedelta(days=DELAI_PRINCIPAL)}"
+    else:
+        t = 'sujet principal possible'
+    if any(u['date'] == str(jour - datetime.timedelta(days=1)) for u in e.get('utilisations', [])):
+        t += ' · servi hier : aujourd’hui seulement en petit, dans le décor'
+    return t
+
+
+def _cherche(mots, date=None):
+    ix = _charger()['elements']; q = [m for x in mots for m in _mots(x)]
     jour = datetime.date.fromisoformat(date) if date else datetime.date.today()
     res = []
     for nom, e in ix.items():
-        cles = [_norm(t) for t in e['tags']] + [_norm(nom).replace('_', ' ')]
-        sc = sum(1 for x in m if any(c == x or (len(x) >= 4 and (c.startswith(x) or x.startswith(c))) or (len(x) >= 5 and x in c) for c in cles))
+        cles = set(m for t in e['tags'] for m in _mots(t)) | set(_mots(nom))
+        sc = sum(1 for x in q if any(_correspond(x, c) for c in cles))
         if sc:
             res.append((sc, nom, e))
     if not res:
         print('Aucun élément. Dessiner sur mesure, puis le ranger dans la banque après la publication.')
-        return
-    for sc, nom, e in sorted(res, key=lambda r: (-r[0], r[1]))[:15]:
-        dp = dernier_principal(e); u = e.get('utilisations', [])
-        if dp and (jour - datetime.date.fromisoformat(dp)).days < DELAI_PRINCIPAL:
-            libre = f"pas comme sujet principal avant le {datetime.date.fromisoformat(dp) + datetime.timedelta(days=DELAI_PRINCIPAL)} (décor seulement, modifié)"
-        else:
-            libre = 'sujet principal possible'
-        hier = [x['date'] for x in u if x['date'] == str(jour - datetime.timedelta(days=1))]
-        if hier:
-            libre += ' · utilisé hier : pas aujourd’hui'
-        import inspect
+        return 0
+    import inspect
+    for sc, nom, e in sorted(res, key=lambda r: (-r[0], r[1]))[:12]:
         sig = ', '.join(inspect.signature(globals()[nom]).parameters) if nom in globals() else '?'
-        print(f"{nom}({sig}) [{e['ancrage']}] — {', '.join(e['tags'][:10])}\n    {libre} · {len(u)} utilisation(s)")
+        t = e.get('taille'); taille = f" · {t[0]}×{t[1]}" if t else ''
+        print(f"{nom}({sig}) [{e['ancrage']}{taille}] {_desc(nom)}\n    mots-clés : {', '.join(e['tags'][:10])}\n    {_statut(nom, e, jour)} · {len(e.get('utilisations', []))} utilisation(s)")
+    return 0
 
 
-def note(date, items):
-    ix = charger_index(); el = ix['elements']; jour = datetime.date.fromisoformat(date); ok = True
+def _controle(date, items, ecrire=False):
+    """Vérifie (et, avec ecrire=True, note) les éléments de la banque utilisés le jour `date`."""
+    ix = _charger(); el = ix['elements']; jour = datetime.date.fromisoformat(date); err = []; lus = []
     for it in items:
         nom, _, role = it.partition(':')
         if role not in ('principal', 'decor'):
-            print(f'{it} : rôle « principal » ou « decor » attendu'); ok = False; continue
+            err.append(f'{it} : écrire nom:principal ou nom:decor'); continue
         if nom not in el:
-            print(f'{nom} : absent de banque.json (le ranger d’abord)'); ok = False; continue
-        dp = dernier_principal(el[nom])
-        if role == 'principal' and dp and dp != date and (jour - datetime.date.fromisoformat(dp)).days < DELAI_PRINCIPAL:
-            print(f'attention : {nom} était déjà le sujet principal le {dp} (moins de {DELAI_PRINCIPAL} jours) — le noter dans LECONS.md')
-        u = el[nom].setdefault('utilisations', [])
-        if not any(x['date'] == date and x['role'] == role for x in u):
-            u.append({'date': date, 'role': role})
-    ecrire_index(ix); print('noté' if ok else 'noté en partie')
-    return ok
+            err.append(f'{nom} : absent de banque.json (le ranger d’abord)'); continue
+        if role == 'principal':
+            dp = _dernier(el[nom])
+            if nom in _GRANDS_ENSEMBLES and not ecrire:
+                err.append(f'{nom} : grand ensemble tiré d’un modèle, jamais sujet principal (sauf modèle de secours)')
+            if dp and dp < date and (jour - datetime.date.fromisoformat(dp)).days < DELAI_PRINCIPAL:
+                err.append(f'{nom} : déjà sujet principal le {dp}, moins de {DELAI_PRINCIPAL} jours')
+        lus.append((nom, role))
+    deja = [n for n, e in el.items() for u in e.get('utilisations', []) if u['date'] == date and u['role'] == 'principal']
+    if len(set(deja) | {n for n, r in lus if r == 'principal'}) > _MAX_PRINCIPAUX:
+        err.append(f'plus de {_MAX_PRINCIPAUX} sujets principaux le {date} : un seul par dessin, les autres en décor')
+    if ecrire:
+        for nom, role in lus:
+            u = el[nom].setdefault('utilisations', [])
+            if not any(x['date'] == date and x['role'] == role for x in u):
+                u.append({'date': date, 'role': role})
+        _ecrire(ix)
+    print('\n'.join(err) if err else ('noté' if ecrire else 'OK'))
+    return 1 if err else 0
 
 
-def verifie():
+def _verifie():
     """banque.json et les fonctions de ce fichier se correspondent, et chaque élément donne du SVG valide."""
-    import inspect, xml.etree.ElementTree as ET
-    ix = charger_index()['elements']; err = []
-    fonctions = {n for n, f in globals().items() if inspect.isfunction(f) and f.__module__ == __name__
-                 and not n.startswith('_') and n not in OUTILS}
+    import ast, inspect, xml.etree.ElementTree as ET
+    import dessins
+    ix = _charger()['elements']; err = []
+    arbre = ast.parse(open(os.path.abspath(__file__), encoding='utf-8').read())
+    noms = [n.name for n in arbre.body if isinstance(n, ast.FunctionDef)]
+    for n in sorted({n for n in noms if noms.count(n) > 1}):
+        err.append(f'{n} : deux fonctions portent ce nom (la seconde remplace la première)')
+    reserves = set(dir(dessins)) | {'placer', 'melange'}
+    for n in noms:
+        if not n.startswith('_') and n in reserves and n not in ('placer', 'melange'):
+            err.append(f'{n} : nom déjà pris par moteur/dessins.py, en choisir un autre')
+    fonctions = {n for n in noms if not n.startswith('_') and n not in ('placer', 'melange')}
     for n in sorted(fonctions - set(ix)):
         err.append(f'{n} : fonction sans entrée dans banque.json')
     for n, e in ix.items():
         if n not in fonctions:
-            err.append(f'{n} : entrée sans fonction dans banque.py'); continue
+            err.append(f'{n} : entrée sans fonction dans banque.py (la fonction doit être au-dessus de « INDEX ET COMMANDES »)'); continue
         for k in ('tags', 'ancrage', 'origine'):
             if not e.get(k):
                 err.append(f'{n} : « {k} » manquant')
@@ -484,50 +542,80 @@ def verifie():
             err.append(f'{n} : moins de 4 mots-clés')
         if e.get('ancrage') not in ('bas', 'centre', 'absolu'):
             err.append(f'{n} : ancrage « bas », « centre » ou « absolu »')
+        b = e.get('boite')
+        if b and e.get('ancrage') == 'bas' and not -4 <= b[1] + b[3] <= 16:
+            err.append(f'{n} : noté « bas » mais son bas est à y = {b[1] + b[3]:.0f} (devrait être 0, ou un peu dessous)')
         try:
-            s = globals()[n]()
+            f = globals()[n]; s = f()
             ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{s}</svg>')
             if re.search(r'd="M0 \d', s) or 'H540' in s or 'V176H0Z' in s:
                 err.append(f'{n} : tracé que svg() déformerait (« M0 » + nombre, « H540 » ou « V176H0Z ») : écrire « M0.0 »')
-            for q in P.values():
-                if 'q' in inspect.signature(globals()[n]).parameters:
-                    ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{globals()[n](q=q)}</svg>')
+            if 'q' in inspect.signature(f).parameters:
+                for q in P.values():
+                    ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{f(q=q)}</svg>')
         except Exception as x:
             err.append(f'{n} : {x}')
     print('\n'.join(err) if err else f'OK : {len(ix)} éléments')
-    return not err
+    return 1 if err else 0
 
 
-def planche(sortie='/tmp/planche-banque.png', rubrique=None, noms=None):
-    """Tous les éléments (ou ceux de `noms`) sur une seule image, chacun recadré sur lui-même, avec son nom.
-    rubrique = r, b ou j : les éléments qui le permettent sont recolorés aux teintes de cette rubrique."""
-    import inspect
-    ix = charger_index()['elements']; noms = noms or list(ix)
-    q = P.get(rubrique)
-    el = lambda n: globals()[n](q=q) if q and 'q' in inspect.signature(globals()[n]).parameters else globals()[n]()
-    fond = melange(q['a'], '#000000', .12) if q else '#8A9BAD'
-    cases = ''.join(f'<figure style="background:{fond}"><svg xmlns="http://www.w3.org/2000/svg" data-n="{n}"><g>{el(n)}</g></svg><figcaption>{n}</figcaption></figure>' for n in noms)
-    html = ('<html><body style="margin:0;background:#fff;font:600 13px Inter,sans-serif"><div style="display:grid;grid-template-columns:repeat(6,200px);gap:10px;padding:10px">'
-            + cases + '</div><style>figure{margin:0;border-radius:8px;padding:6px}svg{width:188px;height:120px;display:block}'
-            'figcaption{text-align:center;margin-top:4px;color:#fff}</style><script>for(const s of document.querySelectorAll("svg[data-n]")){const b=s.querySelector("g").getBBox();'
-            'const m=Math.max(b.width,b.height)*.06;s.setAttribute("viewBox",`${b.x-m} ${b.y-m} ${b.width+2*m} ${b.height+2*m}`)}</script></body></html>')
+def _navigateur(travail):
     import just3
     from playwright.sync_api import sync_playwright
     just3.installer_polices()
     with sync_playwright() as pw:
-        b = pw.chromium.launch(args=['--no-sandbox']); pg = b.new_page(viewport={'width': 1270, 'height': 400})
-        pg.set_content(just3.plain(html) if hasattr(just3, 'plain') else html); pg.evaluate('document.fonts.ready')
-        pg.screenshot(path=sortie, full_page=True); b.close()
-    print(sortie, f'({len(noms)} éléments)')
+        b = pw.chromium.launch(args=['--no-sandbox'])
+        try:
+            return travail(b, just3)
+        finally:
+            b.close()
 
 
-def recents(date, n=7, sortie='/tmp/dessins-recents.jpg'):
+def _mesure():
+    """Calcule la taille (largeur × hauteur) et la boîte de chaque élément, à l'échelle 1, et les écrit dans banque.json."""
+    ix = _charger(); el = ix['elements']
+    html = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">' + ''.join(f'<g id="{n}">{globals()[n]()}</g>' for n in el if n in globals()) + '</svg>'
+
+    def t(b, just3):
+        pg = b.new_page(); pg.set_content(html)
+        return pg.evaluate('() => Object.fromEntries([...document.querySelectorAll("svg > g")].map(g => { const b = g.getBBox(); return [g.id, [b.x, b.y, b.width, b.height]]; }))')
+    boites = _navigateur(t)
+    for n, (x, y, w, h) in boites.items():
+        el[n]['boite'] = [round(x), round(y), round(w), round(h)]; el[n]['taille'] = [round(w), round(h)]
+    _ecrire(ix); print(f'mesuré : {len(boites)} éléments')
+    return 0
+
+
+def _planche(sortie='/tmp/planche-banque.png', rubrique=None, noms=None):
+    """Les éléments demandés (tous par défaut) sur une image, chacun recadré sur lui-même, avec son nom et sa taille.
+    rubrique = r, b ou j : les éléments qui le permettent sont recolorés aux teintes de cette rubrique."""
+    import inspect
+    ix = _charger()['elements']; noms = [n for n in (noms or list(ix)) if n in ix and n in globals()]
+    q = P.get(rubrique)
+    el = lambda n: globals()[n](q=q) if q and 'q' in inspect.signature(globals()[n]).parameters else globals()[n]()
+    fond = melange(q['a'], '#000000', .12) if q else '#8A9BAD'
+    taille = lambda n: '×'.join(map(str, ix[n]['taille'])) if ix[n].get('taille') else ''
+    cases = ''.join(f'<figure style="background:{fond}"><svg xmlns="http://www.w3.org/2000/svg" data-n="{n}"><g>{el(n)}</g></svg><figcaption>{n} <small>{taille(n)}</small></figcaption></figure>' for n in noms)
+    html = ('<html><body style="margin:0;background:#fff;font:600 13px Inter,sans-serif"><div style="display:grid;grid-template-columns:repeat(6,200px);gap:10px;padding:10px">'
+            + cases + '</div><style>figure{margin:0;border-radius:8px;padding:6px}svg{width:188px;height:120px;display:block}'
+            'figcaption{text-align:center;margin-top:4px;color:#fff}small{opacity:.75}</style><script>for(const s of document.querySelectorAll("svg[data-n]")){const b=s.querySelector("g").getBBox();'
+            'const m=Math.max(b.width,b.height)*.06;s.setAttribute("viewBox",`${b.x-m} ${b.y-m} ${b.width+2*m} ${b.height+2*m}`)}</script></body></html>')
+
+    def t(b, just3):
+        pg = b.new_page(viewport={'width': 1270, 'height': 400})
+        pg.set_content(just3.plain(html)); pg.evaluate('document.fonts.ready')
+        pg.screenshot(path=sortie, full_page=True)
+    _navigateur(t); print(sortie, f'({len(noms)} éléments)')
+    return 0
+
+
+def _recents(date, n=7, sortie='/tmp/dessins-recents.jpg'):
     """Les dessins des n éditions publiées avant `date`, sur une image (pour le relecteur « dessin » : rien ne doit y ressembler)."""
     from PIL import Image, ImageDraw
     ed = os.path.join(os.path.dirname(ICI), 'editions')
     jours = sorted(d for d in os.listdir(ed) if len(d) == 10 and d < date and os.path.exists(os.path.join(ed, d, 'dessin-1.jpg')))[-n:]
     if not jours:
-        print('aucun dessin publié avant cette date'); return None
+        print('aucun dessin publié avant cette date'); return 0
     w, h = 540, 144
     im = Image.new('RGB', (3 * w + 40, len(jours) * (h + 34) + 10), 'white'); dr = ImageDraw.Draw(im)
     for i, d in enumerate(jours):
@@ -537,24 +625,31 @@ def recents(date, n=7, sortie='/tmp/dessins-recents.jpg'):
             if os.path.exists(f):
                 im.paste(Image.open(f).convert('RGB').resize((w, h)), (10 + k * (w + 10), y + 18))
     im.save(sortie, quality=80); print(sortie, ', '.join(jours))
-    return sortie
+    return 0
 
 
-OUTILS = {'placer', 'melange', 'charger_index', 'ecrire_index', 'dernier_principal', 'cherche', 'note', 'verifie', 'planche', 'recents'}
+def _cli(a):
+    if not a:
+        print(__doc__); return 0
+    c = a[0]
+    if c == 'cherche':
+        return _cherche(a[1:])
+    if c == 'controle':
+        return _controle(a[1], a[2:])
+    if c == 'note':
+        return _controle(a[1], a[2:], ecrire=True)
+    if c == 'verifie':
+        return _verifie()
+    if c == 'mesure':
+        return _mesure()
+    if c == 'planche':
+        return _planche(a[1] if len(a) > 1 else '/tmp/planche-banque.png', a[2] if len(a) > 2 and a[2] in P else None, a[3:] if len(a) > 2 and a[2] in P else a[2:])
+    if c == 'recents':
+        return _recents(a[1])
+    print(__doc__); return 1
+
 
 if __name__ == '__main__':
-    a = sys.argv[1:]
-    if not a:
-        print(__doc__); sys.exit(0)
-    if a[0] == 'cherche':
-        cherche(a[1:])
-    elif a[0] == 'note':
-        sys.exit(0 if note(a[1], a[2:]) else 1)
-    elif a[0] == 'verifie':
-        sys.exit(0 if verifie() else 1)
-    elif a[0] == 'planche':
-        planche(*(a[1:3] or []))
-    elif a[0] == 'recents':
-        recents(a[1])
-    else:
-        print(__doc__); sys.exit(1)
+    # on relit le fichier comme module : les éléments ajoutés plus bas par erreur sont quand même pris en compte
+    import banque
+    sys.exit(banque._cli(sys.argv[1:]))

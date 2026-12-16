@@ -215,7 +215,11 @@ def main(date, noms):
     sys.path.insert(0, ici); sys.dont_write_bytecode = True
     mod, p = None, os.path.join(dos, 'dessins.py')
     if os.path.exists(p):
-        sp = importlib.util.spec_from_file_location('dessins_du_jour', p); mod = importlib.util.module_from_spec(sp); sp.loader.exec_module(mod)
+        try:
+            sp = importlib.util.spec_from_file_location('dessins_du_jour', p); mod = importlib.util.module_from_spec(sp); sp.loader.exec_module(mod)
+        except Exception as err:   # un fichier du jour (ou la banque) cassé ne doit pas empêcher les modèles de secours
+            print(f'editions/{date}/dessins.py ne se charge pas ({type(err).__name__} : {err}) : seuls les modèles de secours sont disponibles')
+            mod = None
     for k, n in enumerate(noms, 1):
         mesure = mod is not None and getattr(getattr(mod, n, None), '__module__', '') == 'dessins_du_jour'
         im = (getattr(mod, n) if mesure else globals()[n])(f'{date.replace("-", "")}{k}')

@@ -1,7 +1,7 @@
 {
- "regles": "Voir DESSINS.md, section « Banque d’éléments ». Mots-clés en français, en minuscules, 5 à 10 par élément (sujet, synonymes, lieux, thèmes).",
+ "regles": "Voir DESSINS.md, section « Banque d’éléments ». Mots-clés en français, en minuscules, 5 à 10 par élément (sujet, synonymes, lieux, thèmes). Tailles : python3 moteur/banque.py mesure.",
  "elements": {
-  "albatros": {
+  "albatros_vol": {
    "ancrage": "centre",
    "tags": [
     "albatros",
@@ -16,7 +16,17 @@
     "biodiversité"
    ],
    "origine": "modèle de secours « albatros » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -96,
+    -54,
+    200,
+    68
+   ],
+   "taille": [
+    200,
+    68
+   ]
   },
   "baie_serveurs": {
    "ancrage": "bas",
@@ -29,15 +39,25 @@
     "cybersécurité",
     "numérique",
     "cloud",
-    "ordinateur",
-    "ia"
+    "ia",
+    "intelligence artificielle"
    ],
    "origine": "édition du 2026-12-16, dessin « serveurs »",
    "utilisations": [
     {
      "date": "2026-12-16",
-     "role": "principal"
+     "role": "decor"
     }
+   ],
+   "boite": [
+    -31,
+    -124,
+    62,
+    124
+   ],
+   "taille": [
+    62,
+    124
    ]
   },
   "basilique": {
@@ -55,7 +75,17 @@
     "religion"
    ],
    "origine": "modèle de secours « puigdemont » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -72,
+    -139,
+    144,
+    139
+   ],
+   "taille": [
+    144,
+    139
+   ]
   },
   "batiment_etat": {
    "ancrage": "bas",
@@ -72,7 +102,17 @@
     "république"
    ],
    "origine": "modèle de secours « economies » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -116,
+    -154,
+    232,
+    154
+   ],
+   "taille": [
+    232,
+    154
+   ]
   },
   "billet": {
    "ancrage": "centre",
@@ -89,7 +129,17 @@
     "salaire"
    ],
    "origine": "modèle de secours « billets » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -88,
+    -48,
+    176,
+    95
+   ],
+   "taille": [
+    176,
+    95
+   ]
   },
   "bloc_operatoire": {
    "ancrage": "bas",
@@ -104,7 +154,17 @@
     "clinique"
    ],
    "origine": "modèle de secours « gorgees » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -113,
+    -142,
+    226,
+    142
+   ],
+   "taille": [
+    226,
+    142
+   ]
   },
   "bulle_coeur": {
    "ancrage": "centre",
@@ -119,7 +179,17 @@
     "numérique"
    ],
    "origine": "modèle de secours « reseaux » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -25,
+    -21,
+    50,
+    55
+   ],
+   "taille": [
+    50,
+    55
+   ]
   },
   "bulle_points": {
    "ancrage": "centre",
@@ -127,14 +197,24 @@
     "bulle",
     "message",
     "discussion",
-    "en train d'écrire",
+    "écrit",
     "sms",
     "chat",
     "réseaux sociaux",
     "numérique"
    ],
    "origine": "modèle de secours « reseaux » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -27,
+    -20,
+    54,
+    53
+   ],
+   "taille": [
+    54,
+    53
+   ]
   },
   "cadenas": {
    "ancrage": "bas",
@@ -156,6 +236,16 @@
      "date": "2026-12-16",
      "role": "principal"
     }
+   ],
+   "boite": [
+    -48,
+    -117,
+    96,
+    117
+   ],
+   "taille": [
+    96,
+    117
    ]
   },
   "char": {
@@ -173,7 +263,17 @@
     "ukraine"
    ],
    "origine": "modèle de secours « treves » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -96,
+    -88,
+    236,
+    86
+   ],
+   "taille": [
+    236,
+    86
+   ]
   },
   "coeur": {
    "ancrage": "centre",
@@ -189,7 +289,17 @@
     "émotion"
    ],
    "origine": "modèle de secours « reseaux » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -13,
+    -14,
+    27,
+    26
+   ],
+   "taille": [
+    27,
+    26
+   ]
   },
   "drapeau_canada": {
    "ancrage": "bas",
@@ -203,7 +313,17 @@
     "nation"
    ],
    "origine": "modèle de secours « martin » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -4,
+    -96,
+    102,
+    96
+   ],
+   "taille": [
+    102,
+    96
+   ]
   },
   "drapeau_tricolore": {
    "ancrage": "bas",
@@ -220,7 +340,17 @@
     "mât"
    ],
    "origine": "modèle de secours « france » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    0,
+    -40,
+    40,
+    40
+   ],
+   "taille": [
+    40,
+    40
+   ]
   },
   "echassier": {
    "ancrage": "bas",
@@ -235,7 +365,17 @@
     "silhouette"
    ],
    "origine": "modèle de secours « billets » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -26,
+    -83,
+    74,
+    83
+   ],
+   "taille": [
+    74,
+    83
+   ]
   },
   "eolienne": {
    "ancrage": "bas",
@@ -251,7 +391,17 @@
     "énergie verte"
    ],
    "origine": "modèle de secours « energie » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -71,
+    -240,
+    123,
+    240
+   ],
+   "taille": [
+    123,
+    240
+   ]
   },
   "feuille_erable": {
    "ancrage": "centre",
@@ -264,7 +414,17 @@
     "nature"
    ],
    "origine": "modèle de secours « martin » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -31,
+    -30,
+    62,
+    61
+   ],
+   "taille": [
+    62,
+    61
+   ]
   },
   "fleur": {
    "ancrage": "bas",
@@ -279,7 +439,17 @@
     "pétales"
    ],
    "origine": "modèle de secours « sourire » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -8,
+    -22,
+    16,
+    22
+   ],
+   "taille": [
+    16,
+    22
+   ]
   },
   "gare_peage": {
    "ancrage": "bas",
@@ -295,7 +465,17 @@
     "voyage"
    ],
    "origine": "modèle de secours « peages » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -230,
+    -80,
+    460,
+    80
+   ],
+   "taille": [
+    460,
+    80
+   ]
   },
   "globe": {
    "ancrage": "centre",
@@ -311,7 +491,17 @@
     "satellite"
    ],
    "origine": "modèle de secours « monde » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -107,
+    -66,
+    214,
+    132
+   ],
+   "taille": [
+    214,
+    132
+   ]
   },
   "helice_adn": {
    "ancrage": "absolu",
@@ -328,7 +518,17 @@
     "hérédité"
    ],
    "origine": "modèle de secours « genetique » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -80,
+    80,
+    700,
+    84
+   ],
+   "taille": [
+    700,
+    84
+   ]
   },
   "hemicycle": {
    "ancrage": "bas",
@@ -345,10 +545,20 @@
     "politique"
    ],
    "origine": "modèle de secours « censure » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -146,
+    -146,
+    293,
+    148
+   ],
+   "taille": [
+    293,
+    148
+   ]
   },
   "loutre": {
-   "ancrage": "bas",
+   "ancrage": "centre",
    "tags": [
     "loutre",
     "animal",
@@ -367,6 +577,16 @@
      "date": "2026-12-16",
      "role": "principal"
     }
+   ],
+   "boite": [
+    -150,
+    -40,
+    202,
+    58
+   ],
+   "taille": [
+    202,
+    58
    ]
   },
   "mairie": {
@@ -383,7 +603,17 @@
     "france"
    ],
    "origine": "modèle de secours « france » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -54,
+    -134,
+    108,
+    134
+   ],
+   "taille": [
+    108,
+    134
+   ]
   },
   "maison": {
    "ancrage": "bas",
@@ -399,7 +629,17 @@
     "loyer"
    ],
    "origine": "modèle de secours « france » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -22,
+    -46,
+    44,
+    46
+   ],
+   "taille": [
+    44,
+    46
+   ]
   },
   "martin_pecheur": {
    "ancrage": "bas",
@@ -413,7 +653,17 @@
     "nature"
    ],
    "origine": "modèle de secours « billets » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -40,
+    -58,
+    74,
+    71
+   ],
+   "taille": [
+    74,
+    71
+   ]
   },
   "neige": {
    "ancrage": "absolu",
@@ -422,16 +672,26 @@
     "flocons",
     "hiver",
     "froid",
-    "tempête",
+    "vague de froid",
     "noël",
     "montagne",
     "blizzard"
    ],
    "origine": "modèle de secours « treves » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    3,
+    4,
+    535,
+    156
+   ],
+   "taille": [
+    535,
+    156
+   ]
   },
   "neige_sur_char": {
-   "ancrage": "bas",
+   "ancrage": "absolu",
    "tags": [
     "neige",
     "hiver",
@@ -442,7 +702,17 @@
     "front"
    ],
    "origine": "modèle de secours « treves » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -88,
+    -92,
+    200,
+    34
+   ],
+   "taille": [
+    200,
+    34
+   ]
   },
   "oiseau_vol": {
    "ancrage": "centre",
@@ -457,7 +727,17 @@
     "ciel"
    ],
    "origine": "modèle de secours « billets » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -44,
+    -26,
+    88,
+    43
+   ],
+   "taille": [
+    88,
+    43
+   ]
   },
   "palmier": {
    "ancrage": "bas",
@@ -474,7 +754,17 @@
     "méditerranée"
    ],
    "origine": "modèle de secours « puigdemont » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -20,
+    -59,
+    40,
+    59
+   ],
+   "taille": [
+    40,
+    59
+   ]
   },
   "panneau_solaire": {
    "ancrage": "bas",
@@ -490,7 +780,17 @@
     "écologie"
    ],
    "origine": "modèle de secours « energie » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -30,
+    -40,
+    64,
+    40
+   ],
+   "taille": [
+    64,
+    40
+   ]
   },
   "parlement_tour": {
    "ancrage": "bas",
@@ -506,7 +806,17 @@
     "politique"
    ],
    "origine": "modèle de secours « martin » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -156,
+    -154,
+    312,
+    154
+   ],
+   "taille": [
+    312,
+    154
+   ]
   },
   "pile_pieces": {
    "ancrage": "bas",
@@ -523,7 +833,17 @@
     "richesse"
    ],
    "origine": "modèle de secours « economies » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -21,
+    -48,
+    42,
+    52
+   ],
+   "taille": [
+    42,
+    52
+   ]
   },
   "pompe_essence": {
    "ancrage": "bas",
@@ -542,8 +862,18 @@
    "utilisations": [
     {
      "date": "2026-12-16",
-     "role": "principal"
+     "role": "decor"
     }
+   ],
+   "boite": [
+    -30,
+    -84,
+    72,
+    87
+   ],
+   "taille": [
+    72,
+    87
    ]
   },
   "roseau": {
@@ -565,6 +895,16 @@
      "date": "2026-12-16",
      "role": "decor"
     }
+   ],
+   "boite": [
+    -4,
+    -56,
+    8,
+    64
+   ],
+   "taille": [
+    8,
+    64
    ]
   },
   "sapin": {
@@ -582,7 +922,17 @@
     "froid"
    ],
    "origine": "modèle de secours « treves » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -22,
+    -64,
+    44,
+    64
+   ],
+   "taille": [
+    44,
+    64
+   ]
   },
   "smartphone": {
    "ancrage": "centre",
@@ -599,7 +949,17 @@
     "vidéo"
    ],
    "origine": "modèle de secours « reseaux » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -66,
+    -125,
+    132,
+    250
+   ],
+   "taille": [
+    132,
+    250
+   ]
   },
   "soleil": {
    "ancrage": "centre",
@@ -621,6 +981,16 @@
      "date": "2026-12-16",
      "role": "decor"
     }
+   ],
+   "boite": [
+    -46,
+    -46,
+    92,
+    92
+   ],
+   "taille": [
+    92,
+    92
    ]
   },
   "soleil_rayons": {
@@ -637,7 +1007,17 @@
     "matin"
    ],
    "origine": "modèle de secours « sourire » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -94,
+    -94,
+    188,
+    156
+   ],
+   "taille": [
+    188,
+    156
+   ]
   },
   "table": {
    "ancrage": "bas",
@@ -650,7 +1030,17 @@
     "intérieur"
    ],
    "origine": "modèle de secours « gorgees » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -44,
+    -52,
+    88,
+    52
+   ],
+   "taille": [
+    88,
+    52
+   ]
   },
   "verre_eau": {
    "ancrage": "bas",
@@ -664,10 +1054,20 @@
     "boisson"
    ],
    "origine": "modèle de secours « gorgees » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -12,
+    -34,
+    24,
+    34
+   ],
+   "taille": [
+    24,
+    34
+   ]
   },
   "ville": {
-   "ancrage": "bas",
+   "ancrage": "absolu",
    "tags": [
     "ville",
     "immeubles",
@@ -679,7 +1079,17 @@
     "silhouette"
    ],
    "origine": "modèle de secours « puigdemont » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -60,
+    -47,
+    686,
+    47
+   ],
+   "taille": [
+    686,
+    47
+   ]
   },
   "voiture_face": {
    "ancrage": "bas",
@@ -695,7 +1105,17 @@
     "conducteur"
    ],
    "origine": "modèle de secours « peages » (moteur/dessins.py)",
-   "utilisations": []
+   "utilisations": [],
+   "boite": [
+    -35,
+    -54,
+    70,
+    54
+   ],
+   "taille": [
+    70,
+    54
+   ]
   },
   "voiture_profil": {
    "ancrage": "bas",
@@ -716,6 +1136,16 @@
      "date": "2026-12-16",
      "role": "principal"
     }
+   ],
+   "boite": [
+    -76,
+    -70,
+    156,
+    70
+   ],
+   "taille": [
+    156,
+    70
    ]
   }
  }

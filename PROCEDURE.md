@@ -95,7 +95,7 @@ Choisir dans `moteur/icones.json` uniquement : ce sont les 535 icônes validées
      {"rub": "MONDE", "word": "…", "ic": "…", "s": "…", "d": "…", "src": "…, …"},
      {"rub": "LE SMILE", "word": "…", "ic": "…", "s": "…", "d": "…", "src": "…, …"}]}
    ```
-1 bis. **Dessins** : suivre DESSINS.md. Chercher d'abord dans la banque d'éléments (`python3 moteur/banque.py cherche …`), puis dessiner un bandeau sur mesure par info dans `editions/DATE/dessins.py`, puis `python3 moteur/dessins.py DATE f1 f2 f3` (écrit `dessin-1.svg` à `dessin-3.svg`). À faire **avant** les rendus : les slides et les vidéos les prennent toutes seules.
+1 bis. **Dessins** : suivre DESSINS.md. Chercher d'abord dans la banque d'éléments (`python3 moteur/banque.py cherche …`, puis `controle` si des éléments servent), puis dessiner un bandeau sur mesure par info dans `editions/DATE/dessins.py`, puis `python3 moteur/dessins.py DATE f1 f2 f3` (écrit `dessin-1.svg` à `dessin-3.svg`). À faire **avant** les rendus : les slides et les vidéos les prennent toutes seules.
 2. Lancer `python3 moteur/rendre.py editions/DATE/actu.json`. Il crée `actu-instagram-1..5.jpg`, `actu-tiktok-1..5.jpg` et `actu-controle.json`.
    `"dessins": true` doit apparaître dans le résultat (sinon il manque un fichier `dessin-K.svg` : ne pas publier comme ça).
 3. Si le code de sortie n'est pas 0, lire `actu-controle.json`, corriger le texte (en général : raccourcir), relancer.
@@ -202,8 +202,7 @@ Ne jamais mettre de mention IA sur les slides : c'est la décision de Simon.
 2. Si l'édition a appris quelque chose (erreur trouvée par un relecteur, info difficile à départager, contrôle automatique qui a bloqué) : l'écrire en une ou deux lignes datées dans la bonne rubrique de **LECONS.md**. Si la même erreur y figure déjà, c'est la deuxième fois : en faire une règle dans cette procédure et noter « → règle » dans LECONS.md.
 2 bis. **Tests A/B — relevé à âge fixe** : relever les chiffres de la vidéo publiée **3 jours avant** `DATE` (72 h, toujours le même âge) : `list_posts` avec `includeMetrics: true`, canaux Instagram et TikTok, `dueAt` de ce jour-là. Ajouter une ligne au tableau « Résultats » de TESTS.md (date, variante d'après le calendrier, TikTok vues / durée moyenne de visionnage / partages, Instagram vues / partages si Buffer les donne, sinon « — »). Si Buffer ne répond pas, écrire « non relevé » et continuer : ça ne bloque jamais l'édition.
 3. **Rotation des vidéos** : retirer du dossier `reels/` (`git rm`) les vidéos et planches dont la date est antérieure de plus de 3 jours à `DATE`. C'est la seule suppression autorisée.
-3 bis. **Banque d'éléments** : ranger les nouveaux éléments du jour et noter les utilisations (DESSINS.md, « Ranger, après la publication » ; 15 minutes au plus). `python3 moteur/banque.py verifie` doit répondre `OK`.
-4. Commit puis push de `editions/DATE/classement.json`, de `editions/DATE/liens.json`, de JOURNAL.md, de LECONS.md, de TESTS.md, de `moteur/banque.py` et `moteur/banque.json`, de la rotation et de tout fichier ajouté depuis. Ne rien supprimer d'autre.
+4. Commit puis push de `editions/DATE/classement.json`, de `editions/DATE/liens.json`, de JOURNAL.md, de LECONS.md, de TESTS.md, de la rotation et de tout fichier ajouté depuis. Ne rien supprimer d'autre.
 
 ## 9. Résumé à Simon
 
@@ -258,3 +257,7 @@ Seulement le dimanche, après l'étape 9 (l'édition du jour passe d'abord) :
    - l'édition qui a le mieux marché, et une hypothèse sur la raison ;
    - **une seule** proposition d'amélioration, qui ne sera appliquée qu'avec son accord.
    Le design ne change jamais sans lui.
+
+## 11. Banque d'éléments dessinés (en tout dernier, tous les jours)
+
+Après le résumé à Simon (étape 9), et le dimanche après le bilan (étape 10) : ranger les nouveaux éléments dessinés du jour et noter les utilisations, puis commit à part. Mode d'emploi : DESSINS.md, « Ranger ». 15 minutes au plus ; ça ne retarde jamais rien. On ne pousse jamais une banque qui ne passe pas `python3 moteur/banque.py verifie` : en cas d'échec, `git checkout -- moteur/banque.py moteur/banque.json` et une ligne dans JOURNAL.md.
