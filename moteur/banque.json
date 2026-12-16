@@ -1,0 +1,722 @@
+{
+ "regles": "Voir DESSINS.md, section « Banque d’éléments ». Mots-clés en français, en minuscules, 5 à 10 par élément (sujet, synonymes, lieux, thèmes).",
+ "elements": {
+  "albatros": {
+   "ancrage": "centre",
+   "tags": [
+    "albatros",
+    "oiseau",
+    "mouette",
+    "goéland",
+    "mer",
+    "océan",
+    "vol",
+    "oiseau marin",
+    "faune",
+    "biodiversité"
+   ],
+   "origine": "modèle de secours « albatros » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "baie_serveurs": {
+   "ancrage": "bas",
+   "tags": [
+    "serveur",
+    "data center",
+    "informatique",
+    "données",
+    "internet",
+    "cybersécurité",
+    "numérique",
+    "cloud",
+    "ordinateur",
+    "ia"
+   ],
+   "origine": "édition du 2026-12-16, dessin « serveurs »",
+   "utilisations": [
+    {
+     "date": "2026-12-16",
+     "role": "principal"
+    }
+   ]
+  },
+  "basilique": {
+   "ancrage": "bas",
+   "tags": [
+    "basilique",
+    "église",
+    "cathédrale",
+    "barcelone",
+    "espagne",
+    "catalogne",
+    "monument",
+    "tours",
+    "ville",
+    "religion"
+   ],
+   "origine": "modèle de secours « puigdemont » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "batiment_etat": {
+   "ancrage": "bas",
+   "tags": [
+    "ministère",
+    "état",
+    "gouvernement",
+    "institution",
+    "budget",
+    "tribunal",
+    "palais",
+    "colonnes",
+    "administration",
+    "république"
+   ],
+   "origine": "modèle de secours « economies » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "billet": {
+   "ancrage": "centre",
+   "tags": [
+    "billet",
+    "euro",
+    "argent",
+    "monnaie",
+    "banque",
+    "bce",
+    "paiement",
+    "prix",
+    "économie",
+    "salaire"
+   ],
+   "origine": "modèle de secours « billets » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "bloc_operatoire": {
+   "ancrage": "bas",
+   "tags": [
+    "hôpital",
+    "bloc opératoire",
+    "chirurgie",
+    "santé",
+    "opération",
+    "médecin",
+    "soins",
+    "clinique"
+   ],
+   "origine": "modèle de secours « gorgees » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "bulle_coeur": {
+   "ancrage": "centre",
+   "tags": [
+    "bulle",
+    "message",
+    "réseaux sociaux",
+    "like",
+    "discussion",
+    "sms",
+    "commentaire",
+    "numérique"
+   ],
+   "origine": "modèle de secours « reseaux » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "bulle_points": {
+   "ancrage": "centre",
+   "tags": [
+    "bulle",
+    "message",
+    "discussion",
+    "en train d'écrire",
+    "sms",
+    "chat",
+    "réseaux sociaux",
+    "numérique"
+   ],
+   "origine": "modèle de secours « reseaux » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "cadenas": {
+   "ancrage": "bas",
+   "tags": [
+    "cadenas",
+    "sécurité",
+    "verrou",
+    "protection",
+    "fermé",
+    "cybersécurité",
+    "piratage",
+    "cyberattaque",
+    "données",
+    "interdiction"
+   ],
+   "origine": "édition du 2026-12-16, dessin « serveurs »",
+   "utilisations": [
+    {
+     "date": "2026-12-16",
+     "role": "principal"
+    }
+   ]
+  },
+  "char": {
+   "ancrage": "bas",
+   "tags": [
+    "char",
+    "tank",
+    "guerre",
+    "armée",
+    "militaire",
+    "conflit",
+    "défense",
+    "front",
+    "blindé",
+    "ukraine"
+   ],
+   "origine": "modèle de secours « treves » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "coeur": {
+   "ancrage": "centre",
+   "tags": [
+    "cœur",
+    "amour",
+    "like",
+    "j'aime",
+    "solidarité",
+    "santé",
+    "don",
+    "saint-valentin",
+    "émotion"
+   ],
+   "origine": "modèle de secours « reseaux » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "drapeau_canada": {
+   "ancrage": "bas",
+   "tags": [
+    "drapeau",
+    "canada",
+    "érable",
+    "pays",
+    "amérique du nord",
+    "mât",
+    "nation"
+   ],
+   "origine": "modèle de secours « martin » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "drapeau_tricolore": {
+   "ancrage": "bas",
+   "tags": [
+    "drapeau",
+    "france",
+    "tricolore",
+    "république",
+    "italie",
+    "belgique",
+    "irlande",
+    "pays",
+    "nation",
+    "mât"
+   ],
+   "origine": "modèle de secours « france » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "echassier": {
+   "ancrage": "bas",
+   "tags": [
+    "héron",
+    "cigogne",
+    "échassier",
+    "oiseau",
+    "marais",
+    "rivière",
+    "faune",
+    "silhouette"
+   ],
+   "origine": "modèle de secours « billets » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "eolienne": {
+   "ancrage": "bas",
+   "tags": [
+    "éolienne",
+    "énergie",
+    "vent",
+    "renouvelable",
+    "électricité",
+    "climat",
+    "transition",
+    "écologie",
+    "énergie verte"
+   ],
+   "origine": "modèle de secours « energie » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "feuille_erable": {
+   "ancrage": "centre",
+   "tags": [
+    "érable",
+    "feuille",
+    "canada",
+    "automne",
+    "arbre",
+    "nature"
+   ],
+   "origine": "modèle de secours « martin » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "fleur": {
+   "ancrage": "bas",
+   "tags": [
+    "fleur",
+    "printemps",
+    "jardin",
+    "prairie",
+    "nature",
+    "pousse",
+    "bonne nouvelle",
+    "pétales"
+   ],
+   "origine": "modèle de secours « sourire » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "gare_peage": {
+   "ancrage": "bas",
+   "tags": [
+    "péage",
+    "autoroute",
+    "route",
+    "barrière",
+    "transport",
+    "vacances",
+    "trafic",
+    "tarifs",
+    "voyage"
+   ],
+   "origine": "modèle de secours « peages » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "globe": {
+   "ancrage": "centre",
+   "tags": [
+    "globe",
+    "terre",
+    "planète",
+    "monde",
+    "international",
+    "géographie",
+    "orbite",
+    "mondial",
+    "satellite"
+   ],
+   "origine": "modèle de secours « monde » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "helice_adn": {
+   "ancrage": "absolu",
+   "tags": [
+    "adn",
+    "génétique",
+    "gène",
+    "hélice",
+    "science",
+    "biologie",
+    "santé",
+    "recherche",
+    "médecine",
+    "hérédité"
+   ],
+   "origine": "modèle de secours « genetique » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "hemicycle": {
+   "ancrage": "bas",
+   "tags": [
+    "hémicycle",
+    "assemblée nationale",
+    "sénat",
+    "parlement",
+    "députés",
+    "vote",
+    "sièges",
+    "majorité",
+    "élus",
+    "politique"
+   ],
+   "origine": "modèle de secours « censure » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "loutre": {
+   "ancrage": "bas",
+   "tags": [
+    "loutre",
+    "animal",
+    "mammifère",
+    "rivière",
+    "nage",
+    "eau",
+    "faune",
+    "biodiversité",
+    "espèce protégée",
+    "retour des animaux"
+   ],
+   "origine": "édition du 2026-12-16, dessin « loutre »",
+   "utilisations": [
+    {
+     "date": "2026-12-16",
+     "role": "principal"
+    }
+   ]
+  },
+  "mairie": {
+   "ancrage": "bas",
+   "tags": [
+    "mairie",
+    "commune",
+    "village",
+    "municipales",
+    "élections",
+    "maire",
+    "république",
+    "service public",
+    "france"
+   ],
+   "origine": "modèle de secours « france » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "maison": {
+   "ancrage": "bas",
+   "tags": [
+    "maison",
+    "village",
+    "logement",
+    "immobilier",
+    "habitation",
+    "commune",
+    "campagne",
+    "foyer",
+    "loyer"
+   ],
+   "origine": "modèle de secours « france » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "martin_pecheur": {
+   "ancrage": "bas",
+   "tags": [
+    "martin-pêcheur",
+    "oiseau",
+    "branche",
+    "rivière",
+    "faune",
+    "silhouette",
+    "nature"
+   ],
+   "origine": "modèle de secours « billets » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "neige": {
+   "ancrage": "absolu",
+   "tags": [
+    "neige",
+    "flocons",
+    "hiver",
+    "froid",
+    "tempête",
+    "noël",
+    "montagne",
+    "blizzard"
+   ],
+   "origine": "modèle de secours « treves » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "neige_sur_char": {
+   "ancrage": "bas",
+   "tags": [
+    "neige",
+    "hiver",
+    "guerre",
+    "trêve",
+    "froid",
+    "char",
+    "front"
+   ],
+   "origine": "modèle de secours « treves » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "oiseau_vol": {
+   "ancrage": "centre",
+   "tags": [
+    "oiseau",
+    "vol",
+    "ailes",
+    "liberté",
+    "migration",
+    "faune",
+    "silhouette",
+    "ciel"
+   ],
+   "origine": "modèle de secours « billets » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "palmier": {
+   "ancrage": "bas",
+   "tags": [
+    "palmier",
+    "plage",
+    "mer",
+    "vacances",
+    "tropiques",
+    "sud",
+    "soleil",
+    "île",
+    "côte",
+    "méditerranée"
+   ],
+   "origine": "modèle de secours « puigdemont » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "panneau_solaire": {
+   "ancrage": "bas",
+   "tags": [
+    "panneau solaire",
+    "solaire",
+    "énergie",
+    "renouvelable",
+    "électricité",
+    "photovoltaïque",
+    "climat",
+    "soleil",
+    "écologie"
+   ],
+   "origine": "modèle de secours « energie » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "parlement_tour": {
+   "ancrage": "bas",
+   "tags": [
+    "parlement",
+    "gouvernement",
+    "bâtiment officiel",
+    "horloge",
+    "tour",
+    "institution",
+    "canada",
+    "capitale",
+    "politique"
+   ],
+   "origine": "modèle de secours « martin » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "pile_pieces": {
+   "ancrage": "bas",
+   "tags": [
+    "pièces",
+    "argent",
+    "or",
+    "budget",
+    "économies",
+    "épargne",
+    "impôts",
+    "dette",
+    "finances",
+    "richesse"
+   ],
+   "origine": "modèle de secours « economies » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "pompe_essence": {
+   "ancrage": "bas",
+   "tags": [
+    "pompe",
+    "essence",
+    "carburant",
+    "station-service",
+    "pétrole",
+    "prix à la pompe",
+    "diesel",
+    "plein",
+    "énergie"
+   ],
+   "origine": "édition du 2026-12-16, dessin « station »",
+   "utilisations": [
+    {
+     "date": "2026-12-16",
+     "role": "principal"
+    }
+   ]
+  },
+  "roseau": {
+   "ancrage": "bas",
+   "tags": [
+    "roseau",
+    "massette",
+    "rivière",
+    "étang",
+    "marais",
+    "rive",
+    "lac",
+    "zone humide",
+    "nature"
+   ],
+   "origine": "édition du 2026-12-16, dessin « loutre »",
+   "utilisations": [
+    {
+     "date": "2026-12-16",
+     "role": "decor"
+    }
+   ]
+  },
+  "sapin": {
+   "ancrage": "bas",
+   "tags": [
+    "sapin",
+    "arbre",
+    "forêt",
+    "hiver",
+    "neige",
+    "noël",
+    "montagne",
+    "conifère",
+    "nature",
+    "froid"
+   ],
+   "origine": "modèle de secours « treves » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "smartphone": {
+   "ancrage": "centre",
+   "tags": [
+    "téléphone",
+    "smartphone",
+    "portable",
+    "réseaux sociaux",
+    "écran",
+    "application",
+    "numérique",
+    "internet",
+    "ados",
+    "vidéo"
+   ],
+   "origine": "modèle de secours « reseaux » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "soleil": {
+   "ancrage": "centre",
+   "tags": [
+    "soleil",
+    "lever de soleil",
+    "coucher de soleil",
+    "été",
+    "chaleur",
+    "beau temps",
+    "météo",
+    "matin",
+    "lumière",
+    "canicule"
+   ],
+   "origine": "modèles « energie » et « albatros », édition du 2026-12-16 (« loutre »)",
+   "utilisations": [
+    {
+     "date": "2026-12-16",
+     "role": "decor"
+    }
+   ]
+  },
+  "soleil_rayons": {
+   "ancrage": "centre",
+   "tags": [
+    "soleil",
+    "rayons",
+    "lever du jour",
+    "espoir",
+    "bonne nouvelle",
+    "printemps",
+    "été",
+    "optimisme",
+    "matin"
+   ],
+   "origine": "modèle de secours « sourire » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "table": {
+   "ancrage": "bas",
+   "tags": [
+    "table",
+    "meuble",
+    "maison",
+    "repas",
+    "bureau",
+    "intérieur"
+   ],
+   "origine": "modèle de secours « gorgees » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "verre_eau": {
+   "ancrage": "bas",
+   "tags": [
+    "verre",
+    "eau",
+    "boire",
+    "hydratation",
+    "santé",
+    "soif",
+    "boisson"
+   ],
+   "origine": "modèle de secours « gorgees » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "ville": {
+   "ancrage": "bas",
+   "tags": [
+    "ville",
+    "immeubles",
+    "urbain",
+    "horizon",
+    "métropole",
+    "quartier",
+    "buildings",
+    "silhouette"
+   ],
+   "origine": "modèle de secours « puigdemont » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "voiture_face": {
+   "ancrage": "bas",
+   "tags": [
+    "voiture",
+    "automobile",
+    "route",
+    "embouteillage",
+    "trafic",
+    "autoroute",
+    "vacances",
+    "départs",
+    "conducteur"
+   ],
+   "origine": "modèle de secours « peages » (moteur/dessins.py)",
+   "utilisations": []
+  },
+  "voiture_profil": {
+   "ancrage": "bas",
+   "tags": [
+    "voiture",
+    "automobile",
+    "route",
+    "moteur",
+    "thermique",
+    "électrique",
+    "conducteur",
+    "trajet",
+    "auto"
+   ],
+   "origine": "édition du 2026-12-16, dessin « station »",
+   "utilisations": [
+    {
+     "date": "2026-12-16",
+     "role": "principal"
+    }
+   ]
+  }
+ }
+}

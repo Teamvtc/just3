@@ -1,0 +1,560 @@
+"""JUST 3 : banque d'éléments dessinés (idée de Simon, 16/12/2026).
+
+Le but : ne pas repartir de zéro chaque matin. Les éléments déjà dessinés (une loutre, un tank, un cadenas…)
+sont rangés ici, avec leurs mots-clés dans banque.json, et resservent en décor ou comme point de départ.
+Mais le lecteur ne doit jamais avoir l'impression d'avoir déjà vu le dessin : on reprend des éléments,
+jamais une scène entière. Règles complètes : DESSINS.md, section « Banque d'éléments ».
+
+Dans editions/DATE/dessins.py :
+    from dessins import *
+    import banque as B
+    b += B.placer(B.loutre(), 300, 137, 0.9)                 # x, y, échelle
+    b += B.placer(B.sapin(q=P['r']), 80, 150, 0.7, miroir=True)
+
+Attention : dans un élément, un tracé ne commence jamais par « M0 » suivi d'un nombre positif (« M0 8… ») :
+svg() le prendrait pour un sol à prolonger jusqu'au bord. Écrire « M0.0 8… » (verifie le contrôle).
+
+Chaque élément est une fonction qui renvoie du SVG. Avec ses réglages par défaut, il est identique au dessin
+d'origine ; `q=P['r']`, `P['b']` ou `P['j']` le recolore aux teintes d'une autre rubrique. Point d'ancrage
+(0, 0) : au sol, au milieu (« bas »), sauf indication « centre » ou « absolu » dans banque.json.
+
+    python3 moteur/banque.py cherche loutre rivière     # éléments qui correspondent, et s'ils peuvent être le sujet principal
+    python3 moteur/banque.py planche /tmp/planche.png [r|b|j]   # tous les éléments sur une image (recolorés à la rubrique)
+    python3 moteur/banque.py recents AAAA-MM-JJ         # les dessins des 7 éditions d'avant, pour le relecteur « dessin »
+    python3 moteur/banque.py note AAAA-MM-JJ loutre:principal roseau:decor   # après la publication
+    python3 moteur/banque.py verifie                    # cohérence banque.py / banque.json
+"""
+import os, re, sys, json, math, random, datetime, unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dessins import P, R, C, D, L, G, T  # noqa: E402
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+INDEX = os.path.join(ICI, 'banque.json')
+DELAI_PRINCIPAL = 30   # jours avant qu'un élément puisse redevenir le sujet principal
+
+
+# ---------------------------------------------------------------- outils
+def placer(el, x=0, y=0, s=1, r=0, miroir=False, e=''):
+    """Pose un élément : position, échelle, rotation (degrés), miroir gauche-droite."""
+    return f'<g transform="translate({x} {y}) rotate({r}) scale({-s if miroir else s} {s})" {e}>{el}</g>'
+
+
+def melange(c1, c2, t):
+    """Couleur entre c1 et c2 (t = 0 donne c1, t = 1 donne c2)."""
+    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#' + ''.join(f'{round(x + (y - x) * t):02X}' for x, y in zip(a, b))
+
+
+def _q(q, defaut):
+    return P[defaut] if q is None else q
+
+
+# ================================================================ ÉLÉMENTS
+# ---- ciel, nature
+def soleil(c='#FFC93C', r=30, halo=True):
+    """Soleil rond avec halo. Ancrage : centre."""
+    return (C(0, 0, r * 46 / 30, c, 'opacity=".25"') if halo else '') + C(0, 0, r, c)
+
+
+def soleil_rayons(c='#FFC93C', r=62):
+    """Soleil levant à rayons (rayons sur la moitié haute). Ancrage : centre du disque."""
+    k = r / 62
+    return ''.join(L(f'M{78 * k * math.cos(a):.1f} {-78 * k * math.sin(a):.1f}L{94 * k * math.cos(a):.1f} {-94 * k * math.sin(a):.1f}',
+                     c, 7 * k) for a in [math.pi * i / 8 for i in range(9)]) + C(0, 0, r, c)
+
+
+def sapin(q=None, c=None, neige=True):
+    """Sapin, pointe enneigée. Ancrage : bas du tronc."""
+    c = c or ('#6FA3C2' if q is None else q['soft'])
+    t = '#4B6C82' if q is None else q['ink']
+    b = D('M0 -58L17 -26H9L22 -2H-22L-9 -26H-17Z', c) + (D('M0 -58L7 -44Q0 -40 -7 -44Z', '#fff') if neige else '') + R(-2.5, -2, 5, 8, t)
+    return placer(b, 0, -6)
+
+
+def palmier(q=None, c=None):
+    """Palmier en silhouette. Ancrage : pied."""
+    c = c or ('#16405F' if q is None else q['ink'])
+    return L('M0.0 0Q4 -26 0 -50', c, 4) + ''.join(L(f'M0 -50Q{dx * .5} {-62 + abs(dy) * .1} {dx} {dy - 50}', c, 4.2)
+                                                for dx, dy in ((-20, 4), (20, 4), (-15, -9), (15, -9), (-9, 10), (9, 10)))
+
+
+def fleur(c='#fff', coeur='#FFC93C', tige='#5F7326'):
+    """Petite fleur à 5 pétales sur sa tige. Ancrage : pied de la tige."""
+    y = -14
+    return L(f'M0 {y}v14', tige, 2.5) + ''.join(C(5 * math.cos(t), y + 5 * math.sin(t), 3.6, c) for t in [k * 1.2566 for k in range(5)]) + C(0, y, 2.8, coeur)
+
+
+def roseau(h=48, tige='#5F7326', epi='#7A4E2D'):
+    """Roseau (massette) de hauteur h, pour une rive. Ancrage : niveau de l'eau (la tige descend de 8 dessous)."""
+    return L(f'M0.0 8V{-h}', tige, 3.5) + R(-4, -h - 8, 8, 22, epi, 4)
+
+
+def neige(seed=11, n=70, evite=(160, 400, 62), zone=(4, 536, 4, 160)):
+    """Flocons au hasard sur le bandeau. evite = (x1, x2, y) : pas de flocon dans x1 < x < x2 sous y. Ancrage : absolu."""
+    rnd = random.Random(seed); b = ''
+    for _ in range(n):
+        x, y = rnd.randint(zone[0], zone[1]), rnd.randint(zone[2], zone[3])
+        if not (evite and evite[0] < x < evite[1] and y > evite[2]):
+            b += C(x, y, rnd.choice([1.4, 1.9, 2.5]), '#fff')
+    return b
+
+
+# ---- animaux
+def loutre(brun='#7A4E2D', clair='#E9CFA6', fonce='#33241A'):
+    """Loutre qui nage, tête hors de l'eau, dos et queue derrière (à gauche). Ancrage : tête ; l'eau doit passer devant vers y = +6."""
+    t = C(-28, -18, 5.5, brun) + C(28, -18, 5.5, brun) + D('M-34 14V4Q-40 -31 0 -32Q40 -31 34 4V14Z', brun)
+    t += f'<ellipse cx="0" cy="-6" rx="21" ry="12" fill="{clair}"/>' + f'<ellipse cx="0" cy="-13" rx="7.5" ry="4.5" fill="{fonce}"/>'
+    t += C(-18, -20, 3, fonce) + C(18, -20, 3, fonce) + L('M0 -8V-4M-6 -2Q-3 1 0 -4Q3 1 6 -2', fonce, 1.8)
+    t += L('M-20 -6L-42 -10M-20 -2L-42 -1M20 -6L42 -10M20 -2L42 -1', fonce, 1.5)
+    corps = placer(D('M150 148Q170 124 192 148Z', brun) + D('M186 148Q224 102 272 148Z', brun), -300, -137)
+    return corps + placer(t, 0, 0, 1.25)
+
+
+def albatros(c='#33363B', bec='#F08A3C'):
+    """Grand oiseau marin en vol plané (albatros, goéland). Ancrage : centre."""
+    b = D('M-96 -20Q-58 -34 -26 -14Q-12 -5 -4 -4L10 -7Q20 -34 62 -50Q84 -57 104 -50Q70 -38 50 -18Q36 -3 26 3Q16 12 -6 10Q-20 6 -34 0Q-62 -16 -96 -20Z', c)
+    return b + D('M-34 10L-18 2Q4 -6 26 -8Q36 -10 40 -2Q42 6 32 9Q8 18 -20 13Z', '#fff') + D('M39 -5L54 0Q57 3 55 7L50 4L40 4Z', bec) + C(34, -3, 1.9, c)
+
+
+def oiseau_vol(c='#0B4F86'):
+    """Oiseau en vol vu de face, ailes ouvertes (silhouette). Ancrage : centre."""
+    return D('M0.0 4Q-12 -20 -44 -26Q-26 -10 -16 8Q-6 14 0 12Q6 14 16 8Q26 -10 44 -26Q12 -20 0 4Z', c) + D('M-5 8Q0 26 5 8Z', c)
+
+
+def echassier(c='#8A4B12'):
+    """Oiseau échassier de profil (héron, cigogne), silhouette. Ancrage : pieds."""
+    return placer(L('M-2 8V38M5 8V38', c, 2.4) + D('M-26 -2Q-8 -16 8 -10Q14 -22 10 -32Q8 -44 20 -45Q27 -45 28 -39L48 -34L28 -33Q20 -34 20 -28Q24 -10 12 4Q0 14 -26 -2Z', c), 0, -38)
+
+
+def martin_pecheur(c='#9A2B2B'):
+    """Martin-pêcheur posé sur une branche, silhouette. Ancrage : branche."""
+    return placer(D('M-40 -14L-8 -21Q-4 -33 10 -33Q26 -32 27 -14Q28 6 14 20L20 38L8 36L4 21Q-8 12 -9 -10Z', c) + C(7, -21, 2.8, '#fff') + L('M-12 25H34', c, 3.5), 0, -25)
+
+
+# ---- symboles
+def coeur(c='#E2364C'):
+    """Cœur. Ancrage : centre."""
+    return D('M0.0 12C-16 2 -17 -13 -7 -14C-3 -14 -1 -11 0 -9C1 -11 3 -14 7 -14C17 -13 16 2 0 12Z', c)
+
+
+def bulle_coeur(c='#E2557F', interieur='#fff'):
+    """Bulle de message (queue à droite) avec un cœur. Ancrage : centre."""
+    return R(-25, -21, 50, 42, c, 13) + D('M8 18l14 16 1-18z', c) + coeur(interieur)
+
+
+def bulle_points(c='#fff', points='#B54A7C'):
+    """Bulle de message (queue à gauche) avec « … ». Ancrage : centre."""
+    return R(-27, -20, 54, 40, c, 13) + D('M-8 18l-14 15 0-18z', c) + ''.join(C(x, 0, 4, points) for x in (-13, 0, 13))
+
+
+def drapeau_tricolore(couleurs=('#2B4FA8', '#fff', '#E2364C'), mat='#fff', h=40):
+    """Drapeau à 3 bandes verticales sur son mât (France par défaut ; Italie, Belgique, Irlande… en changeant les couleurs). Ancrage : pied du mât."""
+    b = L(f'M0.0 0V{-h}', mat, 3)
+    return b + ''.join(R(1.5 + 13 * i, -h + 1, 13, 24, c) for i, c in enumerate(couleurs))
+
+
+def feuille_erable(c='#D52B1E'):
+    """Feuille d'érable (Canada, automne). Ancrage : centre."""
+    return D('M0 -30L6 -19L14 -23L11 -7L20 -14L22 -8L31 -9L27 1L31 4L15 15L17 21L1.5 18.5L2 31H-2L-1.500 18.5L-17 21L-15 15L-31 4L-27 1L-31 -9L-22 -8L-20 -14L-11 -7L-14 -23L-6 -19Z', c)
+
+
+def drapeau_canada(q=None):
+    """Drapeau du Canada sur son mât. Ancrage : pied du mât."""
+    k = _q(q, 'b')['ink']
+    b = L('M424 166V76', k, 4.5) + C(424, 74, 4.5, k) + R(426, 80, 24, 48, '#D52B1E') + R(450, 80, 48, 48, '#fff') + R(498, 80, 24, 48, '#D52B1E') + placer(feuille_erable(), 474, 104, .62)
+    return placer(b, -424, -166)
+
+
+def globe(q=None):
+    """Globe avec méridiens et une orbite en pointillé, sans pays. Ancrage : centre."""
+    q = _q(q, 'b')
+    b = f'<circle cx="0" cy="0" r="66" fill="{q["mid"]}"/>' + ''.join(f'<ellipse cx="0" cy="0" rx="{a}" ry="66" fill="none" stroke="{q["b"]}" stroke-width="3.5"/>' for a in (24, 50))
+    b += L('M0 -66V66M-66 0H66M-57 -33H57M-57 33H57', q['b'], 3.5) + f'<circle cx="0" cy="0" r="66" fill="none" stroke="{q["ink"]}" stroke-width="5"/>'
+    return b + '<ellipse cx="0" cy="0" rx="104" ry="26" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" transform="rotate(-18)"/>'
+
+
+def helice_adn(cy=122, am=42, per=214, x0=-80, x1=620, brins=(('#5B4B00', '#A8912A'), ('#E0A800', '#C9AE3F')), barreaux=('#F08A3C', '#2F9C8F')):
+    """Double hélice d'ADN en relief, d'un bord à l'autre du bandeau. Ancrage : absolu."""
+    N = 260; seg = []
+    f = lambda x, ph: (cy + am * math.sin(2 * math.pi * x / per + ph), math.cos(2 * math.pi * x / per + ph))
+    for j in range(36):
+        x = -70 + j * 19.5; y1, z1 = f(x, 0); y2, z2 = f(x, math.pi); m = (y1 + y2) / 2
+        if abs(y1 - y2) < 20:
+            continue
+        for y, z, c in ((y1, z1, barreaux[0]), (y2, z2, barreaux[1])):
+            seg.append((-.2 + z * .1, L(f'M{x:.1f} {m:.1f}V{y:.1f}', c, 6.5)))
+    for ph, (av, ar) in zip((0, math.pi), brins):
+        X = [x0 + i * (x1 - x0) / N for i in range(N + 1)]
+        for a, c in zip(X, X[1:]):
+            y1, z = f(a, ph); y2, _ = f(c, ph); t = (z + 1) / 2
+            seg.append((z, L(f'M{a:.1f} {y1:.1f}L{c:.1f} {y2:.1f}', av if z > -.05 else ar, round(8 + 6 * t, 1))))
+    return ''.join(s for z, s in sorted(seg, key=lambda s: s[0]))
+
+
+def hemicycle(q=None, nb=577, en_avant=172, c1='#fff', c2=None):
+    """Hémicycle de points (sièges d'une assemblée) ; les `en_avant` premiers en blanc. Ancrage : milieu de la base."""
+    c2 = c2 or _q(q, 'r')['soft']; pts = []
+    rows = [(52 + i * 13.2) for i in range(8)]; s = sum(rows); cnt = [round(nb * r / s) for r in rows]; cnt[-1] += nb - sum(cnt)
+    for r, c in zip(rows, cnt):
+        for k in range(c):
+            pts.append((math.pi * (1 - k / (c - 1)), r))
+    pts.sort(key=lambda t: -t[0])
+    return ''.join(C(round(r * math.cos(a), 1), round(-r * math.sin(a), 1), 2, c1 if k < en_avant else c2, '' if k < en_avant else 'opacity=".5"')
+                   for k, (a, r) in enumerate(pts))
+
+
+# ---- argent
+def billet(valeur='10', fond='#FFCFC6', fonce='#9A2B2B', motif=None):
+    """Billet de banque (euro) ; motif = fonction(couleur) -> SVG, par ex. martin_pecheur. Ancrage : centre."""
+    g = R(-88, -47, 176, 94, '#fff', 6) + R(-82, -41, 164, 82, fond, 3)
+    g += D('M-82 20q14 -9 28 0t28 0t28 0t28 0t28 0t24 -3V38Q82 41 79 41H-79Q-82 41 -82 38Z', fonce, 'opacity=".22"') + D('M-82 29q14 -8 28 0t28 0t28 0t28 0t28 0t24 -3V38Q82 41 79 41H-79Q-82 41 -82 38Z', fonce, 'opacity=".3"')
+    g += T(-73, -8, valeur, 34, fonce, "Anton", "start") + T(-73, 9, 'EURO', 11, fonce, "Inter", "start", 800) + R(-88, -47, 176, 94, 'none', 6, f'stroke="{fonce}" stroke-width="2.5"')
+    pos = {'oiseau_vol': (36, -6, .95), 'echassier': (32, 34.96, .92), 'martin_pecheur': (34, 19.75, .95)}
+    x, y, s = pos.get(getattr(motif, '__name__', ''), (34, -4, .95))
+    return g + (placer(motif(fonce), x, y, s) if motif else '')
+
+
+def pile_pieces(n=5, face='#FFC93C', tranche='#D99A1C'):
+    """Pile de n pièces d'or. Ancrage : sous la première pièce."""
+    o = ''
+    for i in range(n):
+        y = -i * 9
+        o += D(f'M-21 {y - 6}V{y}Q0 {y + 8} 21 {y}V{y - 6}Z', tranche) + f'<ellipse cx="0" cy="{y - 6}" rx="21" ry="5.5" fill="{face}"/>'
+    return o
+
+
+# ---- bâtiments
+def maison(q=None, w=34, h=30, t=16, mur=None):
+    """Petite maison de village (mur, toit pointu, porte). Ancrage : bas, milieu."""
+    q = _q(q, 'r')
+    return R(-w / 2, -h, w, h, mur or q['pale']) + D(f'M{-w / 2 - 5} {-h}L0 {-h - t}L{w / 2 + 5} {-h}Z', q['mid']) + R(-4, -14, 8, 14, q['ink'])
+
+
+def mairie(q=None, drapeau=True):
+    """Mairie à fronton, horloge et drapeau tricolore. Ancrage : bas, milieu."""
+    q = _q(q, 'r')
+    b = R(244, 82, 96, 66, '#fff') + D('M238 82L292 54L346 82Z', q['mid']) + ''.join(R(x, y, 11, 15, q['ink'], 2) for x in (256, 322) for y in (92, 120))
+    b += R(283, 118, 18, 30, q['ink'], 2) + C(292, 71, 6, '#fff') + R(286.5, 92, 11, 15, q['ink'], 2)
+    b += placer(drapeau_tricolore(), 292, 54) if drapeau else ''
+    return placer(b, -292, -148)
+
+
+def batiment_etat(q=None, drapeau=True):
+    """Bâtiment officiel à colonnes et fronton (ministère, État, tribunal), drapeau. Ancrage : bas des marches."""
+    q = _q(q, 'r')
+    m = D('M0 -100L112 -58H-112Z', q['pale']) + D('M0 -90L82 -62H-82Z', q['soft']) + R(-106, -58, 212, 10, '#fff') + ''.join(R(-92 + i * 33.6, -46, 16, 52, q['pale']) for i in range(6))
+    m += R(-12, -34, 24, 40, q['ink']) + R(-106, 6, 212, 8, '#fff') + R(-116, 14, 232, 8, q['pale'])
+    if drapeau:
+        m += L('M0 -100V-132', '#fff', 3) + R(1, -132, 11, 20, '#2B4FA8') + R(12, -132, 11, 20, '#fff') + R(23, -132, 11, 20, '#E2364C')
+    return placer(m, 0, -22)
+
+
+def parlement_tour(q=None):
+    """Long bâtiment officiel à toits verts, tour centrale à horloge (style parlement nord-américain). Ancrage : bas, milieu."""
+    k = _q(q, 'b')['ink']; c = '#C9A877'; v = '#2E7D6B'; f = ''
+    f += ''.join(D(f'M{x} -50L{x + 15} -84L{x + 30} -50Z', v) for x in (-152, -70, 40, 122))
+    f += R(-152, -52, 304, 54, c) + D('M-156 -50L-146 -64H146L156 -50Z', v) + ''.join(R(x, -52, 30, 54, '#B8955F') for x in (-152, -70, 40, 122))
+    f += R(-16, -122, 32, 124, '#B8955F') + D('M-19 -121L0 -152L19 -121Z', v) + C(0, -102, 10, '#fff') + L('M0 -102V-109M0 -102H5', k, 2) + D('M-9 2V-18Q0 -30 9 -18V2Z', k)
+    f += ''.join(R(x, -38, 8, 24, k, 4) for x in (-141, -112, -94, -59, -31, 23, 51, 80, 100, 133))
+    return placer(f, 0, -2)
+
+
+def basilique(q=None):
+    """Basilique à hautes tours effilées (Barcelone), en silhouette. Ancrage : bas, milieu."""
+    if q is None:
+        c, d, f = '#1B4D78', '#2F6E9E', '#BFE0F5'
+    else:
+        c, d, f = melange(q['ink'], q['mid'], .35), melange(q['ink'], q['mid'], .7), q['b']
+
+    def tour(x, h, w, col):
+        t = D(f'M{x - w} 152V{152 - h * .45:.0f}Q{x - w * .95:.1f} {152 - h * .85:.0f} {x} {152 - h}Q{x + w * .95:.1f} {152 - h * .85:.0f} {x + w} {152 - h * .45:.0f}V152Z', col)
+        t += ''.join(R(x - 1.3, 152 - h + 14 + i * 9, 2.6, 5, f, 1.3) for i in range(int((h * .5) // 9)))
+        return t + L(f'M{x} {152 - h}V{152 - h - 5}M{x - 3.5} {152 - h - 3}H{x + 3.5}', col, 2.2)
+    b = tour(268, 134, 13, d) + tour(240, 106, 9, d) + tour(296, 106, 9, d)
+    for x, h in ((208, 98), (225, 114), (311, 114), (328, 98)):
+        b += tour(x, h, 7.5, c)
+    b += D('M196 152V116L232 100L268 78L304 100L340 116V152Z', c) + D('M258 152V128Q268 112 278 128V152ZM228 152V134Q235 122 242 134V152ZM294 152V134Q301 122 308 134V152Z', f) + C(268, 104, 6.5, f)
+    return placer(b, -268, -152)
+
+
+def ville(x0=-60, x1=600, seed=3, c='#8DBFE0', hmin=18, hmax=48):
+    """Ligne d'immeubles au hasard, de x0 à x1 (ville lointaine). Ancrage : sol à y = 0, x absolus."""
+    rnd = random.Random(seed); x = x0; b = ''
+    while x < x1:
+        w = rnd.randint(16, 34); hh = rnd.randint(hmin, hmax); b += R(x, -hh, w + 1, hh, c); x += w
+    return b
+
+
+def bloc_operatoire(q=None, vert='#3E9C93', fonce='#1F5F59'):
+    """Double porte de bloc opératoire avec son enseigne (hôpital). Ancrage : bas, milieu."""
+    b = R(172, 12, 226, 142, '#fff', 6) + R(180, 36, 103, 118, vert) + R(287, 36, 103, 118, vert) + T(285, 30, 'BLOC OPÉRATOIRE', 14.5, fonce, "Inter", "middle", 800)
+    for x in (231, 339):
+        b += C(x, 76, 19, '#fff') + C(x, 76, 15, '#CDEDEA') + L(f'M{x - 7} 82L{x + 6} 69', '#fff', 3)
+    b += R(272, 94, 6, 26, '#fff', 3) + R(292, 94, 6, 26, '#fff', 3) + R(180, 138, 103, 16, fonce, 0, 'opacity=".35"') + R(287, 138, 103, 16, fonce, 0, 'opacity=".35"')
+    return placer(b, -285, -154)
+
+
+def baie_serveurs(q=None, seed=5):
+    """Armoire de serveurs informatiques avec voyants. Ancrage : bas, milieu."""
+    q = _q(q, 'r'); rnd = random.Random(seed); x = -31
+    o = R(x, -124, 62, 124, q['ink'], 5)
+    for i in range(7):
+        y = -115 + i * 16
+        o += R(x + 7, y, 48, 10, melange(q['ink'], q['mid'], .35), 2.5)
+        o += C(x + 14, y + 5, 2.2, rnd.choice(['#FFC93C', '#8CCBF2', q['pale']]))
+        o += C(x + 21, y + 5, 2.2, rnd.choice(['#8CCBF2', q['pale'], q['b']]))
+    return o
+
+
+def cadenas(q=None, corps='#FFC93C', anse=None):
+    """Gros cadenas fermé. Ancrage : bas, milieu."""
+    q = _q(q, 'r')
+    b = L('M271 92V70A29 29 0 0 1 329 70V92', anse or q['pale'], 11) + R(252, 88, 96, 70, corps, 11) + C(300, 117, 9, q['ink']) + D('M295 119H305L308 140H292Z', q['ink'])
+    return placer(b, -300, -158)
+
+
+# ---- transports, route
+def voiture_face(q=None, c='#8CCBF2'):
+    """Voiture vue de face (ou de dos), feux rouges. Ancrage : bas des roues."""
+    k = _q(q, 'r')['ink']
+    b = D('M-27 -24Q-23 -46 -14 -46H14Q23 -46 27 -24Z', c) + D('M-20 -26Q-17 -40 -11 -40H11Q17 -40 20 -26Z', k) + R(-35, -26, 70, 27, c, 9)
+    b += R(-31, -18, 12, 8, '#E2364C', 3) + R(19, -18, 12, 8, '#E2364C', 3) + R(-12, -13, 24, 8, '#fff', 2) + R(-30, -1, 13, 9, k, 3) + R(17, -1, 13, 9, k, 3)
+    return placer(b, 0, -8)
+
+
+def voiture_profil(q=None, c='#E2364C', bas='#B5202F'):
+    """Voiture de profil, vers la droite (miroir=True pour la gauche). Ancrage : sol sous les roues."""
+    k = _q(q, 'b')['ink']; v = _q(q, 'b')['b']
+    car = D('M-74 -18Q-76 -36 -56 -39L-38 -41Q-20 -66 4 -66H24Q44 -66 58 -41Q78 -38 78 -18Z', c)
+    car += D('M-26 -41Q-13 -58 2 -58H8V-41Z', v) + D('M14 -41V-58H24Q36 -58 46 -41Z', v)
+    car += R(-76, -24, 156, 12, bas, 5) + C(-70, -29, 4, '#FFC93C')
+    car += ''.join(C(x, -11, 15, k) + C(x, -11, 6.5, v) for x in (-42, 46))
+    return placer(car, 0, -4)
+
+
+def pompe_essence(q=None):
+    """Pompe de station-service avec son tuyau. Ancrage : bas, milieu."""
+    q = _q(q, 'b'); k = q['ink']
+    p = R(-25, -84, 50, 84, '#fff', 6) + R(-25, -84, 50, 12, q['mid'], 6) + R(-17, -64, 34, 22, k, 3) + R(-30, -5, 60, 8, k, 3)
+    return p + L('M25 -18H33Q42 -18 42 -28V-52L30 -60', k, 4.5) + R(24, -66, 12, 12, k, 3)
+
+
+def gare_peage(q=None):
+    """Gare de péage d'autoroute : auvent, 4 cabines, enseigne « PÉAGE », barrière. Ancrage : bas, milieu (large : 460)."""
+    q = _q(q, 'r')
+    b = D('M66 70H486L506 94H46Z', '#fff') + R(46, 94, 460, 8, q['mid'])
+    for x in (60, 190, 332, 462):
+        b += R(x, 102, 30, 48, q['pale'], 3) + R(x + 6, 109, 18, 15, q['ink'], 3)
+    b += R(246, 74, 60, 15, q['ink'], 4) + T(276, 86, 'PÉAGE', 12, '#fff', "Inter", "middle", 800)
+    b += ''.join(R(226 + i * 15, 122, 15, 7, '#E2364C' if i % 2 == 0 else '#fff') for i in range(7)) + R(221, 116, 9, 34, q['ink'], 3)
+    return placer(b, -276, -150)
+
+
+def char(q=None, clair=None, fonce=None):
+    """Char d'assaut (tank) de profil, canon à droite, sobre. Ancrage : bas des chenilles."""
+    k = clair or ('#3F5566' if q is None else melange(q['ink'], q['mid'], .3))
+    k2 = fonce or ('#2B3D4B' if q is None else q['ink'])
+    ch = D('M-92 -18Q-92 -36 -74 -36H74Q92 -36 92 -18Q92 -2 74 -2H-74Q-92 -2 -92 -18Z', k2) + ''.join(C(x, -18, 11, k) + C(x, -18, 4, '#9DB3C2') for x in (-70, -42, -14, 14, 42, 70))
+    ch += D('M-96 -38L-70 -58H76L94 -38Z', k) + D('M-46 -57Q-44 -86 -20 -88H24Q46 -86 50 -57Z', k) + L('M44 -74H128', k, 9) + R(124, -82, 16, 16, k, 3)
+    return ch
+
+
+def neige_sur_char():
+    """Neige posée sur le char (à superposer au même endroit que char()). Ancrage : celui de char()."""
+    return D('M-38 -86Q-8 -97 34 -87Q10 -82 -38 -82Z', '#fff') + D('M-88 -58Q-66 -66 -47 -59Z', '#fff') + D('M54 -59Q66 -65 86 -58Z', '#fff') + L('M62 -79H112', '#fff', 3.5)
+
+
+# ---- énergie
+def eolienne(c='#fff', contour='#B59A1E', angle=18, trait=1.6):
+    """Éolienne (mât de 170, pales tournées de `angle`). trait = épaisseur voulue à l'écran ÷ échelle. Ancrage : pied du mât."""
+    bl = ''.join(f'<path transform="rotate({angle + a})" d="M0 -3C6 -14 6 -30 1.500 -72L-1.500 -72C-3.500 -40 -6 -20 -3.500 -3Z"/>' for a in (0, 120, 240))
+    return f'<g transform="translate(0 -170)" fill="{c}" stroke="{contour}" stroke-width="{trait}" stroke-linejoin="round"><path d="M-3 0L-5.500 170H5.500L3 0Z"/>{bl}<circle r="6"/></g>'
+
+
+def panneau_solaire(q=None, c='#1F4E79'):
+    """Panneau solaire incliné sur ses pieds. Ancrage : bas des pieds."""
+    k = _q(q, 'j')['ink']
+    return placer(D('M-30 0L-18 -28H34L22 0Z', c, 'stroke="#fff" stroke-width="2.500"') + L('M-12 0L0 -28M5 0L17 -28M-24 -14H28', '#fff', 1.6) + L('M-8 1V12M12 1V12', k, 3), 0, -12)
+
+
+# ---- numérique
+def smartphone(q=None, coeur_c='#E2364C'):
+    """Smartphone avec deux publications (une vidéo, un cœur). Ancrage : centre."""
+    q = _q(q, 'r')
+    pub = lambda y, k: R(-52, y, 104, 66, '#fff', 9) + C(-39, y + 13, 6.5, q['mid']) + R(-28, y + 9, 46, 7, q['soft'], 3.5) + R(-43, y + 26, 86, 30, (q['soft'], melange(q['soft'], '#FFFFFF', .3))[k], 5)
+    return R(-66, -96, 132, 250, q['ink'], 21) + R(-58, -88, 116, 234, q['pale'], 14) + R(-18, -86, 36, 8, q['ink'], 4) + pub(-70, 0) + pub(4, 1) + D('M-8 -42L10 -32L-8 -22Z', '#fff') + placer(coeur(coeur_c), 0, 44, .95)
+
+
+# ---- maison, objets
+def table(q=None, w=88):
+    """Petite table. Ancrage : bas des pieds."""
+    k = _q(q, 'j')['ink']; a = w / 2 - 10
+    return R(-w / 2, -52, w, 7, k, 3.5) + L(f'M{-a} -45V0M{a} -45V0M{-a} -20H{a}', k, 4.5)
+
+
+def verre_eau(q=None, eau='#4FB3E8'):
+    """Verre d'eau. Ancrage : pied du verre."""
+    k = _q(q, 'j')['ink']
+    return D('M-12 -34H12L9.500 0H-9.500Z', '#fff') + D('M-11 -22H11L9.500 0H-9.500Z', eau) + L('M-12 -34L-9.500 0H9.500L12 -34', k, 2.4)
+
+
+# ================================================================ INDEX ET COMMANDES
+def _norm(s):
+    return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn').replace('œ', 'oe')
+
+
+def charger_index():
+    with open(INDEX, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def ecrire_index(ix):
+    ix['elements'] = dict(sorted(ix['elements'].items()))
+    with open(INDEX, 'w', encoding='utf-8') as f:
+        json.dump(ix, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+
+
+def dernier_principal(e):
+    d = [u['date'] for u in e.get('utilisations', []) if u.get('role') == 'principal']
+    return max(d) if d else None
+
+
+def cherche(mots, date=None):
+    ix = charger_index()['elements']; m = [_norm(x) for x in mots]
+    jour = datetime.date.fromisoformat(date) if date else datetime.date.today()
+    res = []
+    for nom, e in ix.items():
+        cles = [_norm(t) for t in e['tags']] + [_norm(nom).replace('_', ' ')]
+        sc = sum(1 for x in m if any(c == x or (len(x) >= 4 and (c.startswith(x) or x.startswith(c))) or (len(x) >= 5 and x in c) for c in cles))
+        if sc:
+            res.append((sc, nom, e))
+    if not res:
+        print('Aucun élément. Dessiner sur mesure, puis le ranger dans la banque après la publication.')
+        return
+    for sc, nom, e in sorted(res, key=lambda r: (-r[0], r[1]))[:15]:
+        dp = dernier_principal(e); u = e.get('utilisations', [])
+        if dp and (jour - datetime.date.fromisoformat(dp)).days < DELAI_PRINCIPAL:
+            libre = f"pas comme sujet principal avant le {datetime.date.fromisoformat(dp) + datetime.timedelta(days=DELAI_PRINCIPAL)} (décor seulement, modifié)"
+        else:
+            libre = 'sujet principal possible'
+        hier = [x['date'] for x in u if x['date'] == str(jour - datetime.timedelta(days=1))]
+        if hier:
+            libre += ' · utilisé hier : pas aujourd’hui'
+        import inspect
+        sig = ', '.join(inspect.signature(globals()[nom]).parameters) if nom in globals() else '?'
+        print(f"{nom}({sig}) [{e['ancrage']}] — {', '.join(e['tags'][:10])}\n    {libre} · {len(u)} utilisation(s)")
+
+
+def note(date, items):
+    ix = charger_index(); el = ix['elements']; jour = datetime.date.fromisoformat(date); ok = True
+    for it in items:
+        nom, _, role = it.partition(':')
+        if role not in ('principal', 'decor'):
+            print(f'{it} : rôle « principal » ou « decor » attendu'); ok = False; continue
+        if nom not in el:
+            print(f'{nom} : absent de banque.json (le ranger d’abord)'); ok = False; continue
+        dp = dernier_principal(el[nom])
+        if role == 'principal' and dp and dp != date and (jour - datetime.date.fromisoformat(dp)).days < DELAI_PRINCIPAL:
+            print(f'attention : {nom} était déjà le sujet principal le {dp} (moins de {DELAI_PRINCIPAL} jours) — le noter dans LECONS.md')
+        u = el[nom].setdefault('utilisations', [])
+        if not any(x['date'] == date and x['role'] == role for x in u):
+            u.append({'date': date, 'role': role})
+    ecrire_index(ix); print('noté' if ok else 'noté en partie')
+    return ok
+
+
+def verifie():
+    """banque.json et les fonctions de ce fichier se correspondent, et chaque élément donne du SVG valide."""
+    import inspect, xml.etree.ElementTree as ET
+    ix = charger_index()['elements']; err = []
+    fonctions = {n for n, f in globals().items() if inspect.isfunction(f) and f.__module__ == __name__
+                 and not n.startswith('_') and n not in OUTILS}
+    for n in sorted(fonctions - set(ix)):
+        err.append(f'{n} : fonction sans entrée dans banque.json')
+    for n, e in ix.items():
+        if n not in fonctions:
+            err.append(f'{n} : entrée sans fonction dans banque.py'); continue
+        for k in ('tags', 'ancrage', 'origine'):
+            if not e.get(k):
+                err.append(f'{n} : « {k} » manquant')
+        if len(e.get('tags', [])) < 4:
+            err.append(f'{n} : moins de 4 mots-clés')
+        if e.get('ancrage') not in ('bas', 'centre', 'absolu'):
+            err.append(f'{n} : ancrage « bas », « centre » ou « absolu »')
+        try:
+            s = globals()[n]()
+            ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{s}</svg>')
+            if re.search(r'd="M0 \d', s) or 'H540' in s or 'V176H0Z' in s:
+                err.append(f'{n} : tracé que svg() déformerait (« M0 » + nombre, « H540 » ou « V176H0Z ») : écrire « M0.0 »')
+            for q in P.values():
+                if 'q' in inspect.signature(globals()[n]).parameters:
+                    ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{globals()[n](q=q)}</svg>')
+        except Exception as x:
+            err.append(f'{n} : {x}')
+    print('\n'.join(err) if err else f'OK : {len(ix)} éléments')
+    return not err
+
+
+def planche(sortie='/tmp/planche-banque.png', rubrique=None, noms=None):
+    """Tous les éléments (ou ceux de `noms`) sur une seule image, chacun recadré sur lui-même, avec son nom.
+    rubrique = r, b ou j : les éléments qui le permettent sont recolorés aux teintes de cette rubrique."""
+    import inspect
+    ix = charger_index()['elements']; noms = noms or list(ix)
+    q = P.get(rubrique)
+    el = lambda n: globals()[n](q=q) if q and 'q' in inspect.signature(globals()[n]).parameters else globals()[n]()
+    fond = melange(q['a'], '#000000', .12) if q else '#8A9BAD'
+    cases = ''.join(f'<figure style="background:{fond}"><svg xmlns="http://www.w3.org/2000/svg" data-n="{n}"><g>{el(n)}</g></svg><figcaption>{n}</figcaption></figure>' for n in noms)
+    html = ('<html><body style="margin:0;background:#fff;font:600 13px Inter,sans-serif"><div style="display:grid;grid-template-columns:repeat(6,200px);gap:10px;padding:10px">'
+            + cases + '</div><style>figure{margin:0;border-radius:8px;padding:6px}svg{width:188px;height:120px;display:block}'
+            'figcaption{text-align:center;margin-top:4px;color:#fff}</style><script>for(const s of document.querySelectorAll("svg[data-n]")){const b=s.querySelector("g").getBBox();'
+            'const m=Math.max(b.width,b.height)*.06;s.setAttribute("viewBox",`${b.x-m} ${b.y-m} ${b.width+2*m} ${b.height+2*m}`)}</script></body></html>')
+    import just3
+    from playwright.sync_api import sync_playwright
+    just3.installer_polices()
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(args=['--no-sandbox']); pg = b.new_page(viewport={'width': 1270, 'height': 400})
+        pg.set_content(just3.plain(html) if hasattr(just3, 'plain') else html); pg.evaluate('document.fonts.ready')
+        pg.screenshot(path=sortie, full_page=True); b.close()
+    print(sortie, f'({len(noms)} éléments)')
+
+
+def recents(date, n=7, sortie='/tmp/dessins-recents.jpg'):
+    """Les dessins des n éditions publiées avant `date`, sur une image (pour le relecteur « dessin » : rien ne doit y ressembler)."""
+    from PIL import Image, ImageDraw
+    ed = os.path.join(os.path.dirname(ICI), 'editions')
+    jours = sorted(d for d in os.listdir(ed) if len(d) == 10 and d < date and os.path.exists(os.path.join(ed, d, 'dessin-1.jpg')))[-n:]
+    if not jours:
+        print('aucun dessin publié avant cette date'); return None
+    w, h = 540, 144
+    im = Image.new('RGB', (3 * w + 40, len(jours) * (h + 34) + 10), 'white'); dr = ImageDraw.Draw(im)
+    for i, d in enumerate(jours):
+        y = 10 + i * (h + 34); dr.text((10, y), d, fill='black')
+        for k in range(3):
+            f = os.path.join(ed, d, f'dessin-{k + 1}.jpg')
+            if os.path.exists(f):
+                im.paste(Image.open(f).convert('RGB').resize((w, h)), (10 + k * (w + 10), y + 18))
+    im.save(sortie, quality=80); print(sortie, ', '.join(jours))
+    return sortie
+
+
+OUTILS = {'placer', 'melange', 'charger_index', 'ecrire_index', 'dernier_principal', 'cherche', 'note', 'verifie', 'planche', 'recents'}
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a:
+        print(__doc__); sys.exit(0)
+    if a[0] == 'cherche':
+        cherche(a[1:])
+    elif a[0] == 'note':
+        sys.exit(0 if note(a[1], a[2:]) else 1)
+    elif a[0] == 'verifie':
+        sys.exit(0 if verifie() else 1)
+    elif a[0] == 'planche':
+        planche(*(a[1:3] or []))
+    elif a[0] == 'recents':
+        recents(a[1])
+    else:
+        print(__doc__); sys.exit(1)
