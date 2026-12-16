@@ -153,7 +153,7 @@ Une fois les 3 infos définitives (après la relecture), choisir pour chaque inf
 **Légende Instagram** (modèle, en test depuis le 9 décembre, décidé avec Simon) :
 ```
 Actu du jour en 3 infos : <sujet 1>, <sujet 2>, <sujet 3>.
-Mercredi 9 décembre. Pas plus.
+Mercredi 9 décembre.
 
 🇫🇷 <phrase de l'info France>
 🌍 <phrase de l'info Monde>
@@ -171,11 +171,26 @@ Sources : <toutes les sources, sans doublon>
 - **Typographie des légendes** : apostrophes typographiques (’) comme sur les slides, jamais l'apostrophe droite.
 - **Hashtags** : 3 au plus. `#actudujour`, puis 2 tirés des sujets du jour (`#ONU`, `#NASA`). Jamais de liste de hashtags génériques.
 - **La ligne « Pour creuser : just3.fr »** (validée par Simon le 15/12) : « (lien en bio) » sur Instagram seulement ; sur TikTok, juste « Pour creuser : just3.fr » tant que le lien de la bio n'y est pas cliquable.
+- **Ligne de la date** : la date seule (« Mercredi 9 décembre. »). Plus de « Pas plus. » derrière : Simon, 16/12, « ça n'a pas de sens » après une date.
 - **La ligne « Envoie-le à… »** reste identique chaque jour : les envois en message privé sont le signal qui fait le plus voyager un post vers des non-abonnés.
 
-**Légende TikTok** (modèle, la mention IA est obligatoire ici) :
+**Légende TikTok** (modèle, la mention IA est obligatoire ici) : la même mise en page que sur Instagram, avec les retours à la ligne et les lignes vides (Simon, 16/12 : la légende d'un seul tenant fait « un gros bloc » quand on l'ouvre) :
 ```
-Actu du jour en 3 infos : <sujet 1>, <sujet 2>, <sujet 3>. 🇫🇷 <phrase 1> 🌍 <phrase 2> 😊 <phrase 3> Envoie-le à quelqu'un qui n'a pas le temps de suivre l'actu. Pour creuser : just3.fr. Sources : <sources>. Réalisé avec l'aide de l'IA. #actudujour #<sujet> #<sujet>
+Actu du jour en 3 infos : <sujet 1>, <sujet 2>, <sujet 3>.
+Mercredi 9 décembre.
+
+🇫🇷 <phrase de l'info France>
+🌍 <phrase de l'info Monde>
+😊 <phrase de l'info Le smile>
+
+Envoie-le à quelqu'un qui n'a pas le temps de suivre l'actu.
+
+Pour creuser : just3.fr
+
+Sources : <toutes les sources, sans doublon>
+Réalisé avec l'aide de l'IA.
+
+#actudujour #<sujet> #<sujet>
 ```
 Le titre TikTok (`metadata.tiktok.title`) devient « Actu du jour : <sujet 1>, <sujet 2>, <sujet 3> » (90 signes au plus).
 
