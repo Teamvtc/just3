@@ -18,6 +18,7 @@ Comment ça marche :
 
 - 13/12 : la chute du gouvernement belge (meilleur sujet Monde) a été écartée parce que l'info France parlait aussi de budget : deux budgets le même jour = même thème. Un dimanche, le smile est encore maigre (troisième smile d'affilée tiré de la santé ou d'un congrès).
 - 14/12 : deuxième lundi sans bonne nouvelle mesurable dans la fenêtre : repli sur Wisdom, l'albatros (communiqué USFWS du 11/12, limite des 72 h). Le lundi, chercher le smile en premier et sur 72 h dès le début.
+- 16/12 : smile encore tiré d'une annonce ancienne (étude du 7/12) : dans la fenêtre, un médicament à l'effet modeste et un condor à la date douteuse. Le Média Positif et Positive News aident à repérer les sujets ; remonter ensuite à la source.
 - 7/12 : un lundi, aucune bonne nouvelle mesurable dans la fenêtre (dimanche 7 h → lundi 7 h). Repli sur une annonce du 2/12 (électriques dans l'UE), signalée à Simon. Chercher plus tôt les bonnes nouvelles du week-end, et garder une réserve.
 
 ## Faits
@@ -43,6 +44,7 @@ Comment ça marche :
 - 13/12 : smile tiré d'un essai médical (risto-cel, drépanocytose) : un des 49 patients est mort de la chimiothérapie préparatoire. Le relecteur a bloqué « a supprimé les crises chez 49 » : écrire « dans un essai », « résultats provisoires », et dire le risque (« traitement risqué ») sans parler de mort. Pour un smile médical, chercher d'abord les décès et effets graves ; s'il y en a, préférer une autre bonne nouvelle.
 - 13/12 : une source publiée avant l'événement (Al Jazeera, « attendu samedi ») ne confirme pas qu'il a eu lieu : citer une source parue après. Et « déclaration d'indépendance ratée » : « ratée » est un jugement, écrire « unilatérale ».
 - 15/12 : le relecteur faits n'avait reçu que les noms des sources : il a bloqué des détails justes, faute de retrouver les pages. Lui donner les adresses (URL) des articles lus, info par info. Et « feux au plus bas depuis 2003 » : les reprises dataient de juillet (premier semestre), le chiffre annuel n'était que dans une source.
+- 16/12 : la cause d'un fait (« moins de pollution ont aidé leur retour ») doit se trouver dans un des médias affichés, pas seulement dans un troisième article lu. Et deux médias qui lisent le même texte peuvent mettre en avant deux chiffres (95 % ou 87,5 %) : donner les deux.
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 
 ## Écriture
@@ -68,6 +70,7 @@ Comment ça marche :
 - 12/12 : le contrôle TikTok a bloqué à 274 signes : c'est la hauteur du bloc le plus haut qui compte (phrase sur 4 lignes + détail sur 4 lignes). Avec un mot géant de 6-7 lettres, viser 250 signes pour l'info la plus longue.
 - 15/12 : l'icône `building-wind-turbine` (« Éolienne ») ressemble à un avion une fois affichée : prendre `bolt` (électricité) ou `solar-panel` en attendant l'avis de Simon.
 - 15/12 : pour un échange d'info, le Reel test lit `reels/actu-DATE.mp4` : y recopier aussi la nouvelle vidéo, en plus du fichier `-v2`.
+- 16/12 (dessins) : sur Instagram, la pastille de progression couvre le coin haut droit du bandeau (x > 440, y < 68) : même un décor détaillé (armoires, voyants) y paraît coupé. Garder les objets entre x = 165 et x = 435. Pour un animal ou un objet dans l'eau, dessiner l'eau par-dessus.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 
 ## Goûts de Simon

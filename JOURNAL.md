@@ -110,3 +110,12 @@ Modèle :
 - Publication : programmée, carrousels 8 h (Instagram, TikTok), vidéo TikTok 18 h ; légende et vidéo déposées pour le Reel test ; cycle 1, Sunny Morning Pick 2 ; relevé 72 h : vidéo du 12/12 notée dans TESTS.md
 - Simon : 7 h 15, « S2 plutôt » → smile échangé : LE SMILE « Énergie » (58,6 % d'électricité renouvelable en Allemagne) à la place de « Otaries » ; relecteur faits OK ; nouvelles images et vidéos (-v2), les 3 publications Buffer mises à jour avant 8 h
 - Leçon : donner au relecteur faits les adresses des articles lus, voir LECONS.md
+
+## 2026-12-16 (mercredi) · Actu
+
+- Infos : FRANCE « Piratage » (loi cybersécurité NIS 2 adoptée) · MONDE « Voitures » (les eurodéputés assouplissent 2035) · LE SMILE « Loutres » (traces sur 93 % des sites au pays de Galles, étude du 7/12)
+- Écartées de justesse : échange de 500 prisonniers de chaque côté en Ukraine (M2, annoncé dans l'édition du 12/12, en cours), traitement du syndrome de Sjögren (S2, effet modeste), condor opéré (année du lâcher contradictoire)
+- Relecteurs : faits sans erreur bloquante (« plus de deux ans » de retard, 87,5 % ajouté, cause du retour des loutres absente des médias cités → source remplacée) · forme OK · idée 7,5/8/8,5 · dessin : « Piratage » refusé (5,5) puis 8 ; 8,5 et 8 pour les autres · corrigé
+- Publication : programmée, carrousels 8 h (Instagram, TikTok), vidéo TikTok 18 h ; légende et vidéo déposées pour le Reel de 18 h ; cycle 1, Sunny Café Groove ; premiers dessins d'ambiance ; relevé 72 h : vidéo du 13/12 notée dans TESTS.md
+- Simon : rien pour l'instant
+- Leçon : le bandeau Instagram a aussi une pastille en haut à droite, voir LECONS.md

@@ -1,0 +1,167 @@
+[
+ {
+  "sujet": "Le Parlement adopte définitivement la loi cybersécurité (NIS 2)",
+  "rubrique": "FRANCE",
+  "note": 79,
+  "retenu": true,
+  "sources": [
+   "AFP via Bourse Direct et Sud Radio",
+   "Banque des Territoires",
+   "Solutions Numériques"
+  ]
+ },
+ {
+  "sujet": "Naissances : la baisse ralentit en 2026 (−1,1 % de janvier à octobre, Ined)",
+  "rubrique": "FRANCE",
+  "note": 66,
+  "retenu": false,
+  "code": "F2",
+  "raison": "moins d'impact immédiat que la loi ; source indépendante à lire avant tout échange",
+  "sources": [
+   "Medi1 News",
+   "franceinfo (titre)"
+  ]
+ },
+ {
+  "sujet": "Le ticket de métro en carton disparaît en Île-de-France",
+  "rubrique": "FRANCE",
+  "note": 60,
+  "retenu": false,
+  "code": "F3",
+  "raison": "sujet régional ; articles à lire avant tout échange",
+  "sources": [
+   "Rekto News",
+   "ICI (titre)",
+   "CNEWS (titre)"
+  ]
+ },
+ {
+  "sujet": "Projet de loi logement de retour à l'Assemblée",
+  "rubrique": "FRANCE",
+  "note": 55,
+  "retenu": false,
+  "raison": "examen en cours, vote visé vendredi",
+  "sources": [
+   "LCP"
+  ]
+ },
+ {
+  "sujet": "Prime de Noël versée à 2,3 millions de foyers",
+  "rubrique": "FRANCE",
+  "note": 45,
+  "retenu": false,
+  "raison": "rendez-vous annuel, une seule source lue",
+  "sources": [
+   "Rekto News"
+  ]
+ },
+ {
+  "sujet": "Le Parlement européen veut assouplir la fin des voitures thermiques neuves en 2035",
+  "rubrique": "MONDE",
+  "note": 84,
+  "retenu": true,
+  "sources": [
+   "Euronews",
+   "Ouest-France (AFP)",
+   "Journal de l'Automobile",
+   "L'Automobiliste"
+  ]
+ },
+ {
+  "sujet": "Ukraine-Russie : 500 prisonniers échangés de chaque côté, première étape",
+  "rubrique": "MONDE",
+  "note": 80,
+  "retenu": false,
+  "code": "M2",
+  "raison": "annoncé dans l'édition du 12/12, échange encore en cours",
+  "sources": [
+   "La Libre",
+   "Kyiv Independent",
+   "AP via ABC News",
+   "Al Jazeera"
+  ]
+ },
+ {
+  "sujet": "La Colombie rompt ses relations diplomatiques avec Cuba et le Nicaragua",
+  "rubrique": "MONDE",
+  "note": 66,
+  "retenu": false,
+  "code": "M3",
+  "raison": "moins proche des lecteurs ; articles à lire avant tout échange",
+  "sources": [
+   "Journal of Occurrences",
+   "El Tiempo (titre)",
+   "La Jornada (titre)"
+  ]
+ },
+ {
+  "sujet": "Venezuela : plus de 1 000 personnes graciées",
+  "rubrique": "MONDE",
+  "note": 62,
+  "retenu": false,
+  "raison": "nombre divergent selon les médias (1 000 ou 1 200)",
+  "sources": [
+   "Journal of Occurrences",
+   "MercoPress (titre)"
+  ]
+ },
+ {
+  "sujet": "Fin du G20 de Miami",
+  "rubrique": "MONDE",
+  "note": 58,
+  "retenu": false,
+  "raison": "résultats encore flous",
+  "sources": [
+   "Al Jazeera (titre)",
+   "E3G (titre)"
+  ]
+ },
+ {
+  "sujet": "Des traces de loutres sur 93 % des sites visités au pays de Galles",
+  "rubrique": "LE SMILE",
+  "note": 68,
+  "retenu": true,
+  "sources": [
+   "Nation.Cymru",
+   "Nature World News",
+   "Wrexham.com"
+  ]
+ },
+ {
+  "sujet": "Premier traitement ciblé autorisé aux États-Unis contre le syndrome de Sjögren",
+  "rubrique": "LE SMILE",
+  "note": 64,
+  "retenu": false,
+  "code": "S2",
+  "raison": "effet modeste, encore un sujet médical",
+  "sources": [
+   "FDA",
+   "Reuters via Boursorama",
+   "Healio"
+  ]
+ },
+ {
+  "sujet": "Premier implant cochléaire totalement invisible posé en France (Tours)",
+  "rubrique": "LE SMILE",
+  "note": 60,
+  "retenu": false,
+  "code": "S3",
+  "raison": "opération du 4/12, encore un sujet médical ; articles à lire avant tout échange",
+  "sources": [
+   "Le Média Positif",
+   "CHRU de Tours (titre)",
+   "ICI (titre)"
+  ]
+ },
+ {
+  "sujet": "Un condor à l'aile cassée, opéré, revole en Californie",
+  "rubrique": "LE SMILE",
+  "note": 55,
+  "retenu": false,
+  "raison": "année du lâcher contradictoire selon les sources, deuxième grand oiseau en 3 jours",
+  "sources": [
+   "iHeart K103",
+   "Hyperlocal Loop"
+  ]
+ }
+]

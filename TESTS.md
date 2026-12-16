@@ -89,3 +89,4 @@ Décidé par Simon le 13/12 : alternance sur les deux comptes, carrousel les jou
 |---|---|---|---|---|---|---|---|
 | 2026-12-11 | Morning Light | 81 | 4,25 | 0 | 39 | 0 | Chiffres Buffer mis à jour le 13/12 (environ 60 h, pas 72 h). Instagram : durée moy. 25,8 s, portée 12. Vidéo de 27,6 s. |
 | 2026-12-12 | A Fresh Start | 77 | 5,5 | 2 | 67 | 0 | Chiffres Buffer mis à jour le 14/12 (TikTok environ 54 h, Instagram environ 62 h, pas 72 h). Instagram : durée moy. 14,8 s, portée 35. |
+| 2026-12-13 | Morning Fingerpicks | 74 | 2,59 | 0 | 73 | 0 | Chiffres Buffer mis à jour le 15/12 (TikTok environ 54 h, Instagram environ 62 h, pas 72 h). Instagram : durée moy. 12,1 s, portée 46. |

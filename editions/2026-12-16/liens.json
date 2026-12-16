@@ -1,0 +1,54 @@
+[
+ [
+  {
+   "media": "Solutions Numériques",
+   "titre": "Qui est concerné, quelles sanctions, quel calendrier",
+   "url": "https://www.solutions-numeriques.com/nis2-la-loi-resilience-definitivement-adoptee-15-000-organisations-concernees/"
+  },
+  {
+   "media": "Silicon",
+   "titre": "Messageries chiffrées : pourquoi un article de la loi a été supprimé",
+   "url": "https://www.silicon.fr/cybersecurite-1371/projet-loi-resilience-nis-2-230228"
+  },
+  {
+   "media": "Clubic",
+   "titre": "Le compromis trouvé entre députés et sénateurs",
+   "url": "https://www.clubic.com/actualite-644122-nis-2-accord-deputes-senateurs-loi-resilience.html"
+  }
+ ],
+ [
+  {
+   "media": "Politique Matin",
+   "titre": "Qui a voté quoi au Parlement européen, groupe par groupe",
+   "url": "https://www.politiquematin.fr/vote-parlement-europeen-thermique-2035-socialistes-droite"
+  },
+  {
+   "media": "Vert",
+   "titre": "Décembre 2025 : d'où vient le projet, et les réactions des constructeurs",
+   "url": "https://vert.eco/energie/interdiction-de-vente-de-voitures-thermiques-neuves-apres-2035-lunion-europeenne-fait-marche-arriere/"
+  },
+  {
+   "media": "Transport & Environment",
+   "titre": "Le point de vue de l'ONG, opposée à l'assouplissement (décembre 2025)",
+   "url": "https://www.transportenvironment.org/te-france/articles/la-fin-du-100-electrique-sur-les-voitures-neuves-ne-aidera-pas-les-constructeurs-automobiles-europeens"
+  }
+ ],
+ [
+  {
+   "media": "CNRS",
+   "titre": "Comment la loutre recolonise les rivières françaises",
+   "url": "https://www.inee.cnrs.fr/fr/cnrsinfo/la-loutre-deurope-signe-un-spectaculaire-retour-en-france"
+  },
+  {
+   "media": "Dis-leur !",
+   "titre": "En Occitanie, une espèce protégée et encore menacée",
+   "url": "https://dis-leur.fr/occitanie-loutre-deurope-sentinelle-de-biodiversite-en-terrain-de-reconquete/"
+  },
+  {
+   "media": "Université de Cardiff",
+   "titre": "Des polluants interdits encore présents chez les loutres galloises",
+   "url": "https://www.cardiff.ac.uk/news/view/2984857-rising-levels-of-banned-toxic-chemicals-in-otters-from-wales",
+   "anglais": true
+  }
+ ]
+]
