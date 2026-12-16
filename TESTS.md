@@ -1,4 +1,35 @@
-# Tests A/B — JUST 3 (compte Actu)
+# Tests — JUST 3 (compte Actu)
+
+## En cours depuis le 17/12/2026 : les 3 vidéos du soir
+
+Décidé par Simon le 16/12 au soir (VIDEOS.md). On ne fige plus un seul paramètre : on fait tourner, de façon équilibrée, pour voir ce que les gens aiment et pour casser la routine. **Le test des musiques seul (du 11/12 au 10/01) est arrêté** ; ses règles et ses résultats sont gardés plus bas.
+
+**Ce qui tourne tout seul** (`python3 moteur/solo.py plan DATE`, ne rien choisir à la main) : cycles de **6 jours, 18 vidéos**. Dans un cycle, chaque morceau passe une fois par rubrique et une fois par horaire, et chaque rubrique passe deux fois à chaque heure. On peut donc comparer les musiques, les rubriques et les heures sans que l'une fausse l'autre.
+- **6 morceaux** : Morning Light, A Fresh Start, Morning Fingerpicks, Sunny Morning Pick 2, Sunny Café Groove, Morning Briefing. (Hors rotation : Sunny Morning Pick, écarté par Simon le 10/12, et le premier essai de Morning Briefing.)
+- **3 heures** : 18 h, 19 h 30, 21 h.
+
+**Ce qu'on choisit selon l'info** : le type d'accroche (`devine`, `question`, `chiffre`, `affirmation`). Il dépend du sujet, donc sa lecture est moins fiable : c'est une indication.
+
+**Mesure principale, à 72 h, sur TikTok** : la **part regardée** = durée moyenne de visionnage ÷ 13,8 s. Ensuite les partages, puis les vues. Sur Instagram, les personnes touchées. L'ancien résumé de 27,6 s était regardé à 13 % en moyenne (4 vidéos, du 11 au 15/12).
+
+**Lecture** :
+- Pas de conclusion avant **2 cycles complets** (36 vidéos, du 17 au 28/12, chiffres complets le 31/12). Comparer des **médianes**. À environ 80 vues par vidéo, un écart ne compte que s'il va dans le même sens dans les deux cycles et dépasse un quart (par exemple 40 % contre 30 %).
+- Le 31/12 : dire à Simon ce qui ressort (rubrique, heure, type d'accroche, musique) et proposer **un** changement. Un morceau dans les deux derniers aux deux cycles peut être remplacé par un nouveau de Simon.
+- Une vidéo qui fait 3 fois la médiane des vues : le lui dire tout de suite, et reprendre le même type d'accroche dans les deux jours.
+- À tout moment, Simon peut retirer un morceau : mettre à jour `MUSIQUES` dans `moteur/solo.py`.
+
+**Nouveau morceau** : le déposer dans `musiques/`, l'ajouter à `MUSIQUES` et son calage à `musiques/calages-solo.json` (décalage en secondes qui place son plus grand changement à 2,4 s, au moment où le sujet apparaît).
+
+### Résultats des vidéos du soir (une ligne par vidéo, chiffres à 72 h)
+
+| Date | Rubrique | Heure | Musique | Type | Accroche (mot géant) | TikTok vues | Durée moy. (s) | Part regardée | Partages | Instagram touchées | Remarque |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+---
+
+# Archives : le test des musiques seul (arrêté le 16/12/2026)
+
+Les vidéos du 15 et du 16/12 se relèvent encore dans le tableau « Résultats » ci-dessous.
 
 Décidé avec Simon le 10/12/2026. Le matin, l'étape 5.5 de PROCEDURE.md lit la ligne du jour dans le calendrier ci-dessous et l'applique sans improviser. Chaque matin, l'étape 8.2 bis ajoute une ligne au tableau des résultats.
 

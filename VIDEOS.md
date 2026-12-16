@@ -1,0 +1,94 @@
+# Les vidéos du soir : « une seule info » (à partir du 17/12/2026)
+
+Validé par Simon le 16/12 au soir : ouverture B (« la scène ») et modèle « une seule info ». Ses mots : « Et si on essayait les 3 du coup ? Plutôt que de choisir » (donc **une vidéo par info**), « Elles partent » (sans réponse de sa part), « Essaye toutes les musiques que l'on a, et fais-les tourner, pour voir si on trouve des choses aussi en fonction des musiques (et pour casser la routine) ».
+
+**Chaque jour : 8 publications.** À 8 h, le carrousel sur Instagram et sur TikTok. Le soir, 3 vidéos sur chaque réseau, à 18 h, 19 h 30 et 21 h. Ces vidéos remplacent l'ancien résumé de 27 s (`moteur/reel.py`), gardé comme secours.
+
+**But** : toucher des gens qui ne nous connaissent pas, puis les amener au profil. Le carrousel, lui, sert aux abonnés.
+
+## Le déroulé (13,8 s, calé sur la musique)
+
+| Temps | Écran |
+|---|---|
+| 0 à 2,4 s | **Ouverture** : une scène plein écran qui vit déjà, une accroche de deux lignes et un mot géant. Lisible dès la première image. |
+| 2,4 s | **La révélation** : le sujet entre en scène, pile sur le changement de la musique. |
+| 3 à 7,2 s | Le mot géant du jour et la phrase de la slide, mot pour mot, avec un passage surligné. |
+| 7,2 à 10,8 s | **Deuxième page** : « Pourquoi ? », « Et après ? », « Qui ? »… et une phrase tirée du détail déjà vérifié. |
+| 10,8 à 13,8 s | Fin : les 3 mots du jour, celui qu'on vient de voir coché, « Les 2 autres sont sur le profil. » |
+
+Le gabarit (polices, couleurs, textes fixes, rythme, page de fin) est validé : on n'y touche pas. Chaque jour, on n'écrit que les accroches, la deuxième page et les scènes.
+
+## 1. Écrire `editions/DATE/videos.json`
+
+Trois objets, dans l'ordre France, Monde, Le smile :
+```json
+{"type": "devine", "ligne": "Au pays de Galles, un animal|fait son grand retour.", "geant": "Devine lequel",
+ "fort": "93 %", "mot2": "Pourquoi ?", "texte2": "Moins de pollution et une protection légale, selon l'agence galloise de la nature.", "fort2": "Moins de pollution"}
+```
+- `ligne` : 2 lignes de 31 signes au plus, séparées par `|`. `geant` : 15 signes au plus. **12 mots au plus en tout** : on n'a que 2,4 s.
+- `fort` : le passage de la phrase à surligner (un chiffre, 1 à 3 mots), recopié tel quel depuis `s`. `fort2` : pareil dans `texte2`.
+- `mot2` : 12 signes au plus. `texte2` : 112 signes au plus, tiré de `d` : **aucun fait nouveau**.
+- `type` : `devine`, `question`, `chiffre` ou `affirmation`. Les 3 du jour ne sont pas toutes du même type : c'est ce qu'on compare dans TESTS.md.
+
+**Une bonne accroche** donne une raison de rester sans livrer la réponse, et reste exacte si on la lit seule.
+- Elle parle d'une chose concrète, d'une personne ou d'un chiffre, jamais d'une institution (« Tes billets en euros vont changer de tête », pas « La BCE a choisi »).
+- Elle dit où ça se passe quand ce n'est pas en France.
+- Jamais de « tu ne vas pas y croire », de fausse question, de peur gonflée. Un chiffre contesté ou donné par une seule personne s'attribue, ou ne sert pas d'accroche.
+- Pour un décès, un drame ou une guerre : pas de devinette ni de scène légère. Accroche sobre de type `affirmation`.
+- Politique : neutre, sans jugement, comme sur les slides.
+
+## 2. Dessiner les scènes
+
+Le dessin du bandeau et la scène de la vidéo sont **le même objet**, décrit une fois dans `editions/DATE/dessins.py` avec `Scene` (tous les réglages sont expliqués en tête de `moteur/scenes.py`). **Partir de l'exemple** `essais/videos/2026-12-16/dessins.py` et regarder `essais/videos/2026-12-16/etalon.jpg` : c'est le niveau attendu.
+
+1. Séparer le **décor** (`fond`), le **sujet** (dessiné autour de 0, 0, posé au sol, comme les éléments de la banque : `B.loutre()` peut servir directement de sujet) et ce qui bouge tout seul (`vif`, `ambiance`).
+2. Choisir l'entrée du sujet : `surgit` (de l'eau, d'un muret), `gauche` ou `droite`, `tombe`, `grandit`.
+3. Choisir ce qu'on voit avant : `cache` (rien, ou un regard avec `surgit`), `ombre` (silhouette : marche pour tout), `visible` (le sujet est déjà là et bouge : véhicule, foule).
+4. **Il se passe toujours quelque chose** : jamais d'image figée (Simon : « on dirait presque un bug »). Donner au décor au moins un mouvement continu (voyants, vagues, fumée, arbres qui défilent, neige).
+5. Règles de DESSINS.md inchangées : rien d'explicatif, pas de personne réelle, pas de logo, animaux simples. Pas de grand aplat noir : en rubrique France, un sol prune ou rose foncé.
+6. En ouverture, le haut du sujet doit rester sous le mot géant (510 px sur 960). Trop haut : baisser `z1` ou augmenter `ysol`.
+
+**Le matin, le temps compte** : si les scènes ne sont pas prêtes avant les carrousels, faire d'abord les fonctions simples de DESSINS.md, publier, puis écrire les scènes pour les vidéos. Après 8 h, **ne plus relancer** `moteur/dessins.py DATE` : le site et les slides utilisent déjà ces images.
+Sans scène (pas de `SCENES` dans le fichier), le moteur anime simplement le dessin fixe. C'est un secours acceptable, pas la règle.
+
+## 3. Fabriquer et contrôler
+
+1. `python3 moteur/solo.py DATE --planche` (10 s) : regarder les 3 planches de `/tmp`, corriger les textes et les scènes.
+2. `python3 moteur/solo.py DATE` (environ 1 min 30) : écrit `reels/actu-DATE-france.mp4`, `-monde.mp4`, `-smile.mp4` et leurs planches. La **musique et l'heure** du jour sont choisies par le moteur (`python3 moteur/solo.py plan DATE`). `soucis` doit être vide.
+3. **Un seul relecteur indépendant** (sous-agent) pour les 3 vidéos. Il reçoit les 3 fichiers, les planches, `actu.json`, `videos.json` et l'étalon. Il vérifie : accroches exactes et pas exagérées par rapport aux faits ; lisibilité ; textes qui se chevauchent, surtout aux changements de scène (2,4 s, 7,2 s, 10,8 s) ; dessins bizarres ; envie de rester. Réponse : note sur 20 et défauts `BLOQUANT` ou mineurs.
+4. **Une seule passe de correction**, vérifiée soi-même, sans nouveau relecteur (règle de Simon). Une vidéo sous 16/20 après correction : passer au dessin fixe, ou ne pas la publier et le dire.
+
+## 4. Programmer dans Buffer (6 posts)
+
+Commit et push des vidéos, attendre le déploiement de Pages, puis pour chaque vidéo, à l'heure donnée par `plan` (heure de Paris) :
+- **Instagram** (`create_post`) : `schedulingType: automatic`, `mode: customScheduled`, `assets: [{video: {url: "https://teamvtc.github.io/just3/reels/actu-DATE-smile.mp4", metadata: {thumbnailOffset: 1000}}}]`, `metadata.instagram: {type: reel, shouldShareToFeed: false, isAiGenerated: true}`. **Hors de la grille** (`false`) : choix de Simon, il veut une grille propre.
+- **TikTok** : la même vidéo, `metadata.tiktok: {title: <première ligne de la légende, 90 signes au plus>, isAiGenerated: true}`.
+- Vérifier les 6 avec `list_posts` (statut `scheduled`, bonne heure). Au-delà de 10 posts programmés sur un canal, l'offre gratuite de Buffer refuse : signaler.
+- L'automate GitHub « Reel test » (dépôt just3-site) est en pause : c'est bien le connecteur qui programme les Reels. À **200 abonnés** Instagram : prévenir Simon. Les Reels test demandent l'API de Buffer (`trialReelGraduationStrategy`), donc il faudra adapter `reel_test.py` aux 3 vidéos.
+
+**Légende Instagram** (mots-clés d'abord, apostrophes courbes) :
+```
+Loutres au pays de Galles : le grand retour.
+
+Des traces de loutres ont été trouvées sur 93 % des sites visités, contre 20 % en 1977.
+
+Les 2 autres infos du jour sont sur le profil.
+Abonne-toi : demain, 3 autres. Pas plus.
+
+Sources : Nation.Cymru, Nature World News
+
+#actudujour #loutre #paysdegalles
+```
+**Légende TikTok** : la même, avec la ligne « Réalisé avec l’aide de l’IA. » sous les sources (obligatoire).
+
+## 5. Les envoyer à Simon
+
+Envoyer les **3 vidéos** (SendUserFile, sans planches : il ne les regarde pas) avec un message court : l'heure, la musique et l'accroche de chacune, et la note du relecteur. Finir par : « Elles partent ce soir sans réponse de ta part. Pour changer ou arrêter, dis-le-moi avant 17 h 30. » Si possible avant 9 h 30, pour qu'il ait la journée.
+
+S'il demande un changement : refaire la vidéo sous un nouveau nom (`…-smile-v2.mp4`), pousser, attendre Pages, puis `edit_post` sur les deux réseaux, et lui renvoyer la vidéo. S'il dit d'arrêter une vidéo : la repasser en brouillon (`edit_post`, `saveToDraft: true`), jamais la supprimer.
+
+## Si ça coince
+
+- Une vidéo échoue : publier les deux autres, le dire à Simon.
+- Les trois échouent : `python3 moteur/reel.py editions/DATE/actu.json reels/actu-DATE-resume.mp4 --accent les2 --effet surligne --musique musiques/essai-3.mp3 --son aucun --aligne gauche --marge 60`, publiée à 18 h sur les deux réseaux avec la légende du carrousel.
+- Rien n'est prêt à 17 h : pas de vidéo ce jour-là, et on le dit. Les vidéos ne retardent jamais les carrousels.

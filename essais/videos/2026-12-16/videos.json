@@ -1,0 +1,8 @@
+[
+ {"type": "affirmation", "ligne": "Face aux pirates, des milliers|d'organisations vont devoir", "geant": "Se protéger",
+  "fort": "oblige", "mot2": "Qui ?", "texte2": "Selon la ministre du Numérique, plus de 18 000 organisations, dans la santé ou l'énergie par exemple.", "fort2": "18 000"},
+ {"type": "question", "ligne": "Voitures thermiques neuves :|la fin en 2035 ?", "geant": "Pas si sûr",
+  "fort": "après 2035", "mot2": "Et après ?", "texte2": "Rien ne change pour l'instant : il faut encore négocier avec les 27 États.", "fort2": "Rien ne change"},
+ {"type": "devine", "ligne": "Au pays de Galles, un animal|fait son grand retour.", "geant": "Devine lequel",
+  "fort": "93 %", "mot2": "Pourquoi ?", "texte2": "Moins de pollution et une protection légale, selon l'agence galloise de la nature.", "fort2": "Moins de pollution"}
+]
