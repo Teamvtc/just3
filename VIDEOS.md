@@ -45,7 +45,7 @@ Le dessin du bandeau et la scène de la vidéo sont **le même objet**, décrit 
 2. Choisir l'entrée du sujet : `surgit` (de l'eau, d'un muret), `gauche` ou `droite`, `tombe`, `grandit`.
 3. Choisir ce qu'on voit avant : `cache` (rien, ou un regard avec `surgit`), `ombre` (silhouette : marche pour tout), `visible` (le sujet est déjà là et bouge : véhicule, foule).
 4. **Il se passe toujours quelque chose** : jamais d'image figée (Simon : « on dirait presque un bug »). Donner au décor au moins un mouvement continu (voyants, vagues, fumée, arbres qui défilent, neige).
-4 bis. (Simon, 17/12) L'action commence dès l'ouverture et se dénoue à la fin. Si l'info dit que ça monte ou que ça baisse, le montrer : c'est permis en vidéo, même si les bandeaux des slides restent sans flèche ni courbe.
+4 bis. (Simon, 17/12) L'action commence dès l'ouverture et se dénoue à la fin.
 5. Règles de DESSINS.md inchangées : rien d'explicatif, pas de personne réelle, pas de logo, animaux simples. Pas de grand aplat noir : en rubrique France, un sol prune ou rose foncé.
 6. En ouverture, le haut du sujet doit rester sous le mot géant (510 px sur 960). Trop haut : baisser `z1` ou augmenter `ysol`.
 

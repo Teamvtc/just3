@@ -123,7 +123,20 @@ TOURS_G = [z for z in TOURS if z[0] < 100]
 _sol = '#6B1D47'
 S1V = version_video(S1, fond=etendre_(''.join(tour(x, w, y, '#5E1A40') for x, w, y in TOURS_G) + R(0, 150, 540, 26, _sol)), bas='#8A2F5C', x=238, x2=238,
                     vif=voy.replace(str(fen).replace(' ', ''), str([f_ for f_ in fen if f_[0] < 100]).replace(' ', '')) + '+' + COURBES_JS)
-SCENES = [S1V, S2V, S3]
+# Deuxième demande de Simon (17/12) : garder la scène du bureau, et seulement un petit signe discret (la version courbes est « ratée »)
+import os as _os
+ECRAN_JS = """(()=>{const c=(x)=>Math.max(0,Math.min(1,x)); const bas=t>7.25, P=bas?[[0,3],[6,5],[10,3.5],[17,9],[21,7.5],[28,14],[34,17]]:[[0,15],[6,13],[10,14.5],[17,9],[21,11],[28,4.5],[34,1.5]];
+ const p=bas?eo((t-7.45)/1.1):eo((t+0.15)/2.3), lim=34*p, o=[P[0]]; for(let i=1;i<P.length;i++){ let z=P[i]; const w=P[i-1]; if(z[0]>lim){ const f=(lim-w[0])/(z[0]-w[0]); z=[lim,w[1]+(z[1]-w[1])*f]; } o.push(z); if(z[0]>=lim) break; }
+ const m=o[o.length-1], b=1+0.35*Math.sin(t*5);
+ return `<rect x="334" y="66" width="42" height="24" rx="2" fill="#FFE08A"/><g transform="translate(337.5 69)"><path d="M0.0 6H35M0.0 12H35" stroke="#E0A83A" stroke-width=".8" opacity=".6"/><path d="M${o.map(z=>z[0].toFixed(1)+' '+z[1].toFixed(1)).join('L')}" fill="none" stroke="#8A2F5C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${m[0]}" cy="${m[1]}" r="${2.6*b}" fill="#8A2F5C"/></g>`;})()"""
+FOND_JS = """(()=>{const c=(x)=>Math.max(0,Math.min(1,x)); const bas=t>7.25, U=[[-60,118],[20,112],[60,117],[120,102],[160,108],[215,88],[250,95],[300,70],[335,76],[385,52],[412,57],[458,34]], P=bas?U.map(([x,y])=>[x,150-y]):U;
+ const x1=bas?-60+518*eo((t-7.35)/1.2):140+318*eo((t+0.1)/2.2), o=[P[0]]; for(let i=1;i<P.length;i++){ let z=P[i]; const w=P[i-1]; if(z[0]>x1){ const f=(x1-w[0])/(z[0]-w[0]); z=[x1,w[1]+(z[1]-w[1])*f]; } o.push(z); if(z[0]>=x1) break; }
+ const m=o[o.length-1], d='M'+o.map(z=>z[0].toFixed(1)+' '+z[1].toFixed(1)).join('L');
+ return `<path d="${d}L${m[0].toFixed(1)} 152L-60 152Z" fill="#FFE9F2" opacity=".10"/><path d="${d}" fill="none" stroke="#FFE9F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><circle cx="${m[0]}" cy="${m[1]}" r="${3.6+0.9*Math.sin(t*5)}" fill="#FFE9F2" opacity=".9"/>`;})()"""
+_vif1 = S1.d['vif']; _ancien = _vif1[_vif1.rindex('+(t<2.05?'):]
+S1A = version_video(S1, vif=_vif1.replace(_ancien, '+' + ECRAN_JS))                                   # A : la courbe sur l'écran du bureau
+S1B = version_video(S1, vif=_vif1.replace('+' + voy, '+' + FOND_JS + '+' + voy, 1))                   # B : une ligne pâle, tout au fond
+SCENES = [S1B if _os.environ.get('ESSAI') == 'B' else S1A, S2V, S3]
 def f1(n): return S1.image(n)
 def f2(n): return S2.image(n)
 def f3(n): return S3.image(n)
