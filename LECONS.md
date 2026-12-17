@@ -45,6 +45,7 @@ Comment ça marche :
 - 13/12 : une source publiée avant l'événement (Al Jazeera, « attendu samedi ») ne confirme pas qu'il a eu lieu : citer une source parue après. Et « déclaration d'indépendance ratée » : « ratée » est un jugement, écrire « unilatérale ».
 - 15/12 : le relecteur faits n'avait reçu que les noms des sources : il a bloqué des détails justes, faute de retrouver les pages. Lui donner les adresses (URL) des articles lus, info par info. Et « feux au plus bas depuis 2003 » : les reprises dataient de juillet (premier semestre), le chiffre annuel n'était que dans une source.
 - 16/12 : la cause d'un fait (« moins de pollution ont aidé leur retour ») doit se trouver dans un des médias affichés, pas seulement dans un troisième article lu. Et deux médias qui lisent le même texte peuvent mettre en avant deux chiffres (95 % ou 87,5 %) : donner les deux.
+- 17/12 : après une correction de forme, relire soi-même le sens : « dédié aux jaguars » (pour éviter une phrase lourde) disait plus que les sources.
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 
 ## Écriture
@@ -71,6 +72,7 @@ Comment ça marche :
 - 15/12 : l'icône `building-wind-turbine` (« Éolienne ») ressemble à un avion une fois affichée : prendre `bolt` (électricité) ou `solar-panel` en attendant l'avis de Simon.
 - 15/12 : pour un échange d'info, le Reel test lit `reels/actu-DATE.mp4` : y recopier aussi la nouvelle vidéo, en plus du fichier `-v2`.
 - 16/12 (dessins) : sur Instagram, la pastille de progression couvre le coin haut droit du bandeau (x > 440, y < 68) : même un décor détaillé (armoires, voyants) y paraît coupé. Garder les objets entre x = 165 et x = 435. Pour un animal ou un objet dans l'eau, dessiner l'eau par-dessus.
+- 17/12 (dessins) : derrière l'objet principal, ni immeubles ni fenêtres allumées : un objet sombre s'y perd. Laisser le ciel.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 
 ## Goûts de Simon
@@ -89,6 +91,8 @@ Comment ça marche :
 - 15/12 : a pris l'info « 58,6 % d'électricité renouvelable en Allemagne, record » (annonce du 9/12) plutôt que « 15 otaries vaccinées en Australie » (récente) pour Le smile. Première fois : à confirmer avant d'en faire une règle.
 
 - 15/12 au soir (Simon), dessins en haut des slides d'info (maquettes seulement) : « le but, c'est pas de deviner le sujet », c'est « mettre une ambiance, un background, une thématique », « questionner, intriguer, plus que donner des réponses ». Les détails gâchent. Aimés : billets, énergie, réseaux, parlement canadien, hémicycle avec « 172 ». Refusés : flèche, coche, « NON », pause, dates, étiquettes. Chaque info doit avoir son image. → règle : publiés dès le 16/12 sur Instagram, TikTok et en vidéo (DESSINS.md), sans semaine d'essai : « il ne faut pas perdre de temps sur un projet comme ça, il faut itérer rapidement ». Photos de presse : écartées (droits ; citer la source ne suffit pas).
+
+- 17/12, 7 h 17 (Simon) : « Refait un peu mieux le jaguar (en particulier les pattes avant) ». Les deux relecteurs l'avaient validé à 8. Un animal a de vraies pattes : épaule, avant-bras, patte ronde avec ses doigts ; jamais des bâtons arrondis. Regarder l'animal agrandi avant de valider.
 
 ## Ce qui marche auprès du public
 

@@ -119,3 +119,12 @@ Modèle :
 - Publication : programmée, carrousels 8 h (Instagram, TikTok), vidéo TikTok 18 h ; légende et vidéo déposées pour le Reel de 18 h ; cycle 1, Sunny Café Groove ; premiers dessins d'ambiance ; relevé 72 h : vidéo du 13/12 notée dans TESTS.md
 - Simon : rien pour l'instant
 - Leçon : le bandeau Instagram a aussi une pastille en haut à droite, voir LECONS.md
+
+## 2026-12-17 (jeudi) · Actu
+
+- Infos : FRANCE « Chômage » (l'Insee prévoit 8,5 % d'ici juin 2027) · MONDE « Libérés » (2 004 prisonniers échangés entre l'Ukraine et la Russie) · LE SMILE « Jaguars » (nouvelle réserve au Brésil, annonce du 10/12)
+- Écartées de justesse : QPC de Marine Le Pen rejetée (F2, étape de procédure), budget en nouvelle lecture (F3, cinquième fois), Hernandez de Cos à la BCE (M2, BCE déjà le 15/12)
+- Relecteurs : faits BLOQUANT (proportion d'alternants dans une seule source, émissaires présents mercredi seulement) · forme BLOQUANT (deux phrases ambiguës) · idée 8/8/8 · dessin 6 puis 8 (fond chargé derrière la chaise), 8, 8 · corrigé
+- Publication : carrousels programmés à 8 h (Instagram, TikTok) ; relevé 72 h : pas de vidéo le 14/12 ; vidéos du 16/12 bien parties
+- Simon : 7 h 17, « Refait un peu mieux le jaguar (en particulier les pattes avant) » → jaguar redessiné, image 4 remplacée (-v2) dans les deux posts avant 8 h, vidéo refaite
+- Leçon : pattes des animaux ; consigne de la tâche planifiée en retard sur la procédure (Reels Instagram), voir LECONS.md
