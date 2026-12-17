@@ -94,7 +94,7 @@ Comment ça marche :
 
 - 17/12, 7 h 17 (Simon) : « Refait un peu mieux le jaguar (en particulier les pattes avant) ». Les deux relecteurs l'avaient validé à 8. Un animal a de vraies pattes : épaule, avant-bras, patte ronde avec ses doigts ; jamais des bâtons arrondis. Regarder l'animal agrandi avant de valider.
 - 17/12 (vidéos) : le surlignage (`fort`) d'un passage de plus de 3 mots rogne les lettres suivantes (`spans()` de solo.py) : s'en tenir à 1 à 3 mots, ou un seul s'il passe à la ligne.
-- 17/12 : quand une décision change la publication, mettre aussi à jour la consigne de la tâche planifiée, pas seulement ce dépôt. Ce matin, elle interdisait encore les Reels Instagram que VIDEOS.md demande : posée à Simon, pas tranchée à sa place.
+- 17/12 : quand une décision change la publication, mettre aussi à jour la consigne de la tâche planifiée, pas seulement ce dépôt. Ce matin, elle interdisait encore les Reels Instagram que VIDEOS.md demande : posée à Simon, pas tranchée à sa place. Réponse le jour même : « Oui programme aussi pour Insta dès aujourd’hui » → règle (VIDEOS.md, partie 4), tous les jours ; consigne de la tâche mise à jour.
 
 ## Ce qui marche auprès du public
 
