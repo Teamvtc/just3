@@ -93,6 +93,8 @@ Comment ça marche :
 - 15/12 au soir (Simon), dessins en haut des slides d'info (maquettes seulement) : « le but, c'est pas de deviner le sujet », c'est « mettre une ambiance, un background, une thématique », « questionner, intriguer, plus que donner des réponses ». Les détails gâchent. Aimés : billets, énergie, réseaux, parlement canadien, hémicycle avec « 172 ». Refusés : flèche, coche, « NON », pause, dates, étiquettes. Chaque info doit avoir son image. → règle : publiés dès le 16/12 sur Instagram, TikTok et en vidéo (DESSINS.md), sans semaine d'essai : « il ne faut pas perdre de temps sur un projet comme ça, il faut itérer rapidement ». Photos de presse : écartées (droits ; citer la source ne suffit pas).
 
 - 17/12, 7 h 17 (Simon) : « Refait un peu mieux le jaguar (en particulier les pattes avant) ». Les deux relecteurs l'avaient validé à 8. Un animal a de vraies pattes : épaule, avant-bras, patte ronde avec ses doigts ; jamais des bâtons arrondis. Regarder l'animal agrandi avant de valider.
+- 17/12 (vidéos) : le surlignage (`fort`) d'un passage de plus de 3 mots rogne les lettres suivantes (`spans()` de solo.py) : s'en tenir à 1 à 3 mots, ou un seul s'il passe à la ligne.
+- 17/12 : quand une décision change la publication, mettre aussi à jour la consigne de la tâche planifiée, pas seulement ce dépôt. Ce matin, elle interdisait encore les Reels Instagram que VIDEOS.md demande : posée à Simon, pas tranchée à sa place.
 
 ## Ce qui marche auprès du public
 

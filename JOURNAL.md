@@ -128,3 +128,4 @@ Modèle :
 - Publication : carrousels programmés à 8 h (Instagram, TikTok) ; relevé 72 h : pas de vidéo le 14/12 ; vidéos du 16/12 bien parties
 - Simon : 7 h 17, « Refait un peu mieux le jaguar (en particulier les pattes avant) » → jaguar redessiné, image 4 remplacée (-v2) dans les deux posts avant 8 h, vidéo refaite
 - Leçon : pattes des animaux ; consigne de la tâche planifiée en retard sur la procédure (Reels Instagram), voir LECONS.md
+- Vidéos : « L'Insee répond » (question), « 2 004 captifs » (chiffre), « Devine lequel » (devine) ; relecteur 15, 17 et 15/20, puis une passe de correction (accroche France, surlignage de 5 mots rogné, sol trop sombre) ; étape de 7 h 14 à 7 h 27. TikTok programmé (18 h, 19 h 30, 21 h). Reels Instagram : question posée à Simon à 7 h 19, car la consigne de la tâche planifiée (16/12, 22 h 35) interdit de les créer dans Buffer ; légendes prêtes dans `editions/2026-12-17/legendes-videos-instagram.txt`
