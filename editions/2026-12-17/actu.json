@@ -1,0 +1,30 @@
+{
+ "compte": "actu",
+ "date": "2026-12-17",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Chômage",
+   "ic": "briefcase",
+   "s": "Selon les prévisions de l'Insee, le chômage monterait à 8,5 % d'ici juin 2027, contre 8,2 % l'été dernier.",
+   "d": "À cette date, le privé aurait perdu près de 120 000 emplois salariés en un an. La croissance, elle, serait de 0,2 % en 2026, contre 0,4 % prévu en septembre.",
+   "src": "Reuters, AFP, Boursorama"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Libérés",
+   "ic": "arrows-exchange",
+   "s": "L'Ukraine et la Russie ont échangé 2 004 prisonniers de guerre en deux jours, sous médiation américaine.",
+   "d": "L'échange a eu lieu en Biélorussie. Mercredi, deux émissaires de Donald Trump y assistaient. L'accord porte sur 3 404 captifs : les 1 400 derniers sont attendus d'ici la fin de l'année.",
+   "src": "AFP, Euronews"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Jaguars",
+   "ic": "paw",
+   "s": "Au Brésil, une nouvelle réserve complète un espace protégé plus grand que la Belgique, dédié aux jaguars.",
+   "d": "Elle relie deux parcs du Pantanal, une immense zone humide. Avec une réserve voisine en Bolivie, ce corridor couvre 3,5 millions d'hectares, où les jaguars pourront circuler.",
+   "src": "Reuters, Correio do Estado"
+  }
+ ]
+}

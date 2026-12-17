@@ -1,0 +1,132 @@
+[
+ {
+  "sujet": "La note de conjoncture de l'Insee prévoit un chômage à 8,5 % d'ici juin 2027",
+  "rubrique": "FRANCE",
+  "note": 82,
+  "retenu": true,
+  "sources": [
+   "Reuters via Boursorama",
+   "Boursorama avec Media Services",
+   "MoneyVox avec AFP"
+  ]
+ },
+ {
+  "sujet": "La Cour de cassation rejette la QPC de Marine Le Pen ; son pourvoi sera examiné le 4 mars 2027",
+  "rubrique": "FRANCE",
+  "note": 74,
+  "retenu": false,
+  "code": "F2",
+  "raison": "étape de procédure, issue inconnue avant le 4 mars ; articles à lire avant tout échange",
+  "sources": [
+   "DW (résumé)",
+   "1001RSS (titre)",
+   "12 Actu (titre)"
+  ]
+ },
+ {
+  "sujet": "Budget 2027 : motions rejetées, adoption définitive attendue vendredi",
+  "rubrique": "FRANCE",
+  "note": 70,
+  "retenu": false,
+  "code": "F3",
+  "raison": "cinquième sujet budget en dix jours, et le vote définitif n'a pas eu lieu",
+  "sources": [
+   "Ouest-France",
+   "franceinfo (titre)",
+   "Sud Radio (titre)"
+  ]
+ },
+ {
+  "sujet": "L'Ukraine et la Russie échangent 2 004 prisonniers en deux jours",
+  "rubrique": "MONDE",
+  "note": 86,
+  "retenu": true,
+  "sources": [
+   "AFP via La Libre",
+   "Euronews",
+   "Ouest-France",
+   "CBS News"
+  ]
+ },
+ {
+  "sujet": "Pablo Hernandez de Cos nommé pour succéder à Christine Lagarde à la BCE",
+  "rubrique": "MONDE",
+  "note": 76,
+  "retenu": false,
+  "code": "M2",
+  "raison": "BCE déjà traitée le 15/12, et deuxième sujet d'économie du jour avec le chômage ; articles à lire avant tout échange",
+  "sources": [
+   "Boursorama (titre)",
+   "RTS (titre)",
+   "Ouest-France (titre)"
+  ]
+ },
+ {
+  "sujet": "G20 de Miami : déclaration adoptée sans le Brésil",
+  "rubrique": "MONDE",
+  "note": 68,
+  "retenu": false,
+  "code": "M3",
+  "raison": "moins clair en une phrase ; articles à lire avant tout échange",
+  "sources": [
+   "10 Things (Bloomberg, Guardian, SCMP cités)",
+   "Euronews (mention)"
+  ]
+ },
+ {
+  "sujet": "ONU : toujours pas d'accord sur le prochain secrétaire général",
+  "rubrique": "MONDE",
+  "note": 60,
+  "retenu": false,
+  "raison": "issue inconnue",
+  "sources": [
+   "The Guardian (via Daily Kos)"
+  ]
+ },
+ {
+  "sujet": "Brésil : une nouvelle réserve complète un corridor pour jaguars plus grand que la Belgique",
+  "rubrique": "LE SMILE",
+  "note": 75,
+  "retenu": true,
+  "raison": "annonce du 10/12, faute de bonne nouvelle mesurable plus récente",
+  "sources": [
+   "Reuters via Devdiscourse",
+   "Correio do Estado",
+   "The News"
+  ]
+ },
+ {
+  "sujet": "Thon rouge du Pacifique : accord sur des quotas contraignants, après le rebond du stock",
+  "rubrique": "LE SMILE",
+  "note": 66,
+  "retenu": false,
+  "code": "S2",
+  "raison": "moins souriant, date de l'accord à vérifier ; articles à lire avant tout échange",
+  "sources": [
+   "Mongabay (résumé)",
+   "SeafoodSource (résumé)"
+  ]
+ },
+ {
+  "sujet": "Le trou de la couche d'ozone s'est refermé le 5 décembre",
+  "rubrique": "LE SMILE",
+  "note": 58,
+  "retenu": false,
+  "code": "S3",
+  "raison": "troisième plus grand trou mesuré : bonne nouvelle ambiguë",
+  "sources": [
+   "Copernicus (titre)",
+   "OMM (titre)"
+  ]
+ },
+ {
+  "sujet": "Loutres de retour à Séoul",
+  "rubrique": "LE SMILE",
+  "note": 50,
+  "retenu": false,
+  "raison": "répétition : loutres publiées la veille",
+  "sources": [
+   "Mongabay (résumé)"
+  ]
+ }
+]
