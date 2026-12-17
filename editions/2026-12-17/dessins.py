@@ -1,6 +1,6 @@
 """Édition du 17/12/2026 : chômage (chaise vide), libérés (barrière levée, car qui arrive), jaguars (sur la branche)."""
 from dessins import *
-from scenes import Scene
+from scenes import Scene, etendre as etendre_
 import math
 
 # --- France : des bureaux le soir ; une chaise vide
@@ -86,7 +86,44 @@ S3 = Scene('j', fond=jungle + arbre + feuillage, sujet=jaguar(), x=318, y=108, s
 S1.d['fond'] = S1.d['fond'].replace('#4A1230', '#6B1D47'); S1.d['bas'] = '#8A2F5C'
 S3.d['fond'] = S3.d['fond'].replace('translate(506 30)', 'translate(522 30)') + ''.join(D(f'M{x} 184L{x + dx} {184 - h}L{x + 9} 184Z', c) for x, dx, h, c in ((440, 0, 20, f2c), (449, 6, 26, f1c), (461, 3, 17, f2c), (474, 8, 23, f2c), (488, 2, 18, f1c), (501, 7, 25, f2c), (515, 3, 19, f2c), (528, 8, 24, f1c), (541, 4, 18, f2c)))
 
-SCENES = [S1, S2, S3]
+# ---- versions « vidéo » demandées par Simon le 17/12 au matin (les slides, déjà publiées, gardent S1 et S2)
+import copy
+def version_video(S, **k):
+    V = copy.copy(S); V.d = dict(S.d, **k); return V
+
+# Libérés : le car arrive au loin, s'arrête devant la barrière fermée, elle se lève à la fin, il passe
+CAR_JS = """(()=>{const c=(x)=>Math.max(0,Math.min(1,x));
+ const s=0.2+0.5*eo((t+0.35)/1.75)+0.3*eio((t-2.4)/0.75), roule=(t<1.4||(t>2.4&&t<3.2))?1:0.45;
+ const y=116+44*s+0.9*s*roule*Math.sin(t*21), halo=0.22+0.1*Math.sin(t*5), ang=40*eio((t-1.8)/0.6);
+ const bus=`<g transform="translate(300 ${y}) rotate(${0.6*roule*Math.sin(t*9)}) scale(${s})"><circle cx="-29" cy="-28" r="15" fill="#FFF8DC" opacity="${halo}"/><circle cx="29" cy="-28" r="15" fill="#FFF8DC" opacity="${halo}"/>CAR</g>`;
+ const bar=`<g transform="translate(404 110) rotate(${ang})">BRAS</g>BORNE<circle cx="405" cy="110" r="5" fill="${t<1.75?(Math.sin(t*9)>0?'#FF4D5E':'#7A2030'):'#7BE08A'}"/>`;
+ return t<2.42?bus+bar:bar+bus;})()"""
+_bras = R(-158, -5, 162, 10, '#fff', 4) + ''.join(R(-146 + i * 24, -5, 12, 10, '#E2364C') for i in range(6))
+S2V = version_video(S2, sujet='', vie='fixe', vif=CAR_JS.replace('CAR<', car + '<').replace('BRAS', _bras).replace('BORNE', R(394, 100, 22, 54, k, 4)))
+
+# Chômage : une courbe hésite entre monter et descendre, puis monte (page 1) ; l'emploi, lui, descend (page 2). Rouge = mauvaise nouvelle
+COURBES_JS = """(()=>{const c=(x)=>Math.max(0,Math.min(1,x)), q=eio((t-2.68)/0.5), xa=150+142*q, xb=436+104*q, ya=54-4*q, yb=140-8*q, K='#3A0A22', RO='#FF3B52', VE='#4FD68B', CR='#FFF3DC';
+ const H=[[0,.56],[.07,.62],[.13,.52],[.2,.6],[.27,.48],[.33,.55],[.4,.46]], U=[[.4,.46],[.48,.36],[.55,.43],[.63,.26],[.7,.33],[.8,.12],[.86,.19],[1,0]], N=[[.4,.46],[.48,.56],[.55,.49],[.63,.67],[.7,.6],[.8,.83],[.86,.76],[1,1]];
+ const E=[[0,0],[.1,.12],[.18,.05],[.32,.34],[.4,.26],[.55,.55],[.63,.47],[.79,.8],[.86,.72],[1,1]];
+ const P=([u,v])=>[xa+(xb-xa)*u, ya+(yb-ya)*v];
+ const tr=(pts,p,col,op,fl)=>{ if(op<=0.01||p<=0) return ''; const a=pts[0][0], lim=a+(pts[pts.length-1][0]-a)*p, o=[P(pts[0])]; let d=0;
+  for(let i=1;i<pts.length;i++){ let z=pts[i]; const w=pts[i-1]; if(z[0]>lim){ const f=(lim-w[0])/(z[0]-w[0]); z=[lim,w[1]+(z[1]-w[1])*f]; } o.push(P(z)); if(z[0]>=lim) break; }
+  const m=o[o.length-1], n=o[o.length-2]; d=Math.atan2(m[1]-n[1],m[0]-n[0])*180/Math.PI; const L='M'+o.map(z=>z[0].toFixed(1)+' '+z[1].toFixed(1)).join('L');
+  const F=fl?`<path d="M-3 -10.500L15 0L-3 10.500Z" transform="translate(${m[0]} ${m[1]}) rotate(${d})" `:'';
+  return `<g opacity="${op}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${L}" stroke="${K}" stroke-width="9.500"/>${F?F+`fill="${K}" stroke="${K}" stroke-width="5"/>`:''}<path d="${L}" stroke="${col}" stroke-width="5.200"/>${F?F+`fill="${col}" stroke="${col}" stroke-width="1"/>`:''}</g>`; };
+ let s=''; for(let i=0;i<4;i++){ const y=ya+(yb-ya)*i/3; s+=`<path d="M${xa-6} ${y}H${xb+10}" stroke="#FFE9F2" stroke-width="1.4" opacity=".28"/>`; }
+ const w=Math.sin((t-0.75)*5.2), nait=c(t/0.55), gagne=eo((t-2.35)/0.35), sort=1-c((t-7.1)/0.2);
+ if(t<7.35){ const pu=t<2.35?nait*(0.72+0.2*w):0.72+0.2*Math.sin(1.6*5.2)+(0.28-0.2*Math.sin(1.6*5.2))*gagne+0.0;
+  s+=tr(N,nait*(0.72-0.2*w),VE,(0.65-0.35*w)*(1-gagne),1);
+  s+=tr(H,1,q>0.02?RO:CR,sort,0)+tr(U,pu,RO,(t<2.35?0.65+0.35*w:1)*sort,1);
+  if(t>3){ const g=(t-3)/1.2%1, e=P(U[U.length-1]); s+=`<circle cx="${e[0]+4}" cy="${e[1]}" r="${8+16*g}" fill="none" stroke="${RO}" stroke-width="2.4" opacity="${0.6*(1-g)*sort}"/>`; } }
+ if(t>7.3){ s+=tr(E,eo((t-7.3)/0.9),RO,1,1); if(t>8.2){ const g=(t-8.2)/1.2%1, e=P(E[E.length-1]); s+=`<circle cx="${e[0]+4}" cy="${e[1]}" r="${8+16*g}" fill="none" stroke="${RO}" stroke-width="2.4" opacity="${0.6*(1-g)}"/>`; } }
+ return s;})()"""
+TOURS_G = [z for z in TOURS if z[0] < 100]
+_sol = '#6B1D47'
+S1V = version_video(S1, fond=etendre_(''.join(tour(x, w, y, '#5E1A40') for x, w, y in TOURS_G) + R(0, 150, 540, 26, _sol)), bas='#8A2F5C', x=238, x2=238,
+                    vif=voy.replace(str(fen).replace(' ', ''), str([f_ for f_ in fen if f_[0] < 100]).replace(' ', '')) + '+' + COURBES_JS)
+SCENES = [S1V, S2V, S3]
 def f1(n): return S1.image(n)
 def f2(n): return S2.image(n)
 def f3(n): return S3.image(n)

@@ -95,6 +95,8 @@ Comment ça marche :
 - 17/12, 7 h 17 (Simon) : « Refait un peu mieux le jaguar (en particulier les pattes avant) ». Les deux relecteurs l'avaient validé à 8. Un animal a de vraies pattes : épaule, avant-bras, patte ronde avec ses doigts ; jamais des bâtons arrondis. Regarder l'animal agrandi avant de valider.
 - 17/12 (vidéos) : le surlignage (`fort`) d'un passage de plus de 3 mots rogne les lettres suivantes (`spans()` de solo.py) : s'en tenir à 1 à 3 mots, ou un seul s'il passe à la ligne.
 - 17/12 : quand une décision change la publication, mettre aussi à jour la consigne de la tâche planifiée, pas seulement ce dépôt. Ce matin, elle interdisait encore les Reels Instagram que VIDEOS.md demande : posée à Simon, pas tranchée à sa place. Réponse le jour même : « Oui programme aussi pour Insta dès aujourd’hui » → règle (VIDEOS.md, partie 4), tous les jours ; consigne de la tâche mise à jour.
+- 17/12, 10 h (Simon), vidéos du soir : dans l'ouverture, **l'action se joue avant la révélation** (le car arrive et attend, la barrière s'ouvre à la fin), pas tout d'un coup à 2,4 s. Quand une info dit que ça monte ou que ça baisse, **le montrer** (courbes façon Bourse ; rouge pour la mauvaise nouvelle, vert pour la bonne). Exemple : `COURBES_JS` et `CAR_JS` dans `editions/2026-12-17/dessins.py`.
+- 17/12, 10 h (Simon) : le surlignage du mot géant ne doit pas être déjà entamé à la première image (« c'est bizarre ») : rien, puis il apparaît d'un coup → corrigé dans le moteur (Monde et Le smile ; en France, il reste dès le début, sinon le mot est illisible sur le ciel prune).
 
 ## Ce qui marche auprès du public
 

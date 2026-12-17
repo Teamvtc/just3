@@ -108,7 +108,7 @@ function scene(t,q){
 function seek(t){
   const q=eio((t-T1-0.3)/0.5);
   if(t<T3+0.6) $('#riv').innerHTML=scene(t,q);
-  op($('#ouv'),1-eo((t-T1+0.02)/0.16)); $('#ohl').style.transform=KLU===0?`scale(${1+0.04*Math.sin(Math.PI*cl((t-0.1)/0.4))})`:`scaleX(${0.12+0.88*eo((t-0.1)/0.35)})`;   // ciel prune : lisible dès la première image
+  op($('#ouv'),1-eo((t-T1+0.02)/0.16)); $('#ohl').style.transform=KLU===0?`scale(${1+0.04*Math.sin(Math.PI*cl((t-0.1)/0.4))})`:`scale(${1+0.05*Math.sin(Math.PI*cl((t-0.4)/0.22))})`; if(KLU!==0) op($('#ohl'),t<0.4?0:1);   // ciel clair : rien au début, puis le surlignage apparaît d'un coup (Simon, 17/12) ;   // ciel prune : lisible dès la première image
   $('#pan').style.transform=`translateY(${(1-q)*(960-BANDE)}px)`;
   op($('#info'),t>=T1+0.3?1:0); op($('#pil'),eo((t-T1-0.75)/0.2)); op($('#src'),eo((t-T1-1.5)/0.4));
   const page=(el,a,b)=>{ const on=t>=a-0.02&&t<b; el.style.display=on?'block':'none'; if(!on) return;
