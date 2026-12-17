@@ -1,11 +1,11 @@
 [
  {
   "type": "question",
-  "ligne": "Le chômage va-t-il encore|monter en France ?",
+  "ligne": "Le chômage va-t-il monter|en France d'ici juin 2027 ?",
   "geant": "L'Insee répond",
   "fort": "8,5 %",
   "mot2": "L'emploi ?",
-  "texte2": "En juin 2027, le privé aurait perdu près de 120 000 emplois salariés en un an.",
+  "texte2": "Selon l'Insee, en juin 2027, le privé aurait perdu près de 120 000 emplois salariés en un an.",
   "fort2": "120 000 emplois"
  },
  {
@@ -21,9 +21,9 @@
   "type": "devine",
   "ligne": "Au Brésil, une nouvelle réserve|protège un grand félin.",
   "geant": "Devine lequel",
-  "fort": "plus grand que la Belgique",
-  "mot2": "Pourquoi ?",
-  "texte2": "Relier deux parcs du Pantanal, une immense zone humide, pour que les jaguars puissent circuler.",
-  "fort2": "puissent circuler"
+  "fort": "Belgique",
+  "mot2": "Et après ?",
+  "texte2": "Elle relie deux parcs du Pantanal, une immense zone humide, où les jaguars pourront circuler.",
+  "fort2": "pourront circuler"
  }
 ]

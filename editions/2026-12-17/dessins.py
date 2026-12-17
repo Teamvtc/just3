@@ -39,7 +39,7 @@ car = (R(-34, -14, 16, 16, k, 4) + R(18, -14, 16, 16, k, 4) + R(-42, -92, 84, 84
 def barriere(angle):
     bras = ''.join(R(-146 + i * 24, -5, 12, 10, '#E2364C') for i in range(6))
     return f'<g transform="translate(404 110) rotate({angle})">' + R(-158, -5, 162, 10, '#fff', 4) + bras + '</g>' + R(394, 100, 22, 54, k, 4) + C(405, 110, 5, '#FFC93C')
-bar_js = '`<g transform="translate(404 110) rotate(${40*eio((t-1.9)/0.8)})">' + (R(-158, -5, 162, 10, '#fff', 4) + ''.join(R(-146 + i * 24, -5, 12, 10, '#E2364C') for i in range(6))) + '</g>' + R(394, 100, 22, 54, k, 4) + '`+`<circle cx="405" cy="110" r="5" fill="${t<2.2?(Math.sin(t*9)>0?\'#FF4D5E\':\'#7A2030\'):\'#7BE08A\'}"/>`'
+bar_js = '`<g transform="translate(404 110) rotate(${40*eio((t-2.02)/0.75)})">' + (R(-158, -5, 162, 10, '#fff', 4) + ''.join(R(-146 + i * 24, -5, 12, 10, '#E2364C') for i in range(6))) + '</g>' + R(394, 100, 22, 54, k, 4) + '`+`<circle cx="405" cy="110" r="5" fill="${t<2.2?(Math.sin(t*9)>0?\'#FF4D5E\':\'#7A2030\'):\'#7BE08A\'}"/>`'
 S2 = Scene('b', fond=neige_sol + bois + route, sujet=car, x=300, y=160, s=1.0, haut=94, bas='#E3F1FC', entree='grandit', mystere='cache', vie='roule', ambiance='neige', vif=bar_js,
            fixe=barriere(40) + ''.join(C(x, y, r_, '#fff', 'opacity=".9"') for x, y, r_ in ((-12, 40, 2.4), (30, 118, 2), (180, 40, 2.6), (214, 84, 2), (250, 22, 2.4), (340, 30, 2.6), (372, 70, 2), (420, 26, 2.2), (470, 60, 2.6), (520, 30, 2), (560, 84, 2.4), (590, 40, 2.2))),
            eclat=[], cx=300, sol=152, ysol=690, z1=1.6)
@@ -80,6 +80,11 @@ arbre = D('M470 -420Q480 60 452 176H548Q528 60 540 -420Z', '#8A5A34') + D('M500 
 feuillage = ''.join(feuille(*a) for a in ((506, 30, 1.5, 150, f1c), (510, 20, 1.6, 196, f2c), (520, 46, 1.3, 20, f1c), (520, 14, 1.4, -18, f2c), (152, 106, .8, 190, f1c), (166, 110, .7, 130, f1c)))
 vif3 = "`<g transform=\"translate(318 108)\">`+(t<2.4?`<g transform=\"rotate(${9*Math.sin(t*3.4)} 66 -20)\">QUEUE</g>`:'')+`</g>`".replace('QUEUE', QUEUE.replace('M66 -20Q88 -10 84 20', 'M76 -1Q86 4 84 20'))
 S3 = Scene('j', fond=jungle + arbre + feuillage, sujet=jaguar(), x=318, y=108, s=1.0, haut=64, bas=f2c, entree='grandit', mystere='cache', vie='respire', vif=vif3, eclat=['#8DB548', '#6F9A3A', '#FFC93C'], cx=304, sol=152, ysol=720, z1=1.5)
+
+# retouches pour la vidéo seulement, après la publication des slides (relecteur du 17/12) : sol prune moins sombre, feuille
+# écartée du mot géant, herbe au pied de l'arbre
+S1.d['fond'] = S1.d['fond'].replace('#4A1230', '#6B1D47'); S1.d['bas'] = '#8A2F5C'
+S3.d['fond'] = S3.d['fond'].replace('translate(506 30)', 'translate(522 30)') + ''.join(D(f'M{x} 184L{x + dx} {184 - h}L{x + 9} 184Z', c) for x, dx, h, c in ((440, 0, 20, f2c), (449, 6, 26, f1c), (461, 3, 17, f2c), (474, 8, 23, f2c), (488, 2, 18, f1c), (501, 7, 25, f2c), (515, 3, 19, f2c), (528, 8, 24, f1c), (541, 4, 18, f2c)))
 
 SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)
