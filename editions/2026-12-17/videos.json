@@ -1,0 +1,29 @@
+[
+ {
+  "type": "question",
+  "ligne": "Le chômage va-t-il encore|monter en France ?",
+  "geant": "L'Insee répond",
+  "fort": "8,5 %",
+  "mot2": "L'emploi ?",
+  "texte2": "En juin 2027, le privé aurait perdu près de 120 000 emplois salariés en un an.",
+  "fort2": "120 000 emplois"
+ },
+ {
+  "type": "chiffre",
+  "ligne": "En deux jours, l'Ukraine|et la Russie ont échangé",
+  "geant": "2 004 captifs",
+  "fort": "2 004 prisonniers",
+  "mot2": "Et après ?",
+  "texte2": "L'accord porte sur 3 404 captifs : les 1 400 derniers sont attendus d'ici la fin de l'année.",
+  "fort2": "1 400 derniers"
+ },
+ {
+  "type": "devine",
+  "ligne": "Au Brésil, une nouvelle réserve|protège un grand félin.",
+  "geant": "Devine lequel",
+  "fort": "plus grand que la Belgique",
+  "mot2": "Pourquoi ?",
+  "texte2": "Relier deux parcs du Pantanal, une immense zone humide, pour que les jaguars puissent circuler.",
+  "fort2": "puissent circuler"
+ }
+]

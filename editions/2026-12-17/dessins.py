@@ -23,13 +23,16 @@ S1 = Scene('r', fond=ville + sol_f + bureau, sujet=chaise, x=252, y=154, s=1.06,
 # les fenêtres passent derrière le bureau : le bureau est redessiné au-dessus, dans `vif` et `fixe`
 S1.d['vif'] = S1.d['vif'] + '+`' + bureau + '`'
 S1.fixe += bureau
+# en vidéo seulement : des nuages passent, l'écran travaille puis s'éteint juste avant que la chaise arrive
+S1.d['vif'] = ('``+[0,1,2,3].map(i=>{const x=((i*210+t*26)%840)-150,y=[10,34,-12,22][i];return `<g fill="#FFE9F2" opacity=".16"><rect x="${x}" y="${y}" width="96" height="14" rx="7"/><rect x="${x+22}" y="${y-9}" width="50" height="16" rx="8"/></g>`}).join("")+' + S1.d['vif']
+    + '+(t<2.05?`<rect x="334" y="66" width="42" height="24" rx="2" fill="#FFD76A"/>`+[0,1,2,3].map(i=>`<rect x="338" y="${69.5+i*5}" width="${8+24*Math.abs(Math.sin(t*(2.2+i*.7)+i*2))}" height="2.4" rx="1.2" fill="#8A2F5C"/>`).join(""):"")')
 
 # --- Monde : un poste-frontière sous la neige, la barrière se lève, un car arrive de face
 k = P['b']['ink']
 def sapin(x, y, s, c='#3F7F78'):
     return G(R(-4, -12, 8, 12, '#6B4A35') + D('M0.0 -84L24 -44H12L32 -10H-32L-12 -44H-24Z', c) + D('M0.0 -84L12 -64Q0 -58 -12 -64Z', '#fff'), x, y, s)
 neige_sol = D('M0 122Q130 104 290 118T540 108V176H0Z', '#F4FAFF') + D('M0 140Q160 128 540 138V176H0Z', '#E3F1FC')
-route = D('M282 116H318L420 176H180Z', '#8FA9C0')
+route = D('M282 116H318L1032 536H-432Z', '#8FA9C0')
 bois = ''.join(sapin(x, y, s, c) for x, y, s, c in ((-150, 126, .8, '#5C9A93'), (-92, 130, 1, '#3F7F78'), (-30, 127, .8, '#5C9A93'), (150, 124, .56, '#5C9A93'), (182, 123, .7, '#3F7F78'), (222, 120, .5, '#5C9A93'), (440, 124, .78, '#3F7F78'), (492, 128, .9, '#5C9A93'), (556, 130, 1, '#3F7F78'), (620, 128, .85, '#5C9A93'), (690, 130, 1, '#3F7F78')))
 car = (R(-34, -14, 16, 16, k, 4) + R(18, -14, 16, 16, k, 4) + R(-42, -92, 84, 84, '#2F7FB3', 11) + R(-42, -20, 84, 12, '#1F5F8B', 4) + R(-35, -80, 70, 40, k, 6) + R(-31, -76, 62, 32, '#BFE3F7', 4)
        + L('M0 -76V-44', k, 2.5) + R(-20, -90, 40, 6, '#FFF6D6', 2) + R(-49, -68, 7, 20, k, 3) + R(42, -68, 7, 20, k, 3) + C(-29, -28, 6.5, '#FFF8DC') + C(29, -28, 6.5, '#FFF8DC') + R(-12, -31, 24, 6, k, 3))
@@ -50,18 +53,33 @@ oeil = lambda x: f'<g transform="translate({x} 0) scale(1 {{CLIN}})">' + C(0, 0,
 tete = (C(-19, -17, 8.5, or_) + C(19, -17, 8.5, or_) + C(-19, -17, 4, ta) + C(19, -17, 4, ta) + D('M-27 0Q-27 -23 0 -23Q27 -23 27 0Q27 21 0 22Q-27 21 -27 0Z', or_)
         + f'<ellipse cx="0" cy="10" rx="15" ry="10.500" fill="{orc}"/>' + oeil(-11.5) + oeil(11.5) + D('M-5.500 3.500H5.500L0 9.500Z', ta) + L('M0.0 9.500V13M-7 14Q-3 17 0 13Q3 17 7 14', ta, 2)
         + ''.join(C(x, y, 1.9, ta) for x, y in ((-6, -14), (6, -14), (0, -18), (-13, -12), (13, -12), (-21, 5), (21, 5), (-19, 11), (19, 11))))
+OMB, CLAIR = '#DD8A2C', '#FBD9A0'          # pattes du fond, dessous des pattes
+def patte(x, y, r, c, sens=0):
+    """Une patte ronde, avec ses doigts marqués."""
+    doigts = ''.join(L(f'M{dx} {2.2 - abs(dx) * .12:.1f}V7', ta, 1.5) for dx in (-3.8, 0.3, 4.4))
+    return G(f'<ellipse cx="0" cy="0" rx="11.500" ry="8.600" fill="{c}"/>' + doigts, x, y, 1, r)
+def taches(pts, r=1.9): return ''.join(C(x, y, r, ta) for x, y in pts)
 def jaguar(queue=True):
     b = QUEUE if queue else ''
-    b += D('M-52 -2Q-60 -42 -18 -44Q10 -46 40 -44Q74 -42 74 -14Q74 2 58 2H-46Z', or_) + D('M34 2Q28 -28 54 -28Q74 -26 74 -6Q74 2 66 2Z', '#E5932B')
-    b += ''.join(rosette(x, y, s) for x, y, s in ((-16, -32, 1), (2, -20, 1), (12, -35, .95), (-8, -10, .85), (28, -24, .9), (33, -38, .8), (52, -16, .95), (20, -8, .8), (62, -32, .7), (50, -35, .75)))
-    b += R(-22, -8, 14, 30, '#E5932B', 7) + R(-22, 12, 14, 12, orc, 6) + R(-42, -8, 15, 40, or_, 7.5) + R(-40, 18, 15, 16, orc, 7) + R(44, -8, 34, 13, or_, 6.5)
-    return b + G(tete, -50, -32, 1.08)
+    # pattes du côté caché : l'avant s'allonge sur la branche, sous le menton
+    b += D('M-30 -20Q-60 -16 -86 -12Q-92 -2 -84 1L-30 1Z', OMB) + patte(-87, -5.5, 0, OMB)
+    # corps : dos souple, croupe ronde, ventre plus clair
+    b += D('M-50 -8Q-54 -42 -18 -45Q8 -47 30 -44Q58 -47 72 -32Q82 -18 74 -2Q70 3 56 3H-36Q-48 3 -50 -8Z', or_)
+    b += D('M-30 3Q-4 -7 34 3Z', CLAIR)
+    b += ''.join(rosette(x, y, k_) for x, y, k_ in ((6, -31, 1), (23, -26, .95), (10, -15, .8), (25, -39, .7), (41, -37, .8), (-13, -38, .7), (57, -38, .65)))
+    # patte arrière repliée : cuisse, puis pied posé sur la branche
+    b += D('M34 3Q26 -14 38 -26Q52 -36 67 -27Q79 -17 73 -2Q70 3 60 3Z', or_) + L('M35 -3Q29 -16 39 -26Q47 -33 57 -32', OMB, 2.6) + patte(34, -1.5, 0, or_)
+    b += ''.join(rosette(x, y, k_) for x, y, k_ in ((54, -19, .95), (66, -10, .65), (50, -5, .6)))
+    # patte avant, côté visible : épaule, avant-bras qui pend devant la branche, poignet, patte
+    b += D('M-38 -30Q-22 -40 -8 -27Q2 -14 -6 0Q-12 10 -12 22Q-12 31 -20 32Q-29 32 -29 22Q-29 8 -33 -2Q-40 -16 -38 -30Z', or_) + L('M-7 -26Q2 -14 -5 -1Q-9 6 -10.500 13', OMB, 2.6)
+    b += patte(-20.5, 32, 0, or_) + rosette(-14, -19, .8) + taches(((-21, -4), (-13, -5), (-22, 6), (-16, 12), (-24, 17), (-17, 22)), 1.8)
+    return b + G(tete, -52, -34, 1.08)
 def feuille(x, y, s, r, c): return G(D('M0.0 0.0Q26 -20 66 0Q26 20 0 0Z', c) + L('M6 0H54', '#ffffff', 1.6, 'opacity=".35"'), x, y, s, r)
 jungle = D('M0 128Q90 96 200 124T400 114T540 120V176H0Z', '#C6CF57') + D('M0 150Q140 128 300 148T540 142V176H0Z', f2c)
 arbre = D('M470 -420Q480 60 452 176H548Q528 60 540 -420Z', '#8A5A34') + D('M500 108Q400 98 300 106Q200 112 150 104Q200 124 300 120Q400 116 500 136Z', '#8A5A34')
 feuillage = ''.join(feuille(*a) for a in ((506, 30, 1.5, 150, f1c), (510, 20, 1.6, 196, f2c), (520, 46, 1.3, 20, f1c), (520, 14, 1.4, -18, f2c), (152, 106, .8, 190, f1c), (166, 110, .7, 130, f1c)))
-vif3 = "`<g transform=\"translate(318 108)\">`+(t<2.4?`<g transform=\"rotate(${9*Math.sin(t*3.4)} 66 -20)\">QUEUE</g>`:'')+`</g>`".replace('QUEUE', QUEUE)
-S3 = Scene('j', fond=jungle + arbre + feuillage, sujet=jaguar(), x=318, y=108, s=1.0, haut=64, bas=f2c, entree='grandit', mystere='cache', vie='respire', vif=vif3, eclat=['#8DB548', '#6F9A3A', '#FFC93C'], cx=310, sol=152, ysol=720, z1=1.55)
+vif3 = "`<g transform=\"translate(318 108)\">`+(t<2.4?`<g transform=\"rotate(${9*Math.sin(t*3.4)} 66 -20)\">QUEUE</g>`:'')+`</g>`".replace('QUEUE', QUEUE.replace('M66 -20Q88 -10 84 20', 'M76 -1Q86 4 84 20'))
+S3 = Scene('j', fond=jungle + arbre + feuillage, sujet=jaguar(), x=318, y=108, s=1.0, haut=64, bas=f2c, entree='grandit', mystere='cache', vie='respire', vif=vif3, eclat=['#8DB548', '#6F9A3A', '#FFC93C'], cx=304, sol=152, ysol=720, z1=1.5)
 
 SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)
