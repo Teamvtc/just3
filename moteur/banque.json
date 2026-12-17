@@ -28,6 +28,36 @@
     68
    ]
   },
+  "autocar_face": {
+   "ancrage": "bas",
+   "tags": [
+    "autocar",
+    "bus",
+    "car",
+    "transport",
+    "voyage",
+    "route",
+    "retour",
+    "scolaire"
+   ],
+   "origine": "édition du 2026-12-17, dessin « libérés »",
+   "utilisations": [
+    {
+     "date": "2026-12-17",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -49,
+    -94,
+    98,
+    94
+   ],
+   "taille": [
+    98,
+    94
+   ]
+  },
   "baie_serveurs": {
    "ancrage": "bas",
    "tags": [
@@ -58,6 +88,36 @@
    "taille": [
     62,
     124
+   ]
+  },
+  "barriere_routiere": {
+   "ancrage": "bas",
+   "tags": [
+    "barrière",
+    "frontière",
+    "douane",
+    "passage",
+    "péage",
+    "contrôle",
+    "route",
+    "parking"
+   ],
+   "origine": "édition du 2026-12-17, dessin « libérés »",
+   "utilisations": [
+    {
+     "date": "2026-12-17",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -125,
+    -149,
+    136,
+    149
+   ],
+   "taille": [
+    136,
+    149
    ]
   },
   "basilique": {
@@ -216,6 +276,36 @@
     53
    ]
   },
+  "bureau_ordinateur": {
+   "ancrage": "bas",
+   "tags": [
+    "bureau",
+    "ordinateur",
+    "écran",
+    "travail",
+    "emploi",
+    "entreprise",
+    "télétravail",
+    "administration"
+   ],
+   "origine": "édition du 2026-12-17, dessin « chômage »",
+   "utilisations": [
+    {
+     "date": "2026-12-17",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -62,
+    -90,
+    124,
+    90
+   ],
+   "taille": [
+    124,
+    90
+   ]
+  },
   "cadenas": {
    "ancrage": "bas",
    "tags": [
@@ -246,6 +336,36 @@
    "taille": [
     96,
     117
+   ]
+  },
+  "chaise_bureau": {
+   "ancrage": "bas",
+   "tags": [
+    "chaise",
+    "fauteuil",
+    "bureau",
+    "emploi",
+    "travail",
+    "chômage",
+    "entreprise",
+    "absence"
+   ],
+   "origine": "édition du 2026-12-17, dessin « chômage »",
+   "utilisations": [
+    {
+     "date": "2026-12-17",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -45,
+    -105,
+    75,
+    105
+   ],
+   "taille": [
+    75,
+    105
    ]
   },
   "char": {
@@ -555,6 +675,38 @@
    "taille": [
     293,
     148
+   ]
+  },
+  "jaguar_couche": {
+   "ancrage": "centre",
+   "tags": [
+    "jaguar",
+    "félin",
+    "animal",
+    "léopard",
+    "panthère",
+    "jungle",
+    "brésil",
+    "amazonie",
+    "faune",
+    "biodiversité"
+   ],
+   "origine": "édition du 2026-12-17, dessin « jaguars »",
+   "utilisations": [
+    {
+     "date": "2026-12-17",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -98,
+    -62,
+    190,
+    118
+   ],
+   "taille": [
+    190,
+    118
    ]
   },
   "loutre": {

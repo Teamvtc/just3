@@ -405,6 +405,57 @@ def verre_eau(q=None, eau='#4FB3E8'):
     return D('M-12 -34H12L9.500 0H-9.500Z', '#fff') + D('M-11 -22H11L9.500 0H-9.500Z', eau) + L('M-12 -34L-9.500 0H9.500L12 -34', k, 2.4)
 
 
+def jaguar_couche(c='#F0A23A', ombre='#DD8A2C', ta='#4A2C14', gorge='#FFE3B0', queue=True):
+    """Jaguar allongé, tête à gauche, une patte avant étendue et l'autre qui pend (redessiné à la demande de Simon).
+    Ancrage : branche sous le ventre, au milieu ; la patte et la queue descendent jusqu'à y = +56."""
+    def ros(x, y, e):
+        return G(''.join(f'<path d="M0.0 -5.4A5.4 5.4 0 0 1 4.6 -2.8" transform="rotate({a})" fill="none" stroke="{ta}" stroke-width="2.6" stroke-linecap="round"/>' for a in (0, 95, 190, 280)) + C(0, 0, 1.3, ta), x, y, e)
+    def patte(x, y, f):
+        return G(f'<ellipse cx="0" cy="0" rx="11.5" ry="8.6" fill="{f}"/>' + ''.join(L(f'M{dx} {2.2 - abs(dx) * .12:.1f}V7', ta, 1.5) for dx in (-3.8, 0.3, 4.4)), x, y)
+    b = L('M66 -20Q88 -10 84 20Q80 44 92 56', c, 11) + L('M86 43Q84 50 92 56', ta, 11) + L('M85 12L80 11M84 28L79 27', ta, 3.4) if queue else ''
+    b += D('M-30 -20Q-60 -16 -86 -12Q-92 -2 -84 1L-30 1Z', ombre) + patte(-87, -5.5, ombre)
+    b += D('M-50 -8Q-54 -42 -18 -45Q8 -47 30 -44Q58 -47 72 -32Q82 -18 74 -2Q70 3 56 3H-36Q-48 3 -50 -8Z', c) + D('M-30 3Q-4 -7 34 3Z', gorge)
+    b += ''.join(ros(*a) for a in ((6, -31, 1), (23, -26, .95), (10, -15, .8), (25, -39, .7), (41, -37, .8), (-13, -38, .7), (57, -38, .65)))
+    b += D('M34 3Q26 -14 38 -26Q52 -36 67 -27Q79 -17 73 -2Q70 3 60 3Z', c) + L('M35 -3Q29 -16 39 -26Q47 -33 57 -32', ombre, 2.6) + patte(34, -1.5, c)
+    b += ''.join(ros(*a) for a in ((54, -19, .95), (66, -10, .65), (50, -5, .6)))
+    b += D('M-38 -30Q-22 -40 -8 -27Q2 -14 -6 0Q-12 10 -12 22Q-12 31 -20 32Q-29 32 -29 22Q-29 8 -33 -2Q-40 -16 -38 -30Z', c) + L('M-7 -26Q2 -14 -5 -1Q-9 6 -10.5 13', ombre, 2.6)
+    b += patte(-20.5, 32, c) + ros(-14, -19, .8) + ''.join(C(x, y, 1.8, ta) for x, y in ((-21, -4), (-13, -5), (-22, 6), (-16, 12), (-24, 17), (-17, 22)))
+    t = C(-19, -17, 8.5, c) + C(19, -17, 8.5, c) + C(-19, -17, 4, ta) + C(19, -17, 4, ta) + D('M-27 -1Q-27 -23 0 -23Q27 -23 27 -1Q27 21 0 22Q-27 21 -27 -1Z', c)
+    t += f'<ellipse cx="0" cy="10" rx="15" ry="10.5" fill="{gorge}"/>' + ''.join(C(x, 0, 3.6, '#33241A') + C(x + 1.1, -1.2, 1.1, '#fff') for x in (-11.5, 11.5))
+    t += D('M-5.5 3.5H5.5L0 9.5Z', ta) + L('M-7 14Q-3 17 0 13Q3 17 7 14', ta, 2) + L('M0.0 9.5V13', ta, 2)
+    t += ''.join(C(x, y, 1.9, ta) for x, y in ((-6, -14), (6, -14), (0, -18), (-13, -12), (13, -12), (-21, 5), (21, 5), (-19, 11), (19, 11)))
+    return b + G(t, -52, -34, 1.08)
+
+
+def chaise_bureau(q=None, c='#FFC93C'):
+    """Chaise de bureau à roulettes, vide, de profil, dossier à gauche. Ancrage : sol sous les roulettes."""
+    k = _q(q, 'r')['ink']
+    b = L('M-0.5 -8V-34M-0.5 -12L-24 -5M-0.5 -12L24 -5M-0.5 -12V-5', k, 5) + ''.join(C(x, -4, 4.5, k) for x in (-25, 0, 25))
+    return b + R(-29, -44, 58, 12, c, 6) + L('M-24 -40Q-32 -48 -30 -62', k, 5) + G(R(-9, -50, 17, 52, c, 8), -31, -54, 1, -6) + L('M-4 -44V-60H14', k, 4.5)
+
+
+def bureau_ordinateur(q=None):
+    """Bureau avec tiroir et écran éteint, de face. Ancrage : sol, milieu du bureau."""
+    q = _q(q, 'r')
+    b = R(-62, -50, 124, 8, q['pale'], 3) + R(-54, -42, 7, 42, q['soft']) + R(47, -42, 7, 42, q['soft']) + R(8, -42, 39, 24, melange(q['soft'], q['mid'], .3), 2) + R(23, -32, 9, 3, q['mid'], 1.5)
+    return b + R(-22, -90, 50, 32, q['ink'], 4) + R(-18, -86, 42, 24, melange(q['ink'], q['mid'], .4), 2) + R(0, -58, 6, 8, q['ink']) + R(-9, -52, 24, 3, q['ink'], 1.5)
+
+
+def autocar_face(q=None, c='#2F7FB3', bas='#1F5F8B'):
+    """Autocar vu de face, phares ronds. Ancrage : sol sous les roues."""
+    k = _q(q, 'b')['ink']
+    b = R(-34, -16, 16, 16, k, 4) + R(18, -16, 16, 16, k, 4) + R(-42, -94, 84, 84, c, 11) + R(-42, -22, 84, 12, bas, 4) + R(-35, -82, 70, 40, k, 6) + R(-31, -78, 62, 32, '#BFE3F7', 4)
+    b += L('M-0.2 -78V-46', k, 2.5) + R(-20, -92, 40, 6, '#FFF6D6', 2) + R(-49, -70, 7, 20, k, 3) + R(42, -70, 7, 20, k, 3)
+    return b + C(-29, -30, 6.5, '#FFF8DC') + C(29, -30, 6.5, '#FFF8DC') + R(-12, -33, 24, 6, k, 3)
+
+
+def barriere_routiere(q=None, angle=40, feu='#7BE08A', rouge='#E2364C'):
+    """Barrière rouge et blanche, bras vers la gauche (angle : 0 fermée, 40 levée). Ancrage : pied de la borne."""
+    k = _q(q, 'b')['ink']
+    bras = R(-158, -5, 162, 10, '#fff', 4) + ''.join(R(-146 + i * 24, -5, 12, 10, rouge) for i in range(6))
+    return G(bras, -1, -44, 1, angle) + R(-11, -54, 22, 54, k, 4) + C(0, -44, 5, feu)
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.
