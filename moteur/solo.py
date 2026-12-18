@@ -10,7 +10,7 @@ de editions/DATE/dessins.py (liste SCENES ; sinon, le dessin fixe dessin-K.svg s
 Mode d'emploi complet : VIDEOS.md.
 
 Déroulé calé sur 100 battements par minute : ouverture 2,4 s · l'info 4,8 s · la deuxième page 3,6 s · fin 3 s (13,8 s)."""
-import sys, os, json, asyncio, math, subprocess, tempfile, shutil, datetime, importlib.util
+import sys, os, re, json, asyncio, math, subprocess, tempfile, shutil, datetime, importlib.util
 ICI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(ICI)
 sys.path.insert(0, ICI); sys.dont_write_bytecode = True
 import reel, just3, dessins
@@ -170,7 +170,8 @@ def controler(e, v):
         if any(len(l) > 31 for l in x['ligne'].split('|')) or x['ligne'].count('|') > 1: err.append(f'{n} : accroche trop longue (2 lignes de 31 signes au plus, séparées par |)')
         if len(x['geant']) > 15: err.append(f'{n} : mot géant d’ouverture trop long (15 signes au plus)')
         if len(x['mot2']) > 12: err.append(f'{n} : titre de la deuxième page trop long (12 signes au plus)')
-        if len(x['texte2']) > 112: err.append(f'{n} : deuxième page trop longue ({len(x["texte2"])} signes, 112 au plus)')
+        if len(x['texte2']) > 90: err.append(f'{n} : deuxième page trop longue ({len(x["texte2"])} signes, 90 au plus, viser 60)')
+        if len(re.findall(r'\d+(?:[ .,\u00a0\u202f]\d+)*', x['texte2'])) > 1: err.append(f'{n} : deuxième page, un seul nombre ou une seule date au plus (Simon, 18/12)')
     return err
 
 def page(e, v, sc, k, dos):
@@ -203,9 +204,8 @@ def page(e, v, sc, k, dos):
 <div id="riv" style="position: absolute; inset: 0"></div>
 <div id="ouv" style="position: absolute; inset: 0; color: {enc}">
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; display: flex; justify-content: space-between; align-items: center">{logo}<div style="{LAB}; font-size: 13px">{date_longue(e['date'])}</div></div>
-<div style="position: absolute; left: {L}px; right: 40px; top: {TOP + 62}px; {ID}; font-size: 34px">L’une des 3 infos du jour.</div>
-<div id="oli" style="position: absolute; left: {L}px; right: 54px; top: 322px; {ID}; font-size: 33px; line-height: 1.14; white-space: nowrap">{'<br>'.join(fr(z) for z in x['ligne'].split('|'))}</div>
-<div style="position: absolute; left: {L - 10}px; top: 424px; padding: {HLP[0]}em 12px {HLP[1]}em; font-family: {AN}; font-size: {so}px; text-transform: uppercase; white-space: nowrap; color: {fg}"><div id="ohl" style="position: absolute; inset: 0; background: {HBG}; transform-origin: left center"></div><div style="position: relative; {TRIM}">{g}</div></div></div>
+<div id="oli" style="position: absolute; left: {L}px; right: 54px; top: 284px; {ID}; font-size: 33px; line-height: 1.14; white-space: nowrap">{'<br>'.join(fr(z) for z in x['ligne'].split('|'))}</div>
+<div style="position: absolute; left: {L - 10}px; top: 386px; padding: {HLP[0]}em 12px {HLP[1]}em; font-family: {AN}; font-size: {so}px; text-transform: uppercase; white-space: nowrap; color: {fg}"><div id="ohl" style="position: absolute; inset: 0; background: {HBG}; transform-origin: left center"></div><div style="position: relative; {TRIM}">{g}</div></div></div>
 <div id="pan" style="position: absolute; left: 0; right: 0; top: {BANDE}px; height: {H - BANDE}px; background: {bg}"></div>
 <div id="info" style="position: absolute; inset: 0; isolation: isolate; color: {fg}">
 <div id="pil" style="position: absolute; left: {L - 12}px; top: {TOP}px; height: 40px; border-radius: 20px; background: {bg}; display: flex; align-items: center; gap: 8px; padding: 0 17px 0 10px">{icon(ic_rub, 26, fg, 2)}<div style="{LAB}; font-size: 13px">{i['rub']}</div></div>
