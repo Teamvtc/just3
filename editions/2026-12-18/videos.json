@@ -4,9 +4,9 @@
   "ligne": "Crimes sexuels sur mineurs :|le délai pour porter plainte",
   "geant": "Va changer",
   "fort": "fin du délai",
-  "mot2": "Attention",
-  "texte2": "La loi n'est pas encore en vigueur. Les faits déjà prescrits le resteront.",
-  "fort2": "déjà prescrits"
+  "mot2": "Aujourd'hui",
+  "texte2": "Pour un viol, la limite est fixée aux 48 ans de la victime. La nouvelle loi doit encore être promulguée.",
+  "fort2": "48 ans"
  },
  {
   "type": "chiffre",

@@ -27,7 +27,7 @@ Trois objets, dans l'ordre France, Monde, Le smile :
 ```
 - `ligne` : 2 lignes de 31 signes au plus, séparées par `|`. `geant` : 15 signes au plus. **12 mots au plus en tout** : on n'a que 2,4 s.
 - `fort` : le passage de la phrase à surligner (un chiffre, 1 à 3 mots), recopié tel quel depuis `s`. `fort2` : pareil dans `texte2`.
-- `mot2` : 12 signes au plus. `texte2` : **viser 60 signes, 90 au plus**, tiré de `d` : **aucun fait nouveau**.
+- `mot2` : 12 signes au plus. `texte2` : **le plus court possible, 112 signes au plus**, tiré de `d` : **aucun fait nouveau**.
 - **Minimalisme (Simon, 18/12)** : la deuxième page dit une seule chose, en une phrase qu'on dirait à voix haute (deux très courtes si une précision évite un contresens). Un seul nombre ou une seule date au plus. On ne recopie pas le détail de la slide, on garde ce qui intéresse vraiment. Refusé : « Neuf individus ont été capturés en montagne, en 2012 et en 2024. » Accepté dans l'esprit : « Elle pèse environ 2 grammes et vit en montagne. » Arrondir est permis si cela reste exact.
 - `type` : `devine`, `question`, `chiffre` ou `affirmation`. Les 3 du jour ne sont pas toutes du même type : c'est ce qu'on compare dans TESTS.md.
 

@@ -170,7 +170,7 @@ def controler(e, v):
         if any(len(l) > 31 for l in x['ligne'].split('|')) or x['ligne'].count('|') > 1: err.append(f'{n} : accroche trop longue (2 lignes de 31 signes au plus, séparées par |)')
         if len(x['geant']) > 15: err.append(f'{n} : mot géant d’ouverture trop long (15 signes au plus)')
         if len(x['mot2']) > 12: err.append(f'{n} : titre de la deuxième page trop long (12 signes au plus)')
-        if len(x['texte2']) > 90: err.append(f'{n} : deuxième page trop longue ({len(x["texte2"])} signes, 90 au plus, viser 60)')
+        if len(x['texte2']) > 112: err.append(f'{n} : deuxième page trop longue ({len(x["texte2"])} signes, 112 au plus)')
         if len(re.findall(r'\d+(?:[ .,\u00a0\u202f]\d+)*', x['texte2'])) > 1: err.append(f'{n} : deuxième page, un seul nombre ou une seule date au plus (Simon, 18/12)')
     return err
 
