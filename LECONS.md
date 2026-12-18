@@ -46,6 +46,9 @@ Comment ça marche :
 - 15/12 : le relecteur faits n'avait reçu que les noms des sources : il a bloqué des détails justes, faute de retrouver les pages. Lui donner les adresses (URL) des articles lus, info par info. Et « feux au plus bas depuis 2003 » : les reprises dataient de juillet (premier semestre), le chiffre annuel n'était que dans une source.
 - 16/12 : la cause d'un fait (« moins de pollution ont aidé leur retour ») doit se trouver dans un des médias affichés, pas seulement dans un troisième article lu. Et deux médias qui lisent le même texte peuvent mettre en avant deux chiffres (95 % ou 87,5 %) : donner les deux.
 - 17/12 : après une correction de forme, relire soi-même le sens : « dédié aux jaguars » (pour éviter une phrase lourde) disait plus que les sources.
+- 18/12 : « première espèce depuis 1938 » ne valait que pour les animaux trouvés sur le terrain (d'autres ont été reconnues par la génétique). Pour un « premier depuis », chercher l'exception, puis la dire en mots simples (« la dernière découverte comparable »).
+- 18/12 : lire aussi ce que chaque source affichée dit du détail : Le Club des Juristes portait l'amende de TikTok, pas les mesures exigées. Remplacé par un média qui les donne.
+- 18/12 (vidéos) : la deuxième page se lit seule. Après « fin du délai », « peut porter plainte jusqu'à ses 48 ans » passait pour la nouvelle règle : dire que la loi n'est pas encore en vigueur.
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 
 ## Écriture
@@ -72,6 +75,7 @@ Comment ça marche :
 - 15/12 : l'icône `building-wind-turbine` (« Éolienne ») ressemble à un avion une fois affichée : prendre `bolt` (électricité) ou `solar-panel` en attendant l'avis de Simon.
 - 15/12 : pour un échange d'info, le Reel test lit `reels/actu-DATE.mp4` : y recopier aussi la nouvelle vidéo, en plus du fichier `-v2`.
 - 16/12 (dessins) : sur Instagram, la pastille de progression couvre le coin haut droit du bandeau (x > 440, y < 68) : même un décor détaillé (armoires, voyants) y paraît coupé. Garder les objets entre x = 165 et x = 435. Pour un animal ou un objet dans l'eau, dessiner l'eau par-dessus.
+- 18/12 (dessins) : un petit animal posé derrière un sol (`devant`) : vérifier que ses pieds se voient, et ne rien mettre de plus petit que lui à côté s'il doit paraître minuscule. En vidéo, pas de confetti blanc près des yeux (on dirait une larme).
 - 17/12 (dessins) : derrière l'objet principal, ni immeubles ni fenêtres allumées : un objet sombre s'y perd. Laisser le ciel.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 

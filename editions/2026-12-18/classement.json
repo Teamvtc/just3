@@ -1,0 +1,140 @@
+[
+ {
+  "rubrique": "FRANCE",
+  "note": 88,
+  "sujet": "Le Parlement adopte définitivement la fin de la prescription des crimes sexuels sur mineurs",
+  "retenu": true,
+  "sources": [
+   "AFP",
+   "20 Minutes",
+   "LCP",
+   "L'Opinion"
+  ]
+ },
+ {
+  "rubrique": "FRANCE",
+  "note": 70,
+  "sujet": "Airbags Takata : Stellantis va indemniser les automobilistes immobilisés, de 120 à 580 euros par mois",
+  "retenu": false,
+  "raison": "annonce du 15/12, concerne les clients d'un constructeur",
+  "code": "F2",
+  "sources": [
+   "AFP",
+   "Petites Affiches"
+  ]
+ },
+ {
+  "rubrique": "FRANCE",
+  "note": 64,
+  "sujet": "Nucléaire : une forge géante à environ un milliard d'euros au Creusot",
+  "retenu": false,
+  "raison": "projet déjà annoncé fin novembre ; date du feu vert à confirmer avant tout échange",
+  "code": "F3",
+  "sources": [
+   "Petites Affiches",
+   "La Gazette France",
+   "24matins"
+  ]
+ },
+ {
+  "rubrique": "FRANCE",
+  "note": 68,
+  "sujet": "Budget 2027 : adoption définitive attendue vendredi 18/12",
+  "retenu": false,
+  "raison": "vote pas encore tenu, et sixième sujet budget",
+  "sources": [
+   "France 24 (titre)"
+  ]
+ },
+ {
+  "rubrique": "FRANCE",
+  "note": 60,
+  "sujet": "Péages Vinci : hausses de 30 à 60 %",
+  "retenu": false,
+  "raison": "répétition : péages publiés le 14/12",
+  "sources": [
+   "Petites Affiches"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 87,
+  "sujet": "La Commission européenne inflige 1,9 milliard d'euros d'amende à TikTok",
+  "retenu": true,
+  "sources": [
+   "AFP",
+   "The Brussels Times",
+   "Le Club des Juristes",
+   "Siècle Digital"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 80,
+  "sujet": "L'Union européenne et l'Inde signent un accord de libre-échange",
+  "retenu": false,
+  "raison": "signé le 16/12, hors fenêtre",
+  "code": "M2",
+  "sources": [
+   "EU Reporter",
+   "10 Things Global News",
+   "Commission européenne"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 76,
+  "sujet": "La Corée du Sud veut fermer ses 60 centrales à charbon d'ici 2040",
+  "retenu": false,
+  "raison": "plan du 16/12, jusqu'à neuf centrales pourraient rester en réserve",
+  "code": "M3",
+  "sources": [
+   "AFP",
+   "Power Magazine"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 66,
+  "sujet": "Sara Duterte destituée de la vice-présidence des Philippines",
+  "retenu": false,
+  "raison": "articles non lus",
+  "sources": [
+   "Newscura (BBC)"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 60,
+  "sujet": "ONU : toujours pas de successeur à Antonio Guterres",
+  "retenu": false,
+  "raison": "issue inconnue",
+  "sources": [
+   "10 Things Global News"
+  ]
+ },
+ {
+  "rubrique": "LE SMILE",
+  "note": 80,
+  "sujet": "Une nouvelle espèce de musaraigne, minuscule, découverte au Colorado",
+  "retenu": true,
+  "sources": [
+   "Smithsonian Magazine",
+   "Notre-planete.info",
+   "The Weather Channel",
+   "Université du Colorado"
+  ]
+ },
+ {
+  "rubrique": "LE SMILE",
+  "note": 66,
+  "sujet": "Thon rouge du Pacifique : une stratégie de pêche contraignante adoptée après le rebond du stock",
+  "retenu": false,
+  "raison": "moins souriant, accord de fond conclu en août ; deuxième source à lire avant tout échange",
+  "code": "S2",
+  "sources": [
+   "Monterey Bay Aquarium",
+   "Nature World News (titre)"
+  ]
+ }
+]

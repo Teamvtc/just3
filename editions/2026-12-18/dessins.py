@@ -43,7 +43,7 @@ amp = [(x, y) for x, y in ((-40, 12), (2, 25), (44, 33), (86, 36), (128, 34), (1
 sol_b = D('M0 124Q130 100 290 118T540 106V176H0Z', '#A9D3EC') + R(0, 148, 540, 28, '#2F7FB3') + R(0, 148, 540, 5, '#6AAFD9')
 ROUL_JS = """(()=>{const c=(x)=>Math.max(0,Math.min(1,x)), S=[`S0`,`S1`,`S2`], dep=[-0.3,3.6,7.5,11.2], X=[269,296,323];
  const fin=(u)=>1-Math.pow(1-c(u),2.4); let a=0; dep.forEach(d=>{const u=(t-d)/0.75; if(u>0&&u<1) a=78*Math.sin(Math.PI*Math.pow(u,0.7));});
- let s=[0,1,2,3].map(i=>{const x=((i*225+t*24)%900)-190,y=[16,-40,-88,48][i];return `<g fill="#fff" opacity=".6"><rect x="${x}" y="${y}" width="92" height="15" rx="7.5"/><rect x="${x+20}" y="${y-10}" width="48" height="19" rx="9.5"/></g>`}).join('');
+ let s=[0,1,2,3].map(i=>{const x=((i*225+t*24)%900)-190,y=[16,2,32,48][i];return `<g fill="#fff" opacity=".6"><rect x="${x}" y="${y}" width="92" height="15" rx="7.5"/><rect x="${x+20}" y="${y-10}" width="48" height="19" rx="9.5"/></g>`}).join('');
  s+=`<ellipse cx="296" cy="155" rx="74" ry="6" fill="#0B2E4A" opacity=".25"/>LEV0${a}LEV1CORPS<clipPath id="ecr"><rect x="251" y="28" width="90" height="118" rx="9"/></clipPath><g clip-path="url(#ecr)">`;
  X.forEach((x,i)=>{let p=0; dep.forEach((d,n)=>{p+=(15+3*i+(n%2)*(n===1?i:-i))*fin((t-d)/(1.9+0.42*i))}); const v=(p%3), b=Math.floor(v), f=v-b;
   for(let j=-3;j<=2;j++){const m=(((j-b)%3)+3)%3; s+=`<g transform="translate(${x} ${86.5+(j+f)*35})">${S[m]}</g>`}});
@@ -82,11 +82,17 @@ monts = (D('M0 124L96 74L150 104L226 40L300 98L372 52L452 104L540 66V176H0Z', '#
 def marguerite(x, h): return L(f'M{x} 160V{150 - h}', '#5F7326', 3) + G(''.join(f'<ellipse cx="0" cy="-8" rx="3.600" ry="6.500" fill="#fff" transform="rotate({a})"/>' for a in range(0, 360, 45)) + C(0, 0, 4.6, '#F2A516'), x, 150 - h)
 touffes = ''.join(D(f'M{x} 152L{x + dx} {152 - h}L{x + 9} 152Z', c) for x, dx, h, c in ((168, -3, 22, '#6F8F2E'), (177, 4, 28, '#7FA236'), (187, 8, 18, '#6F8F2E'), (446, 0, 24, '#7FA236'), (455, 7, 30, '#6F8F2E'), (466, 8, 18, '#7FA236')))
 devant3 = D('M-400 900V160Q-60 140 150 146Q300 136 450 146Q660 140 1000 160V900Z', '#8FB03C') + touffes
-VIF3 = """(()=>{let s=[0,1,2].map(i=>{const x=((i*290+t*18)%870)-180,y=[14,-46,-96][i];return `<g fill="#fff" opacity=".55"><rect x="${x}" y="${y}" width="92" height="15" rx="7.5"/><rect x="${x+20}" y="${y-10}" width="48" height="19" rx="9.5"/></g>`}).join('');
+VIF3 = """(()=>{let s=[0,1,2].map(i=>{const x=((i*290+t*18)%870)-180,y=[10,-2,20][i];return `<g fill="#fff" opacity=".55"><rect x="${x}" y="${y}" width="92" height="15" rx="7.5"/><rect x="${x+20}" y="${y-10}" width="48" height="19" rx="9.5"/></g>`}).join('');
  const p=PETALES; [].forEach(([x,h,k])=>{const b=3*Math.sin(t*1.8+k); s+=`<path d="M${x} 160Q${x} ${150-h/2} ${x+b} ${150-h}" fill="none" stroke="#5F7326" stroke-width="3" stroke-linecap="round"/><g transform="translate(${x+b} ${150-h}) rotate(${b*3})">${p}</g>`});
  const tr=(t>0.3&&t<2.6)?1.6*Math.sin(t*26)*(Math.sin(t*3)>0?1:.2):0; s+=`<g transform="translate(408 150) rotate(${8+tr}) scale(.94)">POMME</g>`; return s;})()""".replace('PETALES', '`' + ''.join(f'<ellipse cx="0" cy="-8" rx="3.6" ry="6.5" fill="#fff" transform="rotate({a})"/>' for a in range(0, 360, 45)) + C(0, 0, 4.6, '#F2A516') + '`').replace('POMME', pomme_de_pin())
 S3 = Scene('j', fond=monts, sujet=musaraigne(), x=284, y=133, s=1.0, haut=64, regard=0.5, devant=devant3, bas='#8FB03C', entree='surgit', mystere='cache', vie='respire', vif=VIF3,
            fixe=G(pomme_de_pin(), 408, 150, .94, 8), eclat=['#7FA236', '#FFC93C', '#FFFFFF'], cx=300, sol=152, ysol=720, z1=1.5)
+
+# retouches pour la vidéo seulement, après l'envoi des slides (relecteur du 18/12) : palais écarté de l'étiquette, pas de
+# confetti blanc (il ressemblait à une larme), une petite tige à la pomme de pin
+S1.d.update(cx=290, z2=0.76)
+S3.d['eclat'] = ['#7FA236', '#FFC93C']
+S3.d['vif'] = S3.d['vif'].replace('scale(.94)">', 'scale(.94)">' + L('M0.0 -94Q1 -104 7 -108', '#5F3B20', 7))
 
 SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)

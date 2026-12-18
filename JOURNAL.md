@@ -132,3 +132,12 @@ Modèle :
 - Simon (à 10 h) : « Oui programme aussi pour Insta dès aujourd'hui » → 3 Reels hors grille programmés dans Buffer (18 h, 19 h 30, 21 h) ; consigne de la tâche planifiée mise à jour
 - Simon (10 h 05) : jaguar validé, « on bouge pas la vidéo » ; car arrêté devant la barrière qui s'ouvre à la fin ; courbes montantes et descendantes pour le chômage ; surlignage de « 2 004 » qui apparaît d'un coup → vidéos France et Monde refaites (-v2), remplacées sur TikTok et Instagram ; surlignage corrigé dans `moteur/solo.py` pour Monde et Le smile
 - Simon (18 h 44) : OK pour l'action dès l'ouverture et le surlignage ; pas de règle « ça monte / ça baisse » ; la vidéo du chômage aux grandes courbes est « un peu ratée », il préférait le bureau. Elle était partie à 18 h → version -v3 fabriquée (bureau gardé, petite courbe sur l'écran), envoyée à Simon, non publiée sans son accord
+
+## 2026-12-18 (vendredi) · Actu
+
+- Infos : FRANCE « Victimes » (fin de la prescription des crimes sexuels sur mineurs, vote définitif du 17/12) · MONDE « TikTok » (amende de 1,9 milliard d'euros) · LE SMILE « Musaraigne » (nouvelle espèce au Colorado, étude des 14-15/12)
+- Écartées de justesse : airbags Takata (F2, annonce du 15/12), accord UE-Inde (M2, signé le 16/12), budget (vote définitif attendu le 18/12)
+- Relecteurs : faits OK (source TikTok remplacée par The Brussels Times) · forme BLOQUANT (« à partir de nouveaux spécimens » incompréhensible) · idée 8,5/8/7 · dessin 8/8/5, puis musaraigne redessinée : 8 · corrigé
+- Publication : carrousels programmés à 8 h (Instagram, TikTok) ; relevé du 15/12 fait ; les 6 vidéos du 17/12 sont bien parties (statut `sent`)
+- Leçon : pattes d'un petit animal cachées par le sol ; deuxième page d'une vidéo qui contredisait la première (LECONS.md)
+- Vidéos : « Va changer » (affirmation, 19 h 30, A Fresh Start), « 1,9 milliard € » (chiffre, 21 h, Sunny Morning Pick 2), « Devine lequel » (devine, 18 h, Morning Briefing) ; relecteur 14, 18 et 17/20, puis une passe de correction (règle actuelle des 48 ans mal comprise, confetti blanc comme une larme) ; étape de 7 h 03 à 7 h 12
