@@ -10,7 +10,7 @@ Décidé par Simon le 16/12 au soir (VIDEOS.md). On ne fige plus un seul paramè
 
 **Ce qu'on choisit selon l'info** : le type d'accroche (`devine`, `question`, `chiffre`, `affirmation`). Il dépend du sujet, donc sa lecture est moins fiable : c'est une indication.
 
-**Mesure principale, à 72 h, sur TikTok** : la **part regardée** = durée moyenne de visionnage ÷ 13,8 s. Ensuite les partages, puis les vues. Sur Instagram, les personnes touchées. L'ancien résumé de 27,6 s était regardé à 13 % en moyenne (4 vidéos, du 11 au 15/12).
+**Mesure principale, à 72 h, sur TikTok** : la **part regardée** = durée moyenne de visionnage ÷ durée de la vidéo (13,8 s jusqu'au 18/12 ; 19,8 s ou 18,6 s depuis le 19/12, rythme ralenti à la demande de Simon : comparer les parts, pas les durées). Ensuite les partages, puis les vues. Sur Instagram, les personnes touchées. L'ancien résumé de 27,6 s était regardé à 13 % en moyenne (4 vidéos, du 11 au 15/12).
 
 **Lecture** :
 - Pas de conclusion avant **2 cycles complets** (36 vidéos, du 17 au 28/12, chiffres complets le 31/12). Comparer des **médianes**. À environ 80 vues par vidéo, un écart ne compte que s'il va dans le même sens dans les deux cycles et dépasse un quart (par exemple 40 % contre 30 %).
@@ -18,7 +18,7 @@ Décidé par Simon le 16/12 au soir (VIDEOS.md). On ne fige plus un seul paramè
 - Une vidéo qui fait 3 fois la médiane des vues : le lui dire tout de suite, et reprendre le même type d'accroche dans les deux jours.
 - À tout moment, Simon peut retirer un morceau : mettre à jour `MUSIQUES` dans `moteur/solo.py`.
 
-**Nouveau morceau** : le déposer dans `musiques/`, l'ajouter à `MUSIQUES` et son calage à `musiques/calages-solo.json` (décalage en secondes qui place son plus grand changement à 2,4 s, au moment où le sujet apparaît).
+**Nouveau morceau** : le déposer dans `musiques/`, l'ajouter à `MUSIQUES` et son calage à `musiques/calages-solo.json` (décalage en secondes qui place son plus grand changement à 2,4 s, au moment où le sujet apparaissait ; le moteur le décale tout seul pour l'ouverture de 3,6 s depuis le 19/12).
 
 ### Résultats des vidéos du soir (une ligne par vidéo, chiffres à 72 h)
 

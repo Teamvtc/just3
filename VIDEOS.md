@@ -6,15 +6,19 @@ Validé par Simon le 16/12 au soir : ouverture B (« la scène ») et modèle «
 
 **But** : toucher des gens qui ne nous connaissent pas, puis les amener au profil. Le carrousel, lui, sert aux abonnés.
 
-## Le déroulé (13,8 s, calé sur la musique)
+## Le déroulé (19,8 s au plus, calé sur la musique)
+
+Rythme ralenti le 18/12 au soir (Simon : « Les vidéos avec une seule info sont trop rapides au niveau des textes, on a pas le temps de les lire correctement. Modifie ça pour demain. »), à partir du 19/12 : environ 15 signes à lire par seconde au lieu de 25. Le moteur calcule les temps (`rythme()` dans `moteur/solo.py`) ; T1, T2, T3 et FIN ci-dessous.
 
 | Temps | Écran |
 |---|---|
-| 0 à 2,4 s | **Ouverture** : une scène plein écran qui vit déjà, une accroche de deux lignes et un mot géant. Lisible dès la première image. Rien au-dessus de l'accroche, à part le logo et la date (« L'une des 3 infos du jour. » retiré par Simon le 18/12). |
-| 2,4 s | **La révélation** : le sujet entre en scène, pile sur le changement de la musique. |
-| 3 à 7,2 s | Le mot géant du jour et la phrase de la slide, mot pour mot, avec un passage surligné. |
-| 7,2 à 10,8 s | **Deuxième page** : « Pourquoi ? », « Et après ? », « Qui ? »… et une phrase tirée du détail déjà vérifié. |
-| 10,8 à 13,8 s | Fin : les 3 mots du jour, celui qu'on vient de voir coché, « Les 2 autres sont sur le profil. » |
+| 0 à 3,6 s (T1) | **Ouverture** : une scène plein écran qui vit déjà, une accroche de deux lignes et un mot géant. Lisible dès la première image. Rien au-dessus de l'accroche, à part le logo et la date (« L'une des 3 infos du jour. » retiré par Simon le 18/12). |
+| 3,6 s | **La révélation** : le sujet entre en scène, pile sur le changement de la musique. |
+| 4,2 à 10,8 s (T2) | Le mot géant du jour et la phrase de la slide, mot pour mot, avec un passage surligné. |
+| 10,8 à 16,8 s (T3) | **Deuxième page** : « Pourquoi ? », « Et après ? », « Qui ? »… et une phrase tirée du détail déjà vérifié. |
+| 16,8 à 19,8 s (FIN) | Fin : les 3 mots du jour, celui qu'on vient de voir coché, « Les 2 autres sont sur le profil. » |
+
+Quand la deuxième page tient en 60 signes, elle ne dure que 4,8 s (T3 = 15,6 s, FIN = 18,6 s).
 
 Le gabarit (polices, couleurs, textes fixes, rythme, page de fin) est validé : on n'y touche pas. Chaque jour, on n'écrit que les accroches, la deuxième page et les scènes.
 
@@ -25,7 +29,7 @@ Trois objets, dans l'ordre France, Monde, Le smile :
 {"type": "devine", "ligne": "Au pays de Galles, un animal|fait son grand retour.", "geant": "Devine lequel",
  "fort": "93 %", "mot2": "Pourquoi ?", "texte2": "Moins de pollution et une protection légale, selon l'agence galloise de la nature.", "fort2": "Moins de pollution"}
 ```
-- `ligne` : 2 lignes de 31 signes au plus, séparées par `|`. `geant` : 15 signes au plus. **12 mots au plus en tout** : on n'a que 2,4 s.
+- `ligne` : 2 lignes de 31 signes au plus, séparées par `|`. `geant` : 15 signes au plus. **12 mots au plus en tout** : on n'a que 3,6 s.
 - `fort` : le passage de la phrase à surligner (un chiffre, 1 à 3 mots), recopié tel quel depuis `s`. `fort2` : pareil dans `texte2`.
 - `mot2` : 12 signes au plus. `texte2` : **le plus court possible, 112 signes au plus**, tiré de `d` : **aucun fait nouveau**.
 - **Minimalisme (Simon, 18/12)** : la deuxième page dit une seule chose, en une phrase qu'on dirait à voix haute (deux très courtes si une précision évite un contresens). Un seul nombre ou une seule date au plus. On ne recopie pas le détail de la slide, on garde ce qui intéresse vraiment. Refusé : « Neuf individus ont été capturés en montagne, en 2012 et en 2024. » Accepté dans l'esprit : « Elle pèse environ 2 grammes et vit en montagne. » Arrondir est permis si cela reste exact.
@@ -47,6 +51,7 @@ Le dessin du bandeau et la scène de la vidéo sont **le même objet**, décrit 
 3. Choisir ce qu'on voit avant : `cache` (rien, ou un regard avec `surgit`), `ombre` (silhouette : marche pour tout), `visible` (le sujet est déjà là et bouge : véhicule, foule).
 4. **Il se passe toujours quelque chose** : jamais d'image figée (Simon : « on dirait presque un bug »). Donner au décor au moins un mouvement continu (voyants, vagues, fumée, arbres qui défilent, neige).
 4 bis. (Simon, 17/12) L'action commence dès l'ouverture et se dénoue à la fin.
+4 ter. Dans `vif`, jamais de temps écrits en dur (« 2.4 », « 7.2 ») : utiliser T1, T2, T3 et FIN, qui suivent le rythme du jour.
 5. Règles de DESSINS.md inchangées : rien d'explicatif, pas de personne réelle, pas de logo, animaux simples. Pas de grand aplat noir : en rubrique France, un sol prune ou rose foncé.
 6. En ouverture, le haut du sujet doit rester sous le mot géant (510 px sur 960). Trop haut : baisser `z1` ou augmenter `ysol`.
 
@@ -57,7 +62,7 @@ Sans scène (pas de `SCENES` dans le fichier), le moteur anime simplement le des
 
 1. `python3 moteur/solo.py DATE --planche` (10 s) : regarder les 3 planches de `/tmp`, corriger les textes et les scènes.
 2. `python3 moteur/solo.py DATE` (environ 1 min 30) : écrit `reels/actu-DATE-france.mp4`, `-monde.mp4`, `-smile.mp4` et leurs planches. La **musique et l'heure** du jour sont choisies par le moteur (`python3 moteur/solo.py plan DATE`). `soucis` doit être vide.
-3. **Un seul relecteur indépendant** (sous-agent) pour les 3 vidéos. Il reçoit les 3 fichiers, les planches, `actu.json`, `videos.json` et l'étalon. Il vérifie : accroches exactes et pas exagérées par rapport aux faits ; lisibilité ; textes qui se chevauchent, surtout aux changements de scène (2,4 s, 7,2 s, 10,8 s) ; dessins bizarres ; envie de rester. Réponse : note sur 20 et défauts `BLOQUANT` ou mineurs.
+3. **Un seul relecteur indépendant** (sous-agent) pour les 3 vidéos. Il reçoit les 3 fichiers, les planches, `actu.json`, `videos.json` et l'étalon. Il vérifie : accroches exactes et pas exagérées par rapport aux faits ; lisibilité ; textes qui se chevauchent, surtout aux changements de scène (3,6 s, 10,8 s, 16,8 s ou 15,6 s) ; temps de lecture suffisant ; dessins bizarres ; envie de rester. Réponse : note sur 20 et défauts `BLOQUANT` ou mineurs.
 4. **Une seule passe de correction**, vérifiée soi-même, sans nouveau relecteur (règle de Simon). Une vidéo sous 16/20 après correction : passer au dessin fixe, ou ne pas la publier et le dire.
 
 ## 4. Programmer dans Buffer (6 posts)

@@ -9,7 +9,8 @@ Lit editions/DATE/actu.json (textes déjà vérifiés), editions/DATE/videos.jso
 de editions/DATE/dessins.py (liste SCENES ; sinon, le dessin fixe dessin-K.svg s'anime simplement).
 Mode d'emploi complet : VIDEOS.md.
 
-Déroulé calé sur 100 battements par minute : ouverture 2,4 s · l'info 4,8 s · la deuxième page 3,6 s · fin 3 s (13,8 s)."""
+Déroulé calé sur 100 battements par minute (Simon, 18/12 : « trop rapide au niveau des textes, on a pas le temps de les lire ») :
+ouverture 3,6 s · l'info 7,2 s · la deuxième page 6 s (4,8 s si elle est très courte) · fin 3 s, soit 19,8 s au plus. Voir rythme()."""
 import sys, os, re, json, asyncio, math, subprocess, tempfile, shutil, datetime, importlib.util
 ICI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(ICI)
 sys.path.insert(0, ICI); sys.dont_write_bytecode = True
@@ -20,7 +21,15 @@ from scenes import CIELS
 W, H, L, R, TOP, BAR, BEAT, FPS = 540, 960, 60, 450, 184, reel.BAR, reel.BEAT, 30
 ID = "font-family: 'Inter Display', Inter, sans-serif; font-weight: 700; letter-spacing: -0.015em"
 BANDE, YW = 312, 356                                                  # bas du bandeau, haut du mot géant
-T1, T2, T3, FIN = BAR, 3 * BAR, 4.5 * BAR, 5.75 * BAR                 # 2,4 · 7,2 · 10,8 · 13,8 s
+T1, T2, T3, FIN = BAR, 3 * BAR, 4.5 * BAR, 5.75 * BAR                 # ancien rythme (jusqu'au 18/12) : 2,4 · 7,2 · 10,8 · 13,8 s
+
+
+def rythme(i, x):
+    """Temps des changements de page pour une info (Simon, 18/12 : textes trop rapides). En demi-mesures, pour rester sur le
+    temps de la musique : ouverture 1,5 mesure, l'info 3 mesures, deuxième page 2,5 mesures (2 si elle tient en 60 signes), fin 1,25.
+    Soit environ 15 signes par seconde à lire. 19,8 s au plus : la musique la plus courte, une fois calée, en offre 19,8."""
+    t1 = 1.5 * BAR; t2 = t1 + 3 * BAR; t3 = t2 + (2 if len(x['texte2']) <= 60 else 2.5) * BAR
+    return round(t1, 3), round(t2, 3), round(t3, 3), round(t3 + 1.25 * BAR, 3)
 NOMS = ['france', 'monde', 'smile']
 FORT = ['#FF9DC2', '#7FC6F7', '#FFC93C']                              # surlignage du passage fort, par rubrique
 ENCRE_OUV = [HBG, C[1][1], C[2][1]]                                   # texte de l'ouverture (ciel prune : crème)
@@ -40,12 +49,12 @@ def plan(date):
 JS = r'''
 const cl=(x)=>Math.max(0,Math.min(1,x)), eo=(x)=>1-Math.pow(1-cl(x),3), eio=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, eb=(x)=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const $=(s)=>document.querySelector(s), $$=(s)=>[...document.querySelectorAll(s)], op=(e,v)=>{e.style.opacity=v};
-const TP=T1+2.6, SURG=S.entree==='surgit', LAT=S.entree==='gauche'||S.entree==='droite', SENS=S.entree==='gauche'?-1:1;
+const KO=T1/2.4, TP=T1+2.6, SURG=S.entree==='surgit', LAT=S.entree==='gauche'||S.entree==='droite', SENS=S.entree==='gauche'?-1:1;
 const VIF=S.vif?new Function('t','r','cl','eo','eio','eb','return ('+S.vif+')'):null;
 const alea=(j)=>{const v=Math.sin(j*127.1+31.7)*43758.5453;return v-Math.floor(v)};
 // présence du sujet (0 = hors champ, 1 = en place) et page où il se trouve
 function presence(t){
-  if(t<T1-0.05){ if(S.mystere==='cache'){ if(SURG&&S.regard) return S.regard*eo((t-0.35)/0.3)*(1-eio((t-1.9)/0.24)); return 0; } return eb((t+0.35)/0.5); }
+  if(t<T1-0.05){ if(S.mystere==='cache'){ if(SURG&&S.regard) return S.regard*eo((t/KO-0.35)/0.3)*(1-eio((t/KO-1.9)/0.24)); return 0; } return eb((t+0.35)/0.5); }
   if(S.mystere==='cache'&&t<T1+0.6) return eb((t-T1+0.05)/0.36);
   if(SURG||(LAT&&S.x2!==S.x)){
     if(S.sujet2&&t>=TP&&t<TP+0.5) return 1-eio((t-TP)/0.26);
@@ -69,7 +78,7 @@ function sujet(t,Z){
   const arr=S.mystere==='cache'?T1+(S.entree==='tombe'?0.2:0.12):T1;
   const k=t-arr; if(S.vie!=='fixe'&&k>0&&k<0.7){ const a=0.16*Math.exp(-k*7)*Math.cos(k*24); sy*=1-a; sx*=1+a*0.8; }
   if(S.vie!=='fixe'&&!(SURG||(LAT&&S.x2!==S.x))) for(const h of [TP,T2+0.1]){ const u=(t-h)/0.42; if(u>0&&u<1){ const am=S.vie==='roule'?0.3:1; dy-=17*am*Math.sin(Math.PI*u); rot+=5*am*Math.sin(2*Math.PI*u); } const v=t-h-0.42; if(v>0&&v<0.5){ const a=0.11*Math.exp(-v*9)*Math.cos(v*26); sy*=1-a; sx*=1+a*.8; } }
-  const clin=((t>1.0&&t<1.1)||(t>T1&&(t%2.3)<0.11))?0.12:1, reg=t<T1?3.2*(eio((t-1.15)/0.15)-2*eio((t-1.55)/0.18)):0;
+  const clin=((t/KO>1.0&&t/KO<1.1)||(t>T1&&(t%2.3)<0.11))?0.12:1, reg=t<T1?3.2*(eio((t/KO-1.15)/0.15)-2*eio((t/KO-1.55)/0.18)):0;
   const g=vis.split('{CLIN}').join(clin).split('{REG}').join(reg.toFixed(2));
   const omb=S.mystere==='ombre'&&t<T1, flash=S.mystere==='ombre'?Math.max(0,1-(t-T1)/0.25):0;
   return `<g transform="translate(${x0+dx} ${S.y+dy}) rotate(${rot}) scale(${S.s*sx} ${S.s*sy})" ${omb?'filter="url(#omb)" opacity=".82"':''}>${g}</g>`+(S.mystere==='ombre'&&t>=T1&&flash>0?`<g transform="translate(${x0+dx} ${S.y+dy}) rotate(${rot}) scale(${S.s*sx} ${S.s*sy})" filter="url(#bl)" opacity="${flash}">${g}</g>`:'');
@@ -80,10 +89,10 @@ function ambiance(t,y0){
     const y=S.sol; let d=`M-200 ${y+600}V${y}`; for(let x=-200;x<=760;x+=7) d+=`L${x} ${(y+1.8+1.9*Math.sin(x/16+t*2.4)+0.9*Math.sin(x/6.5-t*3.1)).toFixed(2)}`;
     s+=`<path d="${d}V${y+600}Z" fill="url(#eau)"/>`;
     for(const [x,dy,l,k] of [[150,24,36,0],[232,54,30,1],[352,38,40,2],[300,84,32,3],[172,90,42,4],[392,100,30,5],[60,40,36,6],[470,50,34,7],[20,80,30,8],[520,92,30,9]]) s+=`<path d="M${x+8*Math.sin(t*1.2+k)} ${y+dy}q${l/4} -4 ${l/2} 0t${l/2} 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/>`;
-    const X=(t>=T2+0.1)?S.x2:S.x, R=[[-0.6,S.x],[0.35,S.x],[1.2,S.x],[1.9,S.x],[T1,S.x],[T1+1.4,S.x],[TP+0.1,S.x],[TP+0.5,S.x],[T2-0.4,S.x],[T2+0.3,S.x2],[T2+2,S.x2]];
+    const X=(t>=T2+0.1)?S.x2:S.x, R=[[-0.6,S.x],[0.35*KO,S.x],[1.2*KO,S.x],[1.9*KO,S.x],[T1,S.x],[T1+1.4,S.x],[TP+0.1,S.x],[TP+0.5,S.x],[T2-0.4,S.x],[T2+0.3,S.x2],[T2+2,S.x2]];
     if(SURG) for(const [t0,x] of R) for(let j=0;j<3;j++){ const u=(t-t0-0.28*j)/1.25; if(u>0&&u<1) s+=`<ellipse cx="${x}" cy="${y+7}" rx="${30+88*u}" ry="${4+12*u}" fill="none" stroke="#fff" stroke-width="2" opacity="${0.75*(1-u)}"/>`; }
     if(SURG&&S.mystere==='cache'&&t<T1) s+=`<ellipse cx="${S.x}" cy="${y+21}" rx="54" ry="11" fill="#0B2E4A" opacity=".2"/>`;
-    if(SURG) for(const [a,b,x] of [[-0.6,0.4,S.x],[1.85,2.4,S.x],[TP+0.1,TP+0.5,S.x],[T2-0.2,T2+0.35,(S.x+S.x2)/2]]) for(let j=0;j<7;j++){ const t0=a+(b-a)*j/7,u=(t-t0)/0.62; if(u>0&&u<1) s+=`<circle cx="${x-24+48*alea(j+a*7)+3*Math.sin(t*9+j)}" cy="${y+39-35*u}" r="${2.6+((j*5)%6)*0.6}" fill="#EAF7FD" opacity="${0.9*Math.min(1,(1-u)*4)}"/>`; }
+    if(SURG) for(const [a,b,x] of [[-0.6,0.4,S.x],[1.85*KO,T1,S.x],[TP+0.1,TP+0.5,S.x],[T2-0.2,T2+0.35,(S.x+S.x2)/2]]) for(let j=0;j<7;j++){ const t0=a+(b-a)*j/7,u=(t-t0)/0.62; if(u>0&&u<1) s+=`<circle cx="${x-24+48*alea(j+a*7)+3*Math.sin(t*9+j)}" cy="${y+39-35*u}" r="${2.6+((j*5)%6)*0.6}" fill="#EAF7FD" opacity="${0.9*Math.min(1,(1-u)*4)}"/>`; }
   }
   if(S.amb==='route'){ const v=t<T1?150:150*Math.exp(-(t-T1)*5), p=t<T1?150*t:150*T1+30*(1-Math.exp(-(t-T1)*5)); for(let j=0;j<22;j++){ const x=-220+((j*48+SENS*p)%1056+1056)%1056; s+=`<path d="M${x} ${S.sol+13}h26" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>`; } }
   if(S.amb==='neige'||S.amb==='pluie') for(let j=0;j<46;j++){ const n=S.amb==='neige', v=n?46+30*alea(j):420, h=470, y=((alea(j+50)*h+v*t)%h)-300, x=-60+660*alea(j+9)+(n?9*Math.sin(t*1.6+j):-y*0.12); s+=n?`<circle cx="${x}" cy="${y}" r="${1.8+2*alea(j+3)}" fill="#fff" opacity=".9"/>`:`<path d="M${x} ${y}l-2 15" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`; }
@@ -198,7 +207,8 @@ def page(e, v, sc, k, dos):
 <div style="padding: {HLP[0]}em 14px {HLP[1]}em; color: {C[n][1]}; background: {C[n][0]}; font-family: {AN}; font-size: {st}px; line-height: 1.08; text-transform: uppercase"><div style="{TRIM}">{z['word']}</div></div></div>''' for n, z in enumerate(e['infos']))
     logo = logo_hdr('', 32, enc).replace('border-radius: 50%; background: conic', f'border-radius: 50%; box-shadow: 0 0 0 3px {HBG}; background: conic')
     ic_rub = just3.COMPTES[e['compte']]['icones'][k]
-    const = dict(T1=T1, T2=T2, T3=T3, BANDE=BANDE, KLU=k, S=S)
+    t1, t2, t3, fin = rythme(i, x)
+    const = dict(T1=t1, T2=t2, T3=t3, FIN=fin, BANDE=BANDE, KLU=k, S=S)
     return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>body{{margin:0; font-family: Inter, sans-serif}}</style></head><body>
 <div id="stage" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; background: {bg}">
 <div id="riv" style="position: absolute; inset: 0"></div>
@@ -246,9 +256,10 @@ def fabriquer(date, k, planche=False):
     dos, e, v, sc = charger(date); html = page(e, v, sc[k], k, dos); pl = plan(date)[k]
     tmp = tempfile.mkdtemp(prefix='solo-')
     from PIL import Image
-    vues = [0, 0.5, 1.0, 1.6, 2.2, 2.6, 3.1, 4.2, 5.5, 6.6, 7.5, 8.6, 10.5, 13.5]
+    t1, t2, t3, fin = rythme(e['infos'][k], v[k])
+    vues = [0, 0.6, 1.4, t1 - 0.3, t1 + 0.2, t1 + 0.7, t1 + 1.8, (t1 + t2) / 2 + 1, t2 - 0.4, t2 + 0.6, (t2 + t3) / 2 + 0.5, t3 - 0.4, t3 + 0.8, fin - 0.3]
     try:
-        n = round(FIN * FPS); temps = vues if planche else [f / FPS for f in range(n)]
+        n = round(fin * FPS); temps = vues if planche else [f / FPS for f in range(n)]
         r, soucis = asyncio.run(capturer(html, temps, tmp))
         idx = range(len(vues)) if planche else [min(n - 1, round(t * FPS)) for t in vues]
         ims = [Image.open(f'{tmp}/{f:05d}.jpg').resize((270, 480)) for f in idx]
@@ -258,11 +269,11 @@ def fabriquer(date, k, planche=False):
         pc.save(controle, quality=88)
         res = dict(video=NOMS[k], planche=controle, scene='animée' if sc[k] else 'dessin fixe (secours)', **r)
         if not planche:
-            cal = json.load(open(f'{REPO}/musiques/calages-solo.json'))[pl['fichier']]
-            reel.avec_musique([(0, T1), (T1, T2), (T2, T3), (T3, FIN)], FIN, tmp + '/son.wav', f"{REPO}/musiques/{pl['fichier']}", cal)
+            cal = json.load(open(f'{REPO}/musiques/calages-solo.json'))[pl['fichier']] + (t1 - BAR)   # calages faits pour une ouverture de 2,4 s
+            reel.avec_musique([(0, t1), (t1, t2), (t2, t3), (t3, fin)], fin, tmp + '/son.wav', f"{REPO}/musiques/{pl['fichier']}", cal)
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', tmp + '/%05d.jpg', '-i', tmp + '/son.wav', '-af', 'volume=-0.8dB', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
                             '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', base + '.mp4'], check=True)
-            res.update(fichier=base + '.mp4', musique=pl['musique'], heure=pl['heure'], duree_s=round(FIN, 1))
+            res.update(fichier=base + '.mp4', musique=pl['musique'], heure=pl['heure'], duree_s=round(fin, 1))
         res['soucis'] = soucis
         return res
     finally:
