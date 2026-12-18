@@ -456,6 +456,63 @@ def barriere_routiere(q=None, angle=40, feu='#7BE08A', rouge='#E2364C'):
     return G(bras, -1, -44, 1, angle) + R(-11, -54, 22, 54, k, 4) + C(0, -44, 5, feu)
 
 
+# ---- édition du 18/12/2026
+def lampadaire(q=None, lumiere='#FFE9B0'):
+    """Réverbère à globe allumé, 60 de haut. Ancrage : pied."""
+    k = _q(q, 'r')['ink']
+    return L('M-0.2 0V-46', k, 4) + R(-9, -4, 18, 4, k, 2) + C(0, -53, 15, '#FFD76A', 'opacity=".22"') + C(0, -53, 7, lumiere)
+
+
+def palais_justice(q=None, ouverture=1.0):
+    """Palais de justice à colonnes, fronton à la balance, porte lumineuse (ouverture : 0 fermée, 1 ouverte), 280 × 134. Ancrage : sol, milieu."""
+    c = _q(q, 'r'); cl, mi, fo = c['pale'], c['soft'], c['mid']; o = ouverture
+    bal = L('M-0.2 -11V9M-13 -6H13M-13 -6L-18 4M-13 -6L-8 4M13 -6L8 4M13 -6L18 4', fo, 2.2) + D('M-20 4H-6Q-13 12 -20 4Z', fo) + D('M6 4H20Q13 12 6 4Z', fo) + R(-6, 8, 12, 2.6, fo, 1)
+    b = R(-112, -82, 224, 64, fo) + R(-118, -90, 236, 10, cl, 2) + D('M-122 -90L-0.2 -134L122 -90Z', cl) + D('M-92 -94L-0.2 -126L92 -94Z', mi, 'opacity=".45"') + G(bal, 0, -103)
+    b += R(-120, -18, 240, 6, cl, 1) + R(-130, -12, 260, 6, mi, 1) + R(-140, -6, 280, 6, mi, 1) + R(-24, -74, 48, 56, c['ink'], 2) + R(-22, -72, 44, 54, '#FFD76A')
+    w, e = 22 * (1 - .68 * o), 5 * o
+    for s in (-1, 1):
+        b += D(f'M{s * 22} -72L{s * (22 - w):.1f} {-72 - e:.1f}V{-18 + e:.1f}L{s * 22} -18Z', c['a'] if c['a'] != cl else fo) + C(round(s * (22 - w * .78), 1), -44, 1.8, '#FFC93C')
+    for x in (-101, -74, -47, 47, 74, 101):
+        b += R(x - 7.5, -80, 15, 5, cl, 1) + R(x - 5.5, -76, 11, 56, '#fff') + R(x + 1.5, -76, 4, 56, mi, 0, 'opacity=".6"') + R(x - 7.5, -22, 15, 4, cl, 1)
+    return b
+
+
+def telephone_machine_a_sous(q=None, angle=26):
+    """Smartphone qui est aussi une machine à sous (cœurs, lecture, étoiles, levier à droite), 134 de haut. Ancrage : bas, milieu."""
+    c = _q(q, 'b'); k, m = c['ink'], c['mid']
+    coeur_ = D('M-0.1 9C-16 -2 -11 -13 -4.5 -11.5Q-1 -10.5 0 -7Q1 -10.5 4.5 -11.5C11 -13 16 -2 0 9Z', '#E2364C')
+    lect = R(-11, -9, 22, 18, m, 5) + D('M-3.5 -5L5 0L-3.5 5Z', '#fff')
+    etoile = D('M-0.1 -11L3.2 -3.8L11 -3.2L5 2L7 9.5L0 5.3L-7 9.5L-5 2L-11 -3.2L-3.2 -3.8Z', '#FFC93C')
+    b = G(L('M-0.1 0V-50', '#6E8CA5', 6) + C(0, -54, 10, '#E2364C') + C(-3, -57, 3, '#fff', 'opacity=".6"'), 68, -52, 1, angle) + R(50, -60, 24, 17, k, 5)
+    b += R(-52, -134, 104, 134, k, 15) + R(-45, -126, 90, 113, c['soft'], 9) + ''.join(R(x - 12.5, -126, 25, 113, '#fff') for x in (-27, 0, 27))
+    b += ''.join(G(s, x, y) for x in (-27, 0, 27) for s, y in ((etoile, -102.5), (coeur_, -67.5), (lect, -32.5)))
+    return b + R(-14, -130.5, 28, 5, m, 2.5) + R(-49, -84, 98, 33, 'none', 6, 'stroke="#FFC93C" stroke-width="4"')
+
+
+def musaraigne(poil='#8B6F5A', fonce='#6F5646', ventre='#DCC7AE', rose='#F0A79A'):
+    """Musaraigne de profil, tournée vers la gauche, long museau pointu, 170 × 62. Ancrage : sol sous les pattes, milieu."""
+    def pied(x, c, l=15):
+        return D(f'M{x + 4} 2Q{x + 5} 7 {x + 1} 7H{x - l + 2}Q{x - l - 2} 6.5 {x - l} 4Q{x - 6} 2 {x - 3} -0.1Z', c) + ''.join(L(f'M{x - l + d} 4.5V7', '#B8665C', 1.1) for d in (2.5, 5.5))
+    def av(c, p, x): return pied(x, p) + D(f'M{x - 9} -14Q{x + 2} -22 {x + 11} -12Q{x + 8} -2 {x + 5} 4H{x - 4}Q{x - 4} -4 {x - 9} -14Z', c)
+    def ar(c, p, x): return pied(x, p, 19) + D(f'M{x - 18} -14Q{x - 14} -34 {x + 4} -32Q{x + 17} -27 {x + 13} -10Q{x + 10} 0 {x + 5} 4H{x - 5}Q{x - 6} -3 {x - 18} -14Z', c)
+    b = L('M50 -14Q68 -8 75 -22Q80 -36 73 -46', fonce, 4.4) + av(fonce, '#D98C80', -14) + ar(fonce, '#D98C80', 24)
+    b += D('M56 -14Q58 -50 12 -54Q-18 -56 -36 -42Q-54 -34 -84 -19Q-90 -14 -84 -11Q-62 -5 -42 -5Q-10 4 34 2Q54 0 56 -14Z', poil) + D('M-82 -11Q-62 -5 -42 -5Q-10 4 34 2Q40 2 42 -6Q20 -13 -16 -12Q-50 -12 -82 -11Z', ventre)
+    b += ar(poil, rose, 38) + L('M20 -14Q24 -34 42 -32', fonce, 2.2, 'opacity=".6"') + av(poil, rose, -32) + L('M-41 -14Q-38 -5 -36 2', fonce, 2, 'opacity=".6"')
+    b += C(-17, -45, 8.6, fonce) + C(-18, -44, 4.8, rose) + C(-44, -28, 3.8, '#2E221B') + C(-45.2, -29.3, 1.2, '#fff') + C(-86, -15, 4.6, rose) + L('M-70 -17L-61 -22M-70 -14.5L-59 -15', fonce, 1.4)
+    return placer(b, 5, -7)
+
+
+def pomme_de_pin(clair='#B57A45', moyen='#A06A3A', fonce='#7A4A2B'):
+    """Pomme de pin posée debout, écailles en quinconce, petite tige, 112 de haut. Ancrage : base."""
+    b = L('M-0.2 -98Q1 -108 7 -112', '#5F3B20', 7) + D('M-0.2 -102C34 -96 44 -48 36 -18Q28 0 0 0Q-28 0 -36 -18C-44 -48 -34 -96 -0.2 -102Z', fonce)
+    for i, (y, w) in enumerate(((-12, 30), (-28, 37), (-44, 37), (-60, 33), (-75, 25), (-89, 14))):
+        n = max(1, round(w / 9)); p = 2 * w / n
+        for j in range(n):
+            x = -w + j * p
+            b += D(f'M{x - .1:.1f} {y - 8}Q{x + p / 2:.1f} {y + 13} {x + p:.1f} {y - 8}Q{x + p / 2:.1f} {y - 15} {x:.1f} {y - 8}Z', clair if (i + j) % 2 else moyen)
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.

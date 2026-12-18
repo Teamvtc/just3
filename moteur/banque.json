@@ -709,6 +709,36 @@
     118
    ]
   },
+  "lampadaire": {
+   "ancrage": "bas",
+   "tags": [
+    "lampadaire",
+    "réverbère",
+    "lumière",
+    "rue",
+    "ville",
+    "nuit",
+    "soir",
+    "éclairage"
+   ],
+   "origine": "édition du 2026-12-18, dessin « victimes »",
+   "utilisations": [
+    {
+     "date": "2026-12-18",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -15,
+    -68,
+    30,
+    68
+   ],
+   "taille": [
+    30,
+    68
+   ]
+  },
   "loutre": {
    "ancrage": "centre",
    "tags": [
@@ -817,6 +847,38 @@
     71
    ]
   },
+  "musaraigne": {
+   "ancrage": "bas",
+   "tags": [
+    "musaraigne",
+    "souris",
+    "rongeur",
+    "petit animal",
+    "mammifère",
+    "animal",
+    "faune",
+    "biodiversité",
+    "espèce",
+    "forêt"
+   ],
+   "origine": "édition du 2026-12-18, dessin « musaraigne »",
+   "utilisations": [
+    {
+     "date": "2026-12-18",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -86,
+    -61,
+    168,
+    61
+   ],
+   "taille": [
+    168,
+    61
+   ]
+  },
   "neige": {
    "ancrage": "absolu",
    "tags": [
@@ -889,6 +951,38 @@
    "taille": [
     88,
     43
+   ]
+  },
+  "palais_justice": {
+   "ancrage": "bas",
+   "tags": [
+    "justice",
+    "tribunal",
+    "palais de justice",
+    "procès",
+    "loi",
+    "droit",
+    "colonnes",
+    "porte",
+    "cour",
+    "victimes"
+   ],
+   "origine": "édition du 2026-12-18, dessin « victimes »",
+   "utilisations": [
+    {
+     "date": "2026-12-18",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -140,
+    -134,
+    280,
+    134
+   ],
+   "taille": [
+    280,
+    134
    ]
   },
   "palmier": {
@@ -995,6 +1089,36 @@
    "taille": [
     42,
     52
+   ]
+  },
+  "pomme_de_pin": {
+   "ancrage": "bas",
+   "tags": [
+    "pomme de pin",
+    "pin",
+    "forêt",
+    "conifère",
+    "nature",
+    "automne",
+    "noël",
+    "montagne"
+   ],
+   "origine": "édition du 2026-12-18, dessin « musaraigne »",
+   "utilisations": [
+    {
+     "date": "2026-12-18",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -39,
+    -112,
+    77,
+    112
+   ],
+   "taille": [
+    77,
+    112
    ]
   },
   "pompe_essence": {
@@ -1192,6 +1316,38 @@
    "taille": [
     88,
     52
+   ]
+  },
+  "telephone_machine_a_sous": {
+   "ancrage": "bas",
+   "tags": [
+    "téléphone",
+    "smartphone",
+    "machine à sous",
+    "casino",
+    "addiction",
+    "jeu",
+    "réseaux sociaux",
+    "application",
+    "écran",
+    "argent"
+   ],
+   "origine": "édition du 2026-12-18, dessin « tiktok »",
+   "utilisations": [
+    {
+     "date": "2026-12-18",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -52,
+    -134,
+    157,
+    134
+   ],
+   "taille": [
+    157,
+    134
    ]
   },
   "verre_eau": {
