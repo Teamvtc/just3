@@ -82,6 +82,23 @@ VIF3 = ("""(()=>{const vu=Math.min(1,4*eio((t-T1+1.7)/1.5)); let s=`DZ`+`<g opac
  return s;})()""").replace('DZ', DZ).replace('MATS', mats).replace('BRUME', BRUME)
 S3 = Scene('j', fond=monts, sujet='', x=306, y=142, vie='fixe', entree='grandit', mystere='cache', haut=10, bas='#7F9F38', vif=VIF3, fixe=DZ + mats + cordes(), eclat=[], cx=292, sol=152, ysol=740, z1=1.5)
 
+# retouches pour la vidéo seulement, après la publication (demande de Simon, 19/12) : un vrai groin, et la pièce tombe de plus haut
+GROIN_AV = R(60, -68, 20, 29, ro2, 9) + C(67, -58, 2.6, '#8A2F5C') + C(67, -49, 2.6, '#8A2F5C')
+BOUCHE_AV = L('M49 -39H57', '#8A2F5C', 2.4)
+def groin():
+    b = D('M46 -75C56 -75 64 -72 75 -69V-41C67 -35 58 -30 44 -25Z', ro) + D('M40 -32Q62 -35 75 -46V-41C67 -35 58 -29 40 -22Z', ro2)
+    b += '<ellipse cx="75" cy="-55" rx="10" ry="15.5" fill="' + ro2 + '"/><ellipse cx="76.500" cy="-55" rx="8" ry="13" fill="#F9BCD2"/>'
+    return b + ''.join(f'<ellipse cx="{x}" cy="-55" rx="1.9" ry="4" fill="#8A2F5C"/>' for x in (73.5, 79.5))
+assert GROIN_AV in S1.d['sujet'] and BOUCHE_AV in S1.d['sujet']
+S1.d['sujet'] = S1.d['sujet'].replace(GROIN_AV, groin()).replace(BOUCHE_AV, L('M51 -36.500L60 -37.500', '#8A2F5C', 2.2))
+_i, _j = S1.d['vif'].index(' const g=eb('), S1.d['vif'].index('return s;})()')
+S1.d['vif'] = S1.d['vif'][:_i] + """ const TC=1.35, TG=TC+0.62, HAUT=-21, BAS=48, k=t-TG;   /* TC : la pièce tombe ; TG : elle gèle au ras de la fente */
+ const y=t<TC?HAUT+2*Math.sin(t*4):(k<0?HAUT+(BAS-HAUT)*Math.pow((t-TC)/(TG-TC),2):43+5*Math.exp(-k*5)*Math.cos(k*17)+1.3*Math.sin(t*2.3)), a=k>0?10*Math.exp(-k*4)*Math.sin(k*19)+2*Math.sin(t*2.1):9*Math.sin(t*3.4)*(t<TC?1:1-(t-TC)/(TG-TC));
+ s+=`<g transform="translate(290 ${y}) rotate(${a})">PIECE${k>0?`<g transform="scale(${0.55+0.45*eb(k/0.22)})"><rect x="-20" y="-20" width="40" height="40" rx="8" fill="#CFEBFF" opacity=".62"/><rect x="-20" y="-20" width="40" height="40" rx="8" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M-13 -4L-4 -13M-13 5L-9 1" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`:''}</g>`;
+ if(k>0&&k<0.45) for(let j=0;j<8;j++){const w=Math.PI*(0.04+0.92*j/7), d=22+34*eo(k/0.45); s+=`<circle cx="${290+d*Math.cos(w)}" cy="${46-d*Math.sin(w)*0.75}" r="${2.6*(1-k/0.45)+0.6}" fill="#CFEBFF"/>`;}
+ """.replace('PIECE', PIECE) + S1.d['vif'][_j:]
+S1.d['ysol'] = 768
+
 SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)
 def f2(n): return S2.image(n).replace('M210 174q12 -5 24 0t24 0', '')   # vague coupée par le bord du bandeau

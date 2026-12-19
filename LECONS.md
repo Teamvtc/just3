@@ -106,6 +106,9 @@ Comment ça marche :
 - 17/12, 10 h (Simon) : le surlignage du mot géant ne doit pas être déjà entamé à la première image (« c'est bizarre ») : rien, puis il apparaît d'un coup → corrigé dans le moteur (Monde et Le smile ; en France, il reste dès le début, sinon le mot est illisible sur le ciel prune).
 - 17/12, 18 h 45 (Simon), vidéo du chômage avec les grandes courbes : « un peu raté », « ça donne pas envie ». Il aimait la scène du bureau et voulait « quelque chose de discret sur la droite ou en fond, un petit truc » ; j'avais tout remplacé. **Quand il demande d'ajouter un élément, garder la scène qu'il aime et ajouter petit.** Montrer que ça monte ou que ça baisse n'est pas une règle : au cas par cas.
 
+- 19/12 (Simon), vidéos du soir : il aime « le format explicatif en deux temps après le titre », « clair et pédagogique », « on le voit bien sur la news du Japon avec le « Pourquoi » » : une deuxième page qui répond à la question que pose la première.
+- 19/12 (Simon), tirelire : il a demandé de refaire le groin (c'était un rectangle collé devant la tête : dessiner un museau qui sort de la tête, avec un disque ovale et deux narines) et de faire tomber la pièce de plus haut, « pour que le gel nous frustre » : **donner de l'élan au geste, puis le couper juste avant qu'il aboutisse**.
+
 ## Ce qui marche auprès du public
 
 - Bilan du 13/12 (première semaine, 7 au 12/12, chiffres Buffer) : TikTok 244 vues au total (3 à 4 vues par jour du 7 au 9/12, puis 75 à 80 à partir du 10/12, carrousel compris) ; Instagram 147 vues, portée 3 à 4 avec les carrousels, 9 puis 27 avec les Reels (11 et 12/12). Partages : 3 (TikTok 10/12) et 2 (TikTok 12/12). Abonnés : non fournis par Buffer. Une semaine, c'est trop peu pour conclure.
