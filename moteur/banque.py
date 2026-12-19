@@ -513,6 +513,61 @@ def pomme_de_pin(clair='#B57A45', moyen='#A06A3A', fonce='#7A4A2B'):
     return b
 
 
+def tirelire_cochon(clair='#FFC9DB', moyen='#F09DBD', fonce='#D9709A', trait='#8A2F5C', neige=True):
+    """Tirelire cochon de profil vers la droite, fente sur le dos, un peu de neige (neige=False pour l'enlever), 148 de large sur 110 de haut. Ancrage : bas des pattes."""
+    b = L('M-56 -58Q-72 -62 -70 -74Q-66 -82 -61 -74Q-60 -66 -74 -67', moyen, 4.5)
+    b += ''.join(R(x, -24, 18, 24, fonce, 5) for x in (-24, 30)) + R(-42, -26, 19, 26, moyen, 5) + R(14, -26, 19, 26, moyen, 5)
+    b += D('M-62 -54C-62 -82 -36 -94 -4 -94C34 -94 60 -80 62 -50C62 -24 34 -13 0 -13C-38 -13 -62 -26 -62 -54Z', clair)
+    b += D('M-60 -44C-56 -24 -34 -13 0 -13C34 -13 58 -22 62 -46C48 -30 26 -26 0 -26C-28 -26 -50 -30 -60 -44Z', moyen)
+    b += D('M30 -86Q34 -108 54 -110Q58 -94 46 -80Z', moyen) + D('M35 -87Q38 -101 50 -104Q52 -93 43 -83Z', fonce)
+    b += R(60, -68, 20, 29, moyen, 9) + C(67, -58, 2.6, trait) + C(67, -49, 2.6, trait)
+    b += C(46, -64, 4.2, '#3A0A22') + C(44.7, -65.4, 1.3, '#fff') + L('M49 -39H57', trait, 2.4)
+    b += f'<ellipse cx="-6" cy="-91" rx="18" ry="3.4" fill="{trait}"/>'
+    return b + (D('M-58 -66Q-48 -90 -27 -93Q-25 -86 -31 -82Q-36 -78 -40 -81Q-44 -72 -49 -73Q-53 -66 -58 -66Z', '#FFFFFF') if neige else '')
+
+
+def piece_glacon(glace=True):
+    """Pièce d'or prise dans un glaçon (glace=False : la pièce seule), 43 de côté. Ancrage : centre."""
+    b = C(0, 0, 15, '#D99A1C') + C(0, 0, 13, '#FFC93C') + R(-2.2, -7, 4.4, 14, '#D99A1C', 2)
+    return b + (R(-20, -20, 40, 40, '#CFEBFF', 8, 'opacity=".62"') + R(-20, -20, 40, 40, 'none', 8, 'stroke="#fff" stroke-width="2.6"') + L('M-13 -4L-4 -13M-13 5L-9 1', '#fff', 3) if glace else '')
+
+
+def navire_militaire(coque='#5B7891', moyen='#48637B', clair='#7F9AB0', fonce='#33495D'):
+    """Navire militaire générique, sans drapeau ni numéro, proue à gauche, 178 de large. Ancrage : ligne de flottaison (la coque descend de 10 : dessiner l'eau par-dessus)."""
+    b = D('M-96 -27L-40 -23H84L80 10H-74Z', coque) + D('M-79 1H82L80 10H-74Z', fonce)
+    b += R(-57, -34, 17, 11, moyen, 3) + L('M-56 -30L-76 -34', moyen, 3.4)
+    b += D('M-30 -23L-24 -48H14L18 -23Z', clair) + R(-21, -43, 32, 5, fonce, 1)
+    b += D('M-14 -48L-10 -62H4L8 -48Z', moyen) + L('M-3 -62V-84M-11 -74H5M-8 -80H2', fonce, 2.8)
+    return b + D('M22 -23L25 -40H42L45 -23Z', moyen) + D('M48 -23V-34H68V-23Z', clair)
+
+
+def mont_fuji(c='#86AED1', neige='#FFFFFF'):
+    """Grand volcan en cône évasé, sommet enneigé (style mont Fuji), 600 de large sur 119 de haut. Ancrage : milieu de la base."""
+    return D('M-300 0Q-110 -18 -32 -116L-17 -119L0.0 -115.500L17 -119L32 -116Q110 -18 300 0Z', c) + D('M-32 -116L-17 -119L0.0 -115.500L17 -119L32 -116Q44 -101 57 -86L43 -90L34 -76L19 -92L3 -72L-12 -91L-28 -76L-40 -91L-57 -86Q-44 -101 -32 -116Z', neige)
+
+
+def monastere_himalaya(mur='#FFFDF5', ombre='#EADFC6', bandeau='#A8442E', toiture='#F2A516', toiture2='#C97F12', bois='#5F3B20'):
+    """Forteresse-monastère de l'Himalaya (dzong) : murs blancs inclinés, bandeaux rouges, toits dorés, 176 de large sur 125 de haut. Ancrage : base, milieu."""
+    toit = lambda w, y, h=13: D(f'M{-w} {y}Q{-w * .5:.1f} {y - 3} {-w * .42:.1f} {y - h}H{w * .42:.1f}Q{w * .5:.1f} {y - 3} {w} {y}L{w - 4} {y + 4}H{-w + 4}Z', toiture) + R(-w + 4, y + 3, 2 * w - 8, 3, toiture2, 1)
+    fen = lambda x, y: R(x - 5, y - 1.5, 10, 14, bandeau, 1) + R(x - 3.5, y, 7, 11, bois, 1)
+    b = D('M-82 0L-76 -46H76L82 0Z', mur) + D('M40 0V-46H76L82 0Z', ombre) + R(-76.5, -46, 153, 10, bandeau) + toit(88, -50)
+    b += ''.join(fen(x, -28) for x in (-62, -42, 42, 62))
+    b += D('M-32 0L-27 -78H27L32 0Z', mur) + D('M14 0V-78H27L32 0Z', ombre) + R(-27.5, -78, 55, 11, bandeau) + toit(39, -82, 12)
+    b += R(-13, -102, 26, 10, bandeau) + toit(21, -104, 11) + L('M0.0 -114V-123', toiture, 3) + C(0, -116, 3, toiture)
+    b += ''.join(fen(x, -60) for x in (-13, 0, 13)) + ''.join(fen(x, -38) for x in (-13, 13))
+    return b + R(-8.5, -21, 17, 21, bandeau, 2) + R(-5.5, -18, 11, 18, bois, 1)
+
+
+def guirlande_drapeaux(dx=175, dy=52, creux=16, n=9, couleurs=('#3F8FC4', '#FFFFFF', '#E2523C', '#4FA25A', '#F7B719')):
+    """Guirlande de petits drapeaux colorés (drapeaux de prière, fête), tendue d'en haut à gauche vers en bas à droite (dx, dy). Ancrage : absolu, attache haute en (0, 0)."""
+    mx, my = dx / 2, dy / 2 + creux
+    b = L(f'M0.0 0Q{mx} {my} {dx} {dy}', '#7A5A2B', 1.3)
+    for i in range(n):
+        u = (i + .8) / (n + .6); x = 2 * u * (1 - u) * mx + u * u * dx; y = 2 * u * (1 - u) * my + u * u * dy
+        b += D(f'M{x - 4:.1f} {y - .5:.1f}H{x + 4:.1f}L{x + 5.5:.1f} {y + 10:.1f}H{x - 2.5:.1f}Z', couleurs[i % len(couleurs)])
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.

@@ -623,6 +623,37 @@
     132
    ]
   },
+  "guirlande_drapeaux": {
+   "ancrage": "absolu",
+   "tags": [
+    "guirlande",
+    "drapeaux",
+    "fanions",
+    "fête",
+    "prière",
+    "himalaya",
+    "népal",
+    "vent",
+    "kermesse"
+   ],
+   "origine": "édition du 2026-12-19, dessin « bhoutan »",
+   "utilisations": [
+    {
+     "date": "2026-12-19",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    0,
+    0,
+    175,
+    60
+   ],
+   "taille": [
+    175,
+    60
+   ]
+  },
   "helice_adn": {
    "ancrage": "absolu",
    "tags": [
@@ -847,6 +878,67 @@
     71
    ]
   },
+  "monastere_himalaya": {
+   "ancrage": "bas",
+   "tags": [
+    "bhoutan",
+    "himalaya",
+    "monastère",
+    "forteresse",
+    "temple",
+    "népal",
+    "tibet",
+    "asie",
+    "montagne"
+   ],
+   "origine": "édition du 2026-12-19, dessin « bhoutan »",
+   "utilisations": [
+    {
+     "date": "2026-12-19",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -88,
+    -123,
+    176,
+    123
+   ],
+   "taille": [
+    176,
+    123
+   ]
+  },
+  "mont_fuji": {
+   "ancrage": "bas",
+   "tags": [
+    "fuji",
+    "japon",
+    "volcan",
+    "montagne",
+    "neige",
+    "asie",
+    "tokyo",
+    "paysage"
+   ],
+   "origine": "édition du 2026-12-19, dessin « japon »",
+   "utilisations": [
+    {
+     "date": "2026-12-19",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -300,
+    -119,
+    600,
+    119
+   ],
+   "taille": [
+    600,
+    119
+   ]
+  },
   "musaraigne": {
    "ancrage": "bas",
    "tags": [
@@ -877,6 +969,37 @@
    "taille": [
     168,
     61
+   ]
+  },
+  "navire_militaire": {
+   "ancrage": "bas",
+   "tags": [
+    "navire",
+    "bateau",
+    "marine",
+    "guerre",
+    "armée",
+    "défense",
+    "mer",
+    "militaire",
+    "détroit"
+   ],
+   "origine": "édition du 2026-12-19, dessin « japon »",
+   "utilisations": [
+    {
+     "date": "2026-12-19",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -96,
+    -84,
+    180,
+    94
+   ],
+   "taille": [
+    180,
+    94
    ]
   },
   "neige": {
@@ -1062,6 +1185,37 @@
    "taille": [
     312,
     154
+   ]
+  },
+  "piece_glacon": {
+   "ancrage": "centre",
+   "tags": [
+    "pièce",
+    "glaçon",
+    "glace",
+    "gel",
+    "argent",
+    "prix",
+    "salaire",
+    "froid",
+    "budget"
+   ],
+   "origine": "édition du 2026-12-19, dessin « budget »",
+   "utilisations": [
+    {
+     "date": "2026-12-19",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -20,
+    -20,
+    40,
+    40
+   ],
+   "taille": [
+    40,
+    40
    ]
   },
   "pile_pieces": {
@@ -1348,6 +1502,38 @@
    "taille": [
     157,
     134
+   ]
+  },
+  "tirelire_cochon": {
+   "ancrage": "bas",
+   "tags": [
+    "tirelire",
+    "cochon",
+    "budget",
+    "épargne",
+    "argent",
+    "économies",
+    "impôts",
+    "livret",
+    "finances",
+    "hiver"
+   ],
+   "origine": "édition du 2026-12-19, dessin « budget »",
+   "utilisations": [
+    {
+     "date": "2026-12-19",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -74,
+    -110,
+    154,
+    110
+   ],
+   "taille": [
+    154,
+    110
    ]
   },
   "verre_eau": {
