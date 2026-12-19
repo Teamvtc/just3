@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-19",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Budget",
+   "ic": "chart-pie",
+   "s": "Les budgets 2027 de l'État et de la Sécu sont définitivement adoptés par 49.3, sans vote sur les textes.",
+   "d": "Les APL et la prime d'activité seront gelées en 2027. Les retraites de base suivront l'inflation.",
+   "src": "AFP, Ouest-France, MoneyVox",
+   "q": "Concrètement"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Japon",
+   "ic": "shield",
+   "s": "Le Japon veut consacrer 382 milliards d'euros à sa défense en cinq ans, soit 54 % de plus que le plan précédent.",
+   "d": "Tokyo voit la Chine comme son plus grand défi stratégique. Pour Pékin, ce plan est une « grave menace ».",
+   "src": "AFP, AP, Al Jazeera",
+   "q": "Pourquoi ?"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Bhoutan",
+   "ic": "mountain",
+   "s": "Le Bhoutan, petit royaume de l'Himalaya, est certifié sans paludisme par l'OMS, après 60 ans d'efforts.",
+   "d": "Entre autres, par le dépistage des travailleurs étrangers à la frontière et un travail commun avec l'Inde.",
+   "src": "AFP, Belga, ONU Info",
+   "q": "Comment ?"
+  }
+ ]
+}
