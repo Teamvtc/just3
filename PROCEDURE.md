@@ -263,7 +263,7 @@ Décidé par Simon le 19/12. Ce jour-là, une panne entre Buffer et TikTok a blo
    Si l'erreur a une autre cause claire (compte TikTok déconnecté, contenu refusé, limite de Buffer), la vidéo ne réglerait rien : pas de secours, prévenir Simon.
 2. **Pas de doublon** : s'il y a déjà une vidéo `reels/actu-DATE-secours.mp4` programmée ou publiée sur TikTok ce jour-là, s'arrêter.
 3. **Fabriquer** (environ 2 min) : `git pull`, puis
-   `python3 moteur/reel.py editions/DATE/actu.json reels/actu-DATE-secours.mp4 --accent les2 --effet surligne --musique musiques/essai-3.mp3 --son aucun --aligne gauche --marge 120`
+   `python3 moteur/reel.py editions/DATE/actu.json reels/actu-DATE-secours.mp4 --accent les2 --effet surligne --musique musiques/essai-3.mp3 --son aucun --aligne gauche --marge 60` (60 = 120 px dans la vidéo, la marge validée par Simon ; 120 serait deux fois trop)
    Regarder la planche `reels/actu-DATE-secours-controle.jpg` : bonne date, 3 infos, dessins présents, rien de coupé. Mauvaise : ne pas publier, prévenir Simon. Les textes sont ceux des slides, déjà relus : pas de relecteur.
 4. **Mettre en ligne** : commit, push, attendre le déploiement de Pages (étape 7.2).
 5. **Publier sur TikTok seulement** : revérifier que le carrousel est toujours en `error`, puis `create_post` avec `schedulingType: automatic`, `mode: shareNow`, `assets: [{video: {url: "https://teamvtc.github.io/just3/reels/actu-DATE-secours.mp4", metadata: {thumbnailOffset: 1000}}}]`, `metadata.tiktok: {title: <le titre du carrousel>, isAiGenerated: true}` et la **légende TikTok du carrousel, telle quelle**. Viser 8 h 15 à 8 h 30. **Après 9 h, ne rien publier** et prévenir Simon.
