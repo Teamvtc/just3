@@ -15,6 +15,8 @@ Décidé par Simon le 16/12 au soir (VIDEOS.md). On ne fige plus un seul paramè
 **Lecture** :
 - Pas de conclusion avant **2 cycles complets** (36 vidéos, du 17 au 28/12, chiffres complets le 31/12). Comparer des **médianes**. À environ 80 vues par vidéo, un écart ne compte que s'il va dans le même sens dans les deux cycles et dépasse un quart (par exemple 40 % contre 30 %).
 - Le 31/12 : dire à Simon ce qui ressort (rubrique, heure, type d'accroche, musique) et proposer **un** changement. Un morceau dans les deux derniers aux deux cycles peut être remplacé par un nouveau de Simon.
+  - **Horaires** (Simon, 19/12) : le 31/12, un point à part sur les 3 heures du soir, TikTok et Instagram séparés : on garde tout, ou on change **une** des 3 heures si elle est nettement derrière (piste de Claude : 12 h 30). **Le carrousel reste à 8 h** : on ne teste pas d'autre heure le matin.
+  - **Musiques** (Simon, 19/12) : il ajoutera peut-être des morceaux début 2027. Lui dire lesquels marchent le mieux et lesquels remplacer. (Conseil de Claude : n'ajouter un morceau à la rotation qu'entre deux cycles.)
 - Une vidéo qui fait 3 fois la médiane des vues : le lui dire tout de suite, et reprendre le même type d'accroche dans les deux jours.
 - À tout moment, Simon peut retirer un morceau : mettre à jour `MUSIQUES` dans `moteur/solo.py`.
 
