@@ -1,6 +1,6 @@
 # JUST 3 : la vidéo du jour (Reel), prototype
 
-> **Depuis le 17/12/2026, cette vidéo résumé n'est plus publiée.** Elle est remplacée par les 3 vidéos « une seule info » du soir (VIDEOS.md) et ne sert plus que de secours.
+> **Depuis le 17/12/2026, cette vidéo résumé n'est plus publiée.** Elle est remplacée par les 3 vidéos « une seule info » du soir (VIDEOS.md) et ne sert plus que de secours, en particulier sur TikTok quand le carrousel de 8 h échoue (PROCEDURE.md, étape 9 quater).
 
 État au 10 décembre 2026 (soir) : **publié tous les jours à partir du 11/12 (Instagram et TikTok).** Réglages : `--accent les2 --effet surligne --musique musiques/essai-3.mp3 --son aucun --aligne gauche` (musique par défaut ; en test en rotation avec 4 autres morceaux, voir TESTS.md) (voir PROCEDURE.md, étape 5). La musique fabriquée (`--son musique`) est abandonnée ; les ambiances `papier|bois|kalimba|piano` servent de repli ou de bruitages sous la musique. Ce qui suit décrit les versions précédentes.
 

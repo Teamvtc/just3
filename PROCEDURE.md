@@ -140,6 +140,7 @@ Une fois les 3 infos définitives (après la relecture), choisir pour chaque inf
    - Carrousel, tous les jours : `create_post` avec `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.instagram: {type: post, shouldShareToFeed: true, isAiGenerated: true}`. L'étiquette « Infos sur l'IA » de Meta fait office de mention IA. Joindre les 5 images Instagram dans l'ordre, chacune avec un `altText` qui reprend la rubrique, le mot et la phrase.
 7. **TikTok** : le carrousel photo à 8 h, tous les jours. (Les 3 vidéos du soir : étape 9 ter.)
    - Carrousel photo, à 8 h : `create_post` avec les 5 images TikTok, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` (8 h), `metadata.tiktok: {title: « Actu du jour : <sujet 1>, <sujet 2>, <sujet 3> » (90 signes au plus)}`.
+   - Si ce carrousel échoue, la tâche de contrôle de 8 h 10 publie la vidéo des 3 infos à la place (étape 9 quater). Rien à préparer le matin.
    - Les pièces jointes par adresse web (`url`) fonctionnent ; `upload_asset` n'est pas nécessaire.
 8. S'il est déjà plus de 8 h quand les carrousels sont prêts (et avant 9 h) : `mode: shareNow` pour eux (les vidéos gardent leurs heures du soir). Après 9 h, ne pas publier et prévenir Simon. (Une correction que Simon demande après publication suit l'étape 9, à toute heure.)
 9. Vérifier avec `get_post` que les publications sont bien programmées (statut et `dueAt`).
@@ -250,6 +251,24 @@ Suivre **VIDEOS.md** de bout en bout :
 5. Dans l'entrée du jour de JOURNAL.md, ajouter une ligne « Vidéos » : les 3 accroches et leur type, la note du relecteur, l'heure de début et de fin de cette étape (pour mesurer ce que ça coûte).
 
 **Changement demandé par Simon dans la journée** : VIDEOS.md, partie 5. Accepté jusqu'à 17 h 30 pour la première vidéo, et jusqu'à 30 minutes avant les deux autres.
+
+## 9 quater. Secours TikTok : la vidéo des 3 infos, SEULEMENT si le carrousel échoue
+
+Décidé par Simon le 19/12. Ce jour-là, une panne entre Buffer et TikTok a bloqué les carrousels photo (« An unknown error has occurred »), pas les vidéos. La même panne avait duré du 6 au 8/11. Ses mots : « Ok pour la vidéo les jours de panne UNIQUEMENT si le carrousel échoue (et on peut viser 8h15/30 si jamais c'est trop short avant) ».
+
+**Le matin ne change pas** : le carrousel TikTok est toujours programmé à 8 h, même si une panne est annoncée. C'est la tâche de contrôle de 8 h 10 qui fait le secours, pas l'édition du matin.
+
+1. **Condition** : le carrousel TikTok du jour est au statut `error`, avec une erreur inconnue ou liée à une panne. Jamais de vidéo s'il est `sent`. S'il est encore `scheduled` ou `sending`, revérifier toutes les 5 minutes jusqu'à 8 h 40 ; toujours pas d'erreur confirmée : pas de vidéo, prévenir Simon.
+   Si l'erreur a une autre cause claire (compte TikTok déconnecté, contenu refusé, limite de Buffer), la vidéo ne réglerait rien : pas de secours, prévenir Simon.
+2. **Pas de doublon** : s'il y a déjà une vidéo `reels/actu-DATE-secours.mp4` programmée ou publiée sur TikTok ce jour-là, s'arrêter.
+3. **Fabriquer** (environ 2 min) : `git pull`, puis
+   `python3 moteur/reel.py editions/DATE/actu.json reels/actu-DATE-secours.mp4 --accent les2 --effet surligne --musique musiques/essai-3.mp3 --son aucun --aligne gauche --marge 120`
+   Regarder la planche `reels/actu-DATE-secours-controle.jpg` : bonne date, 3 infos, dessins présents, rien de coupé. Mauvaise : ne pas publier, prévenir Simon. Les textes sont ceux des slides, déjà relus : pas de relecteur.
+4. **Mettre en ligne** : commit, push, attendre le déploiement de Pages (étape 7.2).
+5. **Publier sur TikTok seulement** : revérifier que le carrousel est toujours en `error`, puis `create_post` avec `schedulingType: automatic`, `mode: shareNow`, `assets: [{video: {url: "https://teamvtc.github.io/just3/reels/actu-DATE-secours.mp4", metadata: {thumbnailOffset: 1000}}}]`, `metadata.tiktok: {title: <le titre du carrousel>, isAiGenerated: true}` et la **légende TikTok du carrousel, telle quelle**. Viser 8 h 15 à 8 h 30. **Après 9 h, ne rien publier** et prévenir Simon.
+6. Vérifier le statut au bout de 2 minutes. Une seule tentative : si la vidéo échoue aussi, prévenir Simon.
+7. **Ne pas toucher au carrousel en erreur** : ni relance, ni brouillon, ni suppression. Buffer prévient qu'un post en erreur peut quand même être en ligne, et le 19/12 `edit_post` avec `saveToDraft` seul, après un `shareNow`, l'a apparemment renvoyé en publication (pour un vrai brouillon, ajouter `mode: customScheduled` et un `dueAt`).
+8. Instagram et les 3 vidéos du soir ne changent pas. Noter le secours dans l'entrée du jour de JOURNAL.md.
 
 ## 10. Le dimanche : bilan de la semaine
 
