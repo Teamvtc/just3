@@ -831,7 +831,17 @@ def calage(x, sc):
                                 'candidats': {round(float(c), 2): round(float(note(c)), 1) for c in cands}}
 
 
-def avec_musique(sc, total, chemin, musique, decalage=None, bruitages=None, niveau_bruitages=-9.0):
+def prolonger(x, i0, t, mesures):
+    """Prolonge un morceau à tempo fixe : à `t` secondes de la vidéo (début de musique i0, en échantillons), on revient `mesures`
+    mesures en arrière. Raccord ajusté à 30 ms près sur la ressemblance du son, fondu de 60 ms. Simon, 19/12."""
+    s, J, m = i0 + int(t * SR), int(round(mesures * BAR * SR)), x.mean(1); w = int(0.12 * SR); ref = m[s - w:s + w]
+    def ressemble(d):
+        y = m[s - J + d - w:s - J + d + w]; return float(np.dot(ref, y)) / (1e-9 + np.linalg.norm(y))
+    r = s - J + max(range(-int(0.03 * SR), int(0.03 * SR), 8), key=ressemble)
+    n = int(0.06 * SR); u = np.linspace(0, np.pi / 2, n)[:, None]
+    return np.concatenate([x[:s], x[s:s + n] * np.cos(u) + x[r:r + n] * np.sin(u), x[r + n:]])
+
+def avec_musique(sc, total, chemin, musique, decalage=None, bruitages=None, niveau_bruitages=-9.0, boucle=None):
     """Pose la musique calée sur la vidéo (fondu propre à la fin), éventuellement avec de petits bruitages dessous."""
     x, tinfo = lire_musique(musique)
     infos = {}
@@ -845,6 +855,9 @@ def avec_musique(sc, total, chemin, musique, decalage=None, bruitages=None, nive
     if decalage is None:
         decalage, infos = calage(x, sc)
     infos.update(tinfo)
+    if boucle and decalage < 0:                              # morceau trop court pour la vidéo : on le prolonge (sinon on n'y touche pas)
+        son = np.where(np.abs(x).max(1) > 10 ** (-40 / 20))[0][-1]; i1 = -int(round(decalage * SR))
+        if son - i1 < int(total * SR): x = prolonger(x, i1, *boucle); infos['boucle'] = boucle
     n = int(round(total * SR)); out = np.zeros((n, 2)); i0 = int(round(decalage * SR))
     if i0 >= 0:
         seg = x[:max(0, n - i0)]; out[i0:i0 + len(seg)] = seg

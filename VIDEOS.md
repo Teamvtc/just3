@@ -6,7 +6,9 @@ Validé par Simon le 16/12 au soir : ouverture B (« la scène ») et modèle «
 
 **But** : toucher des gens qui ne nous connaissent pas, puis les amener au profil. Le carrousel, lui, sert aux abonnés.
 
-## Le déroulé (19,8 s au plus, calé sur la musique)
+## Le déroulé (22,2 s au plus, calé sur la musique)
+
+**Durée au nombre de signes (Simon, 19/12, à partir du 20/12) : 16 signes par seconde.** Chaque page dure son nombre de signes (mot géant compris) divisé par 16, arrondi au-dessus à la demi-mesure (1,2 s). Le moteur s'en charge. Si la musique devient trop courte, il la prolonge en revenant quelques mesures en arrière (`musiques/boucles-solo.json`). Le tableau ci-dessous donne le cas le plus long ; toujours utiliser T1, T2, T3 et FIN dans les scènes.
 
 Rythme ralenti le 18/12 au soir (Simon : « Les vidéos avec une seule info sont trop rapides au niveau des textes, on a pas le temps de les lire correctement. Modifie ça pour demain. »), à partir du 19/12 : environ 15 signes à lire par seconde au lieu de 25. Le moteur calcule les temps (`rythme()` dans `moteur/solo.py`) ; T1, T2, T3 et FIN ci-dessous.
 
@@ -15,10 +17,10 @@ Rythme ralenti le 18/12 au soir (Simon : « Les vidéos avec une seule info sont
 | 0 à 3,6 s (T1) | **Ouverture** : une scène plein écran qui vit déjà, une accroche de deux lignes et un mot géant. Lisible dès la première image. Rien au-dessus de l'accroche, à part le logo et la date (« L'une des 3 infos du jour. » retiré par Simon le 18/12). |
 | 3,6 s | **La révélation** : le sujet entre en scène, pile sur le changement de la musique. |
 | 4,2 à 10,8 s (T2) | Le mot géant du jour et la phrase de la slide, mot pour mot, avec un passage surligné. |
-| 10,8 à 16,8 s (T3) | **Deuxième page** : « Pourquoi ? », « Et après ? », « Qui ? »… et une phrase tirée du détail déjà vérifié. |
-| 16,8 à 19,8 s (FIN) | Fin : les 3 mots du jour, celui qu'on vient de voir coché, « Les 2 autres sont sur le profil. » |
+| 10,8 à 19,2 s (T3) | **Deuxième page** : « Pourquoi ? », « Et après ? », « Qui ? »… et une phrase tirée du détail déjà vérifié. |
+| 19,2 à 22,2 s (FIN) | Fin : les 3 mots du jour, celui qu'on vient de voir coché, « Les 2 autres sont sur le profil. » |
 
-Quand la deuxième page tient en 60 signes, elle ne dure que 4,8 s (T3 = 15,6 s, FIN = 18,6 s).
+Plus court si les textes sont courts : au moins 6 s pour l'info et 4,8 s pour la deuxième page.
 
 Le gabarit (polices, couleurs, textes fixes, rythme, page de fin) est validé : on n'y touche pas. Chaque jour, on n'écrit que les accroches, la deuxième page et les scènes.
 
@@ -63,7 +65,7 @@ Sans scène (pas de `SCENES` dans le fichier), le moteur anime simplement le des
 
 1. `python3 moteur/solo.py DATE --planche` (10 s) : regarder les 3 planches de `/tmp`, corriger les textes et les scènes.
 2. `python3 moteur/solo.py DATE` (environ 1 min 30) : écrit `reels/actu-DATE-france.mp4`, `-monde.mp4`, `-smile.mp4` et leurs planches. La **musique et l'heure** du jour sont choisies par le moteur (`python3 moteur/solo.py plan DATE`). `soucis` doit être vide.
-3. **Un seul relecteur indépendant** (sous-agent) pour les 3 vidéos. Il reçoit les 3 fichiers, les planches, `actu.json`, `videos.json` et l'étalon. Il vérifie : accroches exactes et pas exagérées par rapport aux faits ; lisibilité ; textes qui se chevauchent, surtout aux changements de scène (3,6 s, 10,8 s, 16,8 s ou 15,6 s) ; temps de lecture suffisant ; dessins bizarres ; envie de rester. Réponse : note sur 20 et défauts `BLOQUANT` ou mineurs.
+3. **Un seul relecteur indépendant** (sous-agent) pour les 3 vidéos. Il reçoit les 3 fichiers, les planches, `actu.json`, `videos.json` et l'étalon. Il vérifie : accroches exactes et pas exagérées par rapport aux faits ; lisibilité ; textes qui se chevauchent, surtout aux changements de scène (donner au relecteur les temps exacts : `rythme()`, T1, T2, T3) ; temps de lecture suffisant ; dessins bizarres ; envie de rester. Réponse : note sur 20 et défauts `BLOQUANT` ou mineurs.
 4. **Une seule passe de correction**, vérifiée soi-même, sans nouveau relecteur (règle de Simon). Une vidéo sous 16/20 après correction : passer au dessin fixe, ou ne pas la publier et le dire.
 
 ## 4. Programmer dans Buffer (6 posts)

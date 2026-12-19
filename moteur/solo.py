@@ -25,11 +25,13 @@ T1, T2, T3, FIN = BAR, 3 * BAR, 4.5 * BAR, 5.75 * BAR                 # ancien r
 
 
 def rythme(i, x):
-    """Temps des changements de page pour une info (Simon, 18/12 : textes trop rapides). En demi-mesures, pour rester sur le
-    temps de la musique : ouverture 1,5 mesure, l'info 3 mesures, deuxième page 2,5 mesures (2 si elle tient en 60 signes), fin 1,25.
-    Soit environ 15 signes par seconde à lire. 19,8 s au plus : la musique la plus courte, une fois calée, en offre 19,8."""
-    t1 = 1.5 * BAR; t2 = t1 + 3 * BAR; t3 = t2 + (2 if len(x['texte2']) <= 60 else 2.5) * BAR
+    """Temps des changements de page pour une info. Simon, 19/12 : la durée dépend du nombre de signes, 16 par seconde à partir du 20/12.
+    Chaque page dure signes / 16, arrondi à la demi-mesure (1,2 s) au-dessus, pour rester sur le temps de la musique.
+    Ouverture 3,6 s et fin 3 s, fixes. 22,2 s au plus avec les limites de texte ; la musique est prolongée si besoin (boucles-solo.json)."""
+    duree = lambda n, mini: max(mini, math.ceil(round(n / SIGNES_S / (BAR / 2), 3)) * BAR / 2)
+    t1 = 1.5 * BAR; t2 = t1 + duree(len(i['word']) + len(i['s']), 2.5 * BAR); t3 = t2 + duree(len(x['mot2']) + len(x['texte2']), 2 * BAR)
     return round(t1, 3), round(t2, 3), round(t3, 3), round(t3 + 1.25 * BAR, 3)
+SIGNES_S = 16                                                        # vitesse de lecture choisie par Simon le 19/12
 NOMS = ['france', 'monde', 'smile']
 FORT = ['#FF9DC2', '#7FC6F7', '#FFC93C']                              # surlignage du passage fort, par rubrique
 ENCRE_OUV = [HBG, C[1][1], C[2][1]]                                   # texte de l'ouverture (ciel prune : crème)
@@ -270,7 +272,7 @@ def fabriquer(date, k, planche=False):
         res = dict(video=NOMS[k], planche=controle, scene='animée' if sc[k] else 'dessin fixe (secours)', **r)
         if not planche:
             cal = json.load(open(f'{REPO}/musiques/calages-solo.json'))[pl['fichier']] + (t1 - BAR)   # calages faits pour une ouverture de 2,4 s
-            reel.avec_musique([(0, t1), (t1, t2), (t2, t3), (t3, fin)], fin, tmp + '/son.wav', f"{REPO}/musiques/{pl['fichier']}", cal)
+            reel.avec_musique([(0, t1), (t1, t2), (t2, t3), (t3, fin)], fin, tmp + '/son.wav', f"{REPO}/musiques/{pl['fichier']}", cal, boucle=json.load(open(f'{REPO}/musiques/boucles-solo.json')).get(pl['fichier']))
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', tmp + '/%05d.jpg', '-i', tmp + '/son.wav', '-af', 'volume=-0.8dB', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
                             '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', base + '.mp4'], check=True)
             res.update(fichier=base + '.mp4', musique=pl['musique'], heure=pl['heure'], duree_s=round(fin, 1))
