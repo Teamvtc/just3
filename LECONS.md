@@ -80,7 +80,7 @@ Comment ça marche :
 - 17/12 (dessins) : derrière l'objet principal, ni immeubles ni fenêtres allumées : un objet sombre s'y perd. Laisser le ciel.
 - 19/12 (dessins) : une arme dessinée ne doit rien viser : le canon du navire tombait sur un portique de sanctuaire (contresens). Et un animal souriant au-dessus d'une mauvaise nouvelle (aides gelées) paraît moqueur : bouche neutre.
 - 19/12 (vidéos) : le geste du dessin doit aller dans le sens de l'accroche : une pièce qui tombe dans la tirelire contredisait « APL gelées » ; elle est maintenant prise dans un glaçon. Et le sujet doit être reconnaissable avant 1 s, pas seulement à la révélation.
-- 19/12 : le carrousel TikTok de 8 h a échoué chez TikTok et personne ne l'a su avant 17 h 16. « Programmé » ne veut pas dire « publié » : dès qu'une conversation reprend après 8 h, regarder d'abord le statut réel (`sent`, `error`, `draft`) des publications du jour.
+- 19/12 : dans la conversation du matin, j'ai annoncé comme nouveau l'échec du carrousel TikTok et proposé un contrôle à 8 h 15, alors que la tâche de 8 h 10 l'avait déjà signalé et que Simon avait tout réglé dans une autre conversation. Avant de signaler un problème ou de proposer une tâche : `git pull`, puis lire JOURNAL.md, PROCEDURE.md et la liste des tâches planifiées.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 
 ## Goûts de Simon
