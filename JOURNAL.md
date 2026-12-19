@@ -142,3 +142,12 @@ Modèle :
 - Leçon : pattes d'un petit animal cachées par le sol ; deuxième page d'une vidéo qui contredisait la première (LECONS.md)
 - Vidéos : « Va changer » (affirmation, 19 h 30, A Fresh Start), « 1,9 milliard € » (chiffre, 21 h, Sunny Morning Pick 2), « Devine lequel » (devine, 18 h, Morning Briefing) ; relecteur 14, 18 et 17/20, puis une passe de correction (règle actuelle des 48 ans mal comprise, confetti blanc comme une larme) ; étape de 7 h 03 à 7 h 12
 - Simon (14 h) : « L'une des 3 infos du jour » à retirer des vidéos, deuxième page plus courte et naturelle (musaraigne) ; deuxième page France réécrite sans qu'il l'ait demandé → refusée, texte d'origine remis. Vidéos validées à 14 h 10 : smile -v2, France -v3, monde -v2, remplacées sur TikTok et Instagram à 14 h 14. Buffer : `upload_asset` refusé (autorisation manquante), `edit_post` avec `video.url` fonctionne
+
+## 2026-12-19 (samedi) · Actu
+
+- Infos : FRANCE « Budget » (budgets 2027 de l'État et de la Sécu définitivement adoptés le 18/12) · MONDE « Japon » (nouvelle stratégie de sécurité, 382 milliards d'euros en cinq ans) · LE SMILE « Bhoutan » (certifié sans paludisme par l'OMS, annonce du 16/12)
+- Écartées de justesse : interdiction des voitures chinoises aux États-Unis (M2, signature attendue, voitures déjà le 16/12), projet de loi logement (F2, retour au Sénat), espérance de vie record au Royaume-Uni (S2)
+- Relecteurs : faits OK (retraites « de base » précisé) · forme BLOQUANT (« sans censure du gouvernement » ambigu) · idée 7/6/8,5 puis 8,5/8,5 (sourire du cochon et torii visé par le canon, enlevés) · dessin 8,5/7/8,5 puis 8,5/8,5/9 · corrigé
+- Publication : carrousels programmés à 8 h (Instagram, TikTok) ; relevé du 16/12 noté dans TESTS.md ; les 6 vidéos du 18/12 sont bien parties (statut `sent`)
+- Leçon : ce que vise une arme dessinée, bouche d'un animal, geste du dessin opposé à l'accroche (LECONS.md)
+- Vidéos : « APL gelées » (affirmation, 21 h, Morning Fingerpicks), « 382 milliards € » (chiffre, 18 h, Sunny Café Groove), « Mais laquelle ? » (question, 19 h 30, Morning Light) ; relecteur 17, 15 et 16/20, puis une passe de correction (pièce prise dans la glace, navire visible dès le début, deuxième page du Bhoutan) ; étape de 7 h 02 à 7 h 12 ; premier jour du rythme ralenti (19,8 s)

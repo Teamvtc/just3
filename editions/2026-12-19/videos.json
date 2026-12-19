@@ -1,0 +1,29 @@
+[
+ {
+  "type": "affirmation",
+  "ligne": "Aides au logement : pas de|hausse prévue en 2027.",
+  "geant": "APL gelées",
+  "fort": "définitivement adoptés",
+  "mot2": "Concrètement",
+  "texte2": "Les APL et la prime d'activité seront gelées en 2027. Les retraites de base suivront l'inflation.",
+  "fort2": "seront gelées"
+ },
+ {
+  "type": "chiffre",
+  "ligne": "Défense : en cinq ans,|le Japon veut dépenser",
+  "geant": "382 milliards €",
+  "fort": "54 %",
+  "mot2": "Pourquoi ?",
+  "texte2": "Tokyo voit la Chine comme son plus grand défi stratégique. Pour Pékin, ce plan est une « grave menace ».",
+  "fort2": "la Chine"
+ },
+ {
+  "type": "question",
+  "ligne": "Un royaume de l'Himalaya|a vaincu une maladie.",
+  "geant": "Mais laquelle ?",
+  "fort": "sans paludisme",
+  "mot2": "Et avant ?",
+  "texte2": "Au plus fort du paludisme, le Bhoutan comptait près de 40 000 cas en un an.",
+  "fort2": "40 000 cas"
+ }
+]

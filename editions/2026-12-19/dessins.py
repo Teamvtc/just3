@@ -22,10 +22,10 @@ PIECE = C(0, 0, 15, '#D99A1C') + C(0, 0, 13, '#FFC93C') + R(-2.2, -7, 4.4, 14, '
 def sapin(x, s): return G(R(-3, -8, 6, 10, '#4E1634') + ''.join(D(f'M0.0 {-y - h}L{w} {-y}H{-w}Z', '#6B1D47') for y, h, w in ((6, 26, 19), (20, 24, 15), (34, 24, 11))) + D('M0.0 -58L6 -46Q0 -42 -6 -46Z', '#FFE9F2'), x, 150, s)
 sol_f = D('M0 136Q130 112 280 130T540 118V176H0Z', '#9A3A69') + sapin(438, .86) + sapin(474, .62) + D('M0 148Q150 140 300 147T540 144V176H0Z', '#FFE9F2') + D('M0 163Q180 155 330 162T540 159V176H0Z', '#F2C4D6')
 PIECE_JS = """(()=>{let s='';for(let j=0;j<40;j++){const a=(k)=>{const v=Math.sin((j+k)*127.1+31.7)*43758.5453;return v-Math.floor(v)},h=160,u=((a(50)*h+(20+14*a(1))*(t+9))%h),x=-60+660*a(9)+8*Math.sin(t*1.5+j);s+=`<circle cx="${x}" cy="${u-10}" r="${1.6+1.6*a(3)}" fill="#fff" opacity="${0.85*Math.min(1,Math.max(0,(u-22)/30))}"/>`}
- const X=290, haut=(d)=>{const u=(t-d)/0.5; return u<0?38+2.5*Math.sin(t*4):38+60*Math.min(1,u*u)}; let y; if(t<T1) y=haut(T1-0.5); else {const n=[T1+3.4,T2+3].find(d=>t<d+0.6&&t>d-1.2); if(n===undefined) return s; const z=t-(n-1.2); y=z<0.4?-30+68*eo(z/0.4):haut(n);}
- if(y<97) s+=`<g transform="translate(${X} ${y}) rotate(${t<T1-0.5?10*Math.sin(t*3):0})">PIECE</g>`; return s;})()""".replace('PIECE', PIECE)
+ const g=eb((t-T1+1.5)/0.35), y=t<T1-1.5?12+32*eio(t/(T1-1.6)):44+(t<T1-1?0:2.2*Math.sin(t*2.3)), a=t>T1-1.5?2.2*Math.sin(t*2.1):9*Math.sin(t*3.4);
+ s+=`<g transform="translate(290 ${y}) rotate(${a})">PIECE${t>T1-1.5?`<g transform="scale(${g})"><rect x="-20" y="-20" width="40" height="40" rx="8" fill="#CFEBFF" opacity=".62"/><rect x="-20" y="-20" width="40" height="40" rx="8" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M-13 -4L-4 -13M-13 5L-9 1" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`:''}</g>`; return s;})()""".replace('PIECE', PIECE)
 flocons = ''.join(C(x, y, r, '#fff', 'opacity=".9"') for x, y, r in ((176, 60, 2.4), (206, 100, 2), (228, 34, 2.6), (374, 52, 2), (404, 98, 2.6), (430, 78, 2), (120, 112, 2.4), (60, 104, 2), (500, 96, 2.4), (556, 80, 2), (470, 80, 2)))
-S1 = Scene('r', fond=sol_f, sujet=cochon(), x=XC, y=158, s=1.0, haut=110, bas='#E3A6C0', vif=PIECE_JS, fixe=flocons + G(PIECE, 290, 56), entree='grandit', mystere='visible', vie='respire', eclat=['#FFC93C', '#FFFFFF'], cx=300, sol=152, ysol=730, z1=1.5)
+S1 = Scene('r', fond=sol_f, sujet=cochon(), x=XC, y=158, s=1.0, haut=110, bas='#E3A6C0', vif=PIECE_JS, fixe=flocons + G(PIECE, 290, 56), entree='grandit', mystere='visible', vie='respire', eclat=[], cx=300, sol=152, ysol=730, z1=1.5)
 
 # --- Monde : la mer, le mont Fuji, et un navire gris qui passe
 fuji = D('M0 152Q190 134 268 36L283 33L300 36.500L317 33L332 36Q410 134 600 152V176H0Z', '#86AED1') + D('M268 36L283 33L300 36.500L317 33L332 36Q344 51 357 66L343 62L334 76L319 60L303 80L288 61L272 76L260 61L243 66Q256 51 268 36Z', '#FFFFFF')
@@ -41,8 +41,8 @@ def navire():
     b += D('M22 -23L25 -40H42L45 -23Z', g2) + D('M48 -23V-34H68V-23Z', g3)
     return b
 NAV = navire()
-NAV_JS = """(()=>{let s=[0,1,2].map(i=>{const x=((i*300+t*16)%900)-190,y=[6,-14,52][i];return `<g fill="#fff" opacity=".65"><rect x="${x}" y="${y}" width="92" height="15" rx="7.5"/><rect x="${x+20}" y="${y-10}" width="48" height="19" rx="9.5"/></g>`}).join('');
- const x=t<T1-0.9?610-26*t:(()=>{const x0=610-26*(T1-0.9);return x0+(346-x0)*eio((t-T1+0.9)/1.7)})(), y=152+1.8*Math.sin(t*2.1), x2=x-5*Math.max(0,t-T1-0.8)*0.35;
+NAV_JS = """(()=>{let s=[0,1,2].map(i=>{const x=((i*300+t*16)%900)-190,y=[26,44,62][i];return `<g fill="#fff" opacity=".65"><rect x="${x}" y="${y}" width="92" height="15" rx="7.5"/><rect x="${x+20}" y="${y-10}" width="48" height="19" rx="9.5"/></g>`}).join('');
+ const x=t<T1-0.9?505-30*t:(()=>{const x0=505-30*(T1-0.9);return x0+(346-x0)*eo((t-T1+0.9)/2.2)})(), y=152+1.8*Math.sin(t*2.1), x2=x-5*Math.max(0,t-T1-0.8)*0.35;
  return s+`<g transform="translate(${x2} ${y}) rotate(${0.9*Math.sin(t*1.7)})">NAV</g>`;})()""".replace('NAV', NAV)
 S2 = Scene('b', fond=fuji + cote, sujet='', x=300, y=154, vie='fixe', entree='grandit', mystere='cache', haut=10, bas='#2F86B3', ambiance='eau', vif=NAV_JS,
            fixe=G(NAV, 330, 152), eclat=[], cx=300, sol=152, ysol=730, z1=1.5)
@@ -74,13 +74,13 @@ def cordes(t=0):
     return s
 mats = L('M446 152V116M168 154V122', bois, 3.4)
 DZ = G(dzong(), 306, 142, .92)
-BRUME = '<g fill="#FFFDF2"><rect x="-70" y="-14" width="140" height="28" rx="14"/><rect x="-44" y="-30" width="70" height="38" rx="19"/><rect x="0" y="-24" width="48" height="30" rx="15"/></g>'
-VIF3 = ("""(()=>{let s=`DZ`+`MATS`; const C=['#3F8FC4','#FFFFFF','#E2523C','#4FA25A','#F7B719'];
+BRUME = '<g><rect x="-70" y="-14" width="140" height="28" rx="14"/><rect x="-44" y="-30" width="70" height="38" rx="19"/><rect x="0" y="-24" width="48" height="30" rx="15"/></g>'
+VIF3 = ("""(()=>{const vu=Math.min(1,4*eio((t-T1+1.7)/1.5)); let s=`DZ`+`<g opacity="${vu}">MATS`; const C=['#3F8FC4','#FFFFFF','#E2523C','#4FA25A','#F7B719'];
  for(const [x0,y0,x1,y1,cr,n] of [[341,66,446,118,16,9],[271,66,168,124,16,9]]){const mx=(x0+x1)/2, my=(y0+y1)/2+cr+3*Math.sin(t*1.7); s+=`<path d="M${x0} ${y0}Q${mx} ${my} ${x1} ${y1}" fill="none" stroke="#7A5A2B" stroke-width="1.3"/>`;
   for(let i=0;i<n;i++){const u=(i+.8)/(n+.6),x=(1-u)**2*x0+2*u*(1-u)*mx+u*u*x1,y=(1-u)**2*y0+2*u*(1-u)*my+u*u*y1,w=2.2+3*Math.sin(t*6+i*.9); s+=`<path d="M${x-4} ${y-.5}H${x+4}L${x+4+w} ${y+10}H${x-4+w}Z" fill="${C[i%5]}"/>`}}
- const o=eio((t-T1+0.9)/1.3); for(const [x,y,k,d] of [[230,122,1.25,-1],[384,120,1.3,1],[300,92,1.2,-1],[340,62,1.05,1],[262,58,1,-1],[306,130,1.35,1],[306,34,0.8,-1]]){const a=Math.max(0,1-Math.max(0,(o-.45)/.55)); if(a>0) s+=`<g transform="translate(${x+d*(6*Math.sin(t*1.3+x)+5*t+260*o)} ${y+2*Math.sin(t*1.9+y)}) scale(${k})" opacity="${a}">BRUME</g>`}
+ s+='</g>'; const o=eio((t-T1+1.7)/1.5); for(const [x,y,k,d] of [[230,122,1.25,-1],[384,120,1.3,1],[300,92,1.2,-1],[340,62,1.05,1],[262,58,1,-1],[306,130,1.35,1],[306,34,0.8,-1]]){const a=Math.max(0,1-Math.max(0,(o-.45)/.55)); if(a>0) s+=`<g transform="translate(${x+d*(6*Math.sin(t*1.3+x)+5*t+260*o)} ${y+2*Math.sin(t*1.9+y)}) scale(${k})" opacity="${a}" fill="${k>1.22?'#FFFDF5':'#FFF1C9'}">BRUME</g>`}
  return s;})()""").replace('DZ', DZ).replace('MATS', mats).replace('BRUME', BRUME)
-S3 = Scene('j', fond=monts, sujet='', x=306, y=142, vie='fixe', entree='grandit', mystere='cache', haut=10, bas='#7F9F38', vif=VIF3, fixe=DZ + mats + cordes(), eclat=[], cx=306, sol=152, ysol=740, z1=1.5)
+S3 = Scene('j', fond=monts, sujet='', x=306, y=142, vie='fixe', entree='grandit', mystere='cache', haut=10, bas='#7F9F38', vif=VIF3, fixe=DZ + mats + cordes(), eclat=[], cx=292, sol=152, ysol=740, z1=1.5)
 
 SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)

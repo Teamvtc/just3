@@ -1,0 +1,121 @@
+[
+ {
+  "rubrique": "FRANCE",
+  "note": 90,
+  "sujet": "Les budgets 2027 de l'État et de la Sécu définitivement adoptés par 49.3",
+  "retenu": true,
+  "sources": [
+   "AFP",
+   "Ouest-France",
+   "MoneyVox",
+   "Politique Matin"
+  ]
+ },
+ {
+  "rubrique": "FRANCE",
+  "note": 72,
+  "sujet": "L'Assemblée adopte le projet de loi logement en nouvelle lecture (passoires énergétiques, rénovation urbaine)",
+  "retenu": false,
+  "raison": "vote du 16/12, le texte repart au Sénat le 13 janvier",
+  "code": "F2",
+  "sources": [
+   "AFP",
+   "MoneyVox"
+  ]
+ },
+ {
+  "rubrique": "FRANCE",
+  "note": 66,
+  "sujet": "Les victimes de violences sexuelles ou conjugales seront prévenues de la libération de leur agresseur",
+  "retenu": false,
+  "raison": "vote du 14/12, thème très proche de l'info France du 18/12 ; à revérifier avant tout échange",
+  "code": "F3",
+  "sources": [
+   "Le Média Positif",
+   "LCP"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 85,
+  "sujet": "Le Japon adopte une nouvelle stratégie de sécurité et 382 milliards d'euros de défense en cinq ans",
+  "retenu": true,
+  "sources": [
+   "AFP",
+   "AP",
+   "Al Jazeera",
+   "The Defense Post"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 82,
+  "sujet": "Le Congrès américain vote l'interdiction des voitures chinoises pour au moins 15 ans",
+  "retenu": false,
+  "raison": "vote du 17/12, signature de Donald Trump attendue ; voitures déjà en Monde le 16/12",
+  "code": "M2",
+  "sources": [
+   "AFP",
+   "SCMP",
+   "News Tribune"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 74,
+  "sujet": "L'ONU fixe les conditions du retrait des Casques bleus du Liban, présents depuis 1978",
+  "retenu": false,
+  "raison": "fin de mission déjà décidée en août 2025",
+  "code": "M3",
+  "sources": [
+   "AP (PBS)",
+   "Arab News"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 70,
+  "sujet": "Le Congrès américain passe outre un veto de Donald Trump sur les dossiers Epstein",
+  "retenu": false,
+  "raison": "sujet de crimes sexuels deux jours de suite",
+  "sources": [
+   "Morning Star",
+   "presse américaine"
+  ]
+ },
+ {
+  "rubrique": "LE SMILE",
+  "note": 86,
+  "sujet": "Le Bhoutan certifié sans paludisme par l'OMS",
+  "retenu": true,
+  "sources": [
+   "AFP",
+   "Belga",
+   "ONU Info"
+  ]
+ },
+ {
+  "rubrique": "LE SMILE",
+  "note": 74,
+  "sujet": "L'espérance de vie atteint un record au Royaume-Uni (83,3 ans pour une fille, 79,4 ans pour un garçon)",
+  "retenu": false,
+  "raison": "hausse de quelques semaines seulement, écarts entre régions",
+  "code": "S2",
+  "sources": [
+   "ONS",
+   "Positive News"
+  ]
+ },
+ {
+  "rubrique": "LE SMILE",
+  "note": 70,
+  "sujet": "Premier test sanguin de dépistage de plusieurs cancers autorisé aux États-Unis",
+  "retenu": false,
+  "raison": "annonce du 15/12, produit d'une entreprise ; bénéfice à vérifier avant tout échange",
+  "code": "S3",
+  "sources": [
+   "ABC News",
+   "Healio"
+  ]
+ }
+]

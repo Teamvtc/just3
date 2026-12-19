@@ -49,6 +49,7 @@ Comment ça marche :
 - 18/12 : « première espèce depuis 1938 » ne valait que pour les animaux trouvés sur le terrain (d'autres ont été reconnues par la génétique). Pour un « premier depuis », chercher l'exception, puis la dire en mots simples (« la dernière découverte comparable »).
 - 18/12 : lire aussi ce que chaque source affichée dit du détail : Le Club des Juristes portait l'amende de TikTok, pas les mesures exigées. Remplacé par un média qui les donne.
 - 18/12 (vidéos) : la deuxième page se lit seule. Après « fin du délai », « peut porter plainte jusqu'à ses 48 ans » passait pour la nouvelle règle : dire que la loi n'est pas encore en vigueur.
+- 19/12 : « les retraites suivront l'inflation » ne valait que pour les retraites de base (règle du périmètre). Et « sans censure du gouvernement » se lisait « le gouvernement n'a rien censuré » : dans une phrase sur le 49.3, dire « sans vote sur les textes ».
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 
 ## Écriture
@@ -77,6 +78,8 @@ Comment ça marche :
 - 16/12 (dessins) : sur Instagram, la pastille de progression couvre le coin haut droit du bandeau (x > 440, y < 68) : même un décor détaillé (armoires, voyants) y paraît coupé. Garder les objets entre x = 165 et x = 435. Pour un animal ou un objet dans l'eau, dessiner l'eau par-dessus.
 - 18/12 (dessins) : un petit animal posé derrière un sol (`devant`) : vérifier que ses pieds se voient, et ne rien mettre de plus petit que lui à côté s'il doit paraître minuscule. En vidéo, pas de confetti blanc près des yeux (on dirait une larme).
 - 17/12 (dessins) : derrière l'objet principal, ni immeubles ni fenêtres allumées : un objet sombre s'y perd. Laisser le ciel.
+- 19/12 (dessins) : une arme dessinée ne doit rien viser : le canon du navire tombait sur un portique de sanctuaire (contresens). Et un animal souriant au-dessus d'une mauvaise nouvelle (aides gelées) paraît moqueur : bouche neutre.
+- 19/12 (vidéos) : le geste du dessin doit aller dans le sens de l'accroche : une pièce qui tombe dans la tirelire contredisait « APL gelées » ; elle est maintenant prise dans un glaçon. Et le sujet doit être reconnaissable avant 1 s, pas seulement à la révélation.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 
 ## Goûts de Simon
