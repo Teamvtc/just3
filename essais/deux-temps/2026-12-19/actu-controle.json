@@ -1,11 +1,9 @@
 {
- "contenu": [
-  "textes trop longs pour tenir sous le dessin : raccourcir la phrase ou le détail le plus long"
- ],
+ "contenu": [],
  "instagram": [],
  "tiktok": [],
- "instagram_taille_texte": 0.97,
- "tiktok_taille_texte": 0.88,
+ "instagram_taille_texte": 1.08,
+ "tiktok_taille_texte": 0.91,
  "dessins": true,
- "ok": false
+ "ok": true
 }

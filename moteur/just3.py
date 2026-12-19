@@ -133,6 +133,15 @@ TT_HAUT = 160       # TikTok : ciel ajouté au-dessus, sous la barre de recherch
 def rubrique_dessin(i, bg, fg, h=44):
     return f'<div style="display: flex; align-items: center; gap: 8px; background: {bg}; border-radius: {h / 2}px; padding: 0 17px 0 10px; height: {h}px">{icon(i["ic"], 26, fg, 2)}<div style="{LAB}; font-size: 13px">{i["rub"]}</div></div>'
 
+def detail(i, fg, corps, titre, lh, f, centre=False):
+    """Le texte du bas. Depuis le 20/12 (Simon, 19/12 : « l'explication en deux temps »), une question (i['q'], même
+    surlignage que dans les vidéos), puis sa réponse (i['d']). Sans `q` (éditions d'avant), le détail seul, comme avant."""
+    if not i.get('q'):
+        return f'''<div style="font-size: {corps * f:.1f}px; line-height: {lh}; opacity: 0.82; text-wrap: pretty">{fr(i['d'])}</div>'''
+    return f'''<div style="display: flex; flex-direction: column; gap: {12 if centre else 11}px; margin-top: 10px; align-items: {'center' if centre else 'flex-start'}">
+<div style="font-family: {AN}; font-size: {titre * f:.1f}px; text-transform: uppercase; white-space: nowrap; background: color-mix(in srgb, {fg} 13%, transparent); padding: 0.2em 10px; margin-left: {0 if centre else -2}px"><div style="{TRIM}">{fr(i['q'])}</div></div>
+<div style="font-size: {corps * f:.1f}px; line-height: {lh}; opacity: 0.82; text-wrap: pretty">{fr(i['d'])}</div></div>'''
+
 def ig_info_dessin(e, a, k, size, Y0, f=1.0):
     i = e['infos'][k]; bg, fg = C[k]
     ytxt = Y0 + round(size * CAP) + 26
@@ -145,7 +154,7 @@ def ig_info_dessin(e, a, k, size, Y0, f=1.0):
 <div data-zone="word" style="position: absolute; left: 44px; top: {Y0}px; margin-left: -0.022em; font-family: {AN}; font-size: {size}px; text-transform: uppercase; {TRIM}">{i['word']}</div>
 <div data-zone="txt" style="position: absolute; left: 44px; right: 44px; top: {ytxt}px; display: flex; flex-direction: column; gap: 12px">
 <div style="font-family: 'Inter Display', Inter, sans-serif; font-size: {26.5 * f:.1f}px; font-weight: 700; line-height: 1.18; letter-spacing: -0.015em; text-wrap: balance">{fr(i['s'])}</div>
-<div style="font-size: {17.5 * f:.1f}px; line-height: 1.42; opacity: 0.82; text-wrap: pretty">{fr(i['d'])}</div>
+{detail(i, fg, 17.5, 27, 1.42, f)}
 </div>
 <div data-zone="foot" style="position: absolute; left: 44px; right: 44px; bottom: 38px">
 <div style="height: 1px; background: {fg}; opacity: 0.22; margin-bottom: 12px"></div>
@@ -227,7 +236,7 @@ def tt_info_dessin(e, a, k, size, Y0, f=1.0):
 <div data-zone="word" style="position: absolute; left: {L}px; right: {W - R}px; top: {Y0}px; font-family: {AN}; font-size: {size}px; text-transform: uppercase; {TRIM}">{i['word']}</div>
 <div data-zone="txt" style="position: absolute; left: {L}px; right: {W - R}px; top: {ytxt}px; display: flex; flex-direction: column; gap: 14px; align-items: center">
 <div style="font-family: 'Inter Display', Inter, sans-serif; font-size: {29 * f:.1f}px; font-weight: 700; line-height: 1.16; letter-spacing: -0.015em; text-wrap: balance">{fr(i['s'])}</div>
-<div style="font-size: {19 * f:.1f}px; line-height: 1.4; opacity: 0.82; text-wrap: pretty">{fr(i['d'])}</div>
+{detail(i, fg, 19, 29, 1.4, f, True)}
 </div>
 <div data-zone="foot" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - BOT}px">
 <div style="height: 1px; background: {fg}; opacity: 0.22; margin: 0 60px 12px"></div>

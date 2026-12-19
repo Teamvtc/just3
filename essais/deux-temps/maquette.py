@@ -1,4 +1,5 @@
 """Maquette (19/12/2026, idée de Simon) : l'explication en deux temps sur les slides du carrousel. Ne modifie pas le moteur.
+Archive : adopté le jour même, c'est maintenant dans moteur/just3.py (`detail`) ; utiliser moteur/rendre.py.
 python3 essais/deux-temps/maquette.py essais/deux-temps/2026-12-19/actu.json"""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'moteur'))

@@ -18,8 +18,12 @@ def verifier_contenu(e, a):
         if i['ic'] not in J.ICONES: pb.append(f'info {n} : icône « {i["ic"]} » absente des icônes validées')
         if len(i['word']) > 12: pb.append(f'info {n} : mot géant de {len(i["word"])} lettres (12 au plus)')
         if i['word'].endswith('.'): pb.append(f'info {n} : pas de point après le mot géant')
-        if len(i['s']) > 115: pb.append(f'info {n} : phrase de {len(i["s"])} signes (115 au plus)')
-        if len(i['d']) > 240: pb.append(f'info {n} : détail de {len(i["d"])} signes (240 au plus)')
+        # explication en deux temps (Simon, 19/12) : obligatoire à partir du 20/12, avec des textes plus courts
+        if e['compte'] == 'actu' and e['date'] >= '2026-12-20' and not i.get('q'): pb.append(f'info {n} : il manque la question `q` (« Pourquoi ? », « Comment ? », « Concrètement »…)')
+        ms, md = (95, 112) if i.get('q') else (115, 240)
+        if len(i.get('q', '')) > 12: pb.append(f'info {n} : question de {len(i["q"])} signes (12 au plus)')
+        if len(i['s']) > ms: pb.append(f'info {n} : phrase de {len(i["s"])} signes ({ms} au plus)')
+        if len(i['d']) > md: pb.append(f'info {n} : détail de {len(i["d"])} signes ({md} au plus)')
         if len([s for s in i['src'].split(',') if s.strip()]) < 2: pb.append(f'info {n} : il faut au moins 2 sources')
     return pb
 

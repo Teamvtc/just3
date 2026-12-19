@@ -67,8 +67,9 @@ Archiver le classement complet, avec les notes, dans `editions/DATE/classement.j
 Pour chaque info, remplir :
 - `rub` : `FRANCE`, `MONDE` ou `LE SMILE` (exactement).
 - `word` : le **mot géant**, un seul mot, sans point. Viser 8 lettres ou moins, 12 au maximum. On garde le nom propre quand c'est lui l'info (Sarkozy, Buffett…), y compris pour une décision de justice.
-- `s` : la **phrase**, 115 signes au plus. Factuelle, au présent ou au passé composé, sans adjectif de jugement.
-- `d` : le **détail**, 240 signes au plus. Contexte, chiffre clé, prochaine étape. Viser des longueurs proches pour les 3 infos : un texte très court laisse du vide sur la slide. Viser aussi 280 signes au plus pour la phrase et le détail réunis : au-delà, le texte rétrécit sur TikTok pour tenir.
+- `s` : la **phrase**, 95 signes au plus (115 avant le 20/12). Elle dit ce qui se passe. Factuelle, au présent ou au passé composé, sans adjectif de jugement.
+- `q` : la **question**, 12 signes au plus, affichée surlignée sous la phrase (**l'explication en deux temps**, décidée par Simon le 19/12, sur les carrousels à partir du 20/12, obligatoire : le moteur la réclame). Une seule par info, celle que la phrase fait naître. « Pourquoi ? » d'abord, mais seulement si un des médias affichés donne la raison ; sinon « Comment ? », « Concrètement », « Et après ? » ou « Et avant ? ». Jamais de cause devinée ; si une seule partie donne la raison, l'attribuer. Éviter trois fois la même question dans une édition.
+- `d` : la **réponse** à cette question, 112 signes au plus, un seul nombre ou une seule date. Elle répond vraiment, elle n'empile pas des faits. En phrases complètes, qui se comprennent même sans la question (le site ne l'affiche pas encore). Viser des longueurs proches pour les 3 infos. **C'est le même couple que la deuxième page de la vidéo** (`mot2` et `texte2` de videos.json) : l'écrire une seule fois.
 - `src` : 2 ou 3 noms de médias séparés par des virgules (par exemple « Le Monde, Reuters »).
 - `ic` : l'icône (étape 4).
 
@@ -91,9 +92,9 @@ Choisir dans `moteur/icones.json` uniquement : ce sont les 535 icônes validées
 1. Écrire `editions/DATE/actu.json` :
    ```json
    {"compte": "actu", "date": "DATE", "infos": [
-     {"rub": "FRANCE", "word": "…", "ic": "…", "s": "…", "d": "…", "src": "…, …"},
-     {"rub": "MONDE", "word": "…", "ic": "…", "s": "…", "d": "…", "src": "…, …"},
-     {"rub": "LE SMILE", "word": "…", "ic": "…", "s": "…", "d": "…", "src": "…, …"}]}
+     {"rub": "FRANCE", "word": "…", "ic": "…", "s": "…", "q": "…", "d": "…", "src": "…, …"},
+     {"rub": "MONDE", "word": "…", "ic": "…", "s": "…", "q": "…", "d": "…", "src": "…, …"},
+     {"rub": "LE SMILE", "word": "…", "ic": "…", "s": "…", "q": "…", "d": "…", "src": "…, …"}]}
    ```
 1 bis. **Dessins** : suivre DESSINS.md. Chercher d'abord dans la banque d'éléments (`python3 moteur/banque.py cherche …`, puis `controle` si des éléments servent), puis dessiner un bandeau sur mesure par info dans `editions/DATE/dessins.py`, puis `python3 moteur/dessins.py DATE f1 f2 f3` (écrit `dessin-1.svg` à `dessin-3.svg`). À faire **avant** les rendus : les slides les prennent toutes seules. **Dessiner si possible chaque info avec `Scene`** (VIDEOS.md, partie 2) : le même dessin sert au bandeau des slides et à la vidéo du soir, donc un seul travail. Si l'heure presse, fonctions simples d'abord, scènes après 8 h.
 2. Lancer `python3 moteur/rendre.py editions/DATE/actu.json`. Il crée `actu-instagram-1..5.jpg`, `actu-tiktok-1..5.jpg` et `actu-controle.json`.
@@ -106,7 +107,7 @@ Choisir dans `moteur/icones.json` uniquement : ce sont les 535 icônes validées
 
 Lancer **en parallèle quatre sous-agents** (outil Agent), qui ne voient pas le raisonnement de la rédaction : les deux ci-dessous, et les deux relecteurs des dessins (« idée » et « dessin », grilles et règle de décision dans DESSINS.md) :
 
-- **Relecteur faits**. Il reçoit le JSON et la liste des sources, **avec les adresses (URL) des articles lus, info par info** (leçon du 15/12). Il revérifie lui-même, par de nouvelles recherches, chaque nom, date, chiffre et fait de chaque phrase et de chaque détail. Il contrôle aussi la présence de 2 sources dont une indépendante, la neutralité, et les filtres de l'étape 2. Il répond `OK` ou `BLOQUANT`, avec les raisons et les corrections.
+- **Relecteur faits**. Il reçoit le JSON et la liste des sources, **avec les adresses (URL) des articles lus, info par info** (leçon du 15/12). Il revérifie lui-même, par de nouvelles recherches, chaque nom, date, chiffre et fait de chaque phrase et de chaque détail. Il contrôle aussi la présence de 2 sources dont une indépendante, la neutralité, les filtres de l'étape 2, et que la réponse (`d`) répond bien à la question (`q`) avec une raison donnée par un des médias affichés. Il répond `OK` ou `BLOQUANT`, avec les raisons et les corrections.
 - **Relecteur forme**. Il reçoit les chemins des 10 images. Il cherche : texte coupé ou qui se chevauche, lisibilité, icône qui ne colle pas, faute d'orthographe ou de typographie, ton. Il répond `OK` ou `BLOQUANT`, avec les raisons.
 
 Ensuite :

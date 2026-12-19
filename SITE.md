@@ -12,6 +12,8 @@ Pour chaque édition, dans `editions/AAAA-MM-JJ/` (aussi à l'adresse `https://t
 | `dessin-1.jpg` à `dessin-3.jpg` | **nouveau, à partir du 16/12** : le dessin de chaque info, 1620 × 432 (rapport 15/4), dans l'ordre des infos |
 | `dessin-K.svg`, `dessins.py` | sources des dessins ; préférer les `.jpg` (les polices ne suivent pas dans un SVG affiché en image) |
 
+**Nouveau, à partir du 20/12** : chaque info d'`actu.json` a un champ de plus, `q` (« Pourquoi ? », « Comment ? », « Concrètement »…), la question à laquelle répond `d`. À afficher entre la phrase et le détail, comme sur les slides. Absent des éditions d'avant : ne rien afficher. Tant que le site ne le lit pas, `d` se comprend seul. **À faire dans `just3-site`** (pas accessible depuis la tâche du matin).
+
 Règles d'affichage :
 - le dessin de l'info K va en haut de sa carte, sur toute la largeur, **sans texte ajouté dessus** autre que l'étiquette de rubrique (coin haut gauche laissé vide pour elle) ;
 - décoratif : `alt=""` ;

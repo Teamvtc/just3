@@ -6,7 +6,7 @@
    "rub": "FRANCE",
    "word": "Budget",
    "ic": "chart-pie",
-   "s": "Les budgets 2027 de l'État et de la Sécu sont définitivement adoptés par 49.3, sans vote sur les textes.",
+   "s": "Les budgets 2027 de l'État et de la Sécu sont adoptés par 49.3, sans vote sur les textes.",
    "d": "Les APL et la prime d'activité seront gelées en 2027. Les retraites de base suivront l'inflation.",
    "src": "AFP, Ouest-France, MoneyVox",
    "q": "Concrètement"
@@ -15,7 +15,7 @@
    "rub": "MONDE",
    "word": "Japon",
    "ic": "shield",
-   "s": "Le Japon veut consacrer 382 milliards d'euros à sa défense en cinq ans, soit 54 % de plus que le plan précédent.",
+   "s": "Le Japon veut 382 milliards d'euros pour sa défense en cinq ans, soit 54 % de plus qu'avant.",
    "d": "Tokyo voit la Chine comme son plus grand défi stratégique. Pour Pékin, ce plan est une « grave menace ».",
    "src": "AFP, AP, Al Jazeera",
    "q": "Pourquoi ?"
@@ -24,8 +24,8 @@
    "rub": "LE SMILE",
    "word": "Bhoutan",
    "ic": "mountain",
-   "s": "Le Bhoutan, petit royaume de l'Himalaya, est certifié sans paludisme par l'OMS, après 60 ans d'efforts.",
-   "d": "Entre autres, par le dépistage des travailleurs étrangers à la frontière et un travail commun avec l'Inde.",
+   "s": "Le Bhoutan, royaume de l'Himalaya, est certifié sans paludisme par l'OMS.",
+   "d": "Les travailleurs étrangers sont dépistés à la frontière, et le pays coopère avec l'Inde voisine.",
    "src": "AFP, Belga, ONU Info",
    "q": "Comment ?"
   }
