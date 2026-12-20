@@ -155,3 +155,12 @@ Modèle :
 - Carrousel TikTok de 8 h en erreur (« An unknown error has occurred »), relancé à 8 h 23 avec l'accord de Simon, même erreur : panne annoncée par Buffer dans la nuit du 18 au 19/12. Instagram parti normalement. Post remis en brouillon dans Buffer à 11 h 30 ; Simon a dit qu'il publierait à la main. Secours décidé pour la suite : étape 9 quater
 - Simon (fin de matinée) : l'explication en deux temps devient une règle pour les vidéos, et « Oui » pour les carrousels Instagram et TikTok à partir du 20/12 (champ `q`, phrase de 95 signes) ; anciennes éditions rendues à l'identique ; le site n'affiche pas encore la question (dépôt just3-site non accessible d'ici)
 - Simon (après-midi) : vidéos à 16 signes par seconde à partir du 20/12, 22,2 s au plus, musique prolongée quand elle est trop courte ; essai montré dans `essais/rythme/`
+
+## 2026-12-20 (dimanche) · Actu
+
+- Infos : FRANCE « Manifs » (73 000 manifestants contre la vie chère le 19/12, selon le ministère) · MONDE « Intérim » (l'ONU cherche un chef par intérim, faute de successeur à Guterres) · LE SMILE « Nature » (30 km² près du lac Tahoe rachetés et protégés, annonce du 15/12)
+- Écartées de justesse : trêve de Noël en Ukraine (M2, annonce du 14/12, Ukraine déjà le 17/12), espérance de vie record au Royaume-Uni (S2), eau potable selon l'OMS (S3)
+- Relecteurs : faits OK (France ajoutée parmi les pays à droit de veto) · forme BLOQUANT (« Il faut éviter le veto » ambigu) · idée 8/7/8,5 · dessin 6/6,5/8,5 puis 8/8,5 (bras coupé, pupitre encombré, feuilles volantes enlevées) · corrigé
+- Publication : carrousels programmés à 8 h (Instagram, TikTok), premier jour de l'explication en deux temps ; relevé du 17/12 noté dans TESTS.md (chômage sur TikTok : non relevé) ; les 6 vidéos du 19/12 sont bien parties (statut `sent`)
+- Leçon : ce qui dépasse sous le sol en ouverture de vidéo, voir LECONS.md
+- Vidéos : « Dans la rue » (affirmation, 18 h, Sunny Morning Pick 2), « L'ONU ? » (question, 19 h 30, Morning Briefing), « 760 logements » (chiffre, 21 h, A Fresh Start) ; relecteur 16,5, 17 et 17/20, puis une passe de correction (bonnet jaune devant le mégaphone, feuilles au-dessus des drapeaux, maisons sorties du lac, accroche au passé) ; étape de 7 h 12 à 7 h 25 ; 21 s chacune

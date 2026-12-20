@@ -1,0 +1,54 @@
+[
+ [
+  {
+   "media": "France 24",
+   "titre": "Avant le 17 octobre, les Gilets jaunes entre scepticisme et envie d'y retourner",
+   "url": "https://www.france24.com/fr/france/20261016-mobilisation-17-octobre-gilets-jaunes-manifestations"
+  },
+  {
+   "media": "RCF",
+   "titre": "Entretien : un sociologue de Caen analyse le mouvement du 17 octobre",
+   "url": "https://www.rcf.fr/articles/actualite/17-octobre-il-y-a-une-forme-de-pessimisme-dans-ce-mouvement-selon-un-sociologue"
+  },
+  {
+   "media": "Le Devoir",
+   "titre": "Lycéens, syndicats et citoyens : qui se mobilise contre la vie chère",
+   "url": "https://www.ledevoir.com/monde/europe/1017692/francais-mobilisent-contre-vie-chere"
+  }
+ ],
+ [
+  {
+   "media": "Al Jazeera",
+   "titre": "Votes secrets et vetos : comment l'ONU choisit son secrétaire général",
+   "url": "https://www.aljazeera.com/news/2026/11/15/secret-votes-and-vetoes-how-will-the-next-un-chief-be-picked",
+   "anglais": true
+  },
+  {
+   "media": "Foreign Policy",
+   "titre": "Analyse : que se passe-t-il si l'ONU ne choisit personne ?",
+   "url": "https://foreignpolicy.com/2026/12/18/un-secretary-general-race-deadlock-vote-guterres-successor/",
+   "abonnes": true,
+   "anglais": true
+  }
+ ],
+ [
+  {
+   "media": "The Real Deal",
+   "titre": "En 2022, la justice bloque un projet de 760 logements près du lac Tahoe",
+   "url": "https://therealdeal.com/sanfrancisco/2022/02/18/court-blocks-760-home-project-in-lake-tahoe-over-traffic-concerns",
+   "anglais": true
+  },
+  {
+   "media": "Courthouse News",
+   "titre": "En 2016, trois associations attaquent le projet : les arguments des deux camps",
+   "url": "https://www.courthousenews.com/environmentalists-fight-tahoe-development-project/",
+   "anglais": true
+  },
+  {
+   "media": "Keep Tahoe Blue",
+   "titre": "Le point de vue d'une association qui s'est opposée au projet",
+   "url": "https://www.keeptahoeblue.org/martis/",
+   "anglais": true
+  }
+ ]
+]

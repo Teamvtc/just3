@@ -20,6 +20,7 @@ Comment ça marche :
 - 14/12 : deuxième lundi sans bonne nouvelle mesurable dans la fenêtre : repli sur Wisdom, l'albatros (communiqué USFWS du 11/12, limite des 72 h). Le lundi, chercher le smile en premier et sur 72 h dès le début.
 - 16/12 : smile encore tiré d'une annonce ancienne (étude du 7/12) : dans la fenêtre, un médicament à l'effet modeste et un condor à la date douteuse. Le Média Positif et Positive News aident à repérer les sujets ; remonter ensuite à la source.
 - 7/12 : un lundi, aucune bonne nouvelle mesurable dans la fenêtre (dimanche 7 h → lundi 7 h). Repli sur une annonce du 2/12 (électriques dans l'UE), signalée à Simon. Chercher plus tôt les bonnes nouvelles du week-end, et garder une réserve.
+- 20/12 : encore un dimanche sans smile mesurable dans la fenêtre (lac Tahoe, annonce du 15/12). Les listes « What went right » et « Good Good Good » donnent vite des pistes, mais souvent vieilles d'un mois : vérifier la date de l'annonce avant de lire plus loin.
 
 ## Faits
 
@@ -51,6 +52,7 @@ Comment ça marche :
 - 18/12 (vidéos) : la deuxième page se lit seule. Après « fin du délai », « peut porter plainte jusqu'à ses 48 ans » passait pour la nouvelle règle : dire que la loi n'est pas encore en vigueur.
 - 19/12 : « les retraites suivront l'inflation » ne valait que pour les retraites de base (règle du périmètre). Et « sans censure du gouvernement » se lisait « le gouvernement n'a rien censuré » : dans une phrase sur le 49.3, dire « sans vote sur les textes ».
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
+- 20/12 : deux médias donnaient 550 000 et 565 000 pour la même journée : écrire « plus de 500 000 », vrai dans les deux cas. Et citer la France parmi les pays à droit de veto : ne nommer que les États-Unis et la Russie laissait croire qu'eux seuls bloquaient.
 
 ## Écriture
 
@@ -81,6 +83,7 @@ Comment ça marche :
 - 19/12 (dessins) : une arme dessinée ne doit rien viser : le canon du navire tombait sur un portique de sanctuaire (contresens). Et un animal souriant au-dessus d'une mauvaise nouvelle (aides gelées) paraît moqueur : bouche neutre.
 - 19/12 (vidéos) : le geste du dessin doit aller dans le sens de l'accroche : une pièce qui tombe dans la tirelire contredisait « APL gelées » ; elle est maintenant prise dans un glaçon. Et le sujet doit être reconnaissable avant 1 s, pas seulement à la révélation.
 - 19/12 : dans la conversation du matin, j'ai annoncé comme nouveau l'échec du carrousel TikTok et proposé un contrôle à 8 h 15, alors que la tâche de 8 h 10 l'avait déjà signalé et que Simon avait tout réglé dans une autre conversation. Avant de signaler un problème ou de proposer une tâche : `git pull`, puis lire JOURNAL.md, PROCEDURE.md et la liste des tâches planifiées.
+- 20/12 (dessins) : un bras, un manche ou un poteau qui sort du premier plan doit descendre sous le bord du bandeau (y > 176), et rien d'utile ne doit être collé à l'objet principal (pancarte, drapeau). En vidéo, l'ouverture montre ce qu'il y a SOUS le sol : prolonger `devant` avec un rectangle (y de 170 à 870), sinon le sujet caché réapparaît dessous. `regard` se compte sur la hauteur du sujet : 0,74 pour voir les yeux d'un ours au-dessus d'un buisson.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 
 ## Goûts de Simon

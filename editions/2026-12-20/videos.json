@@ -1,0 +1,8 @@
+[
+ {"type": "affirmation", "ligne": "Dernier samedi avant Noël.|Vie chère : ils sont descendus", "geant": "Dans la rue",
+  "fort": "73 000", "mot2": "Et avant ?", "texte2": "Fin novembre, c'était moins. Mi-octobre, au début du mouvement, la police comptait plus de 500 000 manifestants.", "fort2": "500 000"},
+ {"type": "question", "ligne": "Le 1er janvier,|qui dirigera", "geant": "L'ONU ?",
+  "fort": "chef par intérim", "mot2": "Pourquoi ?", "texte2": "Cinq pays ont droit de veto, dont les États-Unis, la Russie et la France. Aucun candidat n'a l'accord des cinq.", "fort2": "droit de veto"},
+ {"type": "chiffre", "ligne": "Près du lac Tahoe,|on voulait construire", "geant": "760 logements",
+  "fort": "30 km²", "mot2": "Comment ?", "texte2": "Des associations et l'État fédéral ont acheté ce terrain, qui rejoint une forêt nationale ouverte à tous.", "fort2": "ouverte à tous"}
+]
