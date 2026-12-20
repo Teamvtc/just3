@@ -569,6 +569,50 @@ def guirlande_drapeaux(dx=175, dy=52, creux=16, n=9, couleurs=('#3F8FC4', '#FFFF
     return b
 
 
+def megaphone(q=None, manche='#FFE9F2', bras=40):
+    """Mégaphone jaune tenu par un bras levé, pavillon vers la droite, 76 de large ; bras = longueur de manche sous le poignet. Ancrage : bas de la manche, milieu."""
+    f = '#8A2F5C' if q is None else q['ink']
+    b = D(f'M-13 {bras}L-10 -22H10L13 {bras}Z', manche) + R(-11.5, -28, 23, 9, '#F2A9C6' if q is None else q['soft'], 4) + R(-6, -44, 12, 19, '#E9B59A', 6)
+    m = R(-7, -2, 9, 22, '#D99A1C', 4) + D('M-24 -13H-2L36 -31V23L-2 9H-24Q-30 9 -30 3V-7Q-30 -13 -24 -13Z', '#FFC93C') + D('M-2 -2L36 4V23L-2 9H-24Q-30 9 -30 3V-2Z', '#E9AD22')
+    m += '<ellipse cx="36" cy="-4" rx="8" ry="27" fill="#FFF3D1"/><ellipse cx="37.5" cy="-4" rx="5" ry="20" fill="#D99A1C"/>' + C(37, -4, 5, f) + R(-35, -9, 8, 14, f, 3)
+    return placer(b + G(m + R(-9, 1, 13, 5, '#E9B59A', 2.5) + R(-9, 7, 12, 5, '#E9B59A', 2.5), 1, -46, 1, -14), 0, -bras)
+
+
+def manifestant_dos(corps='#9A3A69', bonnet='#FFC93C', revers='#FFF6FA'):
+    """Personnage de dos en bonnet à pompon, épaules et tête, 50 de large ; à répéter pour une foule. Ancrage : bas du buste (le buste fait 60 sous les épaules), milieu."""
+    return placer(D('M-25 60V2Q-25 -13 -9 -16H9Q25 -13 25 2V60Z', corps) + C(0, -27, 13, '#E9B59A') + D('M-14.5 -25Q-15 -44 0 -44Q15 -44 14.5 -25Z', bonnet) + R(-16, -29, 32, 8, revers, 4) + C(0, -45, 4.6, revers), 0, -60)
+
+
+def pancarte(w=54, h=36, long=62, c='#FFE9F2', trait='#C9487F'):
+    """Pancarte de manifestation à gribouillis (aucun texte), w × h, manche de longueur long. Ancrage : bas du manche, milieu."""
+    y = -long - h + 6
+    return (R(-2.2, -long, 4.4, long, '#D9A066', 2) + R(-w / 2, y, w, h, c, 4) + L(f'M{-w/2+8} {y+h*.34:.1f}q4 -5 8 0t8 0t8 0' + ('t8 0' if w > 46 else ''), trait, 3.2)
+            + L(f'M{-w/2+8} {y+h*.68:.1f}H{w/2-12}', trait, 3.2))
+
+
+def pupitre(q=None):
+    """Pupitre d'orateur vide avec deux micros, sans emblème, 76 de large sur 105 de haut. Ancrage : sol, milieu."""
+    n, m, p = ('#0B2E4A', '#2F7FB3', '#8CCBF2') if q is None else (q['ink'], q['mid'], q['soft'])
+    b = R(-34, -7, 68, 8, n, 2) + D('M-23 -6L-28 -58H28L23 -6Z', m) + D('M6 -6L8 -58H28L23 -6Z', n, 'opacity=".2"') + D('M-38 -58L-33 -71H33L38 -58Z', n) + C(0, -33, 10.5, p)
+    b += L('M-12 -70Q-12 -84 -17 -93M12 -70Q12 -84 17 -93', '#33495D', 3)
+    return b + G(R(-4, -8, 8, 14, '#33495D', 4), -18, -96, 1, -22) + G(R(-4, -8, 8, 14, '#33495D', 4), 18, -96, 1, 22)
+
+
+def ours_assis(poil='#7A5236', ventre='#936746', clair='#DDB98C', nuit='#2E2017'):
+    """Ours brun de face, tête et buste (à poser derrière un buisson ou un rocher), 86 × 104. Ancrage : bas du buste, milieu."""
+    b = D('M-40 4C-46 -30 -32 -54 0 -54C32 -54 46 -30 40 4Z', poil) + D('M-22 4C-25 -22 -16 -39 0 -39C16 -39 25 -22 22 4Z', ventre)
+    b += ''.join(C(s * 24, -90, 10, poil) + C(s * 24, -89.5, 5.4, clair) for s in (-1, 1)) + D('M-34 -68C-34 -88 -20 -97 0 -97C20 -97 34 -88 34 -68C34 -52 20 -43 0 -43C-20 -43 -34 -52 -34 -68Z', poil)
+    b += f'<ellipse cx="0" cy="-59" rx="16" ry="12" fill="{clair}"/><ellipse cx="0" cy="-65" rx="6.4" ry="4.4" fill="{nuit}"/><ellipse cx="-1.8" cy="-66.4" rx="1.9" ry="1" fill="#fff" opacity=".5"/>'
+    b += ''.join(C(x, -72, 3.5, nuit) + C(x + 1.1, -73.2, 1.1, '#fff') for x in (-15, 15))
+    return placer(b + L('M0.0 -61V-57M-6.5 -56Q-3 -51.5 0 -56.5Q3 -51.5 6.5 -56', nuit, 1.9), 0, -4)
+
+
+def buisson_baies(c='#6C8F2F', baies='#E2523C'):
+    """Buisson rond à baies rouges, 138 de large sur 50 de haut. Ancrage : sol, milieu."""
+    b = ''.join(C(x, y, r, c) for x, y, r in ((-52, -24, 16), (-30, -30, 18), (-2, -26, 18), (24, -31, 19), (50, -25, 17))) + R(-64, -24, 128, 24, c, 8)
+    return b + ''.join(C(x, y, 3, baies) for x, y in ((-48, -26), (-24, -33), (4, -22), (30, -32), (52, -20)))
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.

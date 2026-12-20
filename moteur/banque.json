@@ -226,6 +226,36 @@
     142
    ]
   },
+  "buisson_baies": {
+   "ancrage": "bas",
+   "tags": [
+    "buisson",
+    "baies",
+    "arbuste",
+    "nature",
+    "forêt",
+    "plante",
+    "jardin",
+    "haie"
+   ],
+   "origine": "édition du 2026-12-20, dessin « nature »",
+   "utilisations": [
+    {
+     "date": "2026-12-20",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -68,
+    -50,
+    135,
+    50
+   ],
+   "taille": [
+    135,
+    50
+   ]
+  },
   "bulle_coeur": {
    "ancrage": "centre",
    "tags": [
@@ -854,6 +884,37 @@
     46
    ]
   },
+  "manifestant_dos": {
+   "ancrage": "bas",
+   "tags": [
+    "foule",
+    "manifestant",
+    "personnage",
+    "bonnet",
+    "hiver",
+    "public",
+    "personne",
+    "rassemblement",
+    "manifestation"
+   ],
+   "origine": "édition du 2026-12-20, dessin « manifs »",
+   "utilisations": [
+    {
+     "date": "2026-12-20",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -25,
+    -110,
+    50,
+    110
+   ],
+   "taille": [
+    50,
+    110
+   ]
+  },
   "martin_pecheur": {
    "ancrage": "bas",
    "tags": [
@@ -876,6 +937,37 @@
    "taille": [
     74,
     71
+   ]
+  },
+  "megaphone": {
+   "ancrage": "bas",
+   "tags": [
+    "mégaphone",
+    "porte-voix",
+    "manifestation",
+    "grève",
+    "voix",
+    "annonce",
+    "protestation",
+    "syndicat",
+    "bras"
+   ],
+   "origine": "édition du 2026-12-20, dessin « manifs »",
+   "utilisations": [
+    {
+     "date": "2026-12-20",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -40,
+    -127,
+    90,
+    127
+   ],
+   "taille": [
+    90,
+    127
    ]
   },
   "monastere_himalaya": {
@@ -1076,6 +1168,38 @@
     43
    ]
   },
+  "ours_assis": {
+   "ancrage": "bas",
+   "tags": [
+    "ours",
+    "animal",
+    "forêt",
+    "montagne",
+    "mammifère",
+    "faune",
+    "nature",
+    "pyrénées",
+    "alaska",
+    "californie"
+   ],
+   "origine": "édition du 2026-12-20, dessin « nature »",
+   "utilisations": [
+    {
+     "date": "2026-12-20",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -41,
+    -104,
+    83,
+    104
+   ],
+   "taille": [
+    83,
+    104
+   ]
+  },
   "palais_justice": {
    "ancrage": "bas",
    "tags": [
@@ -1133,6 +1257,35 @@
    "taille": [
     40,
     59
+   ]
+  },
+  "pancarte": {
+   "ancrage": "bas",
+   "tags": [
+    "pancarte",
+    "manifestation",
+    "grève",
+    "protestation",
+    "slogan",
+    "mobilisation",
+    "rassemblement"
+   ],
+   "origine": "édition du 2026-12-20, dessin « manifs »",
+   "utilisations": [
+    {
+     "date": "2026-12-20",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -27,
+    -92,
+    54,
+    92
+   ],
+   "taille": [
+    54,
+    92
    ]
   },
   "panneau_solaire": {
@@ -1304,6 +1457,38 @@
    "taille": [
     72,
     87
+   ]
+  },
+  "pupitre": {
+   "ancrage": "bas",
+   "tags": [
+    "pupitre",
+    "micro",
+    "discours",
+    "orateur",
+    "conférence",
+    "onu",
+    "diplomatie",
+    "président",
+    "vacance",
+    "tribune"
+   ],
+   "origine": "édition du 2026-12-20, dessin « intérim »",
+   "utilisations": [
+    {
+     "date": "2026-12-20",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -38,
+    -105,
+    76,
+    106
+   ],
+   "taille": [
+    76,
+    106
    ]
   },
   "roseau": {
