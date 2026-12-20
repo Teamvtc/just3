@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-20",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Manifs",
+   "ic": "speakerphone",
+   "s": "Environ 73 000 personnes ont manifesté samedi contre la vie chère, selon le gouvernement.",
+   "q": "Et avant ?",
+   "d": "Fin novembre, c'était moins. Mi-octobre, au début du mouvement, la police comptait plus de 500 000 manifestants.",
+   "src": "AFP, Ouest-France, TF1 Info"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Intérim",
+   "ic": "hourglass",
+   "s": "Sans accord sur le successeur d'António Guterres, l'ONU cherche un chef par intérim.",
+   "q": "Pourquoi ?",
+   "d": "Cinq pays ont droit de veto, dont les États-Unis, la Russie et la France. Aucun candidat n'a l'accord des cinq.",
+   "src": "Reuters, Euronews, ONU Info"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Nature",
+   "ic": "trees",
+   "s": "En Californie, 30 km² de nature près du lac Tahoe échappent aux projets de maisons de luxe.",
+   "q": "Comment ?",
+   "d": "Des associations et l'État fédéral ont acheté ce terrain, qui rejoint une forêt nationale ouverte à tous.",
+   "src": "PBS KVIE, Unofficial Networks"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+[
+ {
+  "rubrique": "FRANCE",
+  "note": 84,
+  "sujet": "73 000 manifestants contre la vie chère samedi, 662 interpellations",
+  "retenu": true,
+  "sources": [
+   "AFP",
+   "Ouest-France",
+   "TF1 Info"
+  ]
+ },
+ {
+  "rubrique": "FRANCE",
+  "note": 66,
+  "sujet": "Les victimes de violences sexuelles ou conjugales seront prévenues de la libération de leur agresseur",
+  "retenu": false,
+  "raison": "vote du 14/12, hors fenêtre ; thème proche de « Victimes » (18/12)",
+  "code": "F2",
+  "sources": [
+   "Le Média Positif"
+  ]
+ },
+ {
+  "rubrique": "FRANCE",
+  "note": 60,
+  "sujet": "Budget 2027 : le Conseil constitutionnel doit se prononcer",
+  "retenu": false,
+  "raison": "budget déjà traité le 19/12",
+  "sources": [
+   "AFP"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 88,
+  "sujet": "L'ONU cherche un secrétaire général par intérim, faute d'accord sur le successeur de Guterres",
+  "retenu": true,
+  "sources": [
+   "Reuters",
+   "Euronews",
+   "ONU Info"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 74,
+  "sujet": "Trêve de Noël annoncée entre l'Ukraine et la Russie, du 24 au 26 décembre",
+  "retenu": false,
+  "raison": "annonce du 14/12, hors fenêtre ; Ukraine déjà traitée le 17/12",
+  "code": "M2",
+  "sources": [
+   "Al Jazeera",
+   "Anadolu",
+   "Axios"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 68,
+  "sujet": "Grande manifestation à Tel-Aviv contre le gouvernement Eisenkot",
+  "retenu": false,
+  "raison": "manifestations déjà en France, une seule source lue",
+  "sources": [
+   "AP"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 66,
+  "sujet": "Frappes menées par l'Arabie saoudite à Sanaa, au Yémen",
+  "retenu": false,
+  "raison": "en cours, une seule source lue",
+  "sources": [
+   "Al Jazeera"
+  ]
+ },
+ {
+  "rubrique": "MONDE",
+  "note": 62,
+  "sujet": "L'ONU prolonge d'un an sa mission en RD Congo",
+  "retenu": false,
+  "raison": "ONU déjà retenue, une seule source lue",
+  "sources": [
+   "Al Jazeera"
+  ]
+ },
+ {
+  "rubrique": "LE SMILE",
+  "note": 76,
+  "sujet": "30 km² de nature près du lac Tahoe échappent aux projets de maisons de luxe",
+  "retenu": true,
+  "sources": [
+   "PBS KVIE",
+   "Unofficial Networks",
+   "California Post"
+  ]
+ },
+ {
+  "rubrique": "LE SMILE",
+  "note": 70,
+  "sujet": "Espérance de vie record au Royaume-Uni (83,3 ans pour les filles, 79,4 ans pour les garçons)",
+  "retenu": false,
+  "raison": "annonce du 10/12, remplaçante du 19/12",
+  "code": "S2",
+  "sources": [
+   "Positive News",
+   "Good Good Good"
+  ]
+ },
+ {
+  "rubrique": "LE SMILE",
+  "note": 68,
+  "sujet": "Eau potable et hygiène : 3,8 millions de vies sauvées depuis 2000, selon l'OMS",
+  "retenu": false,
+  "raison": "rapport du 7-8/12 ; OMS et santé déjà le 19/12 ; rappelle aussi 1,2 million de morts par an",
+  "code": "S3",
+  "sources": [
+   "CIDRAP",
+   "Good Good Good"
+  ]
+ },
+ {
+  "rubrique": "LE SMILE",
+  "note": 66,
+  "sujet": "Le millième iguane de Jamaïque relâché dans la nature",
+  "retenu": false,
+  "raison": "annonce du 16/11",
+  "sources": [
+   "Mongabay"
+  ]
+ },
+ {
+  "rubrique": "LE SMILE",
+  "note": 60,
+  "sujet": "En Lituanie, 1 400 donateurs achètent 15 hectares de forêt pour les protéger",
+  "retenu": false,
+  "raison": "même thème que Tahoe, une seule source",
+  "sources": [
+   "LRT"
+  ]
+ }
+]
