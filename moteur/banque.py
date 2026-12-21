@@ -613,6 +613,71 @@ def buisson_baies(c='#6C8F2F', baies='#E2523C'):
     return b + ''.join(C(x, y, 3, baies) for x, y in ((-48, -26), (-24, -33), (4, -22), (30, -32), (52, -20)))
 
 
+def avion_ligne(train=1):
+    """Avion de ligne sans marque, de profil, nez à droite, 190 de long. `train=0` : sans les roues. Ancrage : centre du fuselage."""
+    b = D('M-86 -8L-104 -50H-84L-58 -10Z', '#FF7FA8') + D('M-80 -2L-106 -12H-92L-62 -4Z', '#F2A9C6')
+    if train: b += R(12, 12, 4, 22, '#5B1738') + R(60, 10, 4, 21, '#5B1738') + C(8, 36, 6, '#3A0A22') + C(20, 36, 6, '#3A0A22') + C(62, 33, 5.4, '#3A0A22')
+    b += D('M-98 -6Q-92 -15 -70 -16H56Q82 -15 94 1Q96 8 82 12Q70 16 48 16H-42Q-74 14 -98 -6Z', '#FFF6FA') + D('M-98 -6Q-20 9 94.500 3Q94 8.500 82 12Q70 16 48 16H-42Q-74 14 -98 -6Z', '#F2A9C6')
+    b += D('M60 -9H72Q80 -6 84 -1H62Q60 -1 60 -4Z', '#7C2450') + ''.join(R(x, -8, 7, 8, '#7C2450', 3) for x in range(-62, 50, 14))
+    b += R(-26, 15, 25, 11, '#C9487F', 5.5) + D('M12 5L-34 31H-50L-26 5Z', '#FFD9E6')
+    return b
+
+
+def olivier(c='#7E8F63', c2='#93A574'):
+    """Olivier au tronc noueux, 64 de large sur 59 de haut. Ancrage : sol, milieu."""
+    b = L('M-2 2Q4 -10 -3 -20Q-8 -28 -14 -33M-1 -18Q6 -26 13 -32', '#5B2A3E', 7) + ''.join(C(a, h, r, c) for a, h, r in ((-19, -36, 13), (18, -36, 13), (0, -42, 17))) + ''.join(C(a, h, r, c2) for a, h, r in ((-20, -41, 7.5), (4, -48, 9), (20, -41, 7)))
+    return b
+
+
+def cypres(c='#5F7355', tronc='#5B2A3E'):
+    """Cyprès fin, 28 de large sur 70 de haut. Ancrage : sol, milieu."""
+    return R(-2.5, -8, 5, 9, tronc) + D('M0.0 -70Q15 -32 10 -7H-10Q-15 -32 0 -70Z', c)
+
+
+def robot_marie(c='#F7B719', c2='#D99A1C', voile=False):
+    """Petit robot de face, 93 de haut, avec un voile et un bouquet, ou un nœud papillon. Ancrage : sol, milieu."""
+    v = (D('M-26 -76Q-48 -34 -42 -3H42Q48 -34 26 -76Z', '#FFFFFF') if voile else '')
+    b = v + R(-15, -10, 11, 11, '#0B2E4A', 3) + R(4, -10, 11, 11, '#0B2E4A', 3) + L('M-19 -33Q-28 -26 -20 -18M19 -33Q28 -26 20 -18' if not voile else 'M-19 -33Q-26 -22 -7 -22M19 -33Q26 -22 7 -22', c2, 6.5)
+    b += R(-20, -40, 40, 32, c, 8) + R(-5, -46, 10, 8, c2, 2) + R(-26, -78, 52, 35, c, 11) + R(-20, -72, 40, 23, '#0B2E4A', 7)
+    b += ''.join(f'<g transform="translate({x} -61) scale(1 1)">{C(0, 0, 4, "#8FE3FF")}</g>' for x in (-9, 9)) + L('M-4.500 -54.500Q0 -51.500 4.500 -54.500', '#8FE3FF', 1.9)
+    if voile:
+        b += D('M-27 -73Q-20 -89 0 -89Q20 -89 27 -73Q0 -83 -27 -73Z', '#FFFFFF') + ''.join(C(x, y, 4, k) for x, y, k in ((-15, -81, '#FF7FA8'), (0, -84.5, '#FFC93C'), (15, -81, '#FF7FA8')))
+        b += D('M-6 -20L0 -6L6 -20Z', '#4FA88F') + ''.join(C(x, y, 4.6, k) for x, y, k in ((-6, -23, '#FF7FA8'), (6, -23, '#FF7FA8'), (0, -28, '#FFC93C'), (0, -20, '#FFFFFF')))
+    else:
+        b += L('M0.0 -78V-87', c2, 3) + C(0, -89, 4, '#FFC93C') + D('M-11 -39L11 -27V-39L-11 -27Z', '#E8544F') + C(0, -33, 2.8, '#B93A36')
+    return b
+
+
+def arche_fleurie():
+    """Arche de mariage blanche garnie de fleurs, 208 de large sur 150 de haut, avec son socle. Ancrage : sol, milieu."""
+    b = L('M206 152V88C206 38 248 16 300 16S394 38 394 88V152', '#FFFFFF', 7)
+    pts = [(206, 122 - 17 * i) for i in range(2)] + [(300 + 94 * math.cos(math.pi - math.pi * i / 10), 88 - 72 * math.sin(math.pi * i / 10)) for i in range(11)] + [(394, 105 + 17 * i) for i in range(2)]
+    for i, (x, y) in enumerate(pts): b += C(round(x, 1), round(y, 1), 9.5, '#5FA878')
+    for i, (x, y) in enumerate(pts): b += C(round(x + (3 if i % 2 else -3), 1), round(y + (2 if i % 3 else -3), 1), 5.6, ['#FF7FA8', '#FFFFFF', '#FFC93C'][i % 3])
+    return placer(b + R(196, 150, 208, 9, '#EFF8FF', 2), -300, -159)
+
+
+def coyote():
+    """Coyote de profil, tête à droite, debout, 152 de long sur 92 de haut. Ancrage : sol, milieu."""
+    g, g2, cr, k = '#B98A55', '#94683B', '#F6E3C3', '#2E2017'
+    b = D('M-40 -46Q-62 -44 -70 -22Q-74 -8 -66 -5Q-57 -8 -54 -20Q-50 -32 -36 -36Z', g2) + D('M-70 -20Q-74 -8 -66 -5Q-60 -7 -57 -14Z', k)
+    b += D('M-46 -38Q-44 -51 -24 -51Q0 -48 18 -54Q28 -58 36 -52L38 -36Q32 -22 12 -22Q-10 -24 -26 -21Q-44 -22 -46 -38Z', g) + D('M-40 -44Q-32 -51 -20 -50Q0 -47 18 -53Q8 -42 -10 -41Q-28 -40 -40 -44Z', g2) + D('M10 -22Q-6 -23 -18 -21.500Q-2 -27 10 -26Z', cr)
+    h = D('M28 -68L24 -86L41 -74Z', g2) + D('M40 -72L45 -89L54 -69Z', g) + D('M44 -73L46.500 -83L51 -70.500Z', cr)
+    h += D('M12 -46Q22 -70 40 -74Q55 -75 60 -63L80 -54.500Q84 -51 80 -47Q68 -42 57 -44Q50 -36 40 -28Q20 -28 12 -46Z', g) + D('M80 -54.500Q84 -51 80 -47Q68 -42 57 -44Q48 -36 39 -31Q33 -35 38 -45Q48 -54 62 -53.500Z', cr)
+    h += C(80.500, -52.500, 3.3, k) + f'<g transform="translate(56 -61) scale(1 1)">{C(0, 0, 2.9, k)}{C(1, -1, 1, "#fff")}</g>' + L('M77 -46.500Q69 -45 62 -48', k, 1.5)
+    def pat(c, arriere):
+        return (D('M-10 -9Q-13 6 -5.5 12L-7 29H1.5L4 13Q13 3 9 -9Z', c) + D('M-8 32Q-8 26.5 -2.5 26.5Q6 26.5 6 32Z', c)) if arriere else (D('M-7 -9L-3.5 29H4L7.5 -9Z', c) + D('M-5 32Q-5 26.5 1 26.5Q9.5 26.5 9.5 32Z', c))
+    loin = G(pat(g2, 1), -34, -26, 1, 12) + G(pat(g2, 0), 26, -26, 1, -13)
+    pres = G(pat(g, 1), -27, -26, 1, -9) + G(pat(g, 0), 18, -26, 1, 9)
+    return placer(loin + b + G(h, -4, 3) + pres, 0, -5)
+
+
+def voiture_route(c='#E2523C', face=True):
+    """Petite voiture de face (phares) ou de dos (feux rouges), 44 de large, 36 de haut. Ancrage : sol, milieu."""
+    b = R(-18, -9, 8, 10, '#2E2A1A', 2) + R(10, -9, 8, 10, '#2E2A1A', 2) + D('M-15 -20L-11 -34Q-10 -36 -7 -36H7Q10 -36 11 -34L15 -20Z', c) + D('M-11.500 -20L-8.500 -31H8.500L11.500 -20Z', '#CFE8F2') + R(-21, -21, 42, 16, c, 5)
+    return b + ''.join(R(x, -17, 8, 5, '#FFF3C4' if face else '#C8201E', 2) for x in (-18, 10)) + R(-7, -12, 14, 4, '#2E2A1A', 1, ' opacity=".55"')
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.

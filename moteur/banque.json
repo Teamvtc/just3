@@ -28,6 +28,35 @@
     68
    ]
   },
+  "arche_fleurie": {
+   "ancrage": "bas",
+   "tags": [
+    "arche",
+    "mariage",
+    "fleurs",
+    "cérémonie",
+    "fête",
+    "jardin",
+    "couple"
+   ],
+   "origine": "édition du 2026-12-21, dessin « mariage »",
+   "utilisations": [
+    {
+     "date": "2026-12-21",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -104,
+    -152,
+    208,
+    152
+   ],
+   "taille": [
+    208,
+    152
+   ]
+  },
   "autocar_face": {
    "ancrage": "bas",
    "tags": [
@@ -56,6 +85,37 @@
    "taille": [
     98,
     94
+   ]
+  },
+  "avion_ligne": {
+   "ancrage": "centre",
+   "tags": [
+    "avion",
+    "vol",
+    "voyage",
+    "aéroport",
+    "diplomatie",
+    "visite officielle",
+    "tourisme",
+    "compagnie aérienne",
+    "transport"
+   ],
+   "origine": "édition du 2026-12-21, dessin « relance »",
+   "utilisations": [
+    {
+     "date": "2026-12-21",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -106,
+    -50,
+    200,
+    92
+   ],
+   "taille": [
+    200,
+    92
    ]
   },
   "baie_serveurs": {
@@ -449,6 +509,66 @@
    "taille": [
     27,
     26
+   ]
+  },
+  "coyote": {
+   "ancrage": "bas",
+   "tags": [
+    "coyote",
+    "animal",
+    "loup",
+    "canidé",
+    "californie",
+    "désert",
+    "faune",
+    "nature",
+    "mammifère"
+   ],
+   "origine": "édition du 2026-12-21, dessin « coyote »",
+   "utilisations": [
+    {
+     "date": "2026-12-21",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -71,
+    -91,
+    151,
+    93
+   ],
+   "taille": [
+    151,
+    93
+   ]
+  },
+  "cypres": {
+   "ancrage": "bas",
+   "tags": [
+    "cyprès",
+    "arbre",
+    "méditerranée",
+    "provence",
+    "toscane",
+    "israël",
+    "campagne"
+   ],
+   "origine": "édition du 2026-12-21, dessin « relance »",
+   "utilisations": [
+    {
+     "date": "2026-12-21",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -11,
+    -70,
+    22,
+    71
+   ],
+   "taille": [
+    22,
+    71
    ]
   },
   "drapeau_canada": {
@@ -1168,6 +1288,37 @@
     43
    ]
   },
+  "olivier": {
+   "ancrage": "bas",
+   "tags": [
+    "olivier",
+    "arbre",
+    "méditerranée",
+    "provence",
+    "israël",
+    "grèce",
+    "italie",
+    "huile",
+    "campagne"
+   ],
+   "origine": "édition du 2026-12-21, dessin « relance »",
+   "utilisations": [
+    {
+     "date": "2026-12-21",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -32,
+    -59,
+    63,
+    61
+   ],
+   "taille": [
+    63,
+    61
+   ]
+  },
   "ours_assis": {
    "ancrage": "bas",
    "tags": [
@@ -1489,6 +1640,36 @@
    "taille": [
     76,
     106
+   ]
+  },
+  "robot_marie": {
+   "ancrage": "bas",
+   "tags": [
+    "robot",
+    "ia",
+    "intelligence artificielle",
+    "agent",
+    "technologie",
+    "openai",
+    "mariage",
+    "numérique"
+   ],
+   "origine": "édition du 2026-12-21, dessin « mariage »",
+   "utilisations": [
+    {
+     "date": "2026-12-21",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -26,
+    -93,
+    52,
+    94
+   ],
+   "taille": [
+    52,
+    94
    ]
   },
   "roseau": {
@@ -1825,6 +2006,36 @@
    "taille": [
     156,
     70
+   ]
+  },
+  "voiture_route": {
+   "ancrage": "bas",
+   "tags": [
+    "voiture",
+    "route",
+    "autoroute",
+    "trafic",
+    "circulation",
+    "phares",
+    "embouteillage",
+    "automobile"
+   ],
+   "origine": "édition du 2026-12-21, dessin « coyote »",
+   "utilisations": [
+    {
+     "date": "2026-12-21",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -21,
+    -36,
+    42,
+    37
+   ],
+   "taille": [
+    42,
+    37
    ]
   }
  }
