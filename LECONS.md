@@ -119,6 +119,7 @@ Comment ça marche :
 - 19/12 (Simon), tirelire : il a demandé de refaire le groin (c'était un rectangle collé devant la tête : dessiner un museau qui sort de la tête, avec un disque ovale et deux narines) et de faire tomber la pièce de plus haut, « pour que le gel nous frustre » : **donner de l'élan au geste, puis le couper juste avant qu'il aboutisse**.
 
 - 19/12 (Simon), rythme des vidéos : « un temps par nombre de caractères » → règle : **16 signes par seconde** (son choix ; j'avais proposé 15), musique prolongée si besoin (VIDEOS.md, « Le déroulé »). Il a demandé d'où venait le 15 : c'était arbitraire. **Un chiffre proposé doit dire sa source ou dire qu'il n'en a pas.** Repères vérifiés ensuite : lecture d'un adulte environ 24, sous-titres de streaming 17 à 20, télé en Europe centrale 15 à 16, Scandinavie 12.
+- 21/12, 8 h 54 (Simon, capture de la couverture de la vidéo du 11/12) → règle : « Remettre ce mode là sur la slide 1 à partir de maintenant ». Les noms de rubriques (FRANCE, MONDE, LE SMILE) sont au-dessus des mots sur la couverture des carrousels, Instagram et TikTok, à partir du 22/12. La vidéo de secours les avait déjà. Remplace la couverture sans noms (11/12). Les éditions d'avant restent identiques.
 
 ## Ce qui marche auprès du public
 

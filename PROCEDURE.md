@@ -9,6 +9,7 @@ Règles qui priment sur tout le reste :
 - Ne jamais supprimer un fichier existant du dépôt ni d'ailleurs. On ajoute, on ne détruit pas. Seule exception, décidée par Simon le 10 décembre : les vidéos du dossier `reels/` sont retirées 72 h après leur publication (étape 8).
 - Ne jamais publier une info dont un fait reste douteux. Mieux vaut remplacer l'info, ou ne rien publier et prévenir Simon.
 - Ne jamais modifier le design (moteur/just3.py) pendant une édition : il a été validé par Simon.
+- **Couverture des carrousels (Simon, 21/12, à partir du 22/12)** : le nom de la rubrique (FRANCE, MONDE, LE SMILE) au-dessus de chaque mot, sur Instagram et TikTok, comme sur la couverture de la vidéo du 11/12. Le moteur s'en charge (`RUB_COUV` dans `moteur/just3.py`), rien à faire le matin.
 - **Dessins d'ambiance, publiés tous les jours à partir du 16/12** (décision explicite de Simon le 15/12 au soir : Instagram, TikTok et vidéo) : un dessin en haut de chacune des 3 slides d'info. Règles, fabrication et relecteurs : **DESSINS.md**, à lire en entier à l'étape 0. Ils font désormais partie du design validé. **Jamais d'édition sans dessin** : au besoin, les carrousels partent à 8 h 10 au plus tard au lieu de 8 h.
 - Ne jamais utiliser « Publier maintenant » avant 8 h. Seule exception, plus bas : si tout est prêt après 8 h.
 

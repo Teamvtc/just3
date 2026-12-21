@@ -105,12 +105,26 @@ def plain(body):
 
 # ======================= Instagram 4:5 (540 × 675, rendu en 1080 × 1350) =======================
 SL = "position: relative; width: 540px; height: 675px; flex: none; box-sizing: border-box; overflow: hidden"
+RUB_COUV = '2026-12-22'  # noms des rubriques au-dessus des mots de la couverture (Simon, 21/12), comme sur la vidéo ; avant cette date, sans
+def rangees_couv(e, size, rond, ic, lab):
+    """Couverture : pastille, nom de la rubrique, puis le mot surligné. Même disposition que la couverture de la vidéo (reel.py)."""
+    return '\n'.join(f'''<div style="display: flex; align-items: center; gap: 16px">
+<div style="width: {rond}px; height: {rond}px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none">{icon(i["ic"], ic, C[k][1], 2.2)}</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 9px">
+<div style="{LAB}; font-size: {lab}px; font-family: Inter, sans-serif; line-height: 1.2; color: {HINK}">{i['rub']}</div>
+<div style="background: {C[k][0]}; color: {C[k][1]}; padding: {HLP[0]}em 14px {HLP[1]}em; font-family: {AN}; font-size: {size}px; line-height: 1.08; text-transform: uppercase"><div style="{TRIM}">{i['word']}</div></div></div>
+</div>''' for k, i in enumerate(e['infos']))
+
 def ig_cover(e, a):
     size = min(fit(i['word'], 452 - 52 - 16 - 28, 88) for i in e['infos'])
     rows = '\n'.join(f'''<div style="display: flex; align-items: center; gap: 14px">
 <div style="width: 60px; height: 60px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none">{icon(i["ic"], 34, C[k][1], 2.2)}</div>
 <div style="background: {C[k][0]}; color: {C[k][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">{i['word']}</div></div>
 </div>''' for k, i in enumerate(e['infos']))
+    ecart = 10
+    if e['date'] >= RUB_COUV:
+        size = min(fit(i['word'], 452 - 62 - 16 - 28, 80) for i in e['infos']); ecart = 17
+        rows = rangees_couv(e, size, 62, 35, 14)
     return f'''<div style="{SL}; background: {HBG}; color: {HINK}; padding: 44px; display: flex; flex-direction: column; justify-content: space-between">
 <div>
 <div style="display: flex; justify-content: space-between; align-items: center">
@@ -119,7 +133,7 @@ def ig_cover(e, a):
 </div>
 <div style="margin-top: 26px; font-family: 'Inter Display', Inter, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.015em">3 infos. Pas plus.</div>
 </div>
-<div style="font-family: {AN}; font-size: {size}px; line-height: 1.08; text-transform: uppercase; display: flex; flex-direction: column; gap: 10px">{rows}</div>
+<div style="font-family: {AN}; font-size: {size}px; line-height: 1.08; text-transform: uppercase; display: flex; flex-direction: column; gap: {ecart}px">{rows}</div>
 <div style="display: flex; justify-content: flex-end; align-items: center">
 {arrow(HINK)}
 </div>
@@ -267,12 +281,16 @@ def tt_cover(e, a):
 <div style="width: 62px; height: 62px; border-radius: 50%; background: {C[k][0]}; display: flex; align-items: center; justify-content: center; flex: none">{icon(i["ic"], 35, C[k][1], 2.2)}</div>
 <div style="background: {C[k][0]}; color: {C[k][1]}; padding: {HLP[0]}em 14px {HLP[1]}em"><div style="{TRIM}">{i['word']}</div></div>
 </div>''' for k, i in enumerate(e['infos']))
+    ecart, haut = 22, 140
+    if e['date'] >= RUB_COUV:
+        size = min(fit(i['word'], (R - L) - 64 - 16 - 28, 82) for i in e['infos']); ecart = 20; haut = 166
+        rows = rangees_couv(e, size, 64, 36, 15)
     return f'''<div style="{FR}; background: {HBG}; color: {HINK}">
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP}px; display: flex; justify-content: space-between; align-items: center">
 {logo_hdr(a['suffixe'], 32)}<div style="{LAB}; font-size: 13px">{date_longue(e['date'])}</div></div>
 <div style="position: absolute; left: {L}px; right: {W - R}px; top: {TOP + 66}px; font-family: 'Inter Display', Inter, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.015em">3 infos. Pas plus.</div>
-<div style="position: absolute; left: {L}px; right: {W - R}px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: {TOP + 140}px 0 {H - BOT + 40}px">
-<div style="font-family: {AN}; font-size: {size}px; line-height: 1.08; text-transform: uppercase; display: flex; flex-direction: column; gap: 22px">{rows}</div></div>
+<div style="position: absolute; left: {L}px; right: {W - R}px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: {TOP + haut}px 0 {H - BOT + 40}px">
+<div style="font-family: {AN}; font-size: {size}px; line-height: 1.08; text-transform: uppercase; display: flex; flex-direction: column; gap: {ecart}px">{rows}</div></div>
 {GRAIN}
 </div>'''
 
