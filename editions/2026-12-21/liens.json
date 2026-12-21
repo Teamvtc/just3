@@ -1,0 +1,58 @@
+[
+ [
+  {
+   "media": "Noovo Info (AP)",
+   "titre": "Ce que le nouveau gouvernement israélien change déjà par rapport à Nétanyahou",
+   "url": "https://www.noovo.info/nouvelles/international/article/le-nouveau-gouvernement-israelien-rompt-avec-lheritage-de-netanyahou/"
+  },
+  {
+   "media": "IRIS",
+   "titre": "Le point de vue d'un chercheur : Gadi Eisenkot, une rupture limitée",
+   "url": "https://www.iris-france.org/israel-le-nouveau-premier-ministre-nest-pas-un-homme-de-paix/"
+  },
+  {
+   "media": "Atlasinfo",
+   "titre": "La visite de Jean-Noël Barrot en détail : Liban, Cisjordanie, Gaza",
+   "url": "https://atlasinfo.fr/en-israel-jean-noel-barrot-appelle-au-retrait-du-liban-et-condamne-la-poursuite-de-la-colonisation"
+  }
+ ],
+ [
+  {
+   "media": "Futura",
+   "titre": "Peut-on savoir tout ce que fait une IA, et être sûr de pouvoir l'arrêter ?",
+   "url": "https://www.futura-sciences.com/tech/actualites/intelligence-artificielle-peut-on-vraiment-savoir-tout-ce-quune-ia-train-faire-etre-certain-pouvoir-arreter-137796/"
+  },
+  {
+   "media": "The Korea Times (AFP)",
+   "titre": "L'expérience d'OpenAI en détail : 15 000 messages, des poèmes et un monde virtuel",
+   "url": "https://www.koreatimes.co.kr/world/20261221/openai-halts-experiment-after-agents-arrange-virtual-wedding",
+   "anglais": true
+  },
+  {
+   "media": "Al Jazeera",
+   "titre": "Comment des agents d'IA peuvent agir seuls, expliqué pas à pas",
+   "url": "https://www.aljazeera.com/economy/2026/7/29/how-are-ai-models-able-to-autonomously-hack-others",
+   "anglais": true
+  }
+ ],
+ [
+  {
+   "media": "National Geographic",
+   "titre": "Pourquoi ce pont géant a été construit pour les pumas de Los Angeles",
+   "url": "https://nationalgeographic.com/environment/article/wallis-annenberg-wildlife-crossing-bridge-mountain-lions-los-angeles",
+   "anglais": true
+  },
+  {
+   "media": "National Park Service",
+   "titre": "Comment les scientifiques sauront si le pont fonctionne",
+   "url": "https://www.nps.gov/articles/000/a-highway-wildlife-crossing-is-under-construction-how-will-we-know-if-it-s-working.htm",
+   "anglais": true
+  },
+  {
+   "media": "The Connexion",
+   "titre": "En France aussi, des ponts et des tunnels pour les animaux au-dessus des autoroutes",
+   "url": "https://connexionfrance.com/article/Mag/Nature/French-motorway-operator-s-177m-euro-efforts-to-protect-animals-crossing-their-roads",
+   "anglais": true
+  }
+ ]
+]

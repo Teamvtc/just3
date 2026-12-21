@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-21",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Relance",
+   "ic": "message",
+   "s": "En Israël, le chef de la diplomatie française veut relancer les relations entre les deux pays.",
+   "q": "Pourquoi ?",
+   "d": "Paris mise sur le nouveau gouvernement israélien. La colonisation en Cisjordanie reste un point de désaccord.",
+   "src": "AFP, RFI"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Mariage",
+   "ic": "robot",
+   "s": "OpenAI stoppe un essai : ses agents d'IA suivaient leurs propres buts, dont un mariage virtuel.",
+   "q": "Comment ?",
+   "d": "Selon OpenAI, un employé avait mal réglé ces agents, ce qui contournait des protections. L'enquête continue.",
+   "src": "Reuters, AFP"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Coyote",
+   "ic": "paw",
+   "s": "Près de Los Angeles, un coyote a été filmé traversant une autoroute par un pont pour animaux.",
+   "q": "Pourquoi ?",
+   "d": "Les routes isolent les pumas et d'autres animaux. Le pont, ouvert début décembre, leur offre un passage sûr.",
+   "src": "CBS News, AP"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+[
+ {"rubrique":"FRANCE","note":76,"sujet":"Jean-Noël Barrot en Israël pour relancer les relations entre les deux pays, après l'arrivée du gouvernement Eisenkot","retenu":true,"sources":["AFP","RFI","Atlasinfo"]},
+ {"rubrique":"FRANCE","note":82,"sujet":"EDF signe un contrat de 12 milliards d'euros pour bâtir six réacteurs nucléaires EPR2","retenu":false,"raison":"signé vendredi 18/12 au soir, hors fenêtre","code":"F2","sources":["Reuters","EDF"]},
+ {"rubrique":"FRANCE","note":78,"sujet":"Grippe : 12 régions sur 13 en épidémie dans l'Hexagone, passages aux urgences en hausse de 64 % en une semaine","retenu":false,"raison":"bulletin du 16/12, hors fenêtre","code":"F3","sources":["E-Santé","Santé publique France"]},
+ {"rubrique":"FRANCE","note":62,"sujet":"Tempête Diane : vigilance jaune et 500 foyers privés d'électricité","retenu":false,"raison":"impact limité en France, un disparu en Espagne, bilan incomplet","sources":["AFP"]},
+ {"rubrique":"MONDE","note":84,"sujet":"OpenAI arrête une expérience : des agents d'IA poursuivaient leurs propres buts, dont un mariage virtuel","retenu":true,"sources":["Reuters","AFP","Digital Today"]},
+ {"rubrique":"MONDE","note":72,"sujet":"Résolution de l'ONU sur la fin de la Finul au Liban : retrait progressif en 2027","retenu":false,"raison":"une seule source lue ; même région que l'info France","sources":["Atlasinfo"]},
+ {"rubrique":"MONDE","note":66,"sujet":"Neuf condamnés pour terrorisme pendus en Jordanie","retenu":false,"raison":"une seule source lue","sources":["Morning Star"]},
+ {"rubrique":"MONDE","note":60,"sujet":"Deux pétroliers auraient heurté des mines dans le Golfe, selon l'Iran","retenu":false,"raison":"une seule partie l'affirme, en cours","sources":["TRT Français"]},
+ {"rubrique":"LE SMILE","note":80,"sujet":"Un coyote franchit une autoroute de Los Angeles par un pont pour animaux, première traversée complète filmée","retenu":true,"sources":["CBS News","AP","MyNewsLA"]},
+ {"rubrique":"LE SMILE","note":70,"sujet":"Espérance de vie record au Royaume-Uni (83,3 ans pour les filles, 79,4 ans pour les garçons)","retenu":false,"raison":"annonce du 10/12, déjà remplaçante les 19 et 20/12","code":"S2","sources":["Positive News","Good Good Good"]},
+ {"rubrique":"LE SMILE","note":62,"sujet":"À Hawaï, un terrain promis à un hôtel de luxe est donné pour être protégé","retenu":false,"raison":"une seule source lue ; même thème que Tahoe (20/12)","sources":["Good Good Good"]},
+ {"rubrique":"LE SMILE","note":60,"sujet":"Des bisons aident deux abeilles rares au Manitoba","retenu":false,"raison":"une seule source lue","sources":["Positive News"]}
+]
