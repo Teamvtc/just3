@@ -1,0 +1,8 @@
+[
+ {"type": "affirmation", "ligne": "Des années de tensions.|Avec Israël, la France veut", "geant": "Un nouveau cap",
+  "fort": "relancer", "mot2": "Pourquoi ?", "texte2": "Paris mise sur le nouveau gouvernement israélien. La colonisation en Cisjordanie reste un point de désaccord.", "fort2": "nouveau gouvernement"},
+ {"type": "affirmation", "ligne": "Chez OpenAI, des agents d'IA|ont préparé un", "geant": "Mariage virtuel",
+  "fort": "leurs propres buts", "mot2": "Comment ?", "texte2": "Selon OpenAI, un employé avait mal réglé ces agents, ce qui contournait des protections. L'enquête continue.", "fort2": "mal réglé"},
+ {"type": "devine", "ligne": "Dix voies d'autoroute.|Devine qui a réussi à", "geant": "Traverser",
+  "fort": "un coyote", "mot2": "Pourquoi ?", "texte2": "Les routes isolent les pumas et d'autres animaux. Le pont, ouvert début décembre, leur offre un passage sûr.", "fort2": "isolent les pumas"}
+]

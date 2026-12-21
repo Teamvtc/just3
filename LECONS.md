@@ -22,6 +22,8 @@ Comment ça marche :
 - 7/12 : un lundi, aucune bonne nouvelle mesurable dans la fenêtre (dimanche 7 h → lundi 7 h). Repli sur une annonce du 2/12 (électriques dans l'UE), signalée à Simon. Chercher plus tôt les bonnes nouvelles du week-end, et garder une réserve.
 - 20/12 : encore un dimanche sans smile mesurable dans la fenêtre (lac Tahoe, annonce du 15/12). Les listes « What went right » et « Good Good Good » donnent vite des pistes, mais souvent vieilles d'un mois : vérifier la date de l'annonce avant de lire plus loin.
 
+- 21/12 : troisième lundi sans smile mesurable dans la fenêtre (coyote filmé le 9/12, annoncé le 17/12). Et en France, le sujet le mieux noté (EPR2, vendredi 18 h 35) était sorti entre deux éditions : le samedi matin, regarder aussi les annonces du vendredi soir.
+
 ## Faits
 
 - 6/12 : un pourcentage doit garder son périmètre exact (« 90 % des maladies rares », pas « des maladies génétiques rares »). Et ne comparer que des mesures comparables : promesses de fin d'émission ≠ bilan définitif.
@@ -56,6 +58,7 @@ Comment ça marche :
 
 ## Écriture
 
+- 21/12 : « Comment ? » se lit avec le verbe de la phrase du dessus : « OpenAI a stoppé des agents… Comment ? » voulait dire « comment les a-t-elle stoppés ». Relire la phrase et la question d'affilée.
 - 6/12 : un nombre en chiffres pouvait finir seul en bout de ligne (« tué 13 / personnes »). Corrigé dans le moteur le 6/12 : un nombre de 1 à 3 chiffres reste toujours collé au mot suivant.
 
 - 6/12 : « ce sont parmi… » est incorrect, il faut écrire « c'est l'un des… ».
@@ -84,6 +87,8 @@ Comment ça marche :
 - 19/12 (vidéos) : le geste du dessin doit aller dans le sens de l'accroche : une pièce qui tombe dans la tirelire contredisait « APL gelées » ; elle est maintenant prise dans un glaçon. Et le sujet doit être reconnaissable avant 1 s, pas seulement à la révélation.
 - 19/12 : dans la conversation du matin, j'ai annoncé comme nouveau l'échec du carrousel TikTok et proposé un contrôle à 8 h 15, alors que la tâche de 8 h 10 l'avait déjà signalé et que Simon avait tout réglé dans une autre conversation. Avant de signaler un problème ou de proposer une tâche : `git pull`, puis lire JOURNAL.md, PROCEDURE.md et la liste des tâches planifiées.
 - 20/12 (dessins) : un bras, un manche ou un poteau qui sort du premier plan doit descendre sous le bord du bandeau (y > 176), et rien d'utile ne doit être collé à l'objet principal (pancarte, drapeau). En vidéo, l'ouverture montre ce qu'il y a SOUS le sol : prolonger `devant` avec un rectangle (y de 170 à 870), sinon le sujet caché réapparaît dessous. `regard` se compte sur la hauteur du sujet : 0,74 pour voir les yeux d'un ours au-dessus d'un buisson.
+- 21/12 (dessins) : un avion qui descend le nez vers des maisons se lit comme un crash (les deux relecteurs) : nez relevé, rien devant lui, et de l'air au-dessus des arbres. Une route qui passe SOUS un pont se dessine de face, pas dans le sens de la marche de l'animal.
+- 21/12 (vidéos) : dans `vif`, une balise de remplacement comme « Y_ » se retrouve dans « COY_ » : le corps du coyote avait disparu. Donner des noms longs et uniques. Et un effet qui tourne (confettis) ne s'arrête jamais net au milieu d'une page.
 - Prénoms composés (« Jean-Luc ») : le moteur empêche maintenant la coupure au trait d'union.
 
 ## Goûts de Simon

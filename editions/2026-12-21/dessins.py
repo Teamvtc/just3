@@ -21,17 +21,17 @@ def maison(x, y, w, h, c='#F0C9B8', o='#D9A08F'):
     return R(x, y - h, w, h, c) + R(x - 2, y - h - 4, w + 4, 5, o, 1) + D(f'M{x+w/2-5} {y}V{y-13}Q{x+w/2} {y-20} {x+w/2+5} {y-13}V{y}Z', '#8A2F5C') + (R(x + 7, y - h + 9, 6, 9, '#8A2F5C', 3) if w > 34 else '')
 VILLE = ''.join(maison(*m) for m in ((-40, 132, 40, 32), (4, 130, 30, 24)))
 SOL_F = '#8A3A5E'
-fond_f = D('M0 124Q120 104 280 116T540 108V176H0Z', '#B4557F') + VILLE + D('M0 136Q160 122 320 130T540 124V176H0Z', '#A0476F')
+fond_f = D('M0 124Q120 104 280 116T540 108V176H0Z', '#B4557F') + D('M0 136Q160 122 320 130T540 124V176H0Z', '#A0476F')
 ARB = [(-20, 156, .9, 0), (44, 152, .74, 1), (104, 154, .86, 0), (166, 150, .62, 0), (430, 150, .66, 0), (482, 155, .92, 0), (532, 152, .72, 1), (580, 156, .9, 0)]
 arb = lambda a: cypres(*a[:3]) if a[3] else olivier(*a[:3])
 sol_f = D('M0 150Q200 142 540 148V176H0Z', SOL_F)
 AV = avion()
-fixe_f = ''.join(map(arb, ARB)) + G(AV, 300, 76, .98, -5)
-VIF1 = """(()=>{const A=ARB_, L=900, d=(t<T1?70*t:70*T1+70*(1-Math.exp(-(t-T1)*0.9))/0.9+7*(t-T1));
+fixe_f = VILLE + ''.join(map(arb, ARB)) + G(AV, 300, 76, .98, -5)
+VIF1 = """(()=>{const A=ARB_, L=900, d=(t<T1?70*t:70*T1+70*(1-Math.exp(-(t-T1)*0.9))/0.9+30*(t-T1));
  let s=`<g transform="translate(${-d*0.10} 0)">VILLE2_</g>`; const m=(x,p)=>((x-p+200)%L+L)%L-200;
  for(let j=0;j<3;j++){const x=m(120+j*300,d*0.35+t*9),y=[26,14,38][j]; s+=`<g fill="#FFE9F2" opacity=".28"><rect x="${x}" y="${y}" width="84" height="12" rx="6"/><rect x="${x+20}" y="${y-8}" width="42" height="16" rx="8"/></g>`}
  A.forEach(([x,g])=>{s+=`<g transform="translate(${m(x,d)} 0)">${g}</g>`});
- const u=eio((t+0.4)/(T1+0.4)), y=48+30*u+2.4*Math.sin(t*2.1), x=300-150*(1-eo((t+1.1)/2.2))-26*(1-u), r=1-6*u+1.2*Math.sin(t*1.7), on=(t*1.4%1)<0.35?1:0;
+ const u=eio((t+0.4)/(T1+0.4)), y=48+7*u+2.4*Math.sin(t*2.1), x=300-150*(1-eo((t+1.1)/2.2))-26*(1-u)+30*eio((t-T1-0.3)/0.5), r=1-6*u+1.2*Math.sin(t*1.7), on=(t*1.4%1)<0.35?1:0;
  s+=`<g transform="translate(${x} ${y}) rotate(${r}) scale(.98)">AV_<circle cx="-94" cy="-50" r="4.4" fill="#FFC93C" opacity="${on}"/><circle cx="-94" cy="-50" r="9" fill="#FFC93C" opacity="${0.3*on}"/></g>`;
  return s;})()""".replace('ARB_', _j.dumps([[x, arb((0,) + a[1:]) if False else G(arb(a), -a[0], 0)] for a in ARB for x in [a[0]]])).replace('VILLE2_', '').replace('AV_', AV)
 S1 = Scene('r', fond=fond_f, sujet='', x=300, y=152, vie='fixe', entree='grandit', mystere='cache', haut=10, devant=sol_f, bas=SOL_F, vif=VIF1, fixe=fixe_f, eclat=[], cx=300, sol=152, ysol=745, z1=1.42)
@@ -62,13 +62,14 @@ fond_m = D('M0 126Q140 108 300 118T540 110V176H0Z', '#9CCBA6') + D('M0 142Q170 1
 def banc(x, y): return R(x - 24, y - 15, 48, 5, '#FFFFFF', 2) + R(x - 20, y - 11, 4, 12, '#CFE0EC') + R(x + 16, y - 11, 4, 12, '#CFE0EC')
 fixe_m = G(RA.replace('OEIL', '1'), 266, 151, .92) + G(RB.replace('OEIL', '1'), 334, 151, .92)
 VIF2 = """(()=>{let s=[0,1].map(i=>{const x=((i*420+t*16)%860)-160,y=[34,58][i];return `<g fill="#fff" opacity=".6"><rect x="${x}" y="${y}" width="92" height="15" rx="7.500"/><rect x="${x+20}" y="${y-10}" width="48" height="19" rx="9.500"/></g>`}).join('');
- const av=eio((t+0.1)/(T1*0.86)), mar=t<T1*0.84?1:0, dz=(t>T2+1.5)?eio((t-T2-1.5)/0.5):0, cl_=(t%2.4)<0.12?0.12:1, o=Math.max(0.1,cl_*(1-dz));
- const xa=212+54*av, xb=388-54*av, sa=mar*Math.abs(Math.sin(t*7))*5, sb=mar*Math.abs(Math.sin(t*7+1.2))*5, j=t>T1&&dz===0?5*Math.abs(Math.sin((t-T1)*3.4)):0, ra=mar*5*Math.sin(t*7)+7*dz, rb=mar*5*Math.sin(t*7+1.2)-7*dz;
- s+=`<g transform="translate(${xa} ${151-sa-j}) rotate(${ra}) scale(.92)">${`RA_`.replaceAll('OEIL',o)}</g><g transform="translate(${xb} ${151-sb-j}) rotate(${rb}) scale(.92)">${`RB_`.replaceAll('OEIL',o)}</g>`;
+ const av=eio((t+0.1)/(T1*0.86)), mar=t<T1*0.84?1:0, dz=0, cl_=((t+1.1)%2.4)<0.12?0.12:1, o=Math.max(0.1,cl_*(1-dz));
+ const xa=228+38*av, xb=372-38*av, sa=mar*Math.abs(Math.sin(t*7))*5, sb=mar*Math.abs(Math.sin(t*7+1.2))*5, j=t>T1&&dz===0?5*Math.abs(Math.sin((t-T1)*3.4)):0, ra=mar*5*Math.sin(t*7)+7*dz, rb=mar*5*Math.sin(t*7+1.2)-7*dz;
+ s+=`ARCHE_`;
  const K=['#FF7FA8','#FFC93C','#FFFFFF','#E8544F'];
- for(let i=0;i<26;i++){const t0=t<T1?-9:T1+(i%13)*0.22, u=(t-T1-(i*0.37)%2.6); if(t>T1&&u>0&&t<T2+1.8){const w=(u%2.6), x=196+((i*53)%210)+8*Math.sin(w*4+i), y=4+58*w; s+=`<rect x="${x}" y="${y}" width="5" height="5" rx="1" fill="${K[i%4]}" transform="rotate(${w*200+i*30} ${x+2.5} ${y+2.5})" opacity="${cl((150-y)/20)}"/>`}}
+ for(let i=0;i<26;i++){const t0=t<T1?-9:T1+(i%13)*0.22, u=(t-T1-(i*0.37)%2.6); if(t>T1&&u>0&&t<T3+0.3){const w=(u%2.6), x=196+((i*53)%210)+8*Math.sin(w*4+i), y=4+58*w; s+=`<rect x="${x}" y="${y}" width="5" height="5" rx="1" fill="${K[i%4]}" transform="rotate(${w*200+i*30} ${x+2.5} ${y+2.5})" opacity="${cl((150-y)/20)}"/>`}}
  if(t<T1) for(let i=0;i<7;i++){const w=((t*0.42+i/7)%1), x=214+i*28+9*Math.sin(t*2+i), y=14+128*w; s+=`<ellipse cx="${x}" cy="${y}" rx="3.600" ry="2.200" fill="${K[i%3]}" transform="rotate(${t*90+i*50} ${x} ${y})" opacity="${cl(w*8)*cl((1-w)*6)}"/>`}
- return s;})()""".replace('RA_', RA).replace('RB_', RB)
+ s+=`<g transform="translate(${xa} ${151-sa-j}) rotate(${ra+(mar?0:2.2*Math.sin(t*2.3))}) scale(.92)">${`RA_`.replaceAll('OEIL',o)}</g><g transform="translate(${xb} ${151-sb-j}) rotate(${rb+(mar?0:2.2*Math.sin(t*2.3+0.8))}) scale(.92)">${`RB_`.replaceAll('OEIL',o)}</g>`;
+ return s;})()""".replace('ARCHE_', ARCHE + R(196, 150, 208, 9, '#EFF8FF', 2)).replace('RA_', RA).replace('RB_', RB)
 S2 = Scene('b', fond=fond_m, sujet='', x=300, y=152, vie='fixe', entree='grandit', mystere='cache', haut=10, bas='#7FB58A', vif=VIF2, fixe=fixe_m, eclat=[], cx=300, sol=152, ysol=735, z1=1.5)
 
 # --- Le smile : un coyote traverse l'autoroute sur un pont couvert d'herbe
@@ -94,7 +95,7 @@ def auto(c, face):
     b = R(-18, -9, 8, 10, '#2E2A1A', 2) + R(10, -9, 8, 10, '#2E2A1A', 2) + D('M-15 -20L-11 -34Q-10 -36 -7 -36H7Q10 -36 11 -34L15 -20Z', c) + D('M-11.500 -20L-8.500 -31H8.500L11.500 -20Z', '#CFE8F2') + R(-21, -21, 42, 16, c, 5)
     return b + ''.join(R(x, -17, 8, 5, '#FFF3C4' if face else '#C8201E', 2) for x in (-18, 10)) + R(-7, -12, 14, 4, '#2E2A1A', 1, 'opacity=".55"')
 Y = 108
-collines = D('M0 74Q70 48 150 66T300 58T430 62T540 50V176H0Z', '#E6CF6C') + D('M0 92Q120 74 260 88T540 78V176H0Z', '#C5C95A') + '<g>' + C(196, 38, 26, '#FFC93C', 'opacity=".25"') + C(196, 38, 16, '#FFC93C') + '</g>'
+collines = D('M0 74Q70 48 150 66T300 58T430 62T540 50V176H0Z', '#E6CF6C') + D('M0 92Q120 74 260 88T540 78V176H0Z', '#C5C95A') + '<g>' + C(228, 36, 26, '#FFC93C', 'opacity=".25"') + C(228, 36, 16, '#FFC93C') + '</g>'
 XV, YV = 300, 98                                     # point de fuite de la route, caché derrière le pont
 def pers(voie, y): k = (y - YV) / 78; return XV + voie * 58 * k, k
 route = R(0, Y + 14, 540, 800, '#A9A54A') + D(f'M{XV - 43} 116L{XV - 1900} 900H{XV + 1900}L{XV + 43} 116Z', '#5A6068') + D(f'M{XV - 2} 116L{XV - 44} 900H{XV + 44}L{XV + 2} 116Z', '#FFF6C9')
@@ -106,16 +107,16 @@ S_C = .86
 def pose(c, face, voie, y): x, k = pers(voie, y); return G(AUT[c][0 if face else 1], x, y, k)
 fixe_s = pose(0, 1, -1.45, 166) + pose(2, 0, .62, 168) + piles + herbe + BUI + G(coy_fixe(), 296, Y - 4, S_C)
 VIF3 = """(()=>{let s=''; const A=AUT_, PT=PT_;
- const V=[]; [-1.45,-.62,.62,1.45].forEach((v,l)=>{for(let i=0;i<3;i++){const f=l<2, w=(((t*0.30*(1+0.12*l)+i/3+l*0.21)%1)+1)%1, p=f?w:1-w, k=0.26*Math.pow(16,p); V.push([98+78*k,300+v*58*k,k,A[(i*2+l)%5][f?0:1]])}});
- V.sort((a,b)=>a[0]-b[0]).forEach(([y,x,k,g])=>{s+=`<g transform="translate(${x} ${y}) scale(${k})">${g}</g>`});
+ s+=[-2.5,-1.9,-1.3,-.71,.71,1.3,1.9,2.5].map(v=>`<path d="M${300+v*58*0.24} 116L${300+v*58*10.3-2-Math.abs(v)*2} 900H${300+v*58*10.3+2+Math.abs(v)*2}Z" fill="#fff" opacity=".35"/>`).join(''); const V=[]; [-2.8,-2.2,-1.6,-1,-.42,.42,1,1.6,2.2,2.8].forEach((v,l)=>{for(let i=0;i<2;i++){const f=l<5, w=(((t*(0.27+0.05*((l*3)%4))+i/2+l*0.37)%1)+1)%1, p=f?w:1-w, k=0.26*Math.pow(16,p); V.push([98+78*k,300+v*58*k,k,A[(i*2+l)%5][f?0:1]])}});
+ V.sort((a,b)=>a[0]-b[0]).forEach(([y,x,k,g])=>{s+=`<g transform="translate(${x} ${y}) scale(${(0.8-0.2*eio((t-T1-0.3)/0.5))*k})">${g}</g>`});
  s+=`PILES_`;
- const nu=t<T1-0.2, reg=eb((t-0.2)/0.4), z=t<T1-0.2? 104+0*t : 104+192*eio((t-T1+0.2)/1.25), fin=t>T1+1.05&&t<T2, arr=t>=T2+0.1;
- const marche=(t>=T1-0.2&&t<T1+1.05)||(t>T2+0.2&&t<T2+1.6), dx=t>T2+0.2?34*eio((t-T2-0.2)/1.4):0, v=marche?1:0, x=z+dx, k=(t%2.300)<0.110?0.12:1;
+ const nu=t<T1-0.2, reg=eb((t-0.2)/0.4), z=t<T1-0.2?126:126+170*eio((t-T1+0.2)/1.15)+30*eio((t-T1-0.3)/0.5), fin=t>T1+1.05&&t<T2, arr=t>=T2+0.1;
+ const marche=(t>=T1-0.2&&t<T1+0.95)||(t>T2+0.2&&t<T2+1.6), dx=t>T2+0.2?34*eio((t-T2-0.2)/1.4):0, v=marche?1:0, x=z+dx, k=(t%2.300)<0.110?0.12:1;
  const pat=(p)=>{const a=v?24*Math.sin(t*13+p[4]):[12,-13,-9,9][PT.indexOf(p)]*0.6; return `<g transform="translate(${p[0]} ${p[1]}) rotate(${a})">${p[5]}</g>`};
- const cache=nu?`translate(${96+4*Math.sin(t*1.7)} ${Y_+30-24*reg-2*Math.sin(t*2.300)}) rotate(-6)`:`translate(${x} ${Y_-4-(v?1.8*Math.abs(Math.sin(t*13)):0)}) rotate(${v?1.2*Math.sin(t*13):0})`;
- s+=`<g transform="${cache} scale(SC_)">${pat(PT[0])+pat(PT[1])}${`COY_`.replace('{CLIN}',k)}${pat(PT[2])+pat(PT[3])}</g>`;
- s+=`HERBE_`; return s;})()"""
-VIF3 = (VIF3.replace('AUT_', _j.dumps(AUT)).replace('PT_', _j.dumps([[*p[:2], p[2], p[3], p[4], patte(p[3], p[2])] for p in PT])).replace('PILES_', piles).replace('Y_', str(Y)).replace('SC_', str(S_C)).replace('COY_', coyote()).replace('HERBE_', herbe + BUI))
+ const cache=nu?`translate(${126+3*Math.sin(t*1.7)} ${Y_+22-19*reg-3.5*Math.sin(t*2.300)})`:`translate(${x} ${Y_-4-(v?1.8*Math.abs(Math.sin(t*13)):0)}) rotate(${v?1.2*Math.sin(t*13):1.1*Math.sin(t*2.2)}) scale(1 ${v?1:1+0.014*Math.sin(t*3.4)})`;
+ s+=`<g transform="${cache} scale(SC_)">${nu?'':pat(PT[0])+pat(PT[1])}${`LEBUSTE`.replace('{CLIN}',k)}${nu?'':pat(PT[2])+pat(PT[3])}</g>`;
+ s+=`HERBE_`; const gb=2.35-1.25*eio((t-T1-0.3)/0.5); s+=`<g transform="translate(170 ${Y_+1}) scale(${gb} ${gb*(1+0.02*Math.sin(t*3))})">GROSB_</g>`; return s;})()"""
+VIF3 = (VIF3.replace('AUT_', _j.dumps(AUT)).replace('PT_', _j.dumps([[*p[:2], p[2], p[3], p[4], patte(p[3], p[2])] for p in PT])).replace('PILES_', piles).replace('Y_', str(Y)).replace('SC_', str(S_C)).replace('LEBUSTE', coyote()).replace('HERBE_', herbe + BUI.replace(buis(118, Y - 1, .95), '')).replace('GROSB_', buis(0, 0, 1)))
 S3 = Scene('j', fond=collines + route, sujet='', x=296, y=152, vie='fixe', entree='grandit', mystere='cache', haut=10, bas='#A9A54A', vif=VIF3, fixe=fixe_s, eclat=[], cx=296, sol=152, ysol=735, z1=1.5)
 
 SCENES = [S1, S2, S3]

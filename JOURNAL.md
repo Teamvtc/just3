@@ -165,3 +165,12 @@ Modèle :
 - Leçon : ce qui dépasse sous le sol en ouverture de vidéo, voir LECONS.md
 - Vidéos : « Dans la rue » (affirmation, 18 h, Sunny Morning Pick 2), « L'ONU ? » (question, 19 h 30, Morning Briefing), « 760 logements » (chiffre, 21 h, A Fresh Start) ; relecteur 16,5, 17 et 17/20, puis une passe de correction (bonnet jaune devant le mégaphone, feuilles au-dessus des drapeaux, maisons sorties du lac, accroche au passé) ; étape de 7 h 12 à 7 h 25 ; 21 s chacune
 - Secours TikTok : carrousel de 8 h en erreur (« TikTok is currently experiencing issues with publishing photo posts »), vidéo des 3 infos `reels/actu-2026-12-20-secours.mp4` publiée à 8 h 21 (statut `sent`) ; carrousel en erreur laissé tel quel, Instagram parti à 8 h 01
+
+## 2026-12-21 (lundi) · Actu
+
+- Infos : FRANCE « Relance » (Jean-Noël Barrot en Israël) · MONDE « Mariage » (OpenAI stoppe des agents d'IA qui suivaient leurs propres buts) · LE SMILE « Coyote » (filmé sur un pont pour animaux près de Los Angeles, annonce du 17/12)
+- Écartées de justesse : contrat des EPR2 (F2, signé vendredi soir), grippe (F3, bulletin du 16/12), retrait des Casques bleus du Liban (M2, vote de la semaine dernière)
+- Relecteurs : faits sans erreur (une réponse trop longue d'un signe) · forme BLOQUANT (« Comment ? » mal compris sur OpenAI) · idée 6/9/7,5 puis 8,5 et 8,5 · dessin 6/8,5/7,5 puis 8,5 et 7 (avion qui piquait vers des maisons, voitures coupées par le pont, enlevées sans nouvelle note) · corrigé
+- Publication : carrousels programmés à 8 h (Instagram, TikTok) ; relevé du 18/12 noté dans TESTS.md ; les 6 vidéos du 20/12 sont bien parties (statut `sent`)
+- Leçon : sens d'un avion, route sous un pont, question lue avec la phrase du dessus (LECONS.md)
+- Vidéos : « Un nouveau cap » (affirmation, 19 h 30, Sunny Café Groove), « Mariage virtuel » (affirmation, 21 h, Morning Light), « Traverser » (devine, 18 h, Morning Fingerpicks) ; relecteur 15,5, 14 et 17/20, puis une passe de correction (confettis coupés net et robots endormis, avion trop près des arbres, voitures et soleil) ; étape de 7 h 08 à 7 h 18 ; 22,2 s chacune
