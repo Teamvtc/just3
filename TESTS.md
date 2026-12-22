@@ -32,6 +32,9 @@ Décidé par Simon le 16/12 au soir (VIDEOS.md). On ne fige plus un seul paramè
 | 2026-12-18 | France | 19:30 | A Fresh Start | affirmation | Va changer | 87 | 2,0 | 14 % | 0 | 66 | Chiffres Buffer mis à jour le 20/12 (TikTok environ 36 h, Instagram environ 50 h, pas 72 h). Instagram : 82 vues, durée moy. 3,8 s. |
 | 2026-12-18 | Monde | 21:00 | Sunny Morning Pick 2 | chiffre | 1,9 milliard € | 90 | 3,01 | 22 % | 0 | 16 | Chiffres Buffer mis à jour le 20/12 (TikTok environ 36 h, Instagram environ 50 h, pas 72 h). Instagram : 21 vues, durée moy. 6,4 s. |
 | 2026-12-18 | Le smile | 18:00 | Morning Briefing | devine | Devine lequel | 81 | 2,68 | 19 % | 0 | 107 | Chiffres Buffer mis à jour le 20/12 (TikTok environ 36 h, Instagram environ 50 h, pas 72 h). Instagram : 119 vues, durée moy. 4,1 s. Carrousels du 18/12 : TikTok 99 vues ; Instagram 17 vues, portée 7. |
+| 2026-12-19 | France | 21:00 | Morning Fingerpicks | affirmation | APL gelées | 105 | 2,83 | 14 % | 0 | 109 | Chiffres Buffer mis à jour le 22/12 (environ 58 h, pas 72 h ; vidéo -v2). Instagram : 121 vues, durée moy. 3,3 s. Vidéos de 19,8 s. |
+| 2026-12-19 | Monde | 18:00 | Sunny Café Groove | chiffre | 382 milliards € | 81 | 2,81 | 14 % | 0 | 106 | Chiffres Buffer mis à jour le 22/12 (environ 61 h, pas 72 h). Instagram : 117 vues, 1 commentaire, durée moy. 4,6 s. |
+| 2026-12-19 | Le smile | 19:30 | Morning Light | question | Mais laquelle ? | 89 | 1,67 | 8 % | 0 | 37 | Chiffres Buffer mis à jour le 22/12 (environ 59 h, pas 72 h). Instagram : 41 vues, durée moy. 3,2 s. Carrousels du 19/12 : TikTok en erreur (panne) ; Instagram 14 vues, portée 4. |
 
 ---
 
