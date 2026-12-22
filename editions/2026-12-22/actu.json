@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-22",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Soldes",
+   "ic": "discount",
+   "s": "Les soldes d'hiver dureront une semaine de plus que prévu, annonce le Premier ministre.",
+   "q": "Pourquoi ?",
+   "d": "Le Premier ministre veut soutenir les commerçants des centres-villes, après un automne difficile.",
+   "src": "Ouest-France, Europe 1"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Nucléaire",
+   "ic": "radioactive",
+   "s": "Kim Jong Un promet de renforcer l'arsenal nucléaire nord‑coréen, qu'il refuse de négocier.",
+   "q": "Et après ?",
+   "d": "Donald Trump se dit prêt à revoir Kim Jong Un. Les discussions sont bloquées depuis l'échec d'un sommet en 2019.",
+   "src": "Al Jazeera, Ritzau"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Remboursés",
+   "ic": "ribbon-health",
+   "s": "Après une mastectomie, des soutiens-gorge adaptés seront remboursés à partir de fin janvier.",
+   "q": "Concrètement",
+   "d": "Sur ordonnance, deux soutiens-gorge par an pour l'après-opération, et deux pour tous les jours.",
+   "src": "Vidal, Le Moniteur des pharmacies"
+  }
+ ]
+}
