@@ -1,0 +1,8 @@
+[
+ {"type": "chiffre", "ligne": "Le Premier ministre annonce|des soldes plus longs de", "geant": "7 jours",
+  "fort": "une semaine", "mot2": "Pourquoi ?", "texte2": "Le Premier ministre veut soutenir les commerçants des centres-villes, après un automne difficile.", "fort2": "automne difficile"},
+ {"type": "affirmation", "ligne": "Corée du Nord : Kim Jong Un|juge son arsenal nucléaire", "geant": "Pas négociable",
+  "fort": "refuse de négocier", "mot2": "Et après ?", "texte2": "Donald Trump se dit prêt à revoir Kim Jong Un. Les discussions sont bloquées depuis l'échec d'un sommet en 2019.", "fort2": "bloquées"},
+ {"type": "devine", "ligne": "Après l'ablation d'un sein,|un achat sera remboursé.", "geant": "Devine lequel",
+  "fort": "soutiens-gorge adaptés", "mot2": "Concrètement", "texte2": "Sur ordonnance, deux soutiens-gorge par an pour l'après-opération, et deux pour tous les jours.", "fort2": "tous les jours"}
+]

@@ -47,7 +47,8 @@ def soutien(c='#F7CFDC', c2='#E9AFC3'):
     return b + pince(-28, 0) + pince(28, 0)
 def serviette(c, w=34, h=44): return D(f'M{-w/2} 0H{w/2}V{h}H{-w/2}Z', c) + R(-w / 2, h - 7, w, 3, '#FFFFFF') + pince(-w / 2 + 5, 0) + pince(w / 2 - 5, 0)
 linge = G(serviette('#8FD3C1'), 222, 71)
-S3 = Scene('j', fond=coll + fleurs() + fil + linge, sujet=soutien(), x=318, y=75, s=1.4, haut=56, bas='#8FA63A', entree='tombe', mystere='cache', vie='balance', eclat=('#FFFFFF', '#E5679A'), cx=300, sol=152, ysol=735, z1=1.4)
+NUAGES = """[0,1].map(i=>{const x=((i*430+t*14)%860)-160,y=[22,46][i];return `<g fill="#fff" opacity=".7"><rect x="${x}" y="${y}" width="86" height="14" rx="7"/><rect x="${x+18}" y="${y-9}" width="44" height="18" rx="9"/></g>`}).join('')"""
+S3 = Scene('j', fond=coll + fleurs() + fil + linge, sujet=soutien(), x=318, y=75, s=1.4, haut=56, bas='#8FA63A', entree='grandit', mystere='cache', vie='balance', vif=NUAGES, eclat=('#FFFFFF', '#E5679A'), cx=300, sol=152, ysol=735, z1=1.4)
 
 SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)
