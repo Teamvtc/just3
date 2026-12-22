@@ -678,6 +678,34 @@ def voiture_route(c='#E2523C', face=True):
     return b + ''.join(R(x, -17, 8, 5, '#FFF3C4' if face else '#C8201E', 2) for x in (-18, 10)) + R(-7, -12, 14, 4, '#2E2A1A', 1, ' opacity=".55"')
 
 
+def immeuble_boutique():
+    """Petit immeuble avec boutique au rez-de-chaussée (store rayé, vêtements en vitrine), 260 de large, 136 de haut. Ancrage : sol, milieu."""
+    b = R(-130, -136, 260, 136, '#FFE9F2') + R(-136, -140, 272, 8, '#B54A7C', 2)
+    b += ''.join(R(x, -122, 34, 36, '#7C2450', 3) + R(x - 4, -88, 42, 5, '#B54A7C', 1) + L(f'M{x+17} -122V-86', '#FFE9F2', 2) for x in (-104, -17, 70))
+    b += ''.join(C(x, -91, 4.5, '#5FA878') + C(x + 9, -92, 4, '#E5679A') + C(x + 18, -91, 4.5, '#5FA878') for x in (-102, -15, 72))
+    b += R(-130, -80, 260, 6, '#B54A7C')
+    b += ''.join(D(f'M{x} -74h26v22q-13 9 -26 0Z', '#E5679A' if i % 2 == 0 else '#FFFFFF') for i, x in enumerate(range(-130, 130, 26)))
+    b += R(-116, -48, 88, 48, '#5B1738', 3) + R(28, -48, 88, 48, '#5B1738', 3) + R(-16, -50, 32, 50, '#3A0A22', 2) + C(9, -24, 2, '#F2A9C6')
+    b += L('M-108 -40H-36', '#F2A9C6', 2.5) + D('M-94 -38l-7 5v28h24v-28l-7 -5q-5 4 -10 0Z', '#FFC93C') + D('M-66 -38l-11 7 4 7 5-3v22h18v-22l5 3 4-7-11-7q-7 4 -14 0Z', '#E8544F')
+    b += L('M36 -40H108', '#F2A9C6', 2.5) + D('M54 -38q7 4 14 0l9 9-4 6-5-4v23h-14v-23l-5 4-4-6Z', '#8FD3C1') + D('M88 -38l-6 6v26h20v-26l-6 -6q-4 4 -8 0Z', '#FFFFFF')
+    return b
+
+def lanceur_missile():
+    """Camion lanceur de profil, missile dressé vers le ciel, 170 de long. Ancrage : sol, milieu."""
+    b = ''.join(C(x, -10, 10, '#0B2E4A') + C(x, -10, 4, '#6AAFD9') for x in (-58, -32, 26, 52))
+    b += R(-80, -34, 174, 18, '#2F5D45', 3) + D('M58 -34V-60H78Q86 -60 88 -50L92 -34Z', '#2F5D45') + R(68, -56, 14, 12, '#9DD3F0', 2)
+    b += D('M-52 -36L-40 -36L18 -118L6 -124Z', '#4C7A5E')
+    b += G(D('M-7 0V-92Q-7 -104 0 -112Q7 -104 7 -92V0Z', '#F4F7FA') + R(-7, -70, 14, 5, '#9DB3C2'), -30, -40, 1, 33)
+    return b
+
+def soutien_gorge(c='#F7CFDC', c2='#E9AFC3'):
+    """Soutien-gorge simple suspendu à deux pinces, 70 de large sur 40 de haut. Ancrage : centre."""
+    b = L('M-34 2Q-30 30 -8 34M34 2Q30 30 8 34', c2, 3) + D('M-30 8Q-30 34 -12 36Q0 36 0 22Q0 8 -14 6Z', c) + D('M30 8Q30 34 12 36Q0 36 0 22Q0 8 14 6Z', c)
+    b += L('M-24 8L-28 0M24 8L28 0', c2, 2.5)
+    pince = lambda x, y: R(x - 2, y - 6, 4, 10, '#B59A1E', 1)
+    return placer(b + pince(-28, 0) + pince(28, 0), 0, -15)
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.

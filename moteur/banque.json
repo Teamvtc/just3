@@ -858,6 +858,38 @@
     148
    ]
   },
+  "immeuble_boutique": {
+   "ancrage": "bas",
+   "tags": [
+    "boutique",
+    "magasin",
+    "commerce",
+    "soldes",
+    "vitrine",
+    "centre-ville",
+    "immeuble",
+    "shopping",
+    "rue",
+    "commerçants"
+   ],
+   "origine": "édition du 2026-12-22, dessin « soldes »",
+   "utilisations": [
+    {
+     "date": "2026-12-22",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -136,
+    -140,
+    272,
+    140
+   ],
+   "taille": [
+    272,
+    140
+   ]
+  },
   "jaguar_couche": {
    "ancrage": "centre",
    "tags": [
@@ -918,6 +950,38 @@
    "taille": [
     30,
     68
+   ]
+  },
+  "lanceur_missile": {
+   "ancrage": "bas",
+   "tags": [
+    "missile",
+    "lanceur",
+    "camion",
+    "armée",
+    "nucléaire",
+    "défense",
+    "militaire",
+    "arsenal",
+    "corée du nord",
+    "guerre"
+   ],
+   "origine": "édition du 2026-12-22, dessin « nucléaire »",
+   "utilisations": [
+    {
+     "date": "2026-12-22",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -80,
+    -138,
+    174,
+    138
+   ],
+   "taille": [
+    174,
+    138
    ]
   },
   "loutre": {
@@ -1227,7 +1291,12 @@
     "blizzard"
    ],
    "origine": "modèle de secours « treves » (moteur/dessins.py)",
-   "utilisations": [],
+   "utilisations": [
+    {
+     "date": "2026-12-22",
+     "role": "decor"
+    }
+   ],
    "boite": [
     3,
     4,
@@ -1813,6 +1882,37 @@
    "taille": [
     188,
     156
+   ]
+  },
+  "soutien_gorge": {
+   "ancrage": "centre",
+   "tags": [
+    "soutien-gorge",
+    "lingerie",
+    "linge",
+    "vêtement",
+    "sous-vêtement",
+    "cancer du sein",
+    "santé",
+    "femmes",
+    "fil à linge"
+   ],
+   "origine": "édition du 2026-12-22, dessin « remboursés »",
+   "utilisations": [
+    {
+     "date": "2026-12-22",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -34,
+    -21,
+    68,
+    42
+   ],
+   "taille": [
+    68,
+    42
    ]
   },
   "table": {
