@@ -28,6 +28,38 @@
     68
    ]
   },
+  "arbre_ville": {
+   "ancrage": "bas",
+   "tags": [
+    "arbre",
+    "ville",
+    "rue",
+    "parc",
+    "nature en ville",
+    "air",
+    "pollution",
+    "feuillage",
+    "printemps",
+    "écologie"
+   ],
+   "origine": "édition du 2026-12-23, dessin « respirer »",
+   "utilisations": [
+    {
+     "date": "2026-12-23",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -62,
+    -134,
+    122,
+    134
+   ],
+   "taille": [
+    122,
+    134
+   ]
+  },
   "arche_fleurie": {
    "ancrage": "bas",
    "tags": [
@@ -540,6 +572,38 @@
    "taille": [
     151,
     93
+   ]
+  },
+  "cuves_stockage": {
+   "ancrage": "bas",
+   "tags": [
+    "cuve",
+    "citerne",
+    "stockage",
+    "réservoir",
+    "carburant",
+    "gazole",
+    "pétrole",
+    "stocks stratégiques",
+    "dépôt",
+    "énergie"
+   ],
+   "origine": "édition du 2026-12-23, dessin « gazole »",
+   "utilisations": [
+    {
+     "date": "2026-12-23",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -116,
+    -101,
+    234,
+    101
+   ],
+   "taille": [
+    234,
+    101
    ]
   },
   "cypres": {
@@ -1679,6 +1743,38 @@
     87
    ]
   },
+  "puce_electronique": {
+   "ancrage": "bas",
+   "tags": [
+    "puce",
+    "semi-conducteur",
+    "processeur",
+    "électronique",
+    "ia",
+    "intelligence artificielle",
+    "informatique",
+    "technologie",
+    "circuit",
+    "composant"
+   ],
+   "origine": "édition du 2026-12-23, dessin « puces »",
+   "utilisations": [
+    {
+     "date": "2026-12-23",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -64,
+    -56,
+    128,
+    56
+   ],
+   "taille": [
+    128,
+    56
+   ]
+  },
   "pupitre": {
    "ancrage": "bas",
    "tags": [
@@ -2039,7 +2135,12 @@
     "silhouette"
    ],
    "origine": "modèle de secours « puigdemont » (moteur/dessins.py)",
-   "utilisations": [],
+   "utilisations": [
+    {
+     "date": "2026-12-23",
+     "role": "decor"
+    }
+   ],
    "boite": [
     -60,
     -47,

@@ -706,6 +706,31 @@ def soutien_gorge(c='#F7CFDC', c2='#E9AFC3'):
     return placer(b + pince(-28, 0) + pince(28, 0), 0, -15)
 
 
+def cuves_stockage(q=None):
+    """Deux cuves de stockage cylindriques (une grande, une petite) reliées par un tuyau, avec une échelle, 236 de large sur 106 de haut. Ancrage : sol, milieu."""
+    q = _q(q, 'r')
+    def cuve(x, w, h, c, c2):
+        b = R(x - w / 2, -h, w, h, c, 4) + D(f'M{x - w/2} {-h + 4}Q{x} {-h - 14} {x + w/2} {-h + 4}Z', c2)
+        return b + R(x - w / 2, -h * 0.62, w, 5, c2) + R(x - w / 2, -h * 0.3, w, 5, c2)
+    b = cuve(-44, 130, 96, q['pale'], q['soft']) + cuve(76, 84, 64, q['pale'], q['soft'])
+    b += L('M24 -20H34', q['mid'], 7) + ''.join(R(-114, y, 14, 3, q['mid']) for y in range(-88, 0, 12)) + R(-116, -96, 3, 96, q['mid']) + R(-101, -96, 3, 96, q['mid'])
+    return b
+
+
+def puce_electronique(corps='#16324A', reflet='#244A69', ecran='#6AAFD9', pattes='#C9D6E0'):
+    """Puce électronique de face, pattes au sol, 128 de large sur 56 de haut. Ancrage : sol, milieu."""
+    b = ''.join(R(x, -10, 6, 10, pattes, 1) for x in range(-56, 60, 14))
+    b += R(-64, -56, 128, 48, corps, 6) + R(-64, -56, 128, 8, reflet, 6)
+    return b + C(-50, -42, 4, '#0B2E4A') + R(-26, -46, 52, 28, '#2C5677', 4) + R(-18, -40, 36, 16, ecran, 3)
+
+
+def arbre_ville(c1='#7FA83A', c2='#8FBF45', c3='#9CCB52', tronc='#8C6A3A'):
+    """Grand arbre de ville au feuillage rond (cinq boules), 124 de large sur 134 de haut. Ancrage : sol, milieu."""
+    b = D('M-7 0L-5 -54Q-16 -64 -26 -66L-24 -72Q-12 -70 -4 -62V-70H4V-60Q12 -72 24 -74L26 -68Q14 -64 6 -54L8 0Z', tronc)
+    b += C(-32, -82, 30, c1) + C(30, -84, 30, c1) + C(0, -100, 34, c2) + C(-14, -78, 22, c3) + C(18, -76, 20, c2)
+    return b + C(-8, -108, 9, '#B4DA6E') + C(22, -96, 6, '#B4DA6E')
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.
