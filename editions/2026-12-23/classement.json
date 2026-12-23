@@ -1,0 +1,117 @@
+[
+ {
+  "sujet": "Le gouvernement demande aux distributeurs de garder le gazole à prix bas jusqu'à fin février (Mathieu Lefèvre sur franceinfo, 22/12)",
+  "rubrique": "FRANCE",
+  "note": 68,
+  "retenu": true,
+  "sources": [
+   "Ouest-France",
+   "ICI",
+   "L'EnerGeek",
+   "France Épargne",
+   "Médi@terranée"
+  ]
+ },
+ {
+  "sujet": "Présidentielle 2027 : décision sur les dates de l'élection « dans les jours qui viennent », selon Laurent Nuñez",
+  "rubrique": "FRANCE",
+  "note": 55,
+  "retenu": false,
+  "code": "F2",
+  "raison": "annonce de plusieurs jours, pas de décision encore ; une seule source lue (Ouest-France, titre)",
+  "sources": [
+   "Ouest-France"
+  ]
+ },
+ {
+  "sujet": "Prolongation des soldes : l'annonce de Lecornu divise les commerçants",
+  "rubrique": "FRANCE",
+  "note": 40,
+  "retenu": false,
+  "code": "F3",
+  "raison": "suite de l'info d'hier (soldes)",
+  "sources": [
+   "Boursorama (AFP)"
+  ]
+ },
+ {
+  "sujet": "Le Congrès américain adopte une loi qui freine les ventes de puces d'IA à la Chine (Chambre 331-0 le 21/12) ; Pékin menace de contre-mesures, l'UE critique (22/12)",
+  "rubrique": "MONDE",
+  "note": 74,
+  "retenu": true,
+  "sources": [
+   "Boursorama (AFP)",
+   "The Irish Times (Financial Times)",
+   "Post-Gazette (AP)",
+   "Times of Israel"
+  ]
+ },
+ {
+  "sujet": "Trump, après sa rencontre avec Gadi Eisenkot, soutiendrait une reprise des combats d'Israël à Gaza si le Hamas ne désarme pas (22/12)",
+  "rubrique": "MONDE",
+  "note": 70,
+  "retenu": false,
+  "code": "M2",
+  "raison": "déclarations de la nuit, une seule source lue en détail (Ouest-France, fil en direct)",
+  "sources": [
+   "Ouest-France",
+   "Times of Israel"
+  ]
+ },
+ {
+  "sujet": "Iran : promesse de vengeance après la mort de trois Iraniens dans une frappe de drone en Irak attribuée aux États-Unis",
+  "rubrique": "MONDE",
+  "note": 58,
+  "retenu": false,
+  "code": "M3",
+  "raison": "frappe du lundi 21/12, responsabilité non confirmée",
+  "sources": [
+   "Democracy Now (AP)",
+   "Ouest-France"
+  ]
+ },
+ {
+  "sujet": "Liban : mandats d'arrêt contre l'ex-président Michel Aoun et l'ex-Premier ministre Hassan Diab pour l'explosion du port de Beyrouth",
+  "rubrique": "MONDE",
+  "note": 56,
+  "retenu": false,
+  "raison": "lundi 21/12, hors fenêtre ; une seule source lue",
+  "sources": [
+   "Democracy Now"
+  ]
+ },
+ {
+  "sujet": "Le NO2 dû au trafic a environ baissé de moitié en dix ans dans 300 sites urbains d'Europe de l'Ouest (étude de l'université de Reading, 22/12)",
+  "rubrique": "LE SMILE",
+  "note": 66,
+  "retenu": true,
+  "sources": [
+   "The Guardian (AOL)",
+   "The National",
+   "EurekAlert",
+   "Nature World News"
+  ]
+ },
+ {
+  "sujet": "Le rorqual boréal passe de « en danger » à « vulnérable » sur la liste rouge de l'UICN",
+  "rubrique": "LE SMILE",
+  "note": 48,
+  "retenu": false,
+  "code": "S2",
+  "raison": "annonce du 4/12 (Euronews), trop ancienne",
+  "sources": [
+   "Whale and Dolphin Conservation",
+   "Euronews"
+  ]
+ },
+ {
+  "sujet": "Des loutres de retour sur la rivière Han à Séoul",
+  "rubrique": "LE SMILE",
+  "note": 40,
+  "retenu": false,
+  "raison": "loutres déjà en smile le 16/12 ; date floue",
+  "sources": [
+   "Mongabay"
+  ]
+ }
+]

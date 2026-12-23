@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-23",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Gazole",
+   "ic": "gas-station",
+   "s": "Le gouvernement demande aux distributeurs de garder le gazole à prix bas jusqu'à fin février.",
+   "q": "Pourquoi ?",
+   "d": "L'État vend ses stocks de gazole à prix coûtant jusqu'à fin janvier. Il veut que la baisse dure un mois de plus.",
+   "src": "Ouest-France, ICI"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Puces",
+   "ic": "cpu",
+   "s": "Le Congrès américain vote un frein aux ventes de puces d'IA à la Chine, qui menace de riposter.",
+   "q": "Et après ?",
+   "d": "Donald Trump doit encore signer le texte. L'UE le critique : il impose des règles aux alliés des États-Unis.",
+   "src": "AFP, Financial Times"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Respirer",
+   "ic": "lungs",
+   "s": "En Europe de l'Ouest, un gaz polluant du trafic a baissé environ de moitié en ville en dix ans.",
+   "q": "Pourquoi ?",
+   "d": "Les vieux véhicules laissent place à des modèles moins polluants, dont des électriques, selon les chercheurs.",
+   "src": "The Guardian, The National"
+  }
+ ]
+}
