@@ -59,6 +59,8 @@ Comment ça marche :
 
 ## Écriture
 
+- 23/12 (vidéos) : une accroche « Devine lequel » demande que la réponse soit écrite à l'écran juste après ; la slide disait « un gaz polluant » sans le nommer (dioxyde d'azote), le relecteur a bloqué. Si le mot à deviner n'est pas dans la phrase, prendre un autre type d'accroche.
+- 23/12 (faits) : « roughly halved » se traduit « environ de moitié », pas « presque » ; et un chiffre sur le NO2 du trafic ne vaut pas pour « la pollution » en général.
 - 22/12 (vidéos) : l'accroche finissait par « de » devant le mot géant « Une semaine » : « plus longs de UNE SEMAINE », élision ratée. Lire l'accroche et le mot géant d'un seul tenant ; devant une voyelle, changer le mot (« 7 jours »).
 - 22/12 (faits) : une mesure annoncée par le Premier ministre mais dont l'arrêté n'est pas signé s'attribue (« annonce le Premier ministre ») ; et « deux par catégorie » n'est pas « jusqu'à quatre au choix ».
 - 21/12 : « Comment ? » se lit avec le verbe de la phrase du dessus : « OpenAI a stoppé des agents… Comment ? » voulait dire « comment les a-t-elle stoppés ». Relire la phrase et la question d'affilée.
@@ -74,6 +76,7 @@ Comment ça marche :
 
 ## Mise en page
 
+- 23/12 (dessins) : `cherche` disait la pompe « sujet principal possible », mais une pompe était déjà au centre du dessin Monde du 16/12 : le relecteur l'a refusée (nouveauté). Regarder aussi `recents` avant de choisir un sujet de la banque. Et `B.fleur()` posée dans un `fond` de Scene : son tracé `M0 -14` est prolongé en trait horizontal par `etendre()` (fleurs retirées).
 - 6/12 (répétition) : le texte TikTok est sorti à la plus petite taille autorisée (0,88). Phrases et détails trop longs : viser 100 signes pour la phrase et 200 pour le détail.
 
 - 6/12 : avec une phrase et un détail trop longs (plus de 280 signes), le texte TikTok touchait presque les sources. Le moteur réduit maintenant la taille du texte, et signale une erreur si ça ne tient toujours pas. Viser 280 signes au plus.

@@ -185,3 +185,12 @@ Modèle :
 - Publication : carrousels programmés à 8 h (Instagram, TikTok), avec les noms de rubriques sur la couverture pour la première fois ; relevé du 19/12 noté dans TESTS.md ; les 6 vidéos du 21/12 sont bien parties (statut `sent`) ; rotation : vidéos du 18/12 retirées de `reels/`
 - Leçon : élision devant le mot géant (« de UNE SEMAINE ») ; smile encore hors fenêtre (LECONS.md)
 - Vidéos : « Pas négociable » (affirmation, 18 h, A Fresh Start), « Devine lequel » (devine, 19 h 30, Sunny Morning Pick 2), « 7 jours » (chiffre, 21 h, Morning Briefing) ; relecteur 16, 16 et 13/20, puis une passe de correction (accroche France « de UNE SEMAINE » → « 7 JOURS ») ; étape de 7 h 09 à 7 h 20 ; 6 posts programmés, vidéos envoyées à Simon à 7 h 20
+
+## 2026-12-23 (mercredi) · Actu
+
+- Infos : FRANCE « Gazole » (le gouvernement demande de garder le gazole à prix bas jusqu'à fin février) · MONDE « Puces » (le Congrès américain vote un frein aux ventes de puces d'IA à la Chine, 331-0) · LE SMILE « Respirer » (NO2 du trafic environ divisé par deux en dix ans dans les villes d'Europe de l'Ouest, étude de Reading du 22/12)
+- Écartées de justesse : Trump et Eisenkot sur Gaza (M2, une seule source lue en détail), dates de la présidentielle (F2, pas de décision), rorqual boréal (S2, annonce du 4/12)
+- Relecteurs : faits OK (« doit encore signer », UE nommée, « gaz polluant » au lieu de « la pollution », « environ ») · forme BLOQUANT (« Pourquoi ? » Gazole : fin janvier / fin février) · idée 7/6/7 · dessin 5/7/6, pompe trop proche du 16/12 → cuves de stockage : 7 · corrigé
+- Publication : carrousels programmés à 8 h (Instagram, TikTok) à 7 h 19 ; relevé du 20/12 noté dans TESTS.md (France 38 % regardée sur TikTok, record) ; les 8 publications du 22/12 sont bien parties (statut `sent`, carrousel TikTok compris) ; rotation : vidéos du 19/12 retirées de `reels/`
+- Leçon : « Devine lequel » sans réponse à l'écran ; pompe de la banque déjà vue ; tracé `M0` de `B.fleur` prolongé en trait dans un fond (LECONS.md)
+- Vidéos : « Jusqu'à quand ? » (question, 18 h, Morning Light), « 331 à 0 » (chiffre, 19 h 30, Morning Fingerpicks), « La moitié » (affirmation, 21 h, Sunny Café Groove) ; relecteur 17, 15 et 13/20, puis une passe de correction (accroche smile « Devine lequel » sans réponse remplacée, accroche Monde précisée, camion-citerne dans l'ouverture France ; critique de l'UE gardée, confirmée par AFP et FT) ; étape de 7 h 20 à 7 h 33 ; 6 posts programmés, vidéos envoyées à Simon vers 7 h 33
