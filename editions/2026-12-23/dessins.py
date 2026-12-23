@@ -17,7 +17,8 @@ def cuves():
     return b
 SOL_F = '#8A3A5E'
 fond_f = D('M0 128Q140 116 300 124T540 118V176H0Z', '#B4557F') + R(0, 150, 540, 26, SOL_F) + L('M-60 164H600', '#C9739B', 3, 'stroke-dasharray="26 22"')
-S1 = Scene('r', fond=fond_f, sujet=cuves(), x=300, y=151, s=1.0, haut=108, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe', vif=NUAGES, eclat=('#FFFFFF', '#FFC93C'), cx=300, sol=150, ysol=745, z1=1.4)
+CAMION = """(()=>{const x=((t*70+330)%900)-200;return `<g transform="translate(${x} 0)"><rect x="0" y="134" width="64" height="20" rx="9" fill="#F2A9C6"/><rect x="66" y="132" width="24" height="22" rx="4" fill="#E5679A"/><rect x="72" y="136" width="12" height="8" rx="2" fill="#FFE9F2"/><circle cx="16" cy="156" r="6" fill="#3A0A22"/><circle cx="50" cy="156" r="6" fill="#3A0A22"/><circle cx="78" cy="156" r="6" fill="#3A0A22"/></g>`})()"""
+S1 = Scene('r', fond=fond_f, sujet=cuves(), x=300, y=151, s=1.0, haut=108, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe', vif=NUAGES + '+' + CAMION, eclat=('#FFFFFF', '#FFC93C'), cx=300, sol=150, ysol=745, z1=1.4)
 
 # --- Monde : une puce électronique posée sur une carte de circuits
 def puce():

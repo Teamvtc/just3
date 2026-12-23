@@ -1,0 +1,29 @@
+[
+ {
+  "type": "question",
+  "ligne": "Le gouvernement veut garder|le gazole moins cher.",
+  "geant": "Jusqu'à quand ?",
+  "fort": "fin février",
+  "mot2": "Pourquoi ?",
+  "texte2": "L'État vend ses stocks de gazole à prix coûtant jusqu'à fin janvier. Il veut que la baisse dure un mois de plus.",
+  "fort2": "un mois de plus"
+ },
+ {
+  "type": "chiffre",
+  "ligne": "Freiner les puces d'IA vers la|Chine : vote aux États-Unis",
+  "geant": "331 à 0",
+  "fort": "menace de riposter",
+  "mot2": "Et après ?",
+  "texte2": "Donald Trump doit encore signer le texte. L'UE le critique : il impose des règles aux alliés des États-Unis.",
+  "fort2": "encore signer"
+ },
+ {
+  "type": "affirmation",
+  "ligne": "Villes d'Europe de l'Ouest :|un polluant a reculé d'environ",
+  "geant": "La moitié",
+  "fort": "environ de moitié",
+  "mot2": "Pourquoi ?",
+  "texte2": "Les vieux véhicules laissent place à des modèles moins polluants, dont des électriques, selon les chercheurs.",
+  "fort2": "électriques"
+ }
+]
