@@ -28,6 +28,36 @@
     68
    ]
   },
+  "arbre_en_fleurs": {
+   "ancrage": "bas",
+   "tags": [
+    "arbre",
+    "cerisier",
+    "fleurs",
+    "printemps",
+    "avril",
+    "floraison",
+    "parc",
+    "nature"
+   ],
+   "origine": "édition du 2026-12-24, dessin « avril »",
+   "utilisations": [
+    {
+     "date": "2026-12-24",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -46,
+    -106,
+    90,
+    106
+   ],
+   "taille": [
+    90,
+    106
+   ]
+  },
   "arbre_ville": {
    "ancrage": "bas",
    "tags": [
@@ -428,6 +458,36 @@
     90
    ]
   },
+  "cactus_saguaro": {
+   "ancrage": "bas",
+   "tags": [
+    "cactus",
+    "désert",
+    "ouest américain",
+    "western",
+    "arizona",
+    "mexique",
+    "sécheresse",
+    "plante"
+   ],
+   "origine": "édition du 2026-12-24, dessin « eastwood »",
+   "utilisations": [
+    {
+     "date": "2026-12-24",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -22,
+    -58,
+    44,
+    58
+   ],
+   "taille": [
+    44,
+    58
+   ]
+  },
   "cadenas": {
    "ancrage": "bas",
    "tags": [
@@ -458,6 +518,36 @@
    "taille": [
     96,
     117
+   ]
+  },
+  "camera_cinema": {
+   "ancrage": "bas",
+   "tags": [
+    "caméra",
+    "cinéma",
+    "film",
+    "tournage",
+    "réalisateur",
+    "hollywood",
+    "trépied",
+    "festival"
+   ],
+   "origine": "édition du 2026-12-24, dessin « eastwood »",
+   "utilisations": [
+    {
+     "date": "2026-12-24",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -30,
+    -112,
+    70,
+    112
+   ],
+   "taille": [
+    70,
+    112
    ]
   },
   "chaise_bureau": {
@@ -783,6 +873,36 @@
    "taille": [
     16,
     22
+   ]
+  },
+  "fusee_argent": {
+   "ancrage": "bas",
+   "tags": [
+    "fusée",
+    "espace",
+    "lanceur",
+    "starship",
+    "spatial",
+    "décollage",
+    "mission",
+    "astronautique"
+   ],
+   "origine": "édition du 2026-12-24, dessin « rattrapée »",
+   "utilisations": [
+    {
+     "date": "2026-12-24",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -28,
+    -132,
+    56,
+    134
+   ],
+   "taille": [
+    56,
+    134
    ]
   },
   "gare_peage": {
@@ -2096,6 +2216,67 @@
    "taille": [
     159,
     110
+   ]
+  },
+  "tour_lancement": {
+   "ancrage": "bas",
+   "tags": [
+    "tour de lancement",
+    "fusée",
+    "espace",
+    "lancement",
+    "spacex",
+    "base spatiale",
+    "texas",
+    "bras"
+   ],
+   "origine": "édition du 2026-12-24, dessin « rattrapée »",
+   "utilisations": [
+    {
+     "date": "2026-12-24",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -23,
+    -134,
+    136,
+    136
+   ],
+   "taille": [
+    136,
+    136
+   ]
+  },
+  "urne_vote": {
+   "ancrage": "bas",
+   "tags": [
+    "urne",
+    "vote",
+    "élection",
+    "présidentielle",
+    "scrutin",
+    "bulletin",
+    "enveloppe",
+    "démocratie",
+    "référendum"
+   ],
+   "origine": "édition du 2026-12-24, dessin « avril »",
+   "utilisations": [
+    {
+     "date": "2026-12-24",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -74,
+    -156,
+    148,
+    156
+   ],
+   "taille": [
+    148,
+    156
    ]
   },
   "verre_eau": {

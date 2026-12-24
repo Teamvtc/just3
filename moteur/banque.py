@@ -731,6 +731,48 @@ def arbre_ville(c1='#7FA83A', c2='#8FBF45', c3='#9CCB52', tronc='#8C6A3A'):
     return b + C(-8, -108, 9, '#B4DA6E') + C(22, -96, 6, '#B4DA6E')
 
 
+def urne_vote(cadre='#FFFFFF', vitre='#FFFFFF', env='#F2A9C6', rabat='#E58AB0', table='#F7D6E4', pieds='#E3B3C8', fente='#7C2450'):
+    """Urne de vote transparente (cadre clair, fente, quatre enveloppes) posée sur une petite table, 148 de large sur 156 de haut. Ancrage : sol, milieu."""
+    b = R(-64, -40, 7, 40, pieds) + R(57, -40, 7, 40, pieds) + R(-74, -48, 148, 9, table, 3)
+    b += R(-40, -146, 80, 98, vitre, 3, 'fill-opacity=".4"')
+    e = lambda x, y, r: G(R(-14, -9, 28, 18, env, 2) + D('M-14 -9L0 1L14 -9Z', rabat), x, y, 1, r)
+    b += e(-20, -60, -8) + e(12, -59, 10) + e(-4, -72, -3) + e(20, -78, 18)
+    return b + L('M-40 -49V-146H40V-49', cadre, 5) + R(-47, -156, 94, 11, cadre, 3) + R(-17, -153, 34, 4, fente, 2)
+
+
+def arbre_en_fleurs(tronc='#5A1E3C', c1='#F2A9C6', c2='#F7C3D8', c3='#FFE9F2'):
+    """Arbre de printemps en fleurs (cerisier), tronc fin et cinq boules roses, 92 de large sur 106 de haut. Ancrage : sol, milieu."""
+    b = D('M-6 0L-4 -40Q-14 -48 -22 -50L-20 -55Q-10 -53 -3 -46V-56H3V-46Q11 -56 20 -58L22 -53Q12 -49 5 -40L7 0Z', tronc)
+    return b + C(-24, -64, 22, c1) + C(22, -66, 22, c1) + C(0, -80, 26, c2) + C(-10, -60, 16, c3) + C(14, -58, 14, c2)
+
+
+def camera_cinema(corps='#0B2E4A', objectif='#244A69', bois='#8C6A3A', moyeu='#6AAFD9', bande='#2F7FB3'):
+    """Caméra de cinéma à deux bobines sur un trépied en bois, objectif tourné vers la droite, 80 de large sur 112 de haut. Ancrage : sol, milieu."""
+    b = L('M0.0 -58L-28 0M0.0 -58L28 0M0.0 -58L3 0', bois, 4.5) + R(-8, -62, 16, 6, corps, 2)
+    b += C(-16, -98, 14, corps) + C(12, -98, 14, corps) + C(-16, -98, 4, moyeu) + C(12, -98, 4, moyeu)
+    return b + R(-30, -88, 54, 28, corps, 4) + D('M24 -84L40 -90V-58L24 -64Z', objectif) + R(-24, -82, 14, 5, bande, 2)
+
+
+def cactus_saguaro(c='#5E8B5A'):
+    """Cactus saguaro à deux bras, 44 de large sur 58 de haut. Ancrage : sol, milieu."""
+    return R(-6, -58, 12, 58, c, 6) + R(-22, -40, 8, 22, c, 4) + R(-22, -22, 18, 7, c, 3) + R(14, -48, 8, 22, c, 4) + R(4, -30, 18, 7, c, 3)
+
+
+def tour_lancement(c='#5A5440', treillis='#8A836A', bras=True):
+    """Tour de lancement en treillis avec, à droite, deux grands bras horizontaux (pour attraper une fusée), 136 de large sur 134 de haut. Ancrage : sol, milieu du pied de la tour."""
+    b = R(206, 22, 34, 128, c, 2) + ''.join(L(f'M209 {y}L237 {y+16}M237 {y}L209 {y+16}', treillis, 1.8) for y in range(28, 140, 18)) + R(200, 16, 46, 8, c, 2)
+    if bras:
+        b += R(238, 62, 96, 8, c, 3) + R(238, 80, 96, 8, c, 3) + R(328, 58, 8, 34, c, 3)
+    return placer(b, -223, -150)
+
+
+def fusee_argent(corps='#F4F1E6', bande='#D8D2BE', ailerons='#6B6450', moteur='#8A836A'):
+    """Grande fusée argentée à nez arrondi, deux paires d'ailerons, 56 de large sur 132 de haut. Ancrage : sol, milieu (bas de la fusée)."""
+    b = D('M-16 0V-104Q-16 -130 0 -132Q16 -130 16 -104V0Z', corps) + R(-16, -60, 32, 5, bande)
+    b += D('M-16 -112L-26 -100V-90L-16 -96Z', ailerons) + D('M16 -112L26 -100V-90L16 -96Z', ailerons)
+    return b + D('M-16 -20L-28 -6V2L-16 -4Z', ailerons) + D('M16 -20L28 -6V2L16 -4Z', ailerons) + R(-12, -2, 24, 4, moteur, 2)
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.
