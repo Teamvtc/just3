@@ -57,6 +57,8 @@ Comment ça marche :
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 - 20/12 : deux médias donnaient 550 000 et 565 000 pour la même journée : écrire « plus de 500 000 », vrai dans les deux cas. Et citer la France parmi les pays à droit de veto : ne nommer que les États-Unis et la Russie laissait croire qu'eux seuls bloquaient.
 
+- 24/12 : « ABC News » affiché alors qu'on avait lu ABC7 Los Angeles, chaîne locale qui cite ABC News : un affilié local n'est pas le réseau national. Écrire le nom du site lu. Et « pour lancer moins cher » (but de SpaceX) n'était dans aucun média affiché : même famille que la cause du 16/12 ; une annonce d'une seule partie (« revoleront », Elon Musk) s'attribue.
+
 ## Écriture
 
 - 23/12 (vidéos) : une accroche « Devine lequel » demande que la réponse soit écrite à l'écran juste après ; la slide disait « un gaz polluant » sans le nommer (dioxyde d'azote), le relecteur a bloqué. Si le mot à deviner n'est pas dans la phrase, prendre un autre type d'accroche.
@@ -75,6 +77,9 @@ Comment ça marche :
 - 15/12 : le détail doit se comprendre seul : « les premiers » et « les petits » renvoyaient à la phrase du dessus, « Le Parlement » après « Bruxelles » pouvait être l'européen. Répéter le nom (« les nouveaux billets », « Le Parlement français »).
 
 ## Mise en page
+
+- 24/12 (dessins) : une chaise de réalisateur vide pour la mort de Clint Eastwood rappelait son discours à une chaise vide (convention républicaine de 2012) : lecture politique involontaire. Pour une personne connue, chercher ce que l'objet évoque de sa vie publique. Remplacée par une caméra sur trépied (9/10).
+- 24/12 (vidéos) : `entree='tombe'` avec `mystere='cache'` fait tomber le sujet en 0,3 s pendant la révélation, par-dessus l'accroche : le geste clé passe inaperçu. Pour un objet « attrapé » ou « posé », le montrer déjà en place en silhouette (`ombre`) et faire vivre l'ouverture autour (vapeur, enveloppe qui glisse).
 
 - 23/12 (dessins) : `cherche` disait la pompe « sujet principal possible », mais une pompe était déjà au centre du dessin Monde du 16/12 : le relecteur l'a refusée (nouveauté). Regarder aussi `recents` avant de choisir un sujet de la banque. Et `B.fleur()` posée dans un `fond` de Scene : son tracé `M0 -14` est prolongé en trait horizontal par `etendre()` (fleurs retirées).
 - 6/12 (répétition) : le texte TikTok est sorti à la plus petite taille autorisée (0,88). Phrases et détails trop longs : viser 100 signes pour la phrase et 200 pour le détail.

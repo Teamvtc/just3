@@ -38,6 +38,9 @@ Décidé par Simon le 16/12 au soir (VIDEOS.md). On ne fige plus un seul paramè
 | 2026-12-20 | France | 18:00 | Sunny Morning Pick 2 | affirmation | Dans la rue | 84 | 8,05 | 38 % | 0 | 27 | Chiffres Buffer mis à jour le 23/12 (environ 60 h, pas 72 h). Instagram : 29 vues, durée moy. 6,3 s. Vidéos de 21 s. |
 | 2026-12-20 | Monde | 19:30 | Morning Briefing | question | L'ONU ? | 81 | 2,09 | 10 % | 0 | 38 | Chiffres Buffer mis à jour le 23/12 (environ 58 h, pas 72 h). Instagram : 41 vues, durée moy. 2,6 s. |
 | 2026-12-20 | Le smile | 21:00 | A Fresh Start | chiffre | 760 logements | 82 | 1,67 | 8 % | 0 | 37 | Chiffres Buffer mis à jour le 23/12 (environ 57 h, pas 72 h). Instagram : 46 vues, 3 réactions, durée moy. 4,6 s. Carrousels du 20/12 : TikTok en erreur (panne, vidéo de secours publiée). |
+| 2026-12-21 | France | 19:30 | Sunny Café Groove | affirmation | Un nouveau cap | 92 | 3,97 | 18 % | 0 | 63 | Chiffres Buffer mis à jour le 24/12 (environ 57 h, pas 72 h). Instagram : 70 vues, durée moy. 2,9 s. Vidéos de 22,2 s. |
+| 2026-12-21 | Monde | 21:00 | Morning Light | affirmation | Mariage virtuel | 98 | 1,88 | 8 % | 0 | 6 | Chiffres Buffer mis à jour le 24/12 (environ 56 h, pas 72 h). Instagram : 12 vues, 1 réaction, durée moy. 12,2 s. |
+| 2026-12-21 | Le smile | 18:00 | Morning Fingerpicks | devine | Traverser | 83 | 1,87 | 8 % | 0 | 9 | Chiffres Buffer mis à jour le 24/12 (environ 59 h, pas 72 h). Instagram : 10 vues, durée moy. 8,9 s. Carrousels du 21/12 : TikTok en erreur (panne, vidéo de secours publiée). |
 
 ---
 
