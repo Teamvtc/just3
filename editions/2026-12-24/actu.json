@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-24",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Avril",
+   "ic": "calendar",
+   "s": "L'Élysée avance la présidentielle d'une semaine : elle aura lieu les 11 et 25 avril.",
+   "q": "Pourquoi ?",
+   "d": "Des responsables politiques ne voulaient pas d'un second tour au lendemain des défilés du 1er-Mai.",
+   "src": "LCP, BFMTV"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Eastwood",
+   "ic": "movie",
+   "s": "Le réalisateur et acteur Clint Eastwood est mort à 96 ans, dans son ranch en Californie.",
+   "q": "Et avant ?",
+   "d": "Il a gagné quatre Oscars, comme réalisateur et producteur d'« Impitoyable » puis de « Million Dollar Baby ».",
+   "src": "Al Jazeera, ABC7"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Rattrapée",
+   "ic": "rocket",
+   "s": "Au Texas, SpaceX a rattrapé avec une tour les deux étages de sa fusée Starship : une première.",
+   "q": "Et après ?",
+   "d": "Selon Elon Musk, les deux étages sont en bon état et revoleront. SpaceX vise une fusée entièrement réutilisable.",
+   "src": "Axios, ABC News, Universe Today"
+  }
+ ]
+}
