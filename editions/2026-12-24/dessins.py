@@ -10,7 +10,7 @@ def urne_table():
     """Urne de vote transparente (cadre clair, fente, quelques enveloppes) posée sur une petite table, 148 de large, 154 de haut. Ancrage : sol, milieu."""
     b = R(-64, -40, 7, 40, '#E3B3C8') + R(57, -40, 7, 40, '#E3B3C8') + R(-74, -48, 148, 9, '#F7D6E4', 3)
     b += R(-40, -146, 80, 98, '#FFFFFF', 3, 'fill-opacity=".4"')
-    env = lambda x, y, r: G(R(-14, -9, 28, 18, '#F2A9C6', 2) + L('M-14 -9L0 1L14 -9', '#B54A7C', 1.6), x, y, 1, r)
+    env = lambda x, y, r: G(R(-14, -9, 28, 18, '#F2A9C6', 2) + D('M-14 -9L0 1L14 -9Z', '#E58AB0'), x, y, 1, r)
     b += env(-20, -60, -8) + env(12, -59, 10) + env(-4, -72, -3) + env(20, -78, 18)
     b += L('M-40 -49V-146H40V-49', '#FFFFFF', 5) + R(-47, -156, 94, 11, '#FFFFFF', 3) + R(-17, -153, 34, 4, '#7C2450', 2)
     return b
@@ -22,8 +22,9 @@ def arbre_fleurs(x, s=1.0):
 SOL_F = '#8A3A5E'
 fond_f = D('M0 132Q150 120 300 128T540 124V176H0Z', '#A84A75') + arbre_fleurs(410, 0.74) + R(0, 150, 540, 26, SOL_F)
 PETALES = """[0,1,2,3,4,5,6,7,8].map(i=>{const k=((t*0.11+i/9)%1),x=((i*79+t*16)%720)-90,y=k*190-12;return `<ellipse cx="${x}" cy="${y}" rx="4.2" ry="2.4" fill="#FFE9F2" opacity=".85" transform="rotate(${(t*50+i*40)%360} ${x} ${y})"/>`}).join('')"""
+ENVELOPPE = """(()=>{if(t>T1-0.1) return '';const k=eio((t-0.5)/2.2),y=-14+k*42,o=t<2.75?1:Math.max(0,1-(t-2.75)/0.3);return `<g opacity="${o}" transform="translate(300 ${y})"><rect x="-12" y="-8" width="24" height="16" rx="2" fill="#FFE9F2"/><path d="M-12 -8L0 1L12 -8Z" fill="#F2A9C6"/></g>`})()"""
 FIXE_F = ''.join(G(f'<ellipse cx="0" cy="0" rx="4.2" ry="2.4" fill="#FFE9F2" opacity=".85"/>', x, y, 1, r) for x, y, r in ((190, 104, 30), (150, 128, 60)))
-S1 = Scene('r', fond=fond_f, sujet=urne_table(), x=300, y=151, s=0.86, haut=158, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe', vif=PETALES, fixe=FIXE_F, eclat=('#FFFFFF', '#F2A9C6'), cx=300, sol=150, ysol=745, z1=1.3)
+S1 = Scene('r', fond=fond_f, sujet=urne_table(), x=300, y=151, s=0.86, haut=158, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe', vif=PETALES + '+' + ENVELOPPE, fixe=FIXE_F, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
 
 # --- Monde : une caméra de cinéma sur trépied dans un désert de l'Ouest, tournée vers l'horizon
 def camera_trepied():
@@ -49,8 +50,9 @@ def fusee_starship():
 TOUR = '#5A5440'
 tour = R(206, 22, 34, 128, TOUR, 2) + ''.join(L(f'M209 {y}L237 {y+16}M237 {y}L209 {y+16}', '#8A836A', 1.8) for y in range(28, 140, 18)) + R(200, 16, 46, 8, TOUR, 2)
 fond_s = R(0, 128, 540, 22, '#7FC4D8') + L('M40 136h26M150 140h20M420 134h30M520 140h22', '#fff', 2, 'opacity=".7"') + tour + R(0, 148, 540, 28, '#C9B89A') + R(0, 148, 540, 5, '#E8DCC4') + R(186, 142, 74, 8, '#A99878', 2)
+VAPEUR = """[0,1,2,3,4,5].map(i=>{if(t>T1+0.4) return '';const k=((t*0.9+i/6)%1),x=300+(i%2?1:-1)*(6+k*26),y=108+k*20,o=(1-k)*0.8*(t<T1?1:Math.max(0,1-(t-T1)/0.4));return `<circle cx="${x}" cy="${y}" r="${4+k*9}" fill="#fff" opacity="${o.toFixed(2)}"/>`}).join('')"""
 bras = R(238, 62, 96, 8, TOUR, 3) + R(238, 80, 96, 8, TOUR, 3) + R(328, 58, 8, 34, TOUR, 3)
-S3 = Scene('j', fond=fond_s, sujet=fusee_starship(), x=300, y=104, s=0.65, haut=134, devant=bras, bas='#C9B89A', entree='tombe', mystere='cache', vie='fixe', vif=NUAGES, eclat=('#FFFFFF', '#E3C94F'), cx=300, sol=148, ysol=735, z1=1.3)
+S3 = Scene('j', fond=fond_s, sujet=fusee_starship(), x=300, y=104, s=0.65, haut=134, devant=bras, bas='#C9B89A', entree='grandit', mystere='ombre', vie='fixe', vif=NUAGES + '+' + VAPEUR, eclat=(), cx=300, sol=148, ysol=735, z1=1.3)
 
 SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)

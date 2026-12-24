@@ -1,0 +1,29 @@
+[
+ {
+  "type": "question",
+  "ligne": "Présidentielle 2027 : les|dates viennent de changer.",
+  "geant": "Lesquelles ?",
+  "fort": "11 et 25 avril",
+  "mot2": "Pourquoi ?",
+  "texte2": "Des responsables politiques ne voulaient pas d'un second tour au lendemain des défilés du 1er-Mai.",
+  "fort2": "défilés du 1er-Mai"
+ },
+ {
+  "type": "affirmation",
+  "ligne": "Hollywood : l'acteur et|réalisateur est mort à 96 ans",
+  "geant": "Clint Eastwood",
+  "fort": "96 ans",
+  "mot2": "Et avant ?",
+  "texte2": "Il a gagné quatre Oscars, comme réalisateur et producteur d'« Impitoyable » puis de « Million Dollar Baby ».",
+  "fort2": "quatre Oscars"
+ },
+ {
+  "type": "devine",
+  "ligne": "Au Texas, une tour a des bras.|Elle vient d'attraper…",
+  "geant": "Devine quoi",
+  "fort": "fusée Starship",
+  "mot2": "Et après ?",
+  "texte2": "Selon Elon Musk, les deux étages sont en bon état et revoleront. SpaceX vise une fusée entièrement réutilisable.",
+  "fort2": "revoleront"
+ }
+]
