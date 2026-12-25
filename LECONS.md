@@ -57,6 +57,7 @@ Comment ça marche :
 - 8/12 : en Monde, peu de sujets neufs dans la fenêtre d'un lundi ; une demande déjà rejetée quinze jours plus tôt n'est pas une nouveauté. Vérifier si une « réaction » répète une position connue.
 - 20/12 : deux médias donnaient 550 000 et 565 000 pour la même journée : écrire « plus de 500 000 », vrai dans les deux cas. Et citer la France parmi les pays à droit de veto : ne nommer que les États-Unis et la Russie laissait croire qu'eux seuls bloquaient.
 
+- 25/12 : « pourrait être remboursé dès janvier, selon Macron » : son message parlait d'un « accès accéléré », le remboursement viendra après l'avis de la HAS et la négociation du prix. Pour un médicament, distinguer accès (précoce, accéléré), autorisation et remboursement, comme les étapes d'une mission (règle du périmètre).
 - 24/12 : « ABC News » affiché alors qu'on avait lu ABC7 Los Angeles, chaîne locale qui cite ABC News : un affilié local n'est pas le réseau national. Écrire le nom du site lu. Et « pour lancer moins cher » (but de SpaceX) n'était dans aucun média affiché : même famille que la cause du 16/12 ; une annonce d'une seule partie (« revoleront », Elon Musk) s'attribue.
 
 ## Écriture
@@ -77,6 +78,9 @@ Comment ça marche :
 - 15/12 : le détail doit se comprendre seul : « les premiers » et « les petits » renvoyaient à la phrase du dessus, « Le Parlement » après « Bruxelles » pouvait être l'européen. Répéter le nom (« les nouveaux billets », « Le Parlement français »).
 
 ## Mise en page
+
+- 25/12 (dessins) : le tracé `M0 0L0 -40` d'une tige de gui, dans le sujet d'une Scene, a été prolongé en trait horizontal par `etendre()` (même piège que `B.fleur` le 23/12) : dans tout dessin, écrire `M0.0`. Et un arbre seul, centré sur fond jaune, refait la composition d'un smile récent : pour une plante, le gros plan sur un brin a mieux marché.
+- 25/12 (vidéos) : « Au Royaume-Uni » dans l'accroche, alors que la phrase de la slide ne citait plus le lieu : le relecteur a bloqué. Une accroche ne dit rien que la slide ne dise pas ; si on raccourcit la phrase, relire l'accroche.
 
 - 24/12 (dessins) : une chaise de réalisateur vide pour la mort de Clint Eastwood rappelait son discours à une chaise vide (convention républicaine de 2012) : lecture politique involontaire. Pour une personne connue, chercher ce que l'objet évoque de sa vie publique. Remplacée par une caméra sur trépied (9/10).
 - 24/12 (vidéos) : `entree='tombe'` avec `mystere='cache'` fait tomber le sujet en 0,3 s pendant la révélation, par-dessus l'accroche : le geste clé passe inaperçu. Pour un objet « attrapé » ou « posé », le montrer déjà en place en silhouette (`ombre`) et faire vivre l'ouverture autour (vapeur, enveloppe qui glisse).

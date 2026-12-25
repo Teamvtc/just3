@@ -203,3 +203,12 @@ Modèle :
 - Publication : carrousels programmés à 8 h (Instagram, TikTok) vers 7 h 05 ; relevé du 21/12 noté dans TESTS.md ; les 8 publications du 23/12 sont bien parties (statut `sent`) ; rotation : vidéos du 20/12 retirées de `reels/`
 - Leçon : affilié local ≠ réseau national (ABC7) ; chaise vide et Eastwood ; sujet qui tombe pendant la révélation (LECONS.md)
 - Vidéos : « Lesquelles ? » (question, 19 h 30, A Fresh Start), « Clint Eastwood » (affirmation, 21 h, Sunny Morning Pick 2), « Devine quoi » (devine, 18 h, Morning Briefing) ; relecteur 15, 17 et 13/20, puis une passe de correction (fusée déjà dans les bras en silhouette avec vapeur, au lieu de tomber sur le texte à la révélation ; urne sans éclats ni traits en V, enveloppe glissée dans la fente ; « fusée Starship » surlignée) ; étape de 7 h 05 à 7 h 18 ; 6 posts programmés, vidéos envoyées à Simon vers 7 h 18
+
+## 2026-12-25 (vendredi) · Actu
+
+- Infos : FRANCE « Pancréas » (Macron annonce un accès accéléré au Rasonque, espéré dès janvier, 24/12) · MONDE « Kinshasa » (au moins 115 morts en quatre jours de pluies, 21-24/12) · LE SMILE « Gui » (génome du gui, plus grand génome jamais assemblé, record Guinness du 23/12)
+- Écartées de justesse : trêve de Noël en Ukraine (en cours), tempête aux États-Unis et attentat au Pakistan (une seule source lue), sortie spatiale sur l'ISS (réparation, pas un progrès) ; aucune remplaçante confirmée, un jour de Noël
+- Relecteurs : faits BLOQUANT (« remboursé » → « accessible », survie doublée retirée, chiffres incohérents dans une source) · forme BLOQUANT (deux « il » sans antécédent) · idée 6/7/7 · dessin 5/6/4 puis 7/6/6 (pharmacie → boîte de médicament, arbre → brin de gui, eau plus haute) ; derniers défauts (palmier, nuage, tiges croisées) enlevés sans nouvelle note · corrigé
+- Publication : carrousels programmés à 8 h (Instagram, TikTok) vers 7 h 18 ; relevé du 22/12 noté dans TESTS.md ; les 8 publications du 24/12 sont bien parties (statut `sent`) ; rotation : vidéos du 21/12 retirées de `reels/`
+- Leçon : `M0 0` dans une Scene, accroche avec un lieu absent de la slide (LECONS.md)
+- Vidéos : « Kinshasa » (affirmation, 18 h, Sunny Café Groove), « Devine laquelle » (devine, 19 h 30, Morning Light), « Quand ? » (question, 21 h, Morning Fingerpicks) ; relecteur 16, 15 et 17/20, puis une passe de correction (« Au Royaume-Uni » retiré de l'accroche du gui, « pluies meurtrières » ; surlignages ramenés à un mot quand ils passaient à la ligne) ; étape de 7 h 18 à 7 h 38 ; 6 posts programmés, vidéos envoyées à Simon vers 7 h 38
