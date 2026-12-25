@@ -348,6 +348,69 @@
     142
    ]
   },
+  "boite_medicament_gelules": {
+   "ancrage": "bas",
+   "tags": [
+    "médicament",
+    "boîte",
+    "gélules",
+    "pharmacie",
+    "santé",
+    "traitement",
+    "cancer",
+    "remboursement",
+    "soins",
+    "pilule"
+   ],
+   "origine": "édition du 2026-12-25, dessin « pancréas »",
+   "utilisations": [
+    {
+     "date": "2026-12-25",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -97,
+    -122,
+    203,
+    123
+   ],
+   "taille": [
+    203,
+    123
+   ]
+  },
+  "brin_gui": {
+   "ancrage": "bas",
+   "tags": [
+    "gui",
+    "plante",
+    "noël",
+    "hiver",
+    "branche",
+    "baies",
+    "feuilles",
+    "nature",
+    "fêtes"
+   ],
+   "origine": "édition du 2026-12-25, dessin « gui »",
+   "utilisations": [
+    {
+     "date": "2026-12-25",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -109,
+    -155,
+    217,
+    155
+   ],
+   "taille": [
+    217,
+    155
+   ]
+  },
   "buisson_baies": {
    "ancrage": "bas",
    "tags": [
@@ -1250,6 +1313,37 @@
    "taille": [
     44,
     46
+   ]
+  },
+  "maisons_tole": {
+   "ancrage": "bas",
+   "tags": [
+    "maison",
+    "toit de tôle",
+    "afrique",
+    "inondation",
+    "quartier",
+    "habitat",
+    "village",
+    "logement",
+    "tropiques"
+   ],
+   "origine": "édition du 2026-12-25, dessin « kinshasa »",
+   "utilisations": [
+    {
+     "date": "2026-12-25",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -104,
+    -116,
+    218,
+    116
+   ],
+   "taille": [
+    218,
+    116
    ]
   },
   "manifestant_dos": {

@@ -773,6 +773,41 @@ def fusee_argent(corps='#F4F1E6', bande='#D8D2BE', ailerons='#6B6450', moteur='#
     return b + D('M-16 -20L-28 -6V2L-16 -4Z', ailerons) + D('M16 -20L28 -6V2L16 -4Z', ailerons) + R(-12, -2, 24, 4, moteur, 2)
 
 
+def boite_medicament_gelules(q=None, croix='#3FB37F'):
+    """Boîte de médicament en carton vue de trois quarts (face blanche, côté et dessus roses), croix verte, bande rose, avec trois gélules bicolores couchées au sol, 200 de large sur 122 de haut. Ancrage : sol, milieu."""
+    q = q or P['r']
+    b = D('M46 -110L66 -122V-12L46 0Z', '#E3B3C8') + D('M-46 -110L-26 -122H66L46 -110Z', q['pale'])
+    b += R(-46, -110, 92, 110, '#FFFFFF', 2) + R(-46, -36, 92, 12, q['b']) + R(-46, -18, 92, 4, q['soft'])
+    b += R(-7, -92, 14, 42, croix, 2) + R(-21, -78, 42, 14, croix, 2)
+    gel = lambda x, y, r: G(R(-15, -6, 30, 12, q['soft'], 6) + R(0, -6, 15, 12, '#FFFFFF', 6) + R(-2, -6, 6, 12, '#FFFFFF'), x, y, 0.85, r)
+    return b + gel(-84, -6, -8) + gel(-72, -17, 14) + gel(92, -6, 6)
+
+
+def maisons_tole(mur1='#DCE8F1', toit1='#8FA9BD', mur2='#B9CCDB', toit2='#7895AB', vitre='#0B2E4A'):
+    """Deux maisons basses à toit de tôle ondulée en pointe (une grande devant, une petite derrière à droite), 230 de large sur 116 de haut. Ancrage : sol, milieu."""
+    def maison(w, h, mur, toit, deux):
+        m = R(-w / 2, -h, w, h, mur, 2) + D(f'M{-w/2-8} {-h}L0.0 {-h-26}L{w/2+8} {-h}Z', toit)
+        m += ''.join(L(f'M{x} {-h-2}L{x*0.15:.1f} {-h-22}', '#5C7F99', 1.4, 'opacity=".6"') for x in range(int(-w / 2) + 6, int(w / 2), 12))
+        m += R(w / 2 - 32, -h + 16, 20, 18, vitre, 2) + (R(-w / 2 + 12, -h + 16, 20, 18, vitre, 2) if deux else '')
+        return m
+    return G(maison(92, 74, mur2, toit2, False), 60, -8) + G(maison(124, 90, mur1, toit1, True), -34, 0)
+
+
+def brin_gui(tige='#7A8F3A', f1='#8DAA45', f2='#A3BE58', baie='#FFFFFF'):
+    """Brin de gui en gros plan : tige en Y qui se divise deux fois, feuilles allongées par paires au bout, baies blanches aux fourches, 170 de large sur 150 de haut. Ancrage : base de la tige, milieu."""
+    seg = [((0.0, 0), (0.0, -30)), ((0.0, -30), (-34, -64)), ((0.0, -30), (34, -64)), ((-34, -64), (-64, -92)), ((-34, -64), (-30, -110)), ((34, -64), (30, -110)), ((34, -64), (64, -92))]
+    b = ''.join(L(f'M{a[0]} {a[1]}L{c[0]} {c[1]}', tige, 7) for a, c in seg)
+    for (x0, y0), (x, y) in seg[3:]:
+        ang = math.degrees(math.atan2(y - y0, x - x0)) + 90
+        for dv, col in ((-24, f1), (24, f2)):
+            a2 = math.radians(ang - 90 + dv)
+            cx, cy = x + 21 * math.cos(a2), y + 21 * math.sin(a2)
+            b += f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="9" ry="23" fill="{col}" transform="rotate({ang + dv:.1f} {cx:.1f} {cy:.1f})"/>'
+    for (x, y) in ((0.0, -30), (-34, -64), (34, -64)):
+        b += C(x - 6, y + 3, 7, baie) + C(x + 6, y + 4, 7, baie) + C(x, y - 5, 6.5, baie) + C(x - 6, y + 3, 1.6, '#B59A1E') + C(x + 6, y + 4, 1.6, '#B59A1E')
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.
