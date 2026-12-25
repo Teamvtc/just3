@@ -1,0 +1,29 @@
+[
+ {
+  "type": "question",
+  "ligne": "Cancer du pancréas : un|médicament pourrait arriver.",
+  "geant": "Quand ?",
+  "fort": "janvier",
+  "mot2": "Et après ?",
+  "texte2": "La Haute Autorité de santé doit donner son avis dans les prochains jours. Le prix sera négocié ensuite.",
+  "fort2": "avis"
+ },
+ {
+  "type": "affirmation",
+  "ligne": "En RD Congo, des pluies|meurtrières sur la capitale :",
+  "geant": "Kinshasa",
+  "fort": "115 personnes",
+  "mot2": "Pourquoi ?",
+  "texte2": "Des rivières ont débordé. La ville grandit vite et pousse des habitants à vivre au bord de l'eau.",
+  "fort2": "ont débordé"
+ },
+ {
+  "type": "devine",
+  "ligne": "Une plante de Noël vient|de battre un record.",
+  "geant": "Devine laquelle",
+  "fort": "génome",
+  "mot2": "Pourquoi ?",
+  "texte2": "Pour comprendre comment le gui range autant d'ADN : son génome est environ 30 fois plus grand que le nôtre.",
+  "fort2": "30 fois"
+ }
+]
