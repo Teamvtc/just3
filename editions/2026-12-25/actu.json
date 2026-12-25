@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-25",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Pancréas",
+   "ic": "pill",
+   "s": "Un médicament contre le cancer du pancréas pourrait être accessible dès janvier, selon Macron.",
+   "q": "Et après ?",
+   "d": "La Haute Autorité de santé doit donner son avis dans les prochains jours. Le prix sera négocié ensuite.",
+   "src": "France 24, L'Express"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Kinshasa",
+   "ic": "flood",
+   "s": "À Kinshasa, en RD Congo, au moins 115 personnes sont mortes en quatre jours de pluies.",
+   "q": "Pourquoi ?",
+   "d": "Des rivières ont débordé. La ville grandit vite et pousse des habitants à vivre au bord de l'eau.",
+   "src": "AP, Actualite.cd"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Gui",
+   "ic": "dna",
+   "s": "Des chercheurs ont reconstitué tout l'ADN du gui : le plus grand génome jamais assemblé.",
+   "q": "Pourquoi ?",
+   "d": "Pour comprendre comment le gui range autant d'ADN : son génome est environ 30 fois plus grand que le nôtre.",
+   "src": "AFP, Guinness World Records"
+  }
+ ]
+}

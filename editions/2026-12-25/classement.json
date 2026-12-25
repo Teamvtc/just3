@@ -1,0 +1,127 @@
+[
+ {
+  "sujet": "Cancer du pancréas : Macron annonce un « accès accéléré » au Rasonque (Revolution Medicines), espéré dès janvier ; avis de la HAS avancé",
+  "rubrique": "FRANCE",
+  "note": 74,
+  "retenu": true,
+  "sources": [
+   "France 24 (AFP, via Yahoo)",
+   "L'Express (6Médias, via Orange)"
+  ]
+ },
+ {
+  "sujet": "Polynésie française en vigilance rouge à l'approche de la dépression tropicale Zita",
+  "rubrique": "FRANCE",
+  "note": 50,
+  "retenu": false,
+  "raison": "événement en cours, issue inconnue ; une seule source lue (RTBF, titre)",
+  "sources": [
+   "RTBF"
+  ]
+ },
+ {
+  "sujet": "Dernier Noël d'Emmanuel Macron à Brégançon / avec les soldats",
+  "rubrique": "FRANCE",
+  "note": 30,
+  "retenu": false,
+  "raison": "peu d'impact",
+  "sources": [
+   "franceinfo (titre)"
+  ]
+ },
+ {
+  "sujet": "Kinshasa : au moins 115 morts et 12 disparus en quatre jours de pluies et d'inondations (21-24/12)",
+  "rubrique": "MONDE",
+  "note": 72,
+  "retenu": true,
+  "sources": [
+   "AP",
+   "Actualite.cd",
+   "Xinhua (titre)"
+  ]
+ },
+ {
+  "sujet": "Trêve de Noël Russie-Ukraine : accusations mutuelles de violations, pas de prolongation prévue",
+  "rubrique": "MONDE",
+  "note": 70,
+  "retenu": false,
+  "raison": "événement en cours (trois trêves successives), issue inconnue",
+  "sources": [
+   "Al Jazeera",
+   "NPR (titre)",
+   "RTBF (titre)"
+  ]
+ },
+ {
+  "sujet": "Tempête aux États-Unis : plus de 250 000 foyers privés d'électricité avant Noël",
+  "rubrique": "MONDE",
+  "note": 55,
+  "retenu": false,
+  "raison": "événement en cours ; une seule source lue (Al Jazeera, titre)",
+  "sources": [
+   "Al Jazeera (titre)"
+  ]
+ },
+ {
+  "sujet": "Trump décidera « dans les prochaines semaines » d'une éventuelle intervention militaire contre Cuba",
+  "rubrique": "MONDE",
+  "note": 52,
+  "retenu": false,
+  "raison": "déclaration sans décision ; une seule source lue (RTBF, titre)",
+  "sources": [
+   "RTBF (titre)"
+  ]
+ },
+ {
+  "sujet": "Pakistan : attentat-suicide, 27 morts",
+  "rubrique": "MONDE",
+  "note": 50,
+  "retenu": false,
+  "raison": "non confirmé : une seule source lue (RTBF, titre), date à vérifier",
+  "sources": [
+   "RTBF (titre)"
+  ]
+ },
+ {
+  "sujet": "Le génome du gui, record Guinness du plus grand génome jamais assemblé (94 milliards de lettres, Kew, Sanger, Édimbourg ; annonce du 23/12)",
+  "rubrique": "LE SMILE",
+  "note": 62,
+  "retenu": true,
+  "sources": [
+   "AFP (Free Malaysia Today)",
+   "Guinness World Records"
+  ]
+ },
+ {
+  "sujet": "Sortie spatiale d'urgence la veille de Noël pour réparer le refroidissement de l'ISS",
+  "rubrique": "LE SMILE",
+  "note": 40,
+  "retenu": false,
+  "raison": "réparation, pas un progrès ; deuxième sortie prévue le 26/12 (en cours)",
+  "sources": [
+   "RTBF (titre)",
+   "The Next Web (titre)"
+  ]
+ },
+ {
+  "sujet": "Super Lune de Noël, la plus proche de l'année",
+  "rubrique": "LE SMILE",
+  "note": 35,
+  "retenu": false,
+  "raison": "phénomène astronomique, pas un progrès mesurable",
+  "sources": [
+   "Futura (titre)",
+   "Ouest-France Amphisciences (titre)"
+  ]
+ },
+ {
+  "sujet": "Galápagos : le moucherolle brujo se rétablit sur Santa Cruz",
+  "rubrique": "LE SMILE",
+  "note": 30,
+  "retenu": false,
+  "raison": "annonce d'août 2026, trop ancienne",
+  "sources": [
+   "Mongabay (titre)"
+  ]
+ }
+]
