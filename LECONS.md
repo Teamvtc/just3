@@ -10,6 +10,8 @@ Comment ça marche :
 
 ## Choix des infos
 
+- 26/12 : le lendemain de Noël, la fenêtre (25/12 7 h → 26/12 7 h) était presque vide en France et en smile. France tirée d'une annonce du 24/12 au soir (BHV, sortie juste après l'édition du 25/12), smile d'une annonce du 21/12 (mosaïque de Mieza), signalés à Simon. Les jours fériés, regarder dès le début la soirée de la veille et garder une réserve de smile.
+
 - 6/12 : un samedi, la fenêtre est maigre en bonnes nouvelles récentes (beaucoup d'annonces datent du mercredi ou jeudi). Penser aux événements du week-end : Téléthon, résultats, inaugurations.
 
 - 6/12 (essai de nuit) : en Le smile, l'inhumation en Guyane de restes d'Amérindiens exhibés dans des « zoos humains ». Simon : « un peu glauque ». Une réparation historique n'est pas une bonne nouvelle qui fait sourire. → règle (étape 2).
@@ -60,6 +62,8 @@ Comment ça marche :
 - 25/12 : « pourrait être remboursé dès janvier, selon Macron » : son message parlait d'un « accès accéléré », le remboursement viendra après l'avis de la HAS et la négociation du prix. Pour un médicament, distinguer accès (précoce, accéléré), autorisation et remboursement, comme les étapes d'une mission (règle du périmètre).
 - 24/12 : « ABC News » affiché alors qu'on avait lu ABC7 Los Angeles, chaîne locale qui cite ABC News : un affilié local n'est pas le réseau national. Écrire le nom du site lu. Et « pour lancer moins cher » (but de SpaceX) n'était dans aucun média affiché : même famille que la cause du 16/12 ; une annonce d'une seule partie (« revoleront », Elon Musk) s'attribue.
 
+- 26/12 : The Moscow Times affiché pour la Finlande ne disait ni « très probablement » ni la convocation de l'ambassadeur (remplacé par franceinfo). Même erreur que le 18/12 (Le Club des Juristes) : deuxième fois → règle (étape 3, « Sources affichées »). Et un lieu ou un fait que les sources donnent comme une tradition (« where Aristotle is believed to have taught ») s'écrit au conditionnel.
+
 ## Écriture
 
 - 23/12 (vidéos) : une accroche « Devine lequel » demande que la réponse soit écrite à l'écran juste après ; la slide disait « un gaz polluant » sans le nommer (dioxyde d'azote), le relecteur a bloqué. Si le mot à deviner n'est pas dans la phrase, prendre un autre type d'accroche.
@@ -78,6 +82,9 @@ Comment ça marche :
 - 15/12 : le détail doit se comprendre seul : « les premiers » et « les petits » renvoyaient à la phrase du dessus, « Le Parlement » après « Bruxelles » pouvait être l'européen. Répéter le nom (« les nouveaux billets », « Le Parlement français »).
 
 ## Mise en page
+
+- 26/12 (dessins) : une façade de magasin seule, centrée, sur ciel prune, refaisait la composition du 22/12 (immeuble à boutique) même avec un autre bâtiment : le relecteur « dessin » l'a refusée deux fois. Pour un même type de sujet (commerce, bâtiment), changer de cadrage (gros plan sur une porte, une vitrine) ou de point de vue, pas seulement de bâtiment.
+- 26/12 (vidéos) : `vie='fixe'` sans `vif` ni ambiance donne une ouverture presque figée (le relecteur l'a mesurée) ; et un dôme sur un pilier en silhouette (`ombre`) se lit comme une pierre tombale. Pour un objet à la silhouette ambiguë, `mystere='visible'`, et faire vivre le ciel (traînée, neige, papillon).
 
 - 25/12 (dessins) : le tracé `M0 0L0 -40` d'une tige de gui, dans le sujet d'une Scene, a été prolongé en trait horizontal par `etendre()` (même piège que `B.fleur` le 23/12) : dans tout dessin, écrire `M0.0`. Et un arbre seul, centré sur fond jaune, refait la composition d'un smile récent : pour une plante, le gros plan sur un brin a mieux marché.
 - 25/12 (vidéos) : « Au Royaume-Uni » dans l'accroche, alors que la phrase de la slide ne citait plus le lieu : le relecteur a bloqué. Une accroche ne dit rien que la slide ne dise pas ; si on raccourcit la phrase, relire l'accroche.

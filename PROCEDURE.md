@@ -78,7 +78,7 @@ Règles :
 - **Dates et chiffres** : publiés seulement si deux sources concordent. Si elles divergent, vérifier d'autres sources, la source officielle d'abord (ministère, organisme, organisateur). Si le doute reste, écrire la phrase sans le chiffre.
 - **Périmètre exact** (règle du 8 décembre) : un chiffre garde le périmètre exact de la source : de qui ou de quoi il parle, sur quelle durée, par unité ou au total (« par image », « des maladies rares »…). De même pour une étape : distinguer lancement, mise en service et début des opérations.
 - **Date ou délai à venir** (règle du 12 décembre, deuxième fois après le 7/12) : si une seule partie l'annonce (un gouvernement, le Kremlin, une entreprise), l'attribuer (« selon le Kremlin ») ou écrire « attendu dans les prochains jours ».
-- **Sources affichées** (règle du 14 décembre, deuxième fois après le 6/12) : n'écrire dans `src` que des médias dont on a lu soi-même l'article (WebFetch ou extrait de recherche explicite), jamais un média seulement cité par un autre.
+- **Sources affichées** (règle du 14 décembre, deuxième fois après le 6/12) : n'écrire dans `src` que des médias dont on a lu soi-même l'article (WebFetch ou extrait de recherche explicite), jamais un média seulement cité par un autre. Et chaque média de `src` doit dire lui-même ce qu'affichent la phrase et la réponse (règle du 26 décembre, deuxième fois après le 18/12) : sinon, le remplacer par un média qui le dit.
 - **Neutralité** : pas d'étiquette « droite / gauche » sur une info. On rapporte les faits, on ne les commente pas.
 - **Tutoiement** seulement sur la slide de fin, qui est fixe.
 - La typographie française (espaces insécables, apostrophes courbes) est appliquée automatiquement par le moteur : écrire normalement.
