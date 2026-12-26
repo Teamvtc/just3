@@ -808,6 +808,50 @@ def brin_gui(tige='#7A8F3A', f1='#8DAA45', f2='#A3BE58', baie='#FFFFFF'):
     return b
 
 
+def entree_grand_magasin(q=None):
+    """Grande entrée cintrée de grand magasin en gros plan : pilastres, arc, verrière en éventail allumée, rideau de fer à moitié baissé, lumière dorée dessous, petite coupole au-dessus, 170 de large, 160 de haut. Ancrage : sol, milieu."""
+    q = q or P['r']
+    pierre, pierre2, toit, vitre, nuit = '#F7DCE8', '#E9BFD2', '#5E2343', '#FFE7A3', '#3A0A22'
+    if q is not P['r']:
+        pierre, pierre2, toit, nuit = q['pale'], q['soft'], q['ink'], q['ink']
+    b = D('M-85 0V-80Q-85 -136 0 -136Q85 -136 85 -80V0Z', pierre) + R(-85, -6, 170, 6, pierre2)
+    b += D('M-24 -134Q-24 -152 0 -154Q24 -152 24 -134Z', toit) + R(-2.5, -160, 5, 8, toit)
+    b += R(-85, -84, 16, 84, pierre2) + R(69, -84, 16, 84, pierre2)
+    b += D('M-62 0V-72Q-62 -124 0 -124Q62 -124 62 -72V0Z', nuit)
+    b += D('M-54 -72Q-54 -116 0 -116Q54 -116 54 -72Z', vitre) + ''.join(L(f'M0.0 -72L{54*math.cos(a):.1f} {-72-44*math.sin(a):.1f}', pierre2, 2) for a in (0.5, 1.05, 1.57, 2.09, 2.64))
+    b += R(-54, -74, 108, 4, pierre2)
+    b += R(-54, -70, 108, 40, '#B8A3AF') + ''.join(L(f'M-53 {y}H53', '#8E7684', 1.4) for y in (-64, -57, -50, -43, -36)) + R(-54, -31, 108, 4, '#7A6472')
+    b += R(-54, -27, 108, 27, '#FFD27A', 0, 'opacity=".85"')
+    return b
+
+
+def station_radar(c='#FFFFFF', c2='#C7D5E0'):
+    """Station radar : dôme blanc sur une tour large, petit bâtiment au pied, 92 de large, 120 de haut. Ancrage : sol, milieu."""
+    b = R(-46, -26, 92, 26, '#DCE6EE', 2) + R(-46, -30, 92, 6, '#FFFFFF') + R(-30, -16, 14, 10, '#0B2E4A', 2) + R(10, -16, 22, 16, '#6C8396', 1)
+    b += R(-27, -72, 54, 46, c2) + R(-27, -72, 54, 4, '#AFC1CF')
+    b += D('M-40 -72Q-42 -118 0 -120Q42 -118 40 -72Z', c) + D('M-40 -72Q-42 -118 0 -120Q-12 -110 -20 -72Z', '#EAF2F8')
+    b += L('M-38 -86Q0 -80 38 -86M-30 -104Q0 -99 30 -104', '#D6E2EC', 1.6)
+    return b
+
+
+def mosaique_fouille(moitie=True):
+    """Mosaïque de sol antique dans sa fosse de fouille, en légère perspective : cadre à méandres, rinceaux, fleur à quatre pétales ; `moitie=True` : la moitié droite encore sous un tas de terre. 260 de large, 62 de haut. Ancrage : sol (bord avant), milieu."""
+    terre, terre2, cadre, fondm, galet = '#C9A46A', '#B88F55', '#7A5A2E', '#F6EBD2', '#E2CFA6'
+    b = D('M-130 0L-100 -62H100L130 0Z', terre)
+    b += D('M-118 -4L-92 -56H92L118 -4Z', cadre) + D('M-110 -8L-86 -52H86L110 -8Z', fondm)
+    b += ''.join(L(f'M{x} -11V-16H{x+8}V-11', cadre, 2.2) for x in range(-100, 100, 16))
+    b += ''.join(L(f'M{x*0.82:.1f} -46V-49H{(x+8)*0.82:.1f}V-46', cadre, 1.8) for x in range(-96, 96, 16))
+    cx = -30 if moitie else 0
+    b += L(f'M{cx-46} -30Q{cx-30} -40 {cx-14} -30T{cx+18} -30', '#8FA35A', 2.4)
+    b += ''.join(f'<ellipse cx="{cx+dx}" cy="{-32+dy}" rx="{rx}" ry="{ry}" fill="#D9739F"/>' for dx, dy, rx, ry in ((0, -6, 5, 6.5), (0, 6, 5, 6.5), (-9, 0, 8, 4.5), (9, 0, 8, 4.5)))
+    b += C(cx, -32, 3.6, '#FFC93C')
+    b += ''.join(C(x, y, 1.6, galet) for x, y in ((-80, -22), (-62, -42), (-48, -20), (-6, -22), (-14, -44)))
+    if moitie:
+        b += D('M10 -54Q46 -60 98 -56Q122 -32 132 0H4Q-2 -28 10 -54Z', terre2) + D('M20 -53Q52 -58 90 -55Q66 -50 40 -50Z', '#D4B27A')
+        b += ''.join(C(x, y, r, '#A67E46') for x, y, r in ((40, -30, 3), (78, -20, 2.5), (96, -42, 2.2), (60, -44, 2)))
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.

@@ -775,6 +775,10 @@
     {
      "date": "2026-12-21",
      "role": "decor"
+    },
+    {
+     "date": "2026-12-26",
+     "role": "decor"
     }
    ],
    "boite": [
@@ -862,6 +866,38 @@
    "taille": [
     74,
     83
+   ]
+  },
+  "entree_grand_magasin": {
+   "ancrage": "bas",
+   "tags": [
+    "grand magasin",
+    "magasin",
+    "entrée",
+    "porte",
+    "rideau de fer",
+    "fermeture",
+    "commerce",
+    "paris",
+    "faillite",
+    "boutique"
+   ],
+   "origine": "édition du 2026-12-26, dessin « bhv »",
+   "utilisations": [
+    {
+     "date": "2026-12-26",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -85,
+    -160,
+    170,
+    160
+   ],
+   "taille": [
+    170,
+    160
    ]
   },
   "eolienne": {
@@ -1493,6 +1529,38 @@
     119
    ]
   },
+  "mosaique_fouille": {
+   "ancrage": "bas",
+   "tags": [
+    "mosaïque",
+    "archéologie",
+    "fouilles",
+    "antiquité",
+    "grèce",
+    "rome",
+    "découverte",
+    "patrimoine",
+    "vestiges",
+    "histoire"
+   ],
+   "origine": "édition du 2026-12-26, dessin « mosaïque »",
+   "utilisations": [
+    {
+     "date": "2026-12-26",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -130,
+    -62,
+    262,
+    62
+   ],
+   "taille": [
+    262,
+    62
+   ]
+  },
   "musaraigne": {
    "ancrage": "bas",
    "tags": [
@@ -1652,6 +1720,10 @@
    "utilisations": [
     {
      "date": "2026-12-21",
+     "role": "decor"
+    },
+    {
+     "date": "2026-12-26",
      "role": "decor"
     }
    ],
@@ -2223,6 +2295,38 @@
    "taille": [
     68,
     42
+   ]
+  },
+  "station_radar": {
+   "ancrage": "bas",
+   "tags": [
+    "radar",
+    "dôme",
+    "surveillance",
+    "défense",
+    "espace aérien",
+    "armée",
+    "météo",
+    "observatoire",
+    "antenne",
+    "otan"
+   ],
+   "origine": "édition du 2026-12-26, dessin « finlande »",
+   "utilisations": [
+    {
+     "date": "2026-12-26",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -46,
+    -120,
+    92,
+    120
+   ],
+   "taille": [
+    92,
+    120
    ]
   },
   "table": {
