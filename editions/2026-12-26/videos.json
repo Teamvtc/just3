@@ -1,0 +1,29 @@
+[
+ {
+  "type": "devine",
+  "ligne": "Un grand magasin de Paris|annonce qu'il ferme dimanche.",
+  "geant": "Lequel ?",
+  "fort": "pour de bon",
+  "mot2": "Pourquoi ?",
+  "texte2": "Aucune offre de reprise ne permet de le sauver : l'entreprise va être placée en liquidation judiciaire.",
+  "fort2": "liquidation"
+ },
+ {
+  "type": "question",
+  "ligne": "La Finlande a abattu|un missile mercredi.",
+  "geant": "Russe ?",
+  "fort": "très probablement",
+  "mot2": "Et après ?",
+  "texte2": "Helsinki a convoqué l'ambassadeur russe. Le président finlandais n'évoque pas, pour l'instant, d'acte délibéré.",
+  "fort2": "convoqué"
+ },
+ {
+  "type": "chiffre",
+  "ligne": "En Grèce, une mosaïque|vieille de",
+  "geant": "2 400 ans",
+  "fort": "Aristote",
+  "mot2": "Concrètement",
+  "texte2": "Faite de milliers de petits galets, elle couvre 150 m² et montre des fleurs. Environ la moitié reste à dégager.",
+  "fort2": "150 m²"
+ }
+]

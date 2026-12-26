@@ -112,7 +112,7 @@ def entree_seule():
     b += R(-54, -27, 108, 27, '#FFD27A', 0, 'opacity=".85"')
     return b
 import math
-S1 = Scene('r', fond=fond_f.replace(reverbere(150), '').replace(reverbere(452), ''), sujet=entree_seule(), x=300, y=156, s=0.88, haut=162, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe', vif=ETOILES, fixe=ETOILES_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
+S1 = Scene('r', fond=fond_f.replace(reverbere(150), '').replace(reverbere(452), ''), sujet=entree_seule(), x=300, y=156, s=0.88, haut=162, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe', ambiance='neige', vif=ETOILES, fixe=ETOILES_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
 
 # Monde : une station radar sur une colline enneigée, quelques sapins, une fine traînée lointaine
 def station_radar():
@@ -126,7 +126,8 @@ TRAINEE = L('M330 16L420 42', '#FFFFFF', 2, 'opacity=".55"')
 fond_m2 = D('M0 122Q120 108 260 116T540 110V176H0Z', '#DCEAF4') + D('M120 150Q300 104 480 150Z', '#F4F9FD') + D('M0 140Q180 132 360 138T540 134V176H0Z', '#F4F9FD')
 fond_m2 += ''.join(sapin(x, y, s) for x, y, s in ((40, 150, 0.85), (78, 154, 0.7), (470, 150, 0.9), (512, 154, 0.72), (560, 150, 0.8)))
 fond_m2 += R(0, 158, 540, 18, '#F4F9FD')
-S2 = Scene('b', fond=fond_m2, sujet=station_radar(), x=300, y=132, s=0.95, haut=125, bas='#F4F9FD', entree='grandit', mystere='ombre', vie='fixe', ambiance='neige', eclat=(), cx=300, sol=132, ysol=740, z1=1.3)
+TRAINEE_VIF = """(()=>{const p=cl(t/T1),o=0.65*(1-cl((t-T1)/0.8));return o<=0?'':`<path d="M-60 26L${(-60+p*700).toFixed(1)} ${(26+p*34).toFixed(1)}" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="${o.toFixed(2)}"/>`})()"""
+S2 = Scene('b', fond=fond_m2, sujet=station_radar(), x=300, y=132, s=0.95, haut=125, bas='#F4F9FD', entree='grandit', mystere='visible', vie='fixe', ambiance='neige', vif=TRAINEE_VIF, eclat=(), cx=300, sol=132, ysol=740, z1=1.3)
 
 # Le smile : la moitié de la mosaïque encore sous la terre, fleur plus petite, sans pinceau
 def mosaique_moitie():
@@ -144,7 +145,8 @@ def mosaique_moitie():
     b += D('M10 -54Q46 -60 98 -56Q122 -32 132 0H4Q-2 -28 10 -54Z', terre2) + D('M20 -53Q52 -58 90 -55Q66 -50 40 -50Z', '#D4B27A')
     b += ''.join(C(x, y, r, '#A67E46') for x, y, r in ((40, -30, 3), (78, -20, 2.5), (96, -42, 2.2), (60, -44, 2)))
     return b
-S3 = Scene('j', fond=fond_s, sujet=mosaique_moitie(), x=300, y=170, s=1.3, haut=95, bas='#D9B96A', entree='grandit', mystere='ombre', vie='fixe', ambiance='poussiere', eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
+PAPILLON = """(()=>{const x=((t*42)%760)-110,y=52+12*Math.sin(t*2.6),a=(0.35+0.65*Math.abs(Math.sin(t*11))).toFixed(2);return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="-5" cy="0" rx="6" ry="${(7*a).toFixed(1)}" fill="#D9739F"/><ellipse cx="5" cy="0" rx="6" ry="${(7*a).toFixed(1)}" fill="#D9739F"/><rect x="-1.2" y="-5" width="2.4" height="10" rx="1.2" fill="#3D3400"/></g>`})()"""
+S3 = Scene('j', fond=fond_s, sujet=mosaique_moitie(), x=300, y=170, s=1.3, haut=95, bas='#D9B96A', entree='grandit', mystere='ombre', vie='fixe', ambiance='poussiere', vif=PAPILLON, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
 
 SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)
