@@ -1,0 +1,156 @@
+[
+ {
+  "sujet": "Le BHV Marais et le BHV Parly 2 fermeront définitivement dimanche 27/12 au soir, liquidation judiciaire imminente (annonce de la direction à l'AFP le 24/12 au soir)",
+  "rubrique": "FRANCE",
+  "note": 66,
+  "retenu": true,
+  "sources": [
+   "AFP (La Libre)",
+   "Sud Radio",
+   "20 Minutes (relais)"
+  ]
+ },
+ {
+  "sujet": "Hausse du forfait hospitalier et du forfait urgences au 1er février (projets de textes, courrier du 18/12)",
+  "rubrique": "FRANCE",
+  "note": 55,
+  "retenu": false,
+  "raison": "hors fenêtre (23/12), projets non définitifs",
+  "sources": [
+   "20 Minutes avec AFP"
+  ]
+ },
+ {
+  "sujet": "Budget 2027 : gel de crédits des ministères renforcé avant la présidentielle",
+  "rubrique": "FRANCE",
+  "note": 50,
+  "retenu": false,
+  "raison": "date non vérifiée, une seule source vue",
+  "sources": [
+   "Ouest-France (titre)"
+  ]
+ },
+ {
+  "sujet": "RER B coupé au sud après l'incendie d'un local technique à Massy-Palaiseau",
+  "rubrique": "FRANCE",
+  "note": 35,
+  "retenu": false,
+  "raison": "local, impact limité",
+  "sources": [
+   "Sortiraparis"
+  ]
+ },
+ {
+  "sujet": "La Finlande a abattu le 23/12 un objet « très probablement » missile de croisière russe Kh-101, selon Stubb (25/12) ; ambassadeur convoqué",
+  "rubrique": "MONDE",
+  "note": 82,
+  "retenu": true,
+  "sources": [
+   "AP (PBS)",
+   "CBS News",
+   "The Moscow Times",
+   "franceinfo (titre)",
+   "RTS (titre)"
+  ]
+ },
+ {
+  "sujet": "Le pape Léon XIV, dans son message Urbi et Orbi, appelle à un « réveil des consciences » face aux risques de l'IA et aux guerres",
+  "rubrique": "MONDE",
+  "note": 64,
+  "retenu": false,
+  "code": "M2",
+  "raison": "moins d'impact que la Finlande",
+  "sources": [
+   "America Magazine",
+   "Euronews",
+   "The Moderate Case"
+  ]
+ },
+ {
+  "sujet": "Fin vendredi 22 h de la première trêve de Noël de 48 h entre Russie et Ukraine, accusations mutuelles de violations",
+  "rubrique": "MONDE",
+  "note": 58,
+  "retenu": false,
+  "code": "M3",
+  "raison": "thème proche de la Finlande (Russie), bilan flou",
+  "sources": [
+   "Le Monde (direct, via revue de presse)",
+   "The Moderate Case"
+  ]
+ },
+ {
+  "sujet": "Tempête de Noël aux États-Unis, centaines de vols annulés",
+  "rubrique": "MONDE",
+  "note": 45,
+  "retenu": false,
+  "raison": "en cours",
+  "sources": [
+   "Euronews",
+   "ru4people"
+  ]
+ },
+ {
+  "sujet": "Tankers frappés près d'Ormuz et au large d'Oman",
+  "rubrique": "MONDE",
+  "note": 55,
+  "retenu": false,
+  "raison": "en cours, versions contradictoires (mines ou drones)",
+  "sources": [
+   "Times of Israel"
+  ]
+ },
+ {
+  "sujet": "Un tribunal d'Amsterdam suspend la vente des lunettes connectées de Meta",
+  "rubrique": "MONDE",
+  "note": 48,
+  "retenu": false,
+  "raison": "date non vérifiée",
+  "sources": [
+   "Le Monde Informatique (via revue)",
+   "ru4people"
+  ]
+ },
+ {
+  "sujet": "Mosaïque de galets de 150 m², IVe siècle av. J.-C., mise au jour au gymnase de Mieza où Aristote aurait enseigné à Alexandre (ministère grec, 21/12)",
+  "rubrique": "LE SMILE",
+  "note": 60,
+  "retenu": true,
+  "sources": [
+   "AP (PBS)",
+   "ABC News Australia",
+   "Times of Israel (titre)"
+  ]
+ },
+ {
+  "sujet": "Julieta, bébé greffée des plus petits poumons du monde, sort de l'hôpital La Paz (23/12)",
+  "rubrique": "LE SMILE",
+  "note": 50,
+  "retenu": false,
+  "raison": "règle du smile (greffe d'un nouveau-né décédé), greffe annoncée le 11/12",
+  "sources": [
+   "El Debate",
+   "eldiario.es"
+  ]
+ },
+ {
+  "sujet": "En Chine, les voitures 100 % électriques dépassent les thermiques sur 12 mois (Ember)",
+  "rubrique": "LE SMILE",
+  "note": 45,
+  "retenu": false,
+  "raison": "annonce du 10/12, trop ancienne",
+  "sources": [
+   "Ember"
+  ]
+ },
+ {
+  "sujet": "Retour des loutres dans le fleuve Han à Séoul",
+  "rubrique": "LE SMILE",
+  "note": 35,
+  "retenu": false,
+  "raison": "annonce de septembre",
+  "sources": [
+   "Korea Herald",
+   "Good News Network"
+  ]
+ }
+]

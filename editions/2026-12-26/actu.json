@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-26",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "BHV",
+   "ic": "building-store",
+   "s": "Le BHV, grand magasin parisien du Marais, fermera pour de bon dimanche, selon sa direction.",
+   "q": "Pourquoi ?",
+   "d": "Aucune offre de reprise ne permet de le sauver : l'entreprise va être placée en liquidation judiciaire.",
+   "src": "AFP, Sud Radio"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Finlande",
+   "ic": "radar",
+   "s": "La Finlande a abattu mercredi un missile « très probablement » russe, selon son président.",
+   "q": "Et après ?",
+   "d": "Helsinki a convoqué l'ambassadeur russe. Le président finlandais n'évoque pas, pour l'instant, d'acte délibéré.",
+   "src": "AP, franceinfo"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Mosaïque",
+   "ic": "palette",
+   "s": "En Grèce, une mosaïque de 2 400 ans a été mise au jour là où Aristote aurait enseigné.",
+   "q": "Concrètement",
+   "d": "Faite de milliers de petits galets, elle couvre 150 m² et montre des fleurs. Environ la moitié reste à dégager.",
+   "src": "AP, ABC News Australia"
+  }
+ ]
+}
