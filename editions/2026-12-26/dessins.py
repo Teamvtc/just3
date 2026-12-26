@@ -148,7 +148,41 @@ def mosaique_moitie():
 PAPILLON = """(()=>{const x=((t*42)%760)-110,y=52+12*Math.sin(t*2.6),a=(0.35+0.65*Math.abs(Math.sin(t*11))).toFixed(2);return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="-5" cy="0" rx="6" ry="${(7*a).toFixed(1)}" fill="#D9739F"/><ellipse cx="5" cy="0" rx="6" ry="${(7*a).toFixed(1)}" fill="#D9739F"/><rect x="-1.2" y="-5" width="2.4" height="10" rx="1.2" fill="#3D3400"/></g>`})()"""
 S3 = Scene('j', fond=fond_s, sujet=mosaique_moitie(), x=300, y=170, s=1.3, haut=95, bas='#D9B96A', entree='grandit', mystere='ombre', vie='fixe', ambiance='poussiere', vif=PAPILLON, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
 
-SCENES = [S1, S2, S3]
+# === Vidéos v2 (Simon, 26/12 vers 11 h : « faire un tout petit peu mieux sur les vidéos »). Les slides gardent S1 à S3 ;
+# seules les scènes des vidéos changent : le rideau de fer descend pendant la vidéo, le radar tourne, le papillon passe dès l'ouverture.
+
+def entree_cadre():
+    """Comme entree_seule, mais le bas de la baie est vide (trou) : le rideau et la lumière sont dessinés dans `vif`, pour bouger."""
+    pierre, pierre2, toit, vitre, nuit = '#F7DCE8', '#E9BFD2', '#5E2343', '#FFE7A3', '#3A0A22'
+    b = '<path d="M-85 0V-80Q-85 -136 0 -136Q85 -136 85 -80V0Z M-62 0V-72H62V0Z" fill="%s" fill-rule="evenodd"/>' % pierre
+    b += R(-85, -6, 23, 6, pierre2) + R(62, -6, 23, 6, pierre2)
+    b += D('M-24 -134Q-24 -152 0 -154Q24 -152 24 -134Z', toit) + R(-2.5, -160, 5, 8, toit)
+    b += R(-85, -84, 16, 84, pierre2) + R(69, -84, 16, 84, pierre2)
+    b += D('M-62 -72Q-62 -124 0 -124Q62 -124 62 -72Z', nuit)
+    b += D('M-54 -72Q-54 -116 0 -116Q54 -116 54 -72Z', vitre) + ''.join(L(f'M0.0 -72L{54*math.cos(a):.1f} {-72-44*math.sin(a):.1f}', pierre2, 2) for a in (0.5, 1.05, 1.57, 2.09, 2.64))
+    b += R(-54, -74, 108, 4, pierre2)
+    return b
+# intérieur de la baie (repère du dessin : sujet posé en 300, 156, échelle 0,88) : le rideau part à moitié baissé et descend jusqu'à presque fermer
+RIDEAU = """(()=>{const S=0.88,Y=(v)=>(156+v*S).toFixed(1),o=1;
+const yb=-40+28*eio(cl(t/T3)),c=r?['#3A0A22','#FFD27A','#B8A3AF','#8E7684','#7A6472']:['#5E2343','#B25C86','#9E6A88','#7E4E6A','#6E4460'];
+let s=`<g opacity="${o.toFixed(2)}"><rect x="245.4" y="${Y(-72)}" width="109.2" height="${(72*S).toFixed(1)}" fill="${c[0]}"/>`;
+s+=`<rect x="252.5" y="${Y(yb)}" width="95" height="${(-yb*S).toFixed(1)}" fill="${c[1]}" opacity=".9"/>`;
+s+=`<rect x="252.5" y="${Y(-70)}" width="95" height="${((yb+70)*S).toFixed(1)}" fill="${c[2]}"/>`;
+for(let k=-64;k<yb-2;k+=7) s+=`<path d="M253.4 ${Y(k)}H346.6" stroke="${c[3]}" stroke-width="1.3"/>`;
+s+=`<rect x="252.5" y="${Y(yb-4)}" width="95" height="${(4*S).toFixed(1)}" fill="${c[4]}"/></g>`;return s;})()"""
+V1 = Scene('r', fond=fond_f.replace(reverbere(150), '').replace(reverbere(452), ''), sujet=entree_cadre(), x=300, y=156, s=0.88, haut=162, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe', ambiance='neige', vif=ETOILES + "+" + RIDEAU, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
+
+# Monde : une antenne radar qui tourne à côté du dôme, et un feu qui clignote au sommet
+RADAR_VIF = TRAINEE_VIF + """+(()=>{const w=(1.5+15*Math.abs(Math.cos(t*1.8))).toFixed(1),f=(t%1.2)<0.5?1:0.25;
+return `<path d="M392 140V104" stroke="#6C8396" stroke-width="3" stroke-linecap="round"/><ellipse cx="392" cy="100" rx="${w}" ry="7" fill="#DCE6EE" stroke="#6C8396" stroke-width="1.6"/>`
++`<path d="M300 20V9" stroke="#6C8396" stroke-width="1.6"/><circle cx="300" cy="8" r="2.6" fill="#E5484D" opacity="${f}"/>`;})()"""
+V2 = Scene('b', fond=fond_m2, sujet=station_radar(), x=300, y=132, s=0.95, haut=125, bas='#F4F9FD', entree='grandit', mystere='visible', vie='fixe', ambiance='neige', vif=RADAR_VIF, eclat=(), cx=300, sol=132, ysol=740, z1=1.3)
+
+# Le smile : le papillon traverse l'écran dès l'ouverture
+PAPILLON2 = PAPILLON.replace('((t*42)%760)-110', '((t*36+230)%760)-110')
+V3 = Scene('j', fond=fond_s, sujet=mosaique_moitie(), x=300, y=170, s=1.3, haut=95, bas='#D9B96A', entree='grandit', mystere='ombre', vie='fixe', ambiance='poussiere', vif=PAPILLON2, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
+
+SCENES = [V1, V2, V3]
 def f1(n): return S1.image(n)
 def f2(n): return S2.image(n)
 def f3(n): return S3.image(n)
