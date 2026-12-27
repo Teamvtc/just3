@@ -119,6 +119,36 @@
     152
    ]
   },
+  "assiette_pizza": {
+   "ancrage": "bas",
+   "tags": [
+    "pizza",
+    "assiette",
+    "repas",
+    "manger",
+    "italie",
+    "nourriture",
+    "restaurant",
+    "cuisine"
+   ],
+   "origine": "édition du 2026-12-27, dessin « Mâchoire »",
+   "utilisations": [
+    {
+     "date": "2026-12-27",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -112,
+    -48,
+    224,
+    52
+   ],
+   "taille": [
+    224,
+    52
+   ]
+  },
   "autocar_face": {
    "ancrage": "bas",
    "tags": [
@@ -1221,6 +1251,10 @@
    "utilisations": [
     {
      "date": "2026-12-18",
+     "role": "decor"
+    },
+    {
+     "date": "2026-12-27",
      "role": "decor"
     }
    ],
@@ -2384,6 +2418,37 @@
     134
    ]
   },
+  "tente_toile": {
+   "ancrage": "bas",
+   "tags": [
+    "tente",
+    "camp",
+    "soins",
+    "épidémie",
+    "humanitaire",
+    "réfugiés",
+    "hôpital de campagne",
+    "abri",
+    "afrique"
+   ],
+   "origine": "édition du 2026-12-27, dessin « Ebola »",
+   "utilisations": [
+    {
+     "date": "2026-12-27",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -136,
+    -82,
+    278,
+    82
+   ],
+   "taille": [
+    278,
+    82
+   ]
+  },
   "tirelire_cochon": {
    "ancrage": "bas",
    "tags": [
@@ -2616,6 +2681,37 @@
    "taille": [
     42,
     37
+   ]
+  },
+  "voiture_sport": {
+   "ancrage": "bas",
+   "tags": [
+    "voiture",
+    "électrique",
+    "sport",
+    "automobile",
+    "rappel",
+    "constructeur",
+    "panne",
+    "route",
+    "parking"
+   ],
+   "origine": "édition du 2026-12-27, dessin « Alpine »",
+   "utilisations": [
+    {
+     "date": "2026-12-27",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -106,
+    -61,
+    212,
+    64
+   ],
+   "taille": [
+    212,
+    64
    ]
   }
  }

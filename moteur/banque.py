@@ -852,6 +852,42 @@ def mosaique_fouille(moitie=True):
     return b
 
 
+def voiture_sport(q=None, caisse='#F7DCE8', caisse2='#E9BFD2'):
+    """Voiture de sport électrique basse, profil fastback, sans marque, nez à droite (miroir=True pour la gauche), feux orange aux deux bouts, 214 de large, 68 de haut. Ancrage : sol sous les roues, milieu."""
+    k = _q(q, 'r')['ink'] if q else '#3A0A22'
+    pneu, jante = '#2A0718', '#B8A3AF'
+    b = D('M-104 -16Q-106 -32 -88 -36L-60 -42Q-30 -60 4 -61Q38 -61 66 -44L94 -38Q108 -34 106 -16Z', caisse)
+    b += D('M-50 -42Q-28 -54 0 -55V-42Z', k) + D('M8 -55Q36 -54 56 -42H8Z', k)
+    b += R(-106, -24, 212, 10, caisse2, 5) + L('M-30 -30H40', caisse2, 1.6)
+    b += R(-106, -34, 8, 6, '#FFB347', 2) + R(98, -34, 8, 6, '#FFB347', 2) + R(92, -38, 10, 4, '#FFF4D6', 2)
+    b += ''.join(C(x, -14, 17, pneu) + C(x, -14, 8, jante) + C(x, -14, 2.5, pneu) for x in (-62, 64))
+    return b
+
+
+def tente_toile(q=None, porte=True):
+    """Grande tente de toile vue de trois quarts : pignon triangulaire blanc avec une entrée sombre (porte=False : trou, pour dessiner l'intérieur derrière), long pan de toit sur le côté, cordes et piquets, 260 de large, 84 de haut. Ancrage : sol, milieu."""
+    c = _q(q, 'b') if q else None
+    toile, pan, pan2, corde = '#FFFFFF', '#E3ECF3', '#C7D5E0', '#8FA3B3'
+    nuit = c['ink'] if c else '#0B2E4A'
+    b = D('M-62 -82L84 -82L118 0L-12 0Z', pan) + L('M-62 -82H84', pan2, 2.4) + L('M-2 -82L30 0M40 -82L74 0', pan2, 1.6)
+    b += D('M-112 0L-62 -82L-12 0Z M-48 0L-62 -38L-76 0Z', toile, 'fill-rule="evenodd"')
+    if porte:
+        b += D('M-48 0L-62 -38L-76 0Z', nuit)
+    b += L('M-62 -82L-134 0M84 -82L140 0', corde, 1.4) + L('M-136 0V-6M142 0V-6', corde, 2.4)
+    return b
+
+
+def assiette_pizza(croquee=False):
+    """Part de pizza (fromage, rondelles de tomate, basilic, croûte dorée) sur une assiette blanche vue de trois quarts, pointe à gauche ; croquee=True : une bouchée découpée à la pointe. 230 de large, 50 de haut. Ancrage : sol (dessous de l'assiette), milieu."""
+    blanc, bord = '#FFFFFF', '#EFE6C8'
+    b = '<ellipse cx="0" cy="-16" rx="112" ry="20" fill="#E3D49A"/>' + f'<ellipse cx="0" cy="-20" rx="112" ry="20" fill="{blanc}"/>' + f'<ellipse cx="0" cy="-20" rx="80" ry="12" fill="{bord}"/>'
+    b += D('M-40 -31.1L66 -46Q78 -30 66 -12L-40 -25.3Q-33 -26.6 -40 -28.2Q-33 -29.8 -40 -31.1Z' if croquee else 'M-62 -28L66 -46Q78 -30 66 -12Z', '#FFD36B')
+    b += D('M62 -48Q86 -30 62 -9Q72 -29 62 -48Z', '#C98A4B') + D('M62 -48Q80 -30 64 -11Q68 -30 62 -48Z', '#E0A45E')
+    b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="7" ry="4.5" fill="#E2364C"/>' for x, y in ((-22, -30), (10, -34), (32, -22), (46, -38)))
+    b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="4" ry="2.2" fill="#5E9E3A" transform="rotate(-20 {x} {y})"/>' for x, y in ((-2, -26), (24, -40), (52, -26)))
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.
