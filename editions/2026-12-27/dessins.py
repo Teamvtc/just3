@@ -20,7 +20,7 @@ SOL_F = '#6A2A4A'
 fond_f = D('M0 140Q150 134 300 138T540 136V176H0Z', '#9E4570') + R(0, 150, 540, 26, SOL_F) + R(0, 150, 540, 3, '#B25C86')
 fond_f += B.placer(B.lampadaire(q=P['r']), 476, 151, 1.15)
 # feux de détresse : un halo orange qui clignote derrière les deux feux (voiture posée en 300, 151, échelle 0,95)
-DETRESSE = """(()=>{const on=Math.sin(t*Math.PI*2*1.4)>0?1:0;if(!on)return '';return [[193,119],[407,119]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#FFB347" opacity=".45"/><circle cx="${x}" cy="${y}" r="5.5" fill="#FFC970" opacity=".85"/>`).join('')})()"""
+DETRESSE = """(()=>{const on=Math.sin(t*Math.PI*2*1.4)>0?1:0;if(!on)return '';return [[193,119],[407,119]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="22" fill="#FFB347" opacity=".35"/><circle cx="${x}" cy="${y}" r="12" fill="#FFB347" opacity=".7"/><circle cx="${x}" cy="${y}" r="6" fill="#FFF1C9"/>`).join('')})()"""
 DETRESSE_FIXE = ''.join(C(x, y, 10, '#FFB347', 'opacity=".4"') + C(x, y, 5.5, '#FFC970', 'opacity=".8"') for x, y in ((193, 119), (407, 119)))
 S1 = Scene('r', fond=fond_f, sujet=voiture_sport(), x=300, y=151, s=1.05, haut=75, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe',
            vif=ETOILES + '+' + DETRESSE, fixe=ETOILES_FIXE + DETRESSE_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
@@ -51,19 +51,17 @@ def assiette_pizza(croquee=False):
     """Part de pizza (fromage, rondelles de tomate, basilic, croûte dorée) posée sur une assiette blanche vue de trois quarts, pointe à gauche ; croquee=True : une bouchée en moins à la pointe. 230 de large, 50 de haut. Ancrage : sol (dessous de l'assiette), milieu."""
     blanc, bord = '#FFFFFF', '#EFE6C8'
     b = '<ellipse cx="0" cy="-16" rx="112" ry="20" fill="#E3D49A"/>' + f'<ellipse cx="0" cy="-20" rx="112" ry="20" fill="{blanc}"/>' + f'<ellipse cx="0" cy="-20" rx="80" ry="12" fill="{bord}"/>'
-    b += D('M-62 -28L66 -46Q78 -30 66 -12Z', '#FFD36B')
+    b += D('M-40 -31.1L66 -46Q78 -30 66 -12L-40 -25.3Q-33 -26.6 -40 -28.2Q-33 -29.8 -40 -31.1Z' if croquee else 'M-62 -28L66 -46Q78 -30 66 -12Z', '#FFD36B')
     b += D('M62 -48Q86 -30 62 -9Q72 -29 62 -48Z', '#C98A4B') + D('M62 -48Q80 -30 64 -11Q68 -30 62 -48Z', '#E0A45E')
     b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="7" ry="4.5" fill="#E2364C"/>' for x, y in ((-22, -30), (10, -34), (32, -22), (46, -38)))
     b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="4" ry="2.2" fill="#5E9E3A" transform="rotate(-20 {x} {y})"/>' for x, y in ((-2, -26), (24, -40), (52, -26)))
-    if croquee:
-        b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="9" ry="7" fill="{bord}"/>' for x, y in ((-60, -29), (-52, -35), (-53, -22)))
     return b
 fond_s = D('M0 120Q160 112 320 118T540 114V176H0Z', '#FFE9A6') + R(0, 140, 540, 36, '#E8A85C') + R(0, 140, 540, 4, '#F2C07F')
 fond_s += ''.join(L(f'M{x} 152L{x+30} 176', '#D6924A', 2, 'opacity=".5"') for x in (20, 140, 380, 500))
 # la vapeur qui monte au-dessus de la part (assiette posée en 300, 156, échelle 1)
 VAPEUR = """[0,1,2].map(i=>{const p=((t*0.45+i/3)%1),y=104-44*p,o=(0.75*Math.sin(Math.PI*p)).toFixed(2),x=278+i*20;return `<path d="M${x} ${y.toFixed(1)}q-7 -8 0 -16t0 -16" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="${o}"/>`}).join('')"""
 VAPEUR_FIXE = ''.join(L(f'M{x} {y}q-7 -8 0 -16t0 -16', '#FFFFFF', 3.2, 'opacity=".6"') for x, y in ((278, 92), (298, 84), (318, 96)))
-S3 = Scene('j', fond=fond_s, sujet=assiette_pizza(), sujet2=assiette_pizza(True), x=300, y=158, s=1.25, haut=70, bas='#E8A85C', entree='grandit', mystere='ombre', vie='fixe',
+S3 = Scene('j', fond=fond_s, sujet=assiette_pizza(), sujet2=assiette_pizza(True), x=300, y=158, s=1.25, haut=70, bas='#E8A85C', entree='grandit', mystere='visible', vie='fixe',
            vif=VAPEUR, fixe=VAPEUR_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
 
 SCENES = [S1, S2, S3]
@@ -98,7 +96,7 @@ def tente_toile():
     b += D('M-112 0L-62 -82L-12 0Z M-48 0L-62 -38L-76 0Z', toile, 'fill-rule="evenodd"')
     b += L('M-62 -82L-134 0M84 -82L140 0', corde, 1.4) + L('M-136 0V-6M142 0V-6', corde, 2.4)
     return b
-TOILE3 = """(()=>{const a=0.5+0.5*Math.sin(t*2.2);const x=(-62+12*a).toFixed(1);return `<g transform="translate(300 152)"><path d="M-48 0L-62 -38L-76 0Z" fill="#0B2E4A"/><path d="M-62 -38L-48 0L${x} 0Z" fill="#EAF2F8"/></g>`})()"""
+TOILE3 = """(()=>{const a=0.5+0.5*Math.sin(t*3.4);const x=(-74+26*a).toFixed(1);return `<g transform="translate(300 152)"><path d="M-48 0L-62 -38L-76 0Z" fill="#0B2E4A"/><path d="M-62 -38L-48 0L${x} 0Z" fill="#EAF2F8"/></g>`})()"""
 TOILE3_FIXE = G(D('M-48 0L-62 -38L-76 0Z', '#0B2E4A') + D('M-62 -38L-48 0L-56 0Z', '#EAF2F8'), 300, 152, 1)
 S2 = Scene('b', fond=fond_m3, sujet=tente_toile(), x=300, y=152, s=1.0, haut=90, bas='#6AA55C', entree='grandit', mystere='visible', vie='fixe', ambiance='pluie',
            vif=TOILE3, fixe=TOILE3_FIXE, eclat=(), cx=300, sol=150, ysol=740, z1=1.3)

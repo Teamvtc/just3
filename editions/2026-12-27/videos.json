@@ -1,0 +1,29 @@
+[
+ {
+  "type": "question",
+  "ligne": "Renault demande de ne plus|rouler avec ces voitures.",
+  "geant": "Lesquelles ?",
+  "fort": "d'immobiliser",
+  "mot2": "Pourquoi ?",
+  "texte2": "Une pièce électrique du moteur arrière peut surchauffer, avec un risque d'incendie, selon Renault.",
+  "fort2": "risque d'incendie"
+ },
+ {
+  "type": "chiffre",
+  "ligne": "En RD Congo, l'épidémie|d'Ebola a fait plus de",
+  "geant": "7 000 morts",
+  "fort": "7 000 morts",
+  "mot2": "Pourquoi ?",
+  "texte2": "Aucun vaccin ni traitement n'est autorisé contre la souche en cause, et les combats freinent la riposte.",
+  "fort2": "Aucun vaccin"
+ },
+ {
+  "type": "devine",
+  "ligne": "À Turin, une partie du corps|remplacée par du titane.",
+  "geant": "Devine laquelle",
+  "fort": "ouvrir la bouche",
+  "mot2": "Comment ?",
+  "texte2": "Lors d'une opération d'environ huit heures, les chirurgiens lui ont posé une mâchoire en titane sur mesure.",
+  "fort2": "titane"
+ }
+]
