@@ -18,7 +18,7 @@ Rythme ralenti le 18/12 au soir (Simon : « Les vidéos avec une seule info sont
 | 3,6 s | **La révélation** : le sujet entre en scène, pile sur le changement de la musique. |
 | 4,2 à 10,8 s (T2) | Le mot géant du jour et la phrase de la slide, mot pour mot, avec un passage surligné. |
 | 10,8 à 19,2 s (T3) | **Deuxième page** : « Pourquoi ? », « Et après ? », « Qui ? »… et une phrase tirée du détail déjà vérifié. |
-| 19,2 à 22,2 s (FIN) | Fin : les 3 mots du jour, celui qu'on vient de voir coché, « Les 2 autres sont sur le profil. » |
+| 19,2 à 22,2 s (FIN) | Fin, version A4 (Simon, 27/12, à partir du 28/12) : « PLUS QUE 2 » / « infos à voir aujourd’hui », trois cartes en éventail qui tombent l’une après l’autre (la carte de l’info vue, cochée et pâlie, à l’arrière ; les deux autres face cachée, avec leur rubrique et un « ? » qui bat), puis le bouton « ABONNE-TOI » avec l’avatar du compte. Les cartes suivent la vidéo : la carte vue est celle de la rubrique de la vidéo (`fin_cartes()` dans `moteur/solo.py`). Remplace la liste des 3 mots et « Les 2 autres sont sur le profil. » |
 
 Plus court si les textes sont courts : au moins 6 s pour l'info et 4,8 s pour la deuxième page.
 
