@@ -127,3 +127,51 @@ fond_p += etoile_mer(458, 160, 1.1) + ''.join(C(x, y, r, '#DDB46A') for x, y, r 
 V3 = Scene('j', fond=fond_p, sujet=coquille_bas(), x=300, y=152, s=1.35, haut=45, bas='#EBC77C', entree='grandit', mystere='visible', vie='fixe',
            vif=VAGUES + '+' + OUVRE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
 SCENES = [S1, S2, V3]
+
+# === Vidéo du smile, v3 (Simon, 27/12, vers 12 h : « aucun rapport le coquillage... remet une pizza, mais mieux faite »)
+# Une pizza entière sur sa planche, sur une nappe à carreaux ; une part se soulève avec des fils de fromage, puis une bouchée y est prise.
+import math as _m
+PCX, PCY, PRX, PRY = 300, 132, 118, 34          # centre et rayons de la pizza (repère du bandeau)
+A0, A1 = 12, 72                                  # la part manquante : de 20° à 62° (devant, à droite)
+def _pt(a, k=1.0):
+    r = _m.radians(a); return (PCX + PRX * k * _m.cos(r), PCY + PRY * k * _m.sin(r))
+def _arc(k, a0, a1, n=8):
+    return ' '.join(f'L{_pt(a0 + (a1 - a0) * i / n, k)[0]:.1f} {_pt(a0 + (a1 - a0) * i / n, k)[1]:.1f}' for i in range(n + 1))
+def pizza_entiere():
+    """Pizza vue de trois quarts sur une planche ronde, part manquante devant à droite (la planche se voit dans le trou) : croûte dorée, fromage, rondelles de tomate, basilic. Repère du bandeau (absolu)."""
+    b = f'<ellipse cx="{PCX}" cy="{PCY + 8}" rx="{PRX + 20}" ry="{PRY + 9}" fill="#9C6232"/><ellipse cx="{PCX}" cy="{PCY + 4}" rx="{PRX + 20}" ry="{PRY + 9}" fill="#C98A4B"/>'
+    b += R(PCX - PRX - 74, PCY - 1, 60, 12, '#C98A4B', 6)                          # manche de la planche
+    b += f'<ellipse cx="{PCX}" cy="{PCY + 3}" rx="{PRX}" ry="{PRY}" fill="#B9773A"/><ellipse cx="{PCX}" cy="{PCY}" rx="{PRX}" ry="{PRY}" fill="#E7A457"/>'
+    b += f'<ellipse cx="{PCX}" cy="{PCY - 1}" rx="{PRX - 13}" ry="{PRY - 6}" fill="#E8553E"/><ellipse cx="{PCX}" cy="{PCY - 1}" rx="{PRX - 17}" ry="{PRY - 8}" fill="#FFD36B"/>'
+    b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="11" ry="4.2" fill="#D93A3A"/><ellipse cx="{x - 2}" cy="{y - 1}" rx="4" ry="1.4" fill="#F07A6A"/>' for x, y in ((232, 126), (270, 116), (318, 112), (350, 124), (250, 142), (196, 134)))
+    b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="6" ry="2.6" fill="#4E9A3A" transform="rotate({r} {x} {y})"/>' for x, y, r in ((292, 124, -20), (226, 116, 25), (338, 108, 10), (212, 140, -30)))
+    # la part manquante : on voit la planche
+    b += D(f'M{PCX} {PCY} ' + _arc(1.0, A0, A1)[1:] + 'Z', '#C98A4B') + L(f'M{PCX} {PCY} ' + _arc(1.0, A0, A1)[1:] + 'Z', '#B9773A', 1.4)
+    return b
+def nappe():
+    """Nappe à carreaux rouges et blancs vue en légère perspective, du bas du bandeau jusqu'à y = 122."""
+    b = R(0, 122, 540, 54, '#FFF4EC')
+    for j, (y0, y1) in enumerate(((122, 134), (134, 149), (149, 176))):
+        for i in range(-3, 15):
+            if (i + j) % 2 == 0:
+                x0 = 300 + (i * 50 - 300) * (1 + j * 0.18); x1 = 300 + ((i + 1) * 50 - 300) * (1 + j * 0.18)
+                b += f'<rect x="{x0:.1f}" y="{y0}" width="{x1 - x0:.1f}" height="{y1 - y0}" fill="#F08A8A" opacity=".85"/>'
+    return b
+# la part, ses fils de fromage et la bouchée (dessinés dans vif, au-dessus de la pizza du décor)
+PART = """(()=>{const c=(a,k)=>{const r=a*Math.PI/180;return [300+118*k*Math.cos(r),132+34*k*Math.sin(r)]};
+const lev=t<T1?eo(t/T1)*0.75:0.75+0.25*eb((t-T1)/0.5), dx=22*lev, dy=-52*lev+2.5*Math.sin(t*2.4)*(t>T1?1:0.4), mord=t>T1+2.6;
+const P=(a,k)=>{const p=c(a,k);return [p[0]+dx,p[1]+dy]};
+const arc=(k,a0,a1)=>[...Array(9)].map((_,i)=>P(a0+(a1-a0)*i/8,k)).map(p=>`L${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('');
+const tip=mord?[P(12,0.30),P(72,0.30)]:null;
+let pain=mord?`M${P(12,0.34)[0].toFixed(1)} ${P(12,0.34)[1].toFixed(1)}`+arc(1,12,72).replace(/^L/,'L')+`L${P(72,0.34)[0].toFixed(1)} ${P(72,0.34)[1].toFixed(1)}Q${P(57,0.46)[0].toFixed(1)} ${P(57,0.46)[1].toFixed(1)} ${P(42,0.33)[0].toFixed(1)} ${P(42,0.33)[1].toFixed(1)}Q${P(27,0.46)[0].toFixed(1)} ${P(27,0.46)[1].toFixed(1)} ${P(12,0.34)[0].toFixed(1)} ${P(12,0.34)[1].toFixed(1)}Z`
+ :`M${(300+dx).toFixed(1)} ${(132+dy).toFixed(1)}`+arc(1,12,72)+'Z';
+const fils=t>T1+1.4?'':[[12,0.45],[12,0.75],[72,0.5],[72,0.8],[42,0.95]].map(([a,k],i)=>{const q=c(a,k),p=P(a,k),e=(3.2*(1-0.55*lev)*(t>T1+0.9?Math.max(0,1-(t-T1-0.9)/0.5):1)).toFixed(2);return e<=0?'':`<path d="M${q[0].toFixed(1)} ${q[1].toFixed(1)}Q${((q[0]+p[0])/2+3).toFixed(1)} ${((q[1]+p[1])/2+6).toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)}" stroke="#FFE08A" stroke-width="${e}" fill="none" stroke-linecap="round"/>`}).join('');
+const ombre=`<ellipse cx="${(c(42,0.6)[0]+dx*0.3).toFixed(1)}" cy="${(c(42,0.6)[1]+3).toFixed(1)}" rx="${(34-10*lev).toFixed(1)}" ry="6" fill="#7A4A22" opacity="${(0.25*lev).toFixed(2)}"/>`;
+const croute=`<path d="M${P(12,0.89)[0].toFixed(1)} ${P(12,0.89)[1].toFixed(1)}`+arc(1,12,72)+[...Array(9)].map((_,i)=>P(72-(60)*i/8,0.89)).map(p=>`L${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('')+`Z" fill="#E7A457"/>`;
+const garn=[[30,0.62],[56,0.7]].map(([a,k])=>{const p=P(a,k);return `<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="8" ry="3.4" fill="#D93A3A"/>`}).join('')+(()=>{const p=P(44,0.48);return `<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="5" ry="2.2" fill="#4E9A3A"/>`})();
+const vap=[0,1,2].map(i=>{const u=((t*0.5+i/3)%1),x=262+i*22,y=104-40*u;return `<path d="M${x} ${y.toFixed(1)}q-6 -7 0 -14t0 -14" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity="${(0.7*Math.sin(Math.PI*u)).toFixed(2)}"/>`}).join('');
+return ombre+fils+`<path d="${pain}" transform="translate(0 5)" fill="#C98A4B"/><path d="${pain}" fill="#FFD36B" stroke="#E8553E" stroke-width="1.6" stroke-linejoin="round"/>`+croute+garn+vap})()"""
+TABLE = R(0, 122, 540, 54, '#E9A15B') + R(0, 122, 540, 3, '#F3BD7E')
+V3 = Scene('j', fond=TABLE + pizza_entiere(), sujet=R(-1, -1, 2, 1, '#FFFFFF', 0, 'opacity="0"'), x=300, y=150, s=1.0, haut=10, bas='#E9A15B', entree='grandit', mystere='visible', vie='fixe',
+           vif=PART, eclat=(), cx=300, sol=150, ysol=745, z1=1.6)
+SCENES = [S1, S2, V3]
