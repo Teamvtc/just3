@@ -102,3 +102,28 @@ S2 = Scene('b', fond=fond_m3, sujet=tente_toile(), x=300, y=152, s=1.0, haut=90,
            vif=TOILE3, fixe=TOILE3_FIXE, eclat=(), cx=300, sol=150, ysol=740, z1=1.3)
 SCENES = [S1, S2, S3]
 def f2(n): return S2.image(n)
+
+# === Vidéo du smile, v2 (Simon, 27/12, 11 h 40 : « la pizza c'est un peu nul et en plus elle est mal faite »)
+# Un coquillage Saint-Jacques sur le sable, entrouvert, qui s'ouvre grand à la révélation sur une perle. Les slides gardent leur dessin.
+def coquille_bas():
+    """Valve inférieure d'une coquille Saint-Jacques vue de face (le bol), côtes en éventail, 170 de large, 30 de haut. Ancrage : sol, milieu (la charnière est en 0, -6)."""
+    c, c2, c3 = '#F6B8CF', '#E792B3', '#FFE3EE'
+    b = D('M-84 -8Q-72 22 0 24Q72 22 84 -8Q42 2 0 2Q-42 2 -84 -8Z', c)
+    b += ''.join(L(f'M{x*0.9:.1f} 2Q{x:.1f} 14 {x*0.86:.1f} 22', c2, 1.8) for x in (-60, -36, -12, 12, 36, 60))
+    b += L('M-84 -8Q-42 2 0 2Q42 2 84 -8', c3, 2.4)
+    return b
+OUVRE = """(()=>{const ouv=t<T1?0.16+0.08*cl(t/T1)+0.03*Math.sin(t*9):(0.24+0.76*eb((t-T1)/0.5))*(1+0.025*Math.sin(t*2.2));const o=Math.max(0.05,ouv);
+const cotes=[-62,-40,-20,0,20,40,62].map(a=>{const r=a*Math.PI/180;return `<path d="M0 -6L${(86*Math.sin(r)).toFixed(1)} ${(-6-82*Math.cos(r)).toFixed(1)}" stroke="#E792B3" stroke-width="2" fill="none" stroke-linecap="round"/>`}).join('');
+const bord=[...Array(9)].map((_,i)=>{const a=(-70+i*17.5)*Math.PI/180;return `<circle cx="${(84*Math.sin(a)).toFixed(1)}" cy="${(-6-80*Math.cos(a)).toFixed(1)}" r="8.5" fill="#F6B8CF"/>`}).join('');
+const pr=cl((ouv-0.3)/0.5),lu=t<T1?0:Math.max(0,1-(t-T1)/0.9);
+const perle=pr<=0?'':`<circle cx="0" cy="-17" r="${(30*pr).toFixed(1)}" fill="#FFF6C9" opacity="${(0.35+0.25*Math.sin(t*3)).toFixed(2)}"/><circle cx="0" cy="-17" r="${(12*pr).toFixed(1)}" fill="#FFFFFF"/><circle cx="-4" cy="-21" r="${(3.4*pr).toFixed(1)}" fill="#FFF6C9"/>`;
+const eclat=lu<=0?'':[0,1,2,3,4,5].map(i=>{const a=i*1.05+0.4,d=24+40*(1-lu);return `<circle cx="${(d*Math.cos(a)).toFixed(1)}" cy="${(-17-d*Math.sin(a)).toFixed(1)}" r="${(3*lu).toFixed(1)}" fill="#FFFFFF"/>`}).join('');
+return `<g transform="translate(300 152) scale(1.35)"><g transform="translate(0 -6) scale(1 ${o.toFixed(3)}) translate(0 6)"><path d="M-84 -6Q-84 -60 -40 -80Q0 -94 40 -80Q84 -60 84 -6Z" fill="#F6B8CF"/>${bord}<path d="M-84 -6Q-84 -60 -40 -80Q0 -94 40 -80Q84 -60 84 -6Z" fill="#F6B8CF"/>${cotes}<path d="M-18 -6L-12 -18H12L18 -6Z" fill="#E792B3"/></g>${perle}${eclat}</g>`})()"""
+VAGUES = """[0,1,2].map(i=>{const x=((t*18+i*230)%760)-110;return `<path d="M${x.toFixed(1)} ${124+i*4}q12 -5 24 0t24 0" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>`}).join('')"""
+def etoile_mer(x, y, s, c='#F29A5B'):
+    return G(D('M0.0 -12L3.5 -4L12 -3.7L5.6 2L7.4 10L0.0 5.8L-7.4 10L-5.6 2L-12 -3.7L-3.5 -4Z', c) + C(0, 0, 1.6, '#F7C08F'), x, y, s)
+fond_p = R(0, 108, 540, 26, '#8FD3E8') + R(0, 108, 540, 3, '#B9E6F2') + D('M0 132Q140 126 300 130T540 128V176H0Z', '#F2D492') + R(0, 150, 540, 26, '#EBC77C')
+fond_p += etoile_mer(458, 160, 1.1) + ''.join(C(x, y, r, '#DDB46A') for x, y, r in ((150, 162, 3), (170, 158, 2), (420, 166, 2.4)))
+V3 = Scene('j', fond=fond_p, sujet=coquille_bas(), x=300, y=152, s=1.35, haut=45, bas='#EBC77C', entree='grandit', mystere='visible', vie='fixe',
+           vif=VAGUES + '+' + OUVRE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
+SCENES = [S1, S2, V3]
