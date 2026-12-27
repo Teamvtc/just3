@@ -1,0 +1,173 @@
+[
+ {
+  "sujet": "Renault demande aux propriétaires de 1 152 Alpine A390 électriques d'immobiliser leur voiture (risque d'incendie, onduleur du moteur arrière)",
+  "rubrique": "FRANCE",
+  "note": 52,
+  "retenu": true,
+  "sources": [
+   "AFP (Orange)",
+   "RTBF",
+   "L'Automobiliste"
+  ]
+ },
+ {
+  "code": "F2",
+  "sujet": "La marche contre le racisme partie de Marseille le 23/11 arrive à Trappes dimanche 27/12 après plus de 780 km",
+  "rubrique": "FRANCE",
+  "note": 44,
+  "retenu": false,
+  "raison": "impact plus limité, arrivée prévue dans la journée",
+  "sources": [
+   "Ouest-France",
+   "France 3 Occitanie"
+  ]
+ },
+ {
+  "code": "F3",
+  "sujet": "Teddy Riner en tournée de campagne en Guadeloupe, Martinique et Guyane (vie chère, eau, insécurité)",
+  "rubrique": "FRANCE",
+  "note": 38,
+  "retenu": false,
+  "raison": "déplacement de campagne sans annonce nouvelle",
+  "sources": [
+   "Outremers 360",
+   "RCI",
+   "la 1ère"
+  ]
+ },
+ {
+  "sujet": "Deux bébés défenestrés à Pantin : le suspect mis en examen et écroué",
+  "rubrique": "FRANCE",
+  "note": 0,
+  "retenu": false,
+  "raison": "fait divers nominatif",
+  "sources": [
+   "AFP (La Libre)",
+   "Ouest-France"
+  ]
+ },
+ {
+  "sujet": "Vigilance jaune vagues-submersion sur les côtes bretonnes et le Pas-de-Calais dimanche",
+  "rubrique": "FRANCE",
+  "note": 30,
+  "retenu": false,
+  "raison": "une seule source lue, impact limité",
+  "sources": [
+   "Ouest-France"
+  ]
+ },
+ {
+  "sujet": "L'épidémie d'Ebola (souche Bundibugyo) dépasse les 7 000 morts en RD Congo depuis mai, deuxième plus meurtrière connue",
+  "rubrique": "MONDE",
+  "note": 80,
+  "retenu": true,
+  "sources": [
+   "AP (PBS)",
+   "RTBF",
+   "Reuters (US News)"
+  ]
+ },
+ {
+  "code": "M2",
+  "sujet": "La Russie frappe Kiev avec des missiles balistiques juste après la fin de la trêve de Noël (1 mort, 13 blessés)",
+  "rubrique": "MONDE",
+  "note": 62,
+  "retenu": false,
+  "raison": "frappe dans la nuit du 25 au 26, juste avant la fenêtre ; moins neuf que le bilan d'Ebola",
+  "sources": [
+   "AP (PBS)",
+   "Al Jazeera",
+   "Euronews"
+  ]
+ },
+ {
+  "code": "M3",
+  "sujet": "Tchad : au moins 56 militaires tués et 145 blessés dans une attaque de Boko Haram au lac Tchad",
+  "rubrique": "MONDE",
+  "note": 56,
+  "retenu": false,
+  "raison": "impact international moindre",
+  "sources": [
+   "France 24",
+   "RTS"
+  ]
+ },
+ {
+  "sujet": "Présidentielle en Serbie dimanche, après les explosions de l'usine de Barič",
+  "rubrique": "MONDE",
+  "note": 50,
+  "retenu": false,
+  "raison": "scrutin en cours, issue inconnue",
+  "sources": [
+   "AP (Chron)",
+   "Yahoo"
+  ]
+ },
+ {
+  "sujet": "Des partisans du Hezbollah bloquent l'aéroport de Beyrouth, vols suspendus",
+  "rubrique": "MONDE",
+  "note": 48,
+  "retenu": false,
+  "raison": "en cours",
+  "sources": [
+   "Al Jazeera",
+   "The New Arab"
+  ]
+ },
+ {
+  "sujet": "Plusieurs pétroliers en feu après avoir heurté des mines près d'Ormuz, selon l'Iran",
+  "rubrique": "MONDE",
+  "note": 40,
+  "retenu": false,
+  "raison": "versions iraniennes seules, démenties par le passé par le CENTCOM",
+  "sources": [
+   "Africanews (AP)",
+   "Yahoo (Investing.com)"
+  ]
+ },
+ {
+  "sujet": "Chypre du Nord : les partis favorables à la réunification forment un gouvernement",
+  "rubrique": "MONDE",
+  "note": 45,
+  "retenu": false,
+  "raison": "impact limité",
+  "sources": [
+   "Euronews (Yahoo)",
+   "Le Temps (titre)"
+  ]
+ },
+ {
+  "sujet": "À Turin, un jeune de 18 ans né sans une partie de la mâchoire peut ouvrir la bouche grâce à une prothèse en titane sur mesure",
+  "rubrique": "LE SMILE",
+  "note": 58,
+  "retenu": true,
+  "sources": [
+   "ANSA",
+   "Euronews",
+   "AGI"
+  ]
+ },
+ {
+  "code": "S2",
+  "sujet": "Plus de 500 lingots de fer celtes découverts dans le Danube, en Autriche, traces d'une épave de 2 200 ans",
+  "rubrique": "LE SMILE",
+  "note": 50,
+  "retenu": false,
+  "raison": "règle de répétition : archéologie déjà en smile la veille (mosaïque de Mieza)",
+  "sources": [
+   "Yahoo",
+   "Euronews (titre)"
+  ]
+ },
+ {
+  "sujet": "Émissions de carbone des feux de forêt au plus bas depuis 24 ans (Copernicus)",
+  "rubrique": "LE SMILE",
+  "note": 40,
+  "retenu": false,
+  "raison": "annonce du 16/12, trop ancienne",
+  "sources": [
+   "Wood Central",
+   "Muser Press"
+  ]
+ }
+]

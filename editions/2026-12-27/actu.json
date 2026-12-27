@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-27",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Alpine",
+   "ic": "car",
+   "s": "Renault demande aux propriétaires de 1 152 Alpine A390 électriques d'immobiliser leur voiture.",
+   "q": "Pourquoi ?",
+   "d": "Une pièce électrique du moteur arrière peut surchauffer, avec un risque d'incendie, selon Renault.",
+   "src": "AFP, RTBF"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Ebola",
+   "ic": "virus",
+   "s": "En RD Congo, l'épidémie d'Ebola a fait plus de 7 000 morts depuis mai, selon les autorités.",
+   "q": "Pourquoi ?",
+   "d": "Aucun vaccin ni traitement n'est autorisé contre la souche en cause, et les combats freinent la riposte.",
+   "src": "AP, RTBF"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Mâchoire",
+   "ic": "dental",
+   "s": "À Turin, un jeune de 18 ans, né sans une partie de la mâchoire, peut enfin ouvrir la bouche.",
+   "q": "Comment ?",
+   "d": "Lors d'une opération d'environ huit heures, les chirurgiens lui ont posé une mâchoire en titane sur mesure.",
+   "src": "ANSA, Euronews"
+  }
+ ]
+}

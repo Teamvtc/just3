@@ -1,0 +1,106 @@
+"""Édition du 27/12/2026 : Alpine (une voiture électrique de sport garée le soir sous un réverbère, feux de détresse qui clignotent), Ebola (une tente médicale blanche dans les collines vertes, sous la pluie, la toile de l'entrée qui bat), smile (une part de pizza sur une assiette, qui fume, puis croquée)."""
+from dessins import *
+from scenes import Scene
+import banque as B
+
+ETOILES = """[[200,22],[250,52],[420,30],[470,60],[520,18],[140,110],[560,90],[-30,60],[30,120]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#FFE9F2" opacity="${(0.35+0.45*Math.abs(Math.sin(t*1.6+i*1.3))).toFixed(2)}"/>`).join('')"""
+ETOILES_FIXE = ''.join(C(x, y, 2.2, '#FFE9F2', 'opacity=".6"') for x, y in ((200, 22), (250, 52), (420, 30), (470, 60), (520, 18), (140, 110), (560, 90), (-30, 60), (30, 120)))
+
+# --- France : une voiture électrique de sport garée le soir, feux de détresse allumés
+def voiture_sport():
+    """Voiture de sport électrique, basse, profil fastback, sans marque, nez à droite, feux orange aux deux bouts, 214 de large, 68 de haut. Ancrage : sol sous les roues, milieu."""
+    caisse, caisse2, vitre, pneu, jante = '#F7DCE8', '#E9BFD2', '#3A0A22', '#2A0718', '#B8A3AF'
+    b = D('M-104 -16Q-106 -32 -88 -36L-60 -42Q-30 -60 4 -61Q38 -61 66 -44L94 -38Q108 -34 106 -16Z', caisse)
+    b += D('M-50 -42Q-28 -54 0 -55V-42Z', vitre) + D('M8 -55Q36 -54 56 -42H8Z', vitre)
+    b += R(-106, -24, 212, 10, caisse2, 5) + L('M-30 -30H40', caisse2, 1.6)
+    b += R(-106, -34, 8, 6, '#FFB347', 2) + R(98, -34, 8, 6, '#FFB347', 2) + R(92, -38, 10, 4, '#FFF4D6', 2)
+    b += ''.join(C(x, -14, 17, pneu) + C(x, -14, 8, jante) + C(x, -14, 2.5, pneu) for x in (-62, 64))
+    return b
+SOL_F = '#6A2A4A'
+fond_f = D('M0 140Q150 134 300 138T540 136V176H0Z', '#9E4570') + R(0, 150, 540, 26, SOL_F) + R(0, 150, 540, 3, '#B25C86')
+fond_f += B.placer(B.lampadaire(q=P['r']), 476, 151, 1.15)
+# feux de détresse : un halo orange qui clignote derrière les deux feux (voiture posée en 300, 151, échelle 0,95)
+DETRESSE = """(()=>{const on=Math.sin(t*Math.PI*2*1.4)>0?1:0;if(!on)return '';return [[193,119],[407,119]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#FFB347" opacity=".45"/><circle cx="${x}" cy="${y}" r="5.5" fill="#FFC970" opacity=".85"/>`).join('')})()"""
+DETRESSE_FIXE = ''.join(C(x, y, 10, '#FFB347', 'opacity=".4"') + C(x, y, 5.5, '#FFC970', 'opacity=".8"') for x, y in ((193, 119), (407, 119)))
+S1 = Scene('r', fond=fond_f, sujet=voiture_sport(), x=300, y=151, s=1.05, haut=75, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe',
+           vif=ETOILES + '+' + DETRESSE, fixe=ETOILES_FIXE + DETRESSE_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
+
+# --- Monde : une tente médicale blanche dans les collines vertes, sous la pluie
+def tente_medicale():
+    """Grande tente blanche de centre de soins, toit à deux pans, piquets et cordes, entrée cintrée ouverte (trou), petite tente derrière à gauche, 250 de large, 92 de haut. Ancrage : sol, milieu."""
+    toile, ombre, corde = '#FFFFFF', '#DCE6EE', '#8FA3B3'
+    b = D('M-140 0V-26L-122 -48H-86L-68 -26V0Z', ombre) + D('M-140 -26L-122 -48H-86L-68 -26Z', '#C7D5E0')     # petite tente derrière
+    corps = 'M-80 0V-48L-52 -86H52L80 -48V0Z M-20 0V-34Q-20 -50 0 -50Q20 -50 20 -34V0Z'
+    b += D(corps, toile, 'fill-rule="evenodd"')
+    b += D('M-80 -48L-52 -86H52L80 -48Z', ombre) + L('M-52 -86H52', '#C7D5E0', 2)
+    b += L('M-80 -48H80', '#C7D5E0', 1.6) + L('M-94 0L-80 -48M94 0L80 -48', corde, 1.4)
+    b += ''.join(R(x, -40, 18, 10, '#C7D5E0', 2) for x in (-62, 44))
+    return b
+def palmier_m(x, y, s, c='#2F6B4F'):
+    return G(L('M0.0 0Q4 -26 0.0 -50', c, 4) + ''.join(L(f'M0.0 -50Q{dx * .5} {-62 + abs(dy) * .1} {dx} {dy - 50}', c, 4.2) for dx, dy in ((-20, 4), (20, 4), (-15, -9), (15, -9), (-9, 10), (9, 10))), x, y, s)
+fond_m = D('M0 118Q130 96 270 112T540 100V176H0Z', '#9CCB8C') + D('M0 136Q180 122 360 132T540 126V176H0Z', '#7DB66E') + R(0, 150, 540, 26, '#6AA55C')
+fond_m += palmier_m(70, 150, 1.0) + palmier_m(110, 152, 0.8) + palmier_m(490, 150, 0.95) + palmier_m(540, 152, 0.75)
+# l'entrée : intérieur sombre et toile qui bat (tente posée en 300, 152, échelle 0,9)
+TOILE = """(()=>{const a=(0.5+0.5*Math.sin(t*2.2)).toFixed(3);const w=(6+12*a).toFixed(1);return `<g transform="translate(300 152) scale(0.9)"><path d="M-20 0V-34Q-20 -50 0 -50Q20 -50 20 -34V0Z" fill="#0B2E4A"/><path d="M20 0V-34Q20 -46 ${(20-w*0.3).toFixed(1)} -48L${(20-w).toFixed(1)} 0Z" fill="#EAF2F8"/></g>`})()"""
+TOILE_FIXE = G(D('M-20 0V-34Q-20 -50 0 -50Q20 -50 20 -34V0Z', '#0B2E4A') + D('M20 0V-34Q20 -46 16 -48L8 0Z', '#EAF2F8'), 300, 152, 0.9)
+S2 = Scene('b', fond=fond_m, sujet=tente_medicale(), x=300, y=152, s=0.9, haut=95, bas='#6AA55C', entree='grandit', mystere='visible', vie='fixe', ambiance='pluie',
+           vif=TOILE, fixe=TOILE_FIXE, eclat=(), cx=300, sol=150, ysol=740, z1=1.3)
+
+# --- Le smile : une part de pizza sur une assiette, qui fume ; croquée à la révélation
+def assiette_pizza(croquee=False):
+    """Part de pizza (fromage, rondelles de tomate, basilic, croûte dorée) posée sur une assiette blanche vue de trois quarts, pointe à gauche ; croquee=True : une bouchée en moins à la pointe. 230 de large, 50 de haut. Ancrage : sol (dessous de l'assiette), milieu."""
+    blanc, bord = '#FFFFFF', '#EFE6C8'
+    b = '<ellipse cx="0" cy="-16" rx="112" ry="20" fill="#E3D49A"/>' + f'<ellipse cx="0" cy="-20" rx="112" ry="20" fill="{blanc}"/>' + f'<ellipse cx="0" cy="-20" rx="80" ry="12" fill="{bord}"/>'
+    b += D('M-62 -28L66 -46Q78 -30 66 -12Z', '#FFD36B')
+    b += D('M62 -48Q86 -30 62 -9Q72 -29 62 -48Z', '#C98A4B') + D('M62 -48Q80 -30 64 -11Q68 -30 62 -48Z', '#E0A45E')
+    b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="7" ry="4.5" fill="#E2364C"/>' for x, y in ((-22, -30), (10, -34), (32, -22), (46, -38)))
+    b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="4" ry="2.2" fill="#5E9E3A" transform="rotate(-20 {x} {y})"/>' for x, y in ((-2, -26), (24, -40), (52, -26)))
+    if croquee:
+        b += ''.join(f'<ellipse cx="{x}" cy="{y}" rx="9" ry="7" fill="{bord}"/>' for x, y in ((-60, -29), (-52, -35), (-53, -22)))
+    return b
+fond_s = D('M0 120Q160 112 320 118T540 114V176H0Z', '#FFE9A6') + R(0, 140, 540, 36, '#E8A85C') + R(0, 140, 540, 4, '#F2C07F')
+fond_s += ''.join(L(f'M{x} 152L{x+30} 176', '#D6924A', 2, 'opacity=".5"') for x in (20, 140, 380, 500))
+# la vapeur qui monte au-dessus de la part (assiette posée en 300, 156, échelle 1)
+VAPEUR = """[0,1,2].map(i=>{const p=((t*0.45+i/3)%1),y=104-44*p,o=(0.75*Math.sin(Math.PI*p)).toFixed(2),x=278+i*20;return `<path d="M${x} ${y.toFixed(1)}q-7 -8 0 -16t0 -16" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="${o}"/>`}).join('')"""
+VAPEUR_FIXE = ''.join(L(f'M{x} {y}q-7 -8 0 -16t0 -16', '#FFFFFF', 3.2, 'opacity=".6"') for x, y in ((278, 92), (298, 84), (318, 96)))
+S3 = Scene('j', fond=fond_s, sujet=assiette_pizza(), sujet2=assiette_pizza(True), x=300, y=158, s=1.25, haut=70, bas='#E8A85C', entree='grandit', mystere='ombre', vie='fixe',
+           vif=VAPEUR, fixe=VAPEUR_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
+
+SCENES = [S1, S2, S3]
+def f1(n): return S1.image(n)
+def f2(n): return S2.image(n)
+def f3(n): return S3.image(n)
+
+# === Correction après relecture (Monde : on lisait une maison blanche, trop proche des 25 et 26/12)
+def tente_tunnel():
+    """Tente de soins en tunnel, vue de face : grande arche blanche à arceaux, entrée cintrée ouverte (trou), deux piquets, 200 de large, 96 de haut. Ancrage : sol, milieu."""
+    toile, ombre, arc = '#FFFFFF', '#E3ECF3', '#C7D5E0'
+    b = D('M-104 0Q-104 -60 -60 -84Q0 -110 60 -84Q104 -60 104 0Z', ombre)
+    corps = 'M-92 0Q-92 -56 -52 -78Q0 -100 52 -78Q92 -56 92 0Z M-22 0V-36Q-22 -54 0 -54Q22 -54 22 -36V0Z'
+    b += D(corps, toile, 'fill-rule="evenodd"')
+    b += L('M-62 -2Q-62 -50 -30 -70M62 -2Q62 -50 30 -70', arc, 2.2) + L('M-36 -86Q0 -98 36 -86', arc, 2.2)
+    b += L('M-112 0L-98 -20M112 0L98 -20', '#8FA3B3', 1.6)
+    return b
+fond_m3 = D('M0 118Q130 96 270 112T540 100V176H0Z', '#9CCB8C') + D('M0 136Q180 122 360 132T540 126V176H0Z', '#7DB66E') + R(0, 150, 540, 26, '#6AA55C')
+fond_m3 += palmier_m(80, 150, 0.95) + palmier_m(118, 152, 0.75)
+TOILE2 = TOILE.replace('translate(300 152) scale(0.9)', 'translate(300 152) scale(0.95)').replace('M-20 0V-34Q-20 -50 0 -50Q20 -50 20 -34V0Z', 'M-22 0V-36Q-22 -54 0 -54Q22 -54 22 -36V0Z').replace('M20 0V-34Q20 -46', 'M22 0V-36Q22 -50').replace('(20-w*0.3)', '(22-w*0.3)').replace(' -48L', ' -52L').replace('(20-w)', '(22-w)')
+TOILE2_FIXE = G(D('M-22 0V-36Q-22 -54 0 -54Q22 -54 22 -36V0Z', '#0B2E4A') + D('M22 0V-36Q22 -50 18 -52L10 0Z', '#EAF2F8'), 300, 152, 0.95)
+S2 = Scene('b', fond=fond_m3, sujet=tente_tunnel(), x=300, y=152, s=0.95, haut=105, bas='#6AA55C', entree='grandit', mystere='visible', vie='fixe', ambiance='pluie',
+           vif=TOILE2, fixe=TOILE2_FIXE, eclat=(), cx=300, sol=150, ysol=740, z1=1.3)
+SCENES = [S1, S2, S3]
+def f2(n): return S2.image(n)
+
+# Tente vue de trois quarts (pignon triangulaire devant, pan du toit sur le côté) : se lit comme une tente, pas comme une maison
+def tente_toile():
+    """Grande tente de toile vue de trois quarts : pignon triangulaire blanc avec une entrée ouverte (trou), long pan de toit sur le côté, cordes et piquets, 260 de large, 84 de haut. Ancrage : sol, milieu."""
+    toile, pan, pan2, corde = '#FFFFFF', '#E3ECF3', '#C7D5E0', '#8FA3B3'
+    b = D('M-62 -82L84 -82L118 0L-12 0Z', pan) + L('M-62 -82H84', pan2, 2.4) + L('M-2 -82L30 0M40 -82L74 0', pan2, 1.6)
+    b += D('M-112 0L-62 -82L-12 0Z M-48 0L-62 -38L-76 0Z', toile, 'fill-rule="evenodd"')
+    b += L('M-62 -82L-134 0M84 -82L140 0', corde, 1.4) + L('M-136 0V-6M142 0V-6', corde, 2.4)
+    return b
+TOILE3 = """(()=>{const a=0.5+0.5*Math.sin(t*2.2);const x=(-62+12*a).toFixed(1);return `<g transform="translate(300 152)"><path d="M-48 0L-62 -38L-76 0Z" fill="#0B2E4A"/><path d="M-62 -38L-48 0L${x} 0Z" fill="#EAF2F8"/></g>`})()"""
+TOILE3_FIXE = G(D('M-48 0L-62 -38L-76 0Z', '#0B2E4A') + D('M-62 -38L-48 0L-56 0Z', '#EAF2F8'), 300, 152, 1)
+S2 = Scene('b', fond=fond_m3, sujet=tente_toile(), x=300, y=152, s=1.0, haut=90, bas='#6AA55C', entree='grandit', mystere='visible', vie='fixe', ambiance='pluie',
+           vif=TOILE3, fixe=TOILE3_FIXE, eclat=(), cx=300, sol=150, ysol=740, z1=1.3)
+SCENES = [S1, S2, S3]
+def f2(n): return S2.image(n)
