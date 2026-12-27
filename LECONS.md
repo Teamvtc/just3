@@ -29,6 +29,7 @@ Comment ça marche :
 
 ## Faits
 
+- 27/12 : rappel de l'Alpine A390 : 1 783 voitures selon les premiers articles (« en France »), 1 152 « en circulation » selon Renault à l'AFP. Un chiffre de rappel garde son périmètre (en circulation, vendues, en France) ; prendre celui que donnent les deux médias affichés.
 - 6/12 : un pourcentage doit garder son périmètre exact (« 90 % des maladies rares », pas « des maladies génétiques rares »). Et ne comparer que des mesures comparables : promesses de fin d'émission ≠ bilan définitif.
 - 6/12 : franceinfo, Ouest-France, France 24 et Le Monde refusent souvent la lecture automatique. Les dépêches AFP se lisent en entier via La Libre, Sud Radio ou Boursorama.
 - 6/12 (relu par Claude après la répétition) : les sources affichées étaient « i24NEWS », « Yahoo News », « Sud Radio ». Ce sont des sites qui reprennent la dépêche, ça fait peu sérieux. Créditer l'auteur de l'info (AFP, Reuters, AP) et un média reconnu de la liste fixe qui la traite, pas le site relais où on l'a lue.
@@ -83,6 +84,9 @@ Comment ça marche :
 
 ## Mise en page
 
+- 27/12 (dessins) : une tente à murs droits avec deux fenêtres se lisait comme une maison blanche, trop proche des 25 et 26/12 (5/10). Vue de trois quarts, pignon triangulaire et pan de toit, elle se lit comme une tente (7/10). Pas de croix rouge (emblème protégé) : l'autre relecteur la jugeait de trop.
+- 27/12 (vidéos) : ce qui est dessiné dans `vif` derrière le sujet doit déborder franchement (halos de 22 au lieu de 10) pour se voir sur téléphone ; une bouchée se dessine en découpant le tracé (l'assiette reste visible), pas en posant des pastilles d'une autre couleur.
+- 27/12 (forme) : le relecteur forme a cité le doc du projet `just3-decisions.md` (accents dans le surlignage, 3/12 21 h 25), dépassé par l'option A du même soir (21 h 31 : les accents dépassent un peu). Le moteur est juste ; ne pas suivre une règle du doc sans vérifier la plus récente.
 - 26/12 (dessins) : une façade de magasin seule, centrée, sur ciel prune, refaisait la composition du 22/12 (immeuble à boutique) même avec un autre bâtiment : le relecteur « dessin » l'a refusée deux fois. Pour un même type de sujet (commerce, bâtiment), changer de cadrage (gros plan sur une porte, une vitrine) ou de point de vue, pas seulement de bâtiment.
 - 26/12 (vidéos) : `vie='fixe'` sans `vif` ni ambiance donne une ouverture presque figée (le relecteur l'a mesurée) ; et un dôme sur un pilier en silhouette (`ombre`) se lit comme une pierre tombale. Pour un objet à la silhouette ambiguë, `mystere='visible'`, et faire vivre le ciel (traînée, neige, papillon).
 
@@ -148,6 +152,7 @@ Comment ça marche :
 
 ## Ce qui marche auprès du public
 
+- Bilan du 27/12 (troisième semaine, 20 au 26/12, chiffres Buffer) : TikTok 2 471 vues pour 28 posts (1 530 pour 16 la semaine d'avant), portée cumulée 1 614, 0 partage ; Instagram 839 vues et portée 709 pour 28 posts (942 et 699 pour 17), 1 enregistrement, 0 abonné gagné par post. Par post, les vues baissent un peu (TikTok 88 contre 96). Carrousels TikTok : 81 à 126 vues, regardés 5 à 11 s, au-dessus des vidéos (73 à 105, 1,5 à 8 s) ; carrousels Instagram : 2 à 15 vues. Meilleur post : carrousel TikTok du 25/12 (126 vues) ; meilleurs Reels : Finlande (119, 19 h 30) et pancréas (116, 21 h). Sur Instagram, cette semaine, les 5 meilleurs Reels sont tous à 19 h 30 ou 21 h, et ceux de 18 h font 10 à 29 vues (l'inverse de la semaine d'avant) : rien à conclure avant le 31/12. Abonnés : non fournis par Buffer.
 - Bilan du 20/12 (deuxième semaine, 13 au 19/12, chiffres Buffer) : TikTok 1 198 vues pour 13 posts (248 pour 6 la semaine d'avant, vidéos du 19/12 pas encore comptées) ; Instagram 746 vues et portée cumulée de 536 pour 17 posts (258 et 76 pour 6). Carrousels Instagram : 8 à 38 vues, portée 4 à 8 ; les Reels du soir : 11 à 134 vues. Meilleur post : carrousel TikTok du 16/12 (167 vues, 2 partages ; premiers dessins). Meilleur Reel : « L'Insee répond » (134 vues). Indice à suivre, sans conclure avant le 31/12 : sur Instagram, la vidéo de 18 h a fait le plus de vues les 3 soirs (134, 119, 69). Abonnés : non fournis par Buffer, profils publics introuvables par la recherche.
 - Bilan du 13/12 (première semaine, 7 au 12/12, chiffres Buffer) : TikTok 244 vues au total (3 à 4 vues par jour du 7 au 9/12, puis 75 à 80 à partir du 10/12, carrousel compris) ; Instagram 147 vues, portée 3 à 4 avec les carrousels, 9 puis 27 avec les Reels (11 et 12/12). Partages : 3 (TikTok 10/12) et 2 (TikTok 12/12). Abonnés : non fournis par Buffer. Une semaine, c'est trop peu pour conclure.
 - 10/12 (après-midi, vidéo) : les sources doivent se voir sur chaque page de la vidéo (elles y étaient, mais trop petites et trop tard : agrandies et affichées pendant la phrase). L'écran de fin doit rester léger : ne pas y entasser de texte.
