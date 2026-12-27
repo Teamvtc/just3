@@ -175,3 +175,42 @@ TABLE = R(0, 122, 540, 54, '#E9A15B') + R(0, 122, 540, 3, '#F3BD7E')
 V3 = Scene('j', fond=TABLE + pizza_entiere(), sujet=R(-1, -1, 2, 1, '#FFFFFF', 0, 'opacity="0"'), x=300, y=150, s=1.0, haut=10, bas='#E9A15B', entree='grandit', mystere='visible', vie='fixe',
            vif=PART, eclat=(), cx=300, sol=150, ysol=745, z1=1.6)
 SCENES = [S1, S2, V3]
+
+# === Vidéo du smile, v4 (Simon, 27/12, vers 12 h 20 : « fais plutôt une illustration qui représente l'Italie et la médecine »)
+# Turin au lever du soleil : les Alpes, la Mole Antonelliana, et devant un hôpital qui s'éveille (fenêtres qui s'allument une à une,
+# drapeau italien qui flotte sur le toit). Les slides gardent leur dessin.
+HX, HY = 342, 150                                   # pied de l'hôpital (repère du bandeau)
+FEN = [(x, y) for y in (-56, -38) for x in (-88, -68, -48, 34, 54, 74)] + [(-8, -78), (12, -78), (-8, -58), (12, -58), (-8, -38), (12, -38)] + [(x, -20) for x in (-88, -68, -48, 34, 54, 74)]
+def hopital():
+    """Hôpital moderne de face : bâtiment bas de 200 de large, tour centrale plus haute avec une enseigne bleue « H », fenêtres en trous (à remplir derrière), entrée vitrée sous un auvent. 200 de large, 104 de haut. Ancrage : sol, milieu."""
+    mur, mur2, cadre = '#FFFFFF', '#EEF2F6', '#C9D3DE'
+    trous = ''.join(f'M{x} {y}h14v11h-14Z' for x, y in FEN)
+    corps = f'M-100 0V-70H-26V-96H26V-70H100V0Z {trous}'
+    b = D(corps, mur, 'fill-rule="evenodd"') + R(-100, -70, 200, 4, mur2) + R(-26, -96, 52, 4, mur2)
+    b += L('M-26 -70V0M26 -70V0', cadre, 1.4)
+    b += R(-13, -92, 26, 12, '#2F7FB3', 3) + L('M-6 -89V-83M6 -89V-83M-6 -86H6', '#FFFFFF', 2.2)       # enseigne « H »
+    b += R(-24, -12, 48, 12, '#9FC6E0') + L('M-12 -12V0M0 -12V0M12 -12V0', '#7FAFCF', 1.2) + R(-30, -16, 60, 5, '#2F7FB3', 2)   # entrée et auvent
+    return b
+def mole():
+    """Mole Antonelliana de Turin en silhouette claire : base carrée à colonnes, haute coupole effilée, lanterne et longue flèche, 52 de large, 150 de haut. Ancrage : sol, milieu."""
+    c, c2 = '#E9E1C6', '#D4C9A6'
+    b = R(-26, -46, 52, 46, c) + ''.join(L(f'M{x} -40V-6', c2, 2) for x in (-18, -9, 0, 9, 18)) + R(-28, -50, 56, 5, c2)
+    b += D('M-24 -50Q-22 -86 -6 -104Q0 -110 6 -104Q22 -86 24 -50Z', c) + L('M-12 -52Q-10 -84 0 -102M12 -52Q10 -84 0 -102', c2, 1.4)
+    b += R(-5, -120, 10, 14, c) + L('M0.0 -120V-150', c2, 2.4)
+    return b
+SOLEIL_ALPES = """(()=>{const u=t<T1?eo(t/T1):1,ys=112-66*u,o=(0.5+0.5*u).toFixed(2);
+const sol=`<circle cx="478" cy="${ys.toFixed(1)}" r="${(34+6*Math.sin(t*1.8)).toFixed(1)}" fill="#FFF3B0" opacity="${(0.45*u).toFixed(2)}"/><circle cx="478" cy="${ys.toFixed(1)}" r="20" fill="#FFF6C9" opacity="${o}"/>`;
+const alpes=`<path d="M-200 112L-120 82L-60 104L10 70L70 100L130 76L190 104L250 66L320 98L380 74L440 102L500 72L560 100L640 80L760 110V176H-200Z" fill="#C9D3E6"/><path d="M-200 112L-120 82L-60 104L10 70L70 100L130 76L190 104L250 66L320 98L380 74L440 102L500 72L560 100L640 80L760 110V176H-200Z" fill="#B6C2DA" opacity=".35" transform="translate(0 6)"/><path d="M-120 82l-14 6l8 2l6-5l6 4l8-2ZM10 70l-14 8l8 1l6-5l6 5l8-2ZM130 76l-12 7l6 1l6-4l6 4l6-1ZM250 66l-15 9l8 1l7-6l7 6l8-2ZM380 74l-12 7l6 1l6-4l6 4l6-1ZM500 72l-13 8l7 1l6-5l6 5l7-2Z" fill="#FFFFFF"/>`;
+return sol+alpes})()"""
+VILLE = """''"""
+MOLE_FIXE = ''
+import json as _json
+FENETRES = "(()=>{const L=" + _json.dumps(FEN) + ";return `<g transform=\"translate(342 150)\">`+L.map(([x,y],i)=>{const on=t>0.3+((i*7)%18)*0.17*(T1/3.6);return `<rect x=\"${x}\" y=\"${y}\" width=\"14\" height=\"11\" fill=\"${on?'#FFD76A':'#9DB2C8'}\"/>`}).join('')+`</g>`})()"
+DRAPEAU = """(()=>{const px=356,py=24,w=(k)=>3*Math.sin(t*5-k*1.4);const bande=(x0,c)=>`<path d="M${px+x0} ${(py+w(x0/10)).toFixed(1)}L${px+x0+10} ${(py+w((x0+10)/10)).toFixed(1)}L${px+x0+10} ${(py+20+w((x0+10)/10)).toFixed(1)}L${px+x0} ${(py+20+w(x0/10)).toFixed(1)}Z" fill="${c}"/>`;
+return `<path d="M${px} ${py-4}V${py+32}" stroke="#8C99A6" stroke-width="2.4" stroke-linecap="round"/>`+bande(0,'#3A9B4A')+bande(10,'#FFFFFF')+bande(20,'#D93A3A')})()"""
+fond_t = R(0, 132, 540, 44, '#E7D08A') + R(0, 132, 540, 3, '#F2DFA2') + R(0, 146, 540, 30, '#D9BE72')
+arbre_t = lambda x, y, s: G(R(-2.5, -14, 5, 14, '#8A6A3A') + C(0, -22, 13, '#8FB04E') + C(-8, -16, 8, '#7FA043') + C(8, -17, 8, '#9CBC58'), x, y, s)
+V4_VIF = SOLEIL_ALPES + "+`" + G(mole(), 196, 150, 0.95).replace('`', '') + "`+" + DRAPEAU + "+" + FENETRES
+V3 = Scene('j', fond=fond_t, sujet=hopital(), devant=arbre_t(222, 152, 1.1) + arbre_t(470, 152, 1.0), x=HX, y=HY, s=1.0, haut=104, bas='#D9BE72', entree='grandit', mystere='visible', vie='fixe',
+           vif=V4_VIF, eclat=(), cx=300, sol=150, ysol=745, z1=1.35)
+SCENES = [S1, S2, V3]
