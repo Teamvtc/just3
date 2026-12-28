@@ -10,6 +10,7 @@ Comment ça marche :
 
 ## Choix des infos
 
+- 28/12 : encore un lundi sans smile mesurable dans les 72 h : repli sur le record de Curiosity (23/12). Le relecteur faits l'a bloqué en citant la limite de 72 h du doc du projet `just3-decisions.md` (5/12), que la procédure n'écrit pas et que les replis des 21, 22 et 26/12 ont déjà dépassée : à faire trancher par Simon (garder une limite stricte, ou accepter un repli signalé).
 - 26/12 : le lendemain de Noël, la fenêtre (25/12 7 h → 26/12 7 h) était presque vide en France et en smile. France tirée d'une annonce du 24/12 au soir (BHV, sortie juste après l'édition du 25/12), smile d'une annonce du 21/12 (mosaïque de Mieza), signalés à Simon. Les jours fériés, regarder dès le début la soirée de la veille et garder une réserve de smile.
 
 - 6/12 : un samedi, la fenêtre est maigre en bonnes nouvelles récentes (beaucoup d'annonces datent du mercredi ou jeudi). Penser aux événements du week-end : Téléthon, résultats, inaugurations.
@@ -29,6 +30,7 @@ Comment ça marche :
 
 ## Faits
 
+- 28/12 : « Mistral les a chassés en quelques heures » : les sources disaient « accès contenu en quelques heures » (identifiants révoqués), et c'est la parole de Mistral seule. Ne pas transformer une mesure de l'entreprise en geste plus fort, et attribuer la durée.
 - 27/12 : rappel de l'Alpine A390 : 1 783 voitures selon les premiers articles (« en France »), 1 152 « en circulation » selon Renault à l'AFP. Un chiffre de rappel garde son périmètre (en circulation, vendues, en France) ; prendre celui que donnent les deux médias affichés.
 - 6/12 : un pourcentage doit garder son périmètre exact (« 90 % des maladies rares », pas « des maladies génétiques rares »). Et ne comparer que des mesures comparables : promesses de fin d'émission ≠ bilan définitif.
 - 6/12 : franceinfo, Ouest-France, France 24 et Le Monde refusent souvent la lecture automatique. Les dépêches AFP se lisent en entier via La Libre, Sud Radio ou Boursorama.
@@ -84,6 +86,7 @@ Comment ça marche :
 
 ## Mise en page
 
+- 28/12 (vidéos) : les voyants des serveurs, dessinés dans `vif`, étaient cachés par le sujet (vif est dessiné derrière) : image presque figée, 13/20. Pour faire bouger une partie du sujet, percer le sujet (`fill-rule="evenodd"`) comme le dit VIDEOS.md (4 bis bis), puis vérifier sur deux images éloignées que ça bouge.
 - 27/12 (dessins) : une tente à murs droits avec deux fenêtres se lisait comme une maison blanche, trop proche des 25 et 26/12 (5/10). Vue de trois quarts, pignon triangulaire et pan de toit, elle se lit comme une tente (7/10). Pas de croix rouge (emblème protégé) : l'autre relecteur la jugeait de trop.
 - 27/12 (vidéos) : ce qui est dessiné dans `vif` derrière le sujet doit déborder franchement (halos de 22 au lieu de 10) pour se voir sur téléphone ; une bouchée se dessine en découpant le tracé (l'assiette reste visible), pas en posant des pastilles d'une autre couleur.
 - 27/12 (forme) : le relecteur forme a cité le doc du projet `just3-decisions.md` (accents dans le surlignage, 3/12 21 h 25), dépassé par l'option A du même soir (21 h 31 : les accents dépassent un peu). Le moteur est juste ; ne pas suivre une règle du doc sans vérifier la plus récente.

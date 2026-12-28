@@ -104,6 +104,9 @@ Fixe pendant tout le test : `--aligne gauche`, sans bruitages, tout le reste ide
 | 2026-12-22 | mardi | 3 | Sunny Café Groove | `--musique musiques/sunny-cafe-groove.mp3` |
 | 2026-12-23 | mercredi | 3 | Morning Light | `--musique musiques/essai-3.mp3` |
 | 2026-12-24 | jeudi | 3 | A Fresh Start | `--musique musiques/a-fresh-start.mp3` |
+| 2026-12-25 | France | 21:00 | Morning Fingerpicks | question | Quand ? | 92 | 3,23 | 15 % | 0 | 111 | Chiffres Buffer mis à jour le 28/12 (environ 51 h, pas 72 h). Instagram : 116 vues, 1 réaction, durée moy. 1,5 s. TikTok : 1 réaction. Vidéo de 21 s. |
+| 2026-12-25 | Monde | 18:00 | Sunny Café Groove | affirmation | Kinshasa | 96 | 5,71 | 29 % | 0 | 16 | Chiffres Buffer mis à jour le 28/12 (environ 54 h, pas 72 h). Instagram : 17 vues, durée moy. 1,3 s. Vidéo de 19,8 s. |
+| 2026-12-25 | Le smile | 19:30 | Morning Light | devine | Devine laquelle | 82 | 2,73 | 13 % | 0 | 2 | Chiffres Buffer mis à jour le 28/12 (environ 52 h, pas 72 h). Instagram : 1 vue, durée moy. 5,5 s. Vidéo de 21 s. Carrousels du 25/12 : TikTok 126 vues, durée moy. 10,1 s ; Instagram 9 vues, portée 4, 1 réaction. |
 | 2026-12-25 | vendredi | 3 | Morning Fingerpicks | `--musique musiques/morning-fingerpicks.mp3` |
 | 2026-12-26 | samedi | 3 | Sunny Morning Pick 2 | `--musique musiques/sunny-morning-pick-2.mp3` |
 | 2026-12-27 | dimanche | 4 | Morning Light | `--musique musiques/essai-3.mp3` |

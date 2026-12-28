@@ -237,3 +237,12 @@ Modèle :
 - Simon : OK pour la vidéo smile v4. Page de fin : il retient les pistes A (cartes) et B (anneau 1/3) ; 4 versions affinées de chacune montrées (A4 et B4 aussi en situation, sous l'interface de TikTok), rien n'est changé dans le moteur avant son choix
 - Simon : choisit A4 pour la page de fin, « en pensant à modifier les cartes » selon la vidéo (France, Monde ou Le smile) → fait dans moteur/solo.py (`fin_cartes()`), VIDEOS.md mis à jour, à partir des vidéos du 28/12 ; les 3 vidéos de ce soir gardent l'ancienne fin
 - Simon (27/12, vers 23 h 30) : la fin A4 animée « ne marche pas du tout » (« Plus que 2 » incompréhensible, « 2 » décalé, sous-titre sur 2 lignes, cartes illisibles) ; « ne valide pas ça pour demain » → moteur/solo.py et VIDEOS.md remis à l'ancienne fin. Piste à explorer ensemble : la carte de l'info vue se retourne, les 2 autres montent, avec leur mot
+
+## 2026-12-28 (lundi) · Actu
+
+- Infos : FRANCE « Mistral » (Mistral confirme une intrusion de novembre dans des espaces de travail d'agents d'IA, AFP du 27/12 19 h 15) · MONDE « Trump » (il laisse passer sans la signer la loi qui freine les ventes de puces d'IA à la Chine, 27/12) · LE SMILE « Curiosity » (record de durée d'activité au sol sur Mars, 23/12, hors fenêtre, signalé)
+- Écartées de justesse : chef d'état-major du Hezbollah tué près de Beyrouth (M2, frappe du 26/12), La Boisserie monument historique (F2), heurts de Tel-Aviv (une source) ; aucun smile mesurable dans les 72 h
+- Relecteurs : faits BLOQUANT (« chassés » → « Accès coupé en quelques heures, selon Mistral » ; smile hors fenêtre, gardé faute de mieux) · forme BLOQUANT (phrase Trump réécrite, « Selon Trump, cette loi… ») · idée 6/6,5/7,5 · dessin 5/7/6 (fil flottant, jambes du robot, nuage sous la pastille), puis 7/7/7 · corrigé
+- Publication : carrousels programmés à 8 h (Instagram, TikTok) vers 7 h 16 ; relevé du 25/12 noté dans TESTS.md ; les 8 publications du 27/12 sont bien parties (statut `sent`, vidéos v4 comprises) ; rotation : vidéos du 24/12 retirées de `reels/`
+- Leçon : « contenu » ≠ « chassés » ; voyants d'un sujet à faire clignoter par des trous (LECONS.md)
+- Vidéos : « Pourquoi ? » (question, 18 h, A Fresh Start), « Devine lequel » (devine, 19 h 30, Sunny Morning Pick 2), « Mistral » (affirmation, 21 h, Morning Briefing) ; relecteur 16, 17 et 13/20, puis une passe de correction (voyants des serveurs qui clignotent enfin, serveur plein dès l'ouverture ; accroche Monde au passé composé) ; étape de 7 h 16 à 7 h 29 ; 6 posts programmés, vidéos envoyées à Simon vers 7 h 29
