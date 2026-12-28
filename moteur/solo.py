@@ -129,12 +129,8 @@ function seek(t){
     const f=[...el.querySelectorAll('.fo')]; f.forEach((h,j)=>h.style.transform=`scaleX(${eo((t-a-1.5-0.12*j)/0.2)})`); };
   page($('#pg1'),T1+0.6,T2); page($('#pg2'),T2-0.04,T3+0.6);
   const f=1-eo((t-T3)/0.38); $('#fin').style.transform=`translateX(${(f<0.02?0:f)*100}%)`; $('#fin').style.display=t>=T3?'block':'none';
-  // page de fin A4 (Simon, 27/12) : le titre, puis les cartes tombent l'une après l'autre, puis le bouton ; les deux « ? » battent en mesure
-  $('#fhl').style.transform=`scaleX(${eo((t-T3-0.25)/0.24)})`; op($('#fsous'),eo((t-T3-0.35)/0.25));
-  $$('.ct').forEach(c=>{const j=+c.dataset.j, r=+c.dataset.r, a=T3+0.42+0.13*j, p=eb((t-a)/0.34), o=eo((t-a)/0.12)*(c.dataset.vue==='1'?(1-0.45*eo((t-a-0.35)/0.3)):1);
-    op(c,o); c.style.transform=`translateY(${-46*(1-p)}px) rotate(${r+(1-p)*(j===1?-6:6)}deg)`;});
-  $$('.cq').forEach((q,j)=>{const ph=t-T3-1.4; q.style.transform=`scale(${ph>0?1+0.06*Math.max(0,Math.sin(ph*Math.PI/0.6+(j?Math.PI:0))):1})`;});
-  const pc=eb((t-T3-0.95)/0.32); op($('#cta'),eo((t-T3-0.95)/0.12)); $('#cta').style.transform=`scale(${0.85+0.15*pc})`;
+  $$('.rw').forEach((r,k)=>{const p=eb((t-T3-0.2-0.12*k)/0.3); op(r,eo((t-T3-0.2-0.12*k)/0.12)*(k===KLU?0.5:1)); const pu=k===KLU||t<T3+1.3?0:0.028*Math.max(0,Math.sin((t-T3-1.3)*Math.PI/0.6+(k===(KLU===0?1:0)?0:Math.PI))); r.style.transform=`translateX(${-14*(1-p)}px) scale(${1+pu})`;});   // les deux infos restantes battent en mesure
+  op($('#prof'),eo((t-T3-0.75)/0.25)); $('#pphl').style.transform=`scaleX(${eo((t-T3-1.2)/0.24)})`;
 }
 '''
 
@@ -189,31 +185,6 @@ def controler(e, v):
         if len(re.findall(r'\d+(?:[ .,\u00a0\u202f]\d+)*', x['texte2'])) > 1: err.append(f'{n} : deuxième page, un seul nombre ou une seule date au plus (Simon, 18/12)')
     return err
 
-def fin_cartes(e, k):
-    """Page de fin des vidéos, version A4 choisie par Simon le 27/12 : « PLUS QUE 2 », trois cartes en éventail (la carte de l'info vue, cochée,
-    à l'arrière ; les deux autres face cachée, avec leur rubrique et un « ? »), et le bouton « ABONNE-TOI » avec l'avatar du compte.
-    Les cartes suivent la vidéo : la carte vue est toujours celle de l'info k, les deux autres gardent l'ordre France, Monde, Le smile."""
-    cpt = just3.COMPTES[e['compte']]; labs, ics = cpt['labels'], cpt['icones']
-    autres = [n for n in range(3) if n != k]
-    LABF = "font-family: Inter, sans-serif; font-weight: 700; letter-spacing: .08em; text-transform: uppercase"
-    def carte(n, x, y, rot, w, h, vue, j):
-        bg, fg = C[n]
-        tete = f'<div style="position: absolute; left: 16px; top: 16px; display: flex; align-items: center; gap: 6px">{icon(ics[n], 18, fg, 2.2)}<span style="{LABF}; font-size: 12px; color: {fg}">{"Vue" if vue else labs[n]}</span></div>'
-        corps = (f'<div style="position: absolute; left: 22px; top: {int(h * .36)}px">{icon("checkbox", 50, fg, 2.2)}</div>' if vue
-                 else f'<div class="cq" style="font-family: {AN}; font-size: {int(h * .5)}px; line-height: 1; color: {fg}">?</div>')
-        return (f'<div class="ct" data-j="{j}" data-r="{rot}" data-vue="{1 if vue else 0}" style="position: absolute; left: {x}px; top: {y}px; width: {w}px; height: {h}px; border-radius: 22px; background: {bg}; '
-                f'box-shadow: 0 18px 34px rgba(42,26,31,.18), 0 2px 6px rgba(42,26,31,.08); transform: rotate({rot}deg); display: flex; align-items: center; justify-content: center; z-index: {j + 1}">{tete}{corps}</div>')
-    cartes = carte(k, 62, 446, -9, 140, 198, True, 0) + carte(autres[0], 168, 424, -1, 148, 210, False, 1) + carte(autres[1], 282, 440, 8, 140, 198, False, 2)
-    av = (f'<div style="width: 44px; height: 44px; border-radius: 50%; background: conic-gradient({C[0][0]} 0 120deg, {C[1][0]} 120deg 240deg, {C[2][0]} 240deg); display: flex; align-items: center; justify-content: center; flex: none">'
-          f'<div style="width: 32px; height: 32px; border-radius: 50%; background: {HBG}; display: flex; align-items: center; justify-content: center; font-family: {AN}; font-size: 17px; color: {HINK}">3</div></div>')
-    bouton = (f'<div id="cta" style="position: absolute; left: {L}px; top: 676px; transform-origin: left center; display: inline-flex; align-items: center; gap: 14px; padding: 12px 28px 12px 12px; border-radius: 999px; background: {C[1][1]}; color: #FFFFFF">'
-              f'{av}<div style="font-family: {AN}; font-size: 36px; line-height: 1; text-transform: uppercase; white-space: nowrap"><div style="{TRIM}">Abonne-toi</div></div></div>')
-    b2, f2 = C[autres[0]]
-    titre = (f'<div style="position: absolute; left: {L}px; top: 258px; font-family: {AN}; font-size: 76px; line-height: 1; text-transform: uppercase; white-space: nowrap"><div style="{TRIM}">Plus que '
-             f'<span style="position: relative; display: inline-block; padding: 0.06em 14px 0.04em; vertical-align: top"><span id="fhl" style="position: absolute; inset: 0; background: {b2}; transform-origin: left center"></span><span style="position: relative; color: {f2}">2</span></span></div></div>'
-             f'<div id="fsous" style="position: absolute; left: {L}px; top: 346px; {ID}; font-size: 28px; opacity: .72; white-space: nowrap">infos à voir aujourd’hui</div>')
-    return titre + cartes + bouton
-
 def page(e, v, sc, k, dos):
     i, x = e['infos'][k], v[k]; bg, fg = C[k]; enc = ENCRE_OUV[k]
     if sc is None:                                               # secours : le dessin fixe, entier, avec un lent mouvement
@@ -254,7 +225,9 @@ def page(e, v, sc, k, dos):
 <div id="src" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - 738}px"><div style="height: 1px; background: {fg}; opacity: 0.3; margin-bottom: 12px"></div><div style="font-size: 18px; font-weight: 600; text-wrap: pretty"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div></div>
 <div id="fin" style="position: absolute; z-index: 60; inset: 0; background: {HBG}; color: {HINK}">
 <div style="position: absolute; left: {L}px; top: {TOP}px">{logo_hdr('', 32)}</div>
-{fin_cartes(e, k)}</div>
+<div style="position: absolute; left: {L}px; top: {TOP + 62}px; {ID}; font-size: 34px; white-space: nowrap">3 infos par jour. <span style="position: relative; display: inline-block; margin-left: 4px"><span id="pphl" style="position: absolute; inset: -3px -7px -4px -6px; background: {C[1][0]}; transform-origin: left center"></span><span style="position: relative">Pas plus.</span></span></div>
+<div style="position: absolute; left: {L}px; top: 326px; display: flex; flex-direction: column; gap: 18px">{lignes}</div>
+<div id="prof" style="position: absolute; left: {L}px; top: 676px; {ID}; font-size: 29px; white-space: nowrap">Les 2 autres sont sur le profil.</div></div>
 {GRAIN}</div>
 <script>const {', '.join(f'{a}={json.dumps(b, ensure_ascii=False)}' for a, b in const.items())};
 {JS}
