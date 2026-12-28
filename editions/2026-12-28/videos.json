@@ -1,0 +1,29 @@
+[
+ {
+  "type": "affirmation",
+  "ligne": "Une entreprise française d'IA|confirme une intrusion.",
+  "geant": "Mistral",
+  "fort": "intrusion",
+  "mot2": "Concrètement",
+  "texte2": "Des intrus ont touché quelques espaces de travail d'agents d'IA. Accès coupé en quelques heures, selon Mistral.",
+  "fort2": "quelques heures"
+ },
+ {
+  "type": "question",
+  "ligne": "Trump ne l'a pas signée,|mais laisse passer cette loi.",
+  "geant": "Pourquoi ?",
+  "fort": "puces d'IA",
+  "mot2": "Pourquoi ?",
+  "texte2": "Selon Trump, cette loi abîme la relation avec la Chine et a fait capoter de grands achats agricoles chinois.",
+  "fort2": "achats agricoles"
+ },
+ {
+  "type": "devine",
+  "ligne": "Sur Mars, un robot|a battu un record.",
+  "geant": "Devine lequel",
+  "fort": "durée",
+  "mot2": "Et avant ?",
+  "texte2": "Le record était détenu par le robot Opportunity, réduit au silence par une tempête de poussière en 2018.",
+  "fort2": "Opportunity"
+ }
+]

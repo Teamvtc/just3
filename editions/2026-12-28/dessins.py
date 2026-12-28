@@ -9,13 +9,18 @@ ETOILES_FIXE = ''.join(C(x, y, 2.2, '#FFE9F2', 'opacity=".6"') for x, y in ((200
 SOL_F = '#6A2A4A'
 fond_f = D('M0 140Q150 134 300 138T540 136V176H0Z', '#9E4570') + R(0, 150, 540, 26, SOL_F) + R(0, 150, 540, 3, '#B25C86')
 fond_f += B.placer(B.baie_serveurs(q=P['r'], seed=11), 204, 151, 0.86) + B.placer(B.baie_serveurs(q=P['r'], seed=3), 396, 151, 0.86)
-# voyants de l'armoire centrale (posée en 300, 151, échelle 1) : ils clignotent un à un
-VOYANTS = """[...Array(7)].map((_,i)=>{const y=151+1.15*(-115+i*16+5);const a=Math.sin(t*3.1+i*1.7)>0.2?1:0.25;const b=Math.sin(t*2.3+i*2.9)>0?1:0.3;return `<circle cx="${(300+1.15*(-17)).toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="#FFC93C" opacity="${a}"/><circle cx="${(300+1.15*(-10)).toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="#8CCBF2" opacity="${b}"/>`}).join('')"""
-# le vent : trois traits clairs qui traversent le ciel de gauche à droite
-VENT = """[0,1,2].map(i=>{const u=((t*0.28+i*0.37)%1),x=-80+720*u,y=58+i*22;return `<path d="M${x.toFixed(1)} ${y}q30 -10 60 0t60 0q14 4 8 12" stroke="#FFE9F2" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="${(0.55*Math.sin(Math.PI*u)).toFixed(2)}"/>`}).join('')"""
-VENT_FIXE = L('M330 62q30 -10 60 0t60 0q14 4 8 12', '#FFE9F2', 2.6, 'opacity=".45"') + L('M250 86q24 -8 48 0t48 0', '#FFE9F2', 2.4, 'opacity=".35"')
-S1 = Scene('r', fond=fond_f, sujet=B.baie_serveurs(q=P['r'], seed=5), x=300, y=151, s=1.15, haut=126, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe',
-           vif=ETOILES + '+' + VOYANTS, fixe=ETOILES_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
+def baie_trouee(q):
+    """Armoire de serveurs (62 de large, 124 de haut), comme B.baie_serveurs, mais les voyants sont des trous : ils sont dessinés derrière (vif ou fixe) pour clignoter. Ancrage : bas, milieu."""
+    trous = ''.join(f'M{x - 2.4} {-115 + i * 16 + 5}a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z' for i in range(7) for x in (-17, -10))
+    b = D(f'M-31 -119Q-31 -124 -26 -124H26Q31 -124 31 -119V0H-31Z {trous}', q['ink'], 'fill-rule="evenodd"')
+    b += ''.join(D(f'M-24 {-115 + i * 16}h48v10h-48Z ' + ''.join(f'M{x - 2.4} {-115 + i * 16 + 5}a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z' for x in (-17, -10)), melange(q['ink'], q['mid'], .35), 'fill-rule="evenodd"') for i in range(7))
+    return b
+from banque import melange
+# voyants : ceux de l'armoire centrale (posée en 300, 151, échelle 1,15) se voient par les trous ; ceux des deux autres (204 et 396, échelle 0,86) sont posés par-dessus
+VOYANTS = """(()=>{const P=[[300,1.15,0],[204,0.86,3],[396,0.86,7]];let o='';for(const [X,S,k] of P){for(let i=0;i<7;i++){const y=151+S*(-115+i*16+5);for(const [dx,c,f] of [[-17,'#FFC93C',3.1],[-10,'#8CCBF2',2.3]]){const on=Math.sin(t*f+i*1.7+k+dx)>0.1;const x=X+S*dx;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(S*3.4).toFixed(1)}" fill="${on?c:'#5A2040'}"/>`+(on&&X==300?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${c}" opacity=".25"/>`:'')}}}return o})()"""
+VOYANTS_FIXE = ''.join(C(300 + 1.15 * dx, 151 + 1.15 * (-115 + i * 16 + 5), 3.6, c) for i in range(7) for dx, c in ((-17, '#FFC93C' if i % 3 else '#FFE9F2'), (-10, '#8CCBF2' if i % 2 else '#FFE9F2')))
+S1 = Scene('r', fond=fond_f, sujet=baie_trouee(P['r']), x=300, y=151, s=1.15, haut=126, bas=SOL_F, entree='grandit', mystere='visible', vie='fixe',
+           vif=ETOILES + '+' + VOYANTS, fixe=ETOILES_FIXE + VOYANTS_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
 
 
 # --- Monde : un porte-conteneurs sur la mer
