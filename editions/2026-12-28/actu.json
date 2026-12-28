@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-28",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Mistral",
+   "ic": "shield-lock",
+   "s": "L'entreprise française d'IA Mistral confirme avoir subi une intrusion informatique en novembre.",
+   "q": "Concrètement",
+   "d": "Des intrus ont touché quelques espaces de travail d'agents d'IA. Accès coupé en quelques heures, selon Mistral.",
+   "src": "Europe 1, AFP, Bloomberg"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Trump",
+   "ic": "cpu",
+   "s": "Trump laisse passer, sans la signer, la loi qui freine les ventes de puces d'IA à la Chine.",
+   "q": "Pourquoi ?",
+   "d": "Selon Trump, cette loi abîme la relation avec la Chine et a fait capoter de grands achats agricoles chinois.",
+   "src": "AP, Al Jazeera"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Curiosity",
+   "ic": "robot",
+   "s": "Sur Mars, le robot Curiosity de la NASA a battu le record de durée d'activité au sol.",
+   "q": "Et avant ?",
+   "d": "Le record était détenu par le robot Opportunity, réduit au silence par une tempête de poussière en 2018.",
+   "src": "IFLScience, Techno-Science"
+  }
+ ]
+}
