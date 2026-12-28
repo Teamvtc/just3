@@ -229,6 +229,10 @@
     {
      "date": "2026-12-16",
      "role": "decor"
+    },
+    {
+     "date": "2026-12-28",
+     "role": "principal"
     }
    ],
    "boite": [
@@ -2063,6 +2067,38 @@
     87
    ]
   },
+  "porte_conteneurs": {
+   "ancrage": "bas",
+   "tags": [
+    "bateau",
+    "navire",
+    "porte-conteneurs",
+    "conteneurs",
+    "commerce",
+    "exportations",
+    "port",
+    "mer",
+    "cargo",
+    "échanges"
+   ],
+   "origine": "édition du 2026-12-28, dessin « Trump »",
+   "utilisations": [
+    {
+     "date": "2026-12-28",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -115,
+    -76,
+    233,
+    86
+   ],
+   "taille": [
+    233,
+    86
+   ]
+  },
   "puce_electronique": {
    "ancrage": "bas",
    "tags": [
@@ -2155,6 +2191,37 @@
    "taille": [
     52,
     94
+   ]
+  },
+  "robot_martien": {
+   "ancrage": "bas",
+   "tags": [
+    "robot",
+    "rover",
+    "mars",
+    "espace",
+    "exploration",
+    "planète",
+    "nasa",
+    "astronomie",
+    "science"
+   ],
+   "origine": "édition du 2026-12-28, dessin « Curiosity »",
+   "utilisations": [
+    {
+     "date": "2026-12-28",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -74,
+    -104,
+    136,
+    104
+   ],
+   "taille": [
+    136,
+    104
    ]
   },
   "roseau": {

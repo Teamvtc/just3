@@ -888,6 +888,31 @@ def assiette_pizza(croquee=False):
     return b
 
 
+def porte_conteneurs(q=None, coque=None):
+    """Porte-conteneurs générique, sans nom ni drapeau, proue à droite (miroir=True pour la gauche), chargé de conteneurs de couleurs, château blanc à l'arrière, 233 de large, 86 de haut. Ancrage : ligne de flottaison, milieu (la coque descend de 10 : dessiner l'eau par-dessus)."""
+    c = _q(q, 'b')
+    coque, coque2, chateau, vitre = coque or c['ink'], c['mid'], '#FFFFFF', c['ink']
+    b = D('M-115 -22H104L118 -30L108 10H-104Z', coque) + R(-112, -22, 220, 5, coque2)
+    b += R(-104, -58, 30, 36, chateau) + R(-100, -66, 22, 8, chateau) + R(-100, -52, 22, 5, vitre) + R(-90, -76, 4, 10, '#D6EEFF')
+    cols = ['#E2364C', '#FFC93C', '#6AAFD9', '#F28C38', '#5E9E3A', '#FFFFFF']
+    k = 0
+    for i, x in enumerate(range(-66, 96, 24)):
+        for j in range(3 if i % 3 else 2):
+            b += R(x, -34 - j * 12, 22, 11, cols[k % len(cols)], 1.5) + L(f'M{x + 7} {-33 - j * 12}V{-24 - j * 12}M{x + 14} {-33 - j * 12}V{-24 - j * 12}', '#00000022', 1)
+            k += 5
+    return b
+
+
+def robot_martien(q=None):
+    """Robot d'exploration générique à six roues (une jambe par roue), caisse blanche, mât avec une tête-caméra à l'avant (droite), 136 de large, 104 de haut. Ancrage : sol sous les roues, milieu."""
+    blanc, gris, fonce, roue = '#FFFFFF', '#D8D2C4', '#4A3A22', _q(q, 'j')['ink']
+    b = L('M-56 -12L-30 -34L-4 -12M-30 -34H24L50 -12M-30 -34V-32M24 -34V-32', gris, 4)
+    b += ''.join(C(x, -12, 12, roue) + C(x, -12, 5, gris) for x in (-56, -4, 50))
+    b += R(-62, -52, 116, 22, blanc, 4) + R(-62, -34, 116, 5, gris) + R(-74, -50, 16, 18, gris, 3)
+    b += L('M40 -52V-92', gris, 4) + R(28, -104, 30, 14, blanc, 3) + R(48, -100, 7, 6, fonce, 1.5) + C(36, -97, 2.4, fonce)
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.
