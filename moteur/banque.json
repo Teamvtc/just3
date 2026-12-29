@@ -1948,6 +1948,38 @@
     154
    ]
   },
+  "phare_forteresse": {
+   "ancrage": "bas",
+   "tags": [
+    "phare",
+    "forteresse",
+    "port",
+    "côte",
+    "mer",
+    "cuba",
+    "la havane",
+    "caraïbes",
+    "fort",
+    "entrée de port"
+   ],
+   "origine": "édition du 2026-12-29, dessin « cuba »",
+   "utilisations": [
+    {
+     "date": "2026-12-29",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -96,
+    -160,
+    194,
+    166
+   ],
+   "taille": [
+    194,
+    166
+   ]
+  },
   "piece_glacon": {
    "ancrage": "centre",
    "tags": [
@@ -2161,6 +2193,37 @@
    "taille": [
     76,
     106
+   ]
+  },
+  "rangee_panneaux": {
+   "ancrage": "bas",
+   "tags": [
+    "panneaux solaires",
+    "solaire",
+    "photovoltaïque",
+    "centrale solaire",
+    "énergie",
+    "renouvelable",
+    "électricité",
+    "climat",
+    "inde"
+   ],
+   "origine": "édition du 2026-12-29, dessin « solaire »",
+   "utilisations": [
+    {
+     "date": "2026-12-29",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -162,
+    -72,
+    330,
+    72
+   ],
+   "taille": [
+    330,
+    72
    ]
   },
   "robot_marie": {
@@ -2607,6 +2670,38 @@
    "taille": [
     148,
     156
+   ]
+  },
+  "usine_dents": {
+   "ancrage": "bas",
+   "tags": [
+    "usine",
+    "industrie",
+    "fabrication",
+    "production",
+    "relocalisation",
+    "made in france",
+    "emploi",
+    "cheminée",
+    "chimie",
+    "médicament"
+   ],
+   "origine": "édition du 2026-12-29, dessin « paracétamol »",
+   "utilisations": [
+    {
+     "date": "2026-12-29",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -78,
+    -126,
+    156,
+    126
+   ],
+   "taille": [
+    156,
+    126
    ]
   },
   "verre_eau": {

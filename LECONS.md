@@ -10,7 +10,7 @@ Comment ça marche :
 
 ## Choix des infos
 
-- 29/12 : sixième repli de smile hors fenêtre en décembre (bilan indien du 25/12, plus de 72 h) : aucune bonne nouvelle mesurable du 26/12 7 h au 29/12 7 h selon la rédaction et le relecteur faits. Fin d'année : les médias publient surtout des bilans de l'année. Question de la limite de 72 h reposée à Simon.
+- 29/12 : encore un repli de smile hors fenêtre (bilan indien du 25/12, plus de 72 h) : aucune bonne nouvelle mesurable du 26/12 7 h au 29/12 7 h selon la rédaction et le relecteur faits. Fin d'année : les médias publient surtout des bilans de l'année. Question de la limite de 72 h reposée à Simon.
 - 28/12 : encore un lundi sans smile mesurable dans les 72 h : repli sur le record de Curiosity (23/12). Le relecteur faits l'a bloqué en citant la limite de 72 h du doc du projet `just3-decisions.md` (5/12), que la procédure n'écrit pas et que les replis des 21, 22 et 26/12 ont déjà dépassée : à faire trancher par Simon (garder une limite stricte, ou accepter un repli signalé).
 - 26/12 : le lendemain de Noël, la fenêtre (25/12 7 h → 26/12 7 h) était presque vide en France et en smile. France tirée d'une annonce du 24/12 au soir (BHV, sortie juste après l'édition du 25/12), smile d'une annonce du 21/12 (mosaïque de Mieza), signalés à Simon. Les jours fériés, regarder dès le début la soirée de la veille et garder une réserve de smile.
 

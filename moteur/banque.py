@@ -913,6 +913,49 @@ def robot_martien(q=None):
     return b
 
 
+def usine_dents(q=None):
+    """Usine à toit en dents de scie (quatre dents, vitrages jaunes), cheminée à droite, porte de quai sombre à droite, 156 de large, 126 de haut. Ancrage : sol, milieu."""
+    q = _q(q, 'r')
+    mur, mur2, vitre, fonce = q['pale'], q['soft'], '#FFC93C', q['ink']
+    b = R(52, -122, 16, 70, mur2) + R(50, -126, 20, 7, fonce, 2) + R(52, -104, 16, 5, q['mid'])
+    b += R(-78, -58, 156, 58, mur)
+    b += ''.join(D(f'M{x} -58V-82L{x + 39} -58Z', mur) + D(f'M{x + 1.5} -60V-78L{x + 8} -74V-60Z', vitre) for x in (-78, -39, 0, 39))
+    b += ''.join(R(x, -44, 18, 14, mur2, 2) for x in (-66, -40, -14))
+    b += R(-78, -10, 156, 10, mur2) + R(40, -36, 30, 36, fonce, 2) + L('M44 -28H66M44 -20H66M44 -12H66', q['mid'], 1.6)
+    return b
+
+
+def phare_forteresse(q=None):
+    """Phare de pierre sur une forteresse côtière crénelée posée sur un rocher (type château du Morro), lanterne vitrée claire, 194 de large, 166 de haut. Ancrage : ligne de l'eau, milieu (le rocher descend de 6 : dessiner l'eau par-dessus)."""
+    q = _q(q, 'b')
+    roche, roche2, pierre, pierre2, fonce = '#7C8C99', '#5E6E7B', '#F2E6CF', '#D9C7A6', q['ink']
+    b = D('M-96 6L-86 -14L-60 -24L-20 -30L30 -30L70 -24L94 -10L98 6Z', roche) + D('M-96 6L-80 -6L-40 -12L10 -10L60 -14L98 6Z', roche2)
+    b += D('M-70 -26L-66 -56H48L54 -26Z', pierre) + R(-66, -62, 114, 6, pierre2)
+    b += ''.join(R(x, -70, 9, 8, pierre2) for x in range(-66, 10, 17))
+    b += ''.join(R(x, -46, 5, 9, fonce, 2) for x in (-50, -26, -2, 22))
+    b += D('M14 -62L20 -128H36L42 -62Z', pierre) + D('M30 -62L33 -128H36L42 -62Z', pierre2)
+    b += R(16, -134, 24, 6, fonce, 1) + R(19, -150, 18, 16, '#FFF6C9') + L('M19 -142H37M28 -150V-134', fonce, 1.4)
+    b += D('M17 -150L28 -160L39 -150Z', fonce)
+    return b
+
+
+def rangee_panneaux(q=None, cellule='#1F4E79'):
+    """Rangée de trois grands panneaux solaires inclinés (cadre blanc, six cellules bleues chacun, pieds avec traverse), 330 de large, 72 de haut. Ancrage : sol, milieu."""
+    k = _q(q, 'j')['ink']
+    b = ''
+    for dx in (-110, 0, 110):
+        BL, BR, TL = (dx - 48, -30), (dx + 40, -30), (dx - 34, -70)
+        pt = lambda u, v: (BL[0] + u * (BR[0] - BL[0]) + v * (TL[0] - BL[0]), BL[1] + v * (TL[1] - BL[1]))
+        b += D(f'M{dx - 52} -28L{dx - 37} -72H{dx + 58}L{dx + 43} -28Z', '#FFFFFF')
+        for i in range(3):
+            for j in range(2):
+                u0, u1, v0, v1 = i / 3 + .025, (i + 1) / 3 - .025, j / 2 + .05, (j + 1) / 2 - .05
+                pts = [pt(u0, v0), pt(u1, v0), pt(u1, v1), pt(u0, v1)]
+                b += D('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'Z', cellule)
+        b += L(f'M{dx - 30} -28V0M{dx + 24} -28V0M{dx - 30} -14H{dx + 24}', k, 3.2)
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.
