@@ -10,6 +10,7 @@ Comment ça marche :
 
 ## Choix des infos
 
+- 29/12 : sixième repli de smile hors fenêtre en décembre (bilan indien du 25/12, plus de 72 h) : aucune bonne nouvelle mesurable du 26/12 7 h au 29/12 7 h selon la rédaction et le relecteur faits. Fin d'année : les médias publient surtout des bilans de l'année. Question de la limite de 72 h reposée à Simon.
 - 28/12 : encore un lundi sans smile mesurable dans les 72 h : repli sur le record de Curiosity (23/12). Le relecteur faits l'a bloqué en citant la limite de 72 h du doc du projet `just3-decisions.md` (5/12), que la procédure n'écrit pas et que les replis des 21, 22 et 26/12 ont déjà dépassée : à faire trancher par Simon (garder une limite stricte, ou accepter un repli signalé).
 - 26/12 : le lendemain de Noël, la fenêtre (25/12 7 h → 26/12 7 h) était presque vide en France et en smile. France tirée d'une annonce du 24/12 au soir (BHV, sortie juste après l'édition du 25/12), smile d'une annonce du 21/12 (mosaïque de Mieza), signalés à Simon. Les jours fériés, regarder dès le début la soirée de la veille et garder une réserve de smile.
 
@@ -30,6 +31,7 @@ Comment ça marche :
 
 ## Faits
 
+- 29/12 : « contre des drones et des missiles cubains » laissait croire que des missiles avaient été visés : Trump parlait d'un programme. Et un « record » donné par le seul ministère qui publie le chiffre s'attribue (« selon New Delhi »). Une date annoncée par le gouvernement seul aussi (« selon Bercy »).
 - 28/12 : « Mistral les a chassés en quelques heures » : les sources disaient « accès contenu en quelques heures » (identifiants révoqués), et c'est la parole de Mistral seule. Ne pas transformer une mesure de l'entreprise en geste plus fort, et attribuer la durée.
 - 27/12 : rappel de l'Alpine A390 : 1 783 voitures selon les premiers articles (« en France »), 1 152 « en circulation » selon Renault à l'AFP. Un chiffre de rappel garde son périmètre (en circulation, vendues, en France) ; prendre celui que donnent les deux médias affichés.
 - 6/12 : un pourcentage doit garder son périmètre exact (« 90 % des maladies rares », pas « des maladies génétiques rares »). Et ne comparer que des mesures comparables : promesses de fin d'émission ≠ bilan définitif.
@@ -69,6 +71,7 @@ Comment ça marche :
 
 ## Écriture
 
+- 29/12 (vidéos) : l'accroche « ont frappé La Havane » étendait à toute la ville une frappe sur un chantier naval : pour une frappe militaire, l'accroche garde la cible exacte (« un site à La Havane »). Et « 51,7 GW d'énergies renouvelables » mélange puissance et énergie : écrire « GW de renouvelables » ou « de capacités ».
 - 23/12 (vidéos) : une accroche « Devine lequel » demande que la réponse soit écrite à l'écran juste après ; la slide disait « un gaz polluant » sans le nommer (dioxyde d'azote), le relecteur a bloqué. Si le mot à deviner n'est pas dans la phrase, prendre un autre type d'accroche.
 - 23/12 (faits) : « roughly halved » se traduit « environ de moitié », pas « presque » ; et un chiffre sur le NO2 du trafic ne vaut pas pour « la pollution » en général.
 - 22/12 (vidéos) : l'accroche finissait par « de » devant le mot géant « Une semaine » : « plus longs de UNE SEMAINE », élision ratée. Lire l'accroche et le mot géant d'un seul tenant ; devant une voyelle, changer le mot (« 7 jours »).

@@ -246,3 +246,12 @@ Modèle :
 - Publication : carrousels programmés à 8 h (Instagram, TikTok) vers 7 h 16 ; relevé du 25/12 noté dans TESTS.md ; les 8 publications du 27/12 sont bien parties (statut `sent`, vidéos v4 comprises) ; rotation : vidéos du 24/12 retirées de `reels/`
 - Leçon : « contenu » ≠ « chassés » ; voyants d'un sujet à faire clignoter par des trous (LECONS.md)
 - Vidéos : « Pourquoi ? » (question, 18 h, A Fresh Start), « Devine lequel » (devine, 19 h 30, Sunny Morning Pick 2), « Mistral » (affirmation, 21 h, Morning Briefing) ; relecteur 16, 17 et 13/20, puis une passe de correction (voyants des serveurs qui clignotent enfin, serveur plein dès l'ouverture ; accroche Monde au passé composé) ; étape de 7 h 16 à 7 h 29 ; 6 posts programmés, vidéos envoyées à Simon vers 7 h 29
+
+## 2026-12-29 (mardi) · Actu
+
+- Infos : FRANCE « Paracétamol » (principe actif français en pharmacie en juillet 2027, sans hausse pour le patient, Bercy, AFP du 28/12) · MONDE « Cuba » (frappes américaines sur un chantier naval de La Havane, lundi 28/12 vers 3 h locale) · LE SMILE « Solaire » (Inde : 51,7 GW de renouvelables de janvier à novembre, record selon le ministère, bilan PIB du 25/12, hors fenêtre, signalé)
+- Écartées de justesse : urgences saturées (F2), Gaza 75 000 morts (M2), Poutine et le missile finlandais (M3), sihek de Guam (S2, 22/12), solaire espagnol (S3, 21/12) ; aucun smile mesurable dans les 72 h
+- Relecteurs : faits BLOQUANT (« selon Bercy », « selon New Delhi », « contre des drones » → programme visé, pas de « par boîte ») · forme BLOQUANT (pronom sans antécédent, « Pourquoi ? » sans motif, « GW d'énergies ») · idée 8/7/6 · dessin 6/6/7 (fumée coupée, cargo d'hier, merlon mangé), puis 8/7,5/8 · corrigé
+- Publication : carrousels programmés à 8 h (Instagram, TikTok) vers 7 h 13 ; relevé du 26/12 noté dans TESTS.md (Monde 30 % regardé sur TikTok) ; les 8 publications du 28/12 sont bien parties (statut `sent`) ; rotation : vidéos du 25/12 retirées de `reels/`
+- Leçon : accroche qui étend une frappe ciblée à toute une ville ; « GW d'énergies » (puissance ≠ énergie) (LECONS.md)
+- Vidéos : « Quand ? » (question, 18 h, Morning Light), « Cuba » (affirmation, 19 h 30, Morning Fingerpicks), « 51,7 GW » (chiffre, 21 h, Sunny Café Groove) ; relecteur 17, 14 et 16/20, puis une passe de correction (accroche Monde « un site à La Havane », accroche France « du paracétamol à principe actif français », comprimés espacés, faisceau raccourci) ; étape de 7 h 14 à 7 h 27 ; 6 posts programmés, vidéos envoyées à Simon vers 7 h 27
