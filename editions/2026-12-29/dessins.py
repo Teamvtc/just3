@@ -23,7 +23,7 @@ def usine_dents(q):
 X_F, Y_F, S_F = 262, 150, 1.0
 # tapis roulant qui sort de la porte de quai (x 302 à 332) jusqu'au bord, avec des comprimés blancs sécables
 TAPIS = R(332, 132, 104, 6, '#3A0A22', 3) + L('M432 138V150', '#3A0A22', 3)
-COMPRIMES = """(()=>{let o='';for(let k=0;k<6;k++){const x=318+((t*22+k*22)%118);if(x<336||x>432)continue;const a=Math.min(1,(432-x)/10);o+=`<ellipse cx="${x.toFixed(1)}" cy="127" rx="8" ry="4.6" fill="#FFFFFF" opacity="${a.toFixed(2)}"/><path d="M${(x-4).toFixed(1)} 127H${(x+4).toFixed(1)}" stroke="#F2A9C6" stroke-width="1.4" opacity="${a.toFixed(2)}"/>`}return o})()"""
+COMPRIMES = """(()=>{let o='';for(let k=0;k<5;k++){const x=318+((t*22+k*23.6)%118);if(x<336||x>432)continue;const a=Math.min(1,(432-x)/10);o+=`<ellipse cx="${x.toFixed(1)}" cy="127" rx="8" ry="4.6" fill="#FFFFFF" opacity="${a.toFixed(2)}"/><path d="M${(x-4).toFixed(1)} 127H${(x+4).toFixed(1)}" stroke="#F2A9C6" stroke-width="1.4" opacity="${a.toFixed(2)}"/>`}return o})()"""
 COMPRIMES_FIXE = ''.join(f'<ellipse cx="{x}" cy="127" rx="8" ry="4.6" fill="#FFFFFF"/>' + L(f'M{x - 4} 127H{x + 4}', '#F2A9C6', 1.4) for x in (348, 372, 396, 420))
 FUMEE = """(()=>{let o='';for(let k=0;k<5;k++){const p=((t*0.32+k/5)%1);const x=322+p*34+Math.sin(t*1.3+k)*3;const y=24-p*40;const r=7+p*13;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#FFE9F2" opacity="${(0.55*(1-p)).toFixed(2)}"/>`}return o})()"""
 FUMEE_FIXE = C(326, 16, 8, '#FFE9F2', 'opacity=".5"')
@@ -46,7 +46,7 @@ def phare_forteresse(q):
 
 X_M, Y_M, S_M = 300, 150, 0.82
 LX, LY = X_M + 28 * S_M, Y_M - 142 * S_M     # centre de la lanterne
-FAISCEAU = """(()=>{const a=t*0.9;const c=Math.cos(a);const L=150*Math.abs(c)+20;const s=Math.sign(c)||1;const op=0.18+0.32*Math.abs(c);return `<path d="M%LX% %LY%L${(%LX%+s*L).toFixed(1)} ${(%LY%-14).toFixed(1)}L${(%LX%+s*L).toFixed(1)} ${(%LY%+14).toFixed(1)}Z" fill="#FFF6C9" opacity="${op.toFixed(2)}"/>`})()""".replace('%LX%', f'{LX:.1f}').replace('%LY%', f'{LY:.1f}')
+FAISCEAU = """(()=>{const a=t*0.9;const c=Math.cos(a);const L=132*Math.abs(c)+18;const s=Math.sign(c)||1;const op=0.18+0.32*Math.abs(c);return `<path d="M%LX% %LY%L${(%LX%+s*L).toFixed(1)} ${(%LY%-14).toFixed(1)}L${(%LX%+s*L).toFixed(1)} ${(%LY%+14).toFixed(1)}Z" fill="#FFF6C9" opacity="${op.toFixed(2)}"/>`})()""".replace('%LX%', f'{LX:.1f}').replace('%LY%', f'{LY:.1f}')
 FAISCEAU_FIXE = D(f'M{LX:.1f} {LY:.1f}L{LX - 120:.1f} {LY - 12:.1f}L{LX - 120:.1f} {LY + 12:.1f}Z', '#FFF6C9', 'opacity=".45"')
 NUAGES = """[[110,44,1],[420,86,0.8],[640,30,0.9]].map(([x,y,s],i)=>{const X=((x+t*5+700)%760)-110;return `<g transform="translate(${X.toFixed(1)} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="26" ry="10" fill="#FFFFFF"/><ellipse cx="16" cy="-6" rx="16" ry="10" fill="#FFFFFF"/></g>`}).join('')"""
 NUAGES_FIXE = G('<ellipse cx="0" cy="0" rx="26" ry="10" fill="#FFFFFF"/><ellipse cx="16" cy="-6" rx="16" ry="10" fill="#FFFFFF"/>', 470, 96, 0.8)

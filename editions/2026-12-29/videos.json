@@ -1,0 +1,29 @@
+[
+ {
+  "type": "question",
+  "ligne": "Du paracétamol à principe actif|français sera en pharmacie.",
+  "geant": "Quand ?",
+  "fort": "juillet 2027",
+  "mot2": "Concrètement",
+  "texte2": "Prix inchangé pour le patient. Les industriels qui utilisent ce principe actif toucheront 6 centimes de plus.",
+  "fort2": "Prix inchangé"
+ },
+ {
+  "type": "affirmation",
+  "ligne": "Des avions de chasse américains|ont frappé un site à La Havane.",
+  "geant": "Cuba",
+  "fort": "chantier naval",
+  "mot2": "Pourquoi ?",
+  "texte2": "Selon Trump, pour éliminer un programme de drones et missiles. Cuba parle de violation du droit international.",
+  "fort2": "Selon Trump"
+ },
+ {
+  "type": "chiffre",
+  "ligne": "En onze mois, l'Inde a ajouté|en capacités renouvelables :",
+  "geant": "51,7 GW",
+  "fort": "un record",
+  "mot2": "Comment ?",
+  "texte2": "Surtout grâce au solaire, qui représente plus de 80 % de ces nouvelles capacités.",
+  "fort2": "solaire"
+ }
+]
