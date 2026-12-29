@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-29",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Paracétamol",
+   "ic": "pills",
+   "s": "Le paracétamol au principe actif français arrivera en pharmacie en juillet 2027, selon Bercy.",
+   "q": "Concrètement",
+   "d": "Prix inchangé pour le patient. Les industriels qui utilisent ce principe actif toucheront 6 centimes de plus.",
+   "src": "AFP, Europe 1"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Cuba",
+   "ic": "drone",
+   "s": "Lundi, des avions de chasse américains ont frappé un chantier naval de La Havane, à Cuba.",
+   "q": "Pourquoi ?",
+   "d": "Selon Trump, pour éliminer un programme de drones et missiles. Cuba parle de violation du droit international.",
+   "src": "AP, Al Jazeera"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Solaire",
+   "ic": "solar-panel",
+   "s": "De janvier à novembre, l'Inde a installé 51,7 GW de renouvelables, un record selon New Delhi.",
+   "q": "Comment ?",
+   "d": "Surtout grâce au solaire, qui représente plus de 80 % de ces nouvelles capacités.",
+   "src": "Oilprice.com, ESG Times"
+  }
+ ]
+}

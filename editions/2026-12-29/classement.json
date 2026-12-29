@@ -1,0 +1,173 @@
+[
+ {
+  "sujet": "Le paracétamol au principe actif produit en France (Seqens, Roussillon) en pharmacie en juillet 2027, sans hausse pour le patient ; 80 % d'ici 2028 (Sébastien Martin, AFP, 28/12 15 h)",
+  "rubrique": "FRANCE",
+  "note": 66,
+  "retenu": true,
+  "sources": [
+   "Boursorama (AFP)",
+   "Europe 1",
+   "Swissinfo (Keystone-ATS/AFP)",
+   "Vivre villes",
+   "Lyon Décideurs",
+   "franceinfo (titre)",
+   "France 3 Régions (titre)"
+  ]
+ },
+ {
+  "sujet": "Urgences saturées par la grippe, la bronchiolite et le Covid, selon Samu-Urgences de France",
+  "rubrique": "FRANCE",
+  "note": 44,
+  "retenu": false,
+  "code": "F2",
+  "raison": "situation qui dure, pas un fait nouveau du jour",
+  "sources": [
+   "franceinfo (France Inter, via bulletin)",
+   "Santé publique France (bulletin du 23/12)"
+  ]
+ },
+ {
+  "sujet": "Sébastien Lecornu passera le réveillon en Guyane auprès des militaires contre l'orpaillage illégal",
+  "rubrique": "FRANCE",
+  "note": 30,
+  "retenu": false,
+  "code": "F3",
+  "raison": "annonce d'un déplacement, peu d'impact (déjà F3 hier)",
+  "sources": [
+   "BFMTV (bulletin)",
+   "20 Minutes (bulletin)"
+  ]
+ },
+ {
+  "sujet": "Déblocage anticipé du PER pour les parents d'un enfant handicapé ou gravement malade, en vigueur le 28/12",
+  "rubrique": "FRANCE",
+  "note": 34,
+  "retenu": false,
+  "raison": "décret du 22/12, déjà connu",
+  "sources": [
+   "Moneyvox (titre)",
+   "Fortuneo (AFP, titre)"
+  ]
+ },
+ {
+  "sujet": "Enfant tuée dans un manège à La Grande-Motte",
+  "rubrique": "FRANCE",
+  "note": 0,
+  "retenu": false,
+  "raison": "fait divers",
+  "sources": [
+   "franceinfo (bulletin)"
+  ]
+ },
+ {
+  "sujet": "Frappes américaines (F-35) sur le port de La Havane lundi vers 3 h, programme de drones et de missiles selon Trump ; Cuba rompt ses relations et saisit l'ONU",
+  "rubrique": "MONDE",
+  "note": 86,
+  "retenu": true,
+  "sources": [
+   "AP (PBS)",
+   "Al Jazeera",
+   "Boursorama (AFP)",
+   "Boursorama (Reuters, réactions)",
+   "CNBC (titre)",
+   "CBS (titre)"
+  ]
+ },
+ {
+  "sujet": "Gaza : le ministère de la Santé annonce 75 000 morts depuis octobre 2023",
+  "rubrique": "MONDE",
+  "note": 52,
+  "retenu": false,
+  "code": "M2",
+  "raison": "bilan d'une seule partie, moins neuf que Cuba",
+  "sources": [
+   "Morning Star"
+  ]
+ },
+ {
+  "sujet": "Poutine reconnaît que le missile abattu en Finlande était russe (« défaillance technique »), selon Stubb",
+  "rubrique": "MONDE",
+  "note": 48,
+  "retenu": false,
+  "code": "M3",
+  "raison": "Finlande déjà le 26/12 ; à confirmer par une deuxième source",
+  "sources": [
+   "Morning Star"
+  ]
+ },
+ {
+  "sujet": "Thaïlande : 25 sénateurs suspendus par la Cour suprême pour fraude présumée",
+  "rubrique": "MONDE",
+  "note": 30,
+  "retenu": false,
+  "raison": "impact limité, une source",
+  "sources": [
+   "Morning Star"
+  ]
+ },
+ {
+  "sujet": "Allemagne : effondrement d'un immeuble, deux morts et des disparus",
+  "rubrique": "MONDE",
+  "note": 20,
+  "retenu": false,
+  "raison": "fait divers, en cours",
+  "sources": [
+   "franceinfo (titre)"
+  ]
+ },
+ {
+  "sujet": "Inde : record de 51,69 GW de renouvelables installés de janvier à novembre 2026, dont 44,73 GW de solaire (bilan du ministère, PIB, 25/12 11 h 15 IST)",
+  "rubrique": "LE SMILE",
+  "note": 55,
+  "retenu": true,
+  "raison": "annonce du 25/12, hors fenêtre de 72 h : aucun smile mesurable dans la fenêtre, signalé à Simon",
+  "sources": [
+   "PIB (ministère indien)",
+   "Oilprice.com (28/12)",
+   "ESG Times (28/12)",
+   "ESG News (27/12)"
+  ]
+ },
+ {
+  "sujet": "Sihek (martin-chasseur de Guam) : 5 de plus relâchés à Palmyra, 14 à l'état sauvage (TNC et ZSL, 22/12)",
+  "rubrique": "LE SMILE",
+  "note": 45,
+  "retenu": false,
+  "code": "S2",
+  "raison": "annonce du 22/12, plus ancienne ; oiseau rare, une seule source lue",
+  "sources": [
+   "News Today World"
+  ]
+ },
+ {
+  "sujet": "Espagne : le solaire devient la première source d'électricité en 2026 (Red Eléctrica, 21/12)",
+  "rubrique": "LE SMILE",
+  "note": 42,
+  "retenu": false,
+  "code": "S3",
+  "raison": "annonce du 21/12 ; même thème que le smile retenu",
+  "sources": [
+   "Demócrata (Agencias)"
+  ]
+ },
+ {
+  "sujet": "Deux frères dégagent un skieur enseveli sous une avalanche en Savoie (24/12)",
+  "rubrique": "LE SMILE",
+  "note": 0,
+  "retenu": false,
+  "raison": "fait divers nominatif",
+  "sources": [
+   "Le Média Positif"
+  ]
+ },
+ {
+  "sujet": "Hippopotame nain né au zoo de Richmond (21/12)",
+  "rubrique": "LE SMILE",
+  "note": 25,
+  "retenu": false,
+  "raison": "naissance en zoo, pas un progrès mesurable ; 21/12",
+  "sources": [
+   "WJLA"
+  ]
+ }
+]
