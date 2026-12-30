@@ -150,3 +150,98 @@ V3 = Scene('j', fond=fond_s, sujet=fiole_portoir_v(P['j']), x=X_S, y=Y_S, s=S_S,
            vif=LIQ + '+' + BULLES + '+' + TUBES, fixe=LIQ_FIXE + BULLES_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
 
 SCENES = [V1, V2, V3]
+
+
+# ===== v2 des vidéos (Simon, 30/12 vers 9 h 55) : « cigarette mal faite », « un petit truc sur l'argent (le prix qui augmente) »,
+# « coffre moyennement fait », « éprouvettes à refaire (liquide le même dans chacune des trois et pile au niveau du truc qui les tient) ».
+
+# France : vraie cigarette (filtre liège moucheté, bague dorée, papier, braise et cendre) posée dans l'encoche d'un cendrier ;
+# à gauche, une pile de pièces qui grandit : une pièce tombe toutes les quelques secondes.
+def table_cendrier_v2(q):
+    """Table ronde de terrasse, cendrier à encoches et cigarette (le bout x 16 à 40 est un trou, dessiné dans `vif`) ; trou aussi pour la pile de pièces (x -62 à -38)."""
+    pale, soft, mid, ink = q['pale'], q['soft'], q['mid'], q['ink']
+    b = '<ellipse cx="0.0" cy="-2" rx="26" ry="5" fill="%s"/>' % ink + R(-4, -60, 8, 58, ink)
+    b += D('M-66 -62A66 13 0 0 0 66 -62V-56A66 13 0 0 1 -66 -56Z', mid)
+    import math
+    def trou(x0, x1, y0, y1, n=12):
+        """Trou dans le plateau : le rectangle (x0..x1, y0..y1) coupé par l'ellipse du plateau (sinon evenodd remplit ce qui dépasse)."""
+        xs = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
+        h = lambda x: 13 * math.sqrt(max(0.0, 1 - (x / 66) ** 2))
+        haut = [(x, max(y0, -62 - h(x))) for x in xs]
+        bas = [(x, min(y1, -62 + h(x))) for x in reversed(xs)]
+        return 'M' + 'L'.join(f'{x:.2f} {y:.2f}' for x, y in haut + bas) + 'Z'
+    b += D('M-66 -62A66 13 0 1 0 66 -62A66 13 0 1 0 -66 -62Z ' + trou(16, 41, -79, -69) + ' ' + trou(-62, -38, -76, -55), pale, 'fill-rule="evenodd"')
+    # cendrier : socle, rebord, cuvette, deux encoches
+    b += '<ellipse cx="-6" cy="-64" rx="25" ry="7.5" fill="%s"/>' % mid + '<ellipse cx="-6" cy="-67" rx="25" ry="7.5" fill="%s"/>' % soft
+    b += '<ellipse cx="-6" cy="-68" rx="18" ry="4.8" fill="%s"/>' % mid + '<ellipse cx="-6" cy="-67.4" rx="14" ry="3.2" fill="%s"/>' % ink
+    b += R(13, -71, 6, 4, mid, 1) + R(-31, -71, 6, 4, mid, 1)
+    # cigarette : filtre (liège moucheté), bague dorée, papier
+    b += R(-30, -78, 17, 8, '#E39A3B', 1.4) + ''.join(C(x, y, 0.9, '#B8742A') for x, y in ((-27, -76), (-23, -73), (-19, -76.5), (-16, -72.5), (-25, -71.5), (-20, -74)))
+    b += R(-13.5, -78, 2, 8, '#F2C14E') + R(-11.5, -78, 28, 8, '#FFFFFF') + L('M-11 -70.6H16', '#E6D9DF', 1.2)
+    return b
+
+PIECES = """(()=>{const F=(FIN||18.6);const X=(x)=>(%X0%+%S%*x);const Y=(y)=>(%Y0%+%S%*y);const S=%S%;
+let o=`<ellipse cx="${X(0).toFixed(1)}" cy="${Y(-62).toFixed(1)}" rx="${(66*S).toFixed(1)}" ry="${(13*S).toFixed(1)}" fill="%PALE%"/>`;
+const u=4*Math.min(t,F-0.01)/F;const n=3+Math.floor(u);const ph=u-Math.floor(u);
+const piece=(cx,yb)=>`<rect x="${X(cx-9).toFixed(1)}" y="${Y(yb-3.6).toFixed(1)}" width="${(18*S).toFixed(1)}" height="${(3.6*S).toFixed(1)}" fill="#C9962E"/><ellipse cx="${X(cx).toFixed(1)}" cy="${Y(yb).toFixed(1)}" rx="${(9*S).toFixed(1)}" ry="${(2.6*S).toFixed(1)}" fill="#C9962E"/><ellipse cx="${X(cx).toFixed(1)}" cy="${Y(yb-3.6).toFixed(1)}" rx="${(9*S).toFixed(1)}" ry="${(2.6*S).toFixed(1)}" fill="#F2C14E"/><ellipse cx="${X(cx).toFixed(1)}" cy="${Y(yb-3.6).toFixed(1)}" rx="${(5.5*S).toFixed(1)}" ry="${(1.4*S).toFixed(1)}" fill="#FFE08A"/>`;
+for(let k=0;k<n;k++){o+=piece(-50,-58-k*3.6)}
+if(t<F-0.3){const p=Math.min(1,ph/0.35);const yb=-58-n*3.6;const y=yb-60*(1-p*p);if(p<1||ph<0.5){o+=piece(-50,y)}}
+return o})()""".replace('%X0%', f'{X_F}').replace('%Y0%', f'{Y_F}').replace('%S%', f'{S_F}').replace('%PALE%', P['r']['pale']).replace('\n', '')
+BRULE2 = """(()=>{const F=(FIN||18.6);const e=38-12*Math.min(1,t/F);const X=(x)=>(%X0%+%S%*x).toFixed(1);const Y=(y)=>(%Y0%+%S%*y).toFixed(1);const a=0.55+0.45*Math.abs(Math.sin(t*2.1));
+let o=`<rect x="${X(16)}" y="${Y(-78)}" width="${(%S%*(e-16)).toFixed(1)}" height="${(%S%*8).toFixed(1)}" fill="#FFFFFF"/>`;
+o+=`<path d="M${X(16)} ${Y(-70.6)}H${X(e)}" stroke="#E6D9DF" stroke-width="1.8"/>`;
+o+=`<rect x="${X(e)}" y="${Y(-78)}" width="${(%S%*(40-e)).toFixed(1)}" height="${(%S%*8).toFixed(1)}" rx="${(%S%*2.5).toFixed(1)}" fill="#8E8A8C"/>`;
+o+=`<path d="M${X(Math.min(e+3,38))} ${Y(-76)}H${X(Math.min(e+7,38.5))}M${X(Math.min(e+5,38))} ${Y(-73)}H${X(Math.min(e+9,38.5))}" stroke="#B9B4B6" stroke-width="1.6"/>`;
+o+=`<rect x="${X(e-1)}" y="${Y(-78)}" width="${(%S%*2.6).toFixed(1)}" height="${(%S%*8).toFixed(1)}" fill="#FF6A3D" opacity="${a.toFixed(2)}"/><circle cx="${X(e)}" cy="${Y(-74)}" r="8" fill="#FF6A3D" opacity="${(a*0.3).toFixed(2)}"/>`;
+for(let k=0;k<6;k++){const p=((t*0.28+k/6)%1);const x=%X0%+%S%*(e+2)+p*26+Math.sin(t*1.6+k*1.9)*6*p;const y=%Y0%+%S%*(-80)-p*34;const r=2.5+p*6;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#FFE9F2" opacity="${(0.6*(1-p)).toFixed(2)}"/>`}
+return o})()""".replace('%X0%', f'{X_F}').replace('%Y0%', f'{Y_F}').replace('%S%', f'{S_F}').replace('\n', '')
+W1 = Scene('r', fond=fond_f, sujet=table_cendrier_v2(P['r']), x=X_F, y=Y_F, s=S_F, haut=92, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe',
+           vif=ETOILES + '+' + PIECES + '+' + BRULE2, fixe=ETOILES_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.35)
+
+
+# Monde : coffre en volume (dessus et côté), cadre biseauté autour de l'ouverture, étagères, pieds ;
+# la porte, épaisse, montre sa face intérieure (panneau, trois pênes), et s'ouvre peu à peu.
+def coffre_v2(q):
+    """Coffre-fort en volume, 140 de large, 132 de haut ; l'ouverture (x -44 à 44, y -104 à -24) est un trou éclairé dans `vif`, porte dans `vif`. Ancrage : sol, milieu de la face."""
+    face, cote, dessus, biseau, ink = '#2F5D80', '#1F4563', '#4A86B0', '#3E78A3', q['ink']
+    b = D('M-56 -116L-42 -126H70L56 -116Z', dessus) + D('M56 -116L70 -126V-20L56 -10Z', cote)
+    b += D('M-50 -116H50A6 6 0 0 1 56 -110V-16A6 6 0 0 1 50 -10H-50A6 6 0 0 1 -56 -16V-110A6 6 0 0 1 -50 -116Z M-44 -104V-24H44V-104Z', face, 'fill-rule="evenodd"')
+    b += D('M-50 -110H50V-16H-50Z M-44 -104V-24H44V-104Z', biseau, 'fill-rule="evenodd"')                      # cadre biseauté
+    b += R(-48, -10, 16, 8, ink, 2) + R(32, -10, 16, 8, ink, 2) + D('M56 -10L70 -20V-14L62 -6Z', ink)          # pieds
+    b += R(-59, -100, 5, 14, ink, 1.5) + R(-59, -40, 5, 14, ink, 1.5)                                          # charnières
+    return b
+
+INT2 = (lambda X0, Y0, S: f'<rect x="{X0 - 44 * S:.1f}" y="{Y0 - 104 * S:.1f}" width="{88 * S:.1f}" height="{80 * S:.1f}" fill="#FFF6C9"/>'
+        f'<rect x="{X0 - 44 * S:.1f}" y="{Y0 - 66 * S:.1f}" width="{88 * S:.1f}" height="{3 * S:.1f}" fill="#E3C94F"/>'
+        f'<rect x="{X0 - 30 * S:.1f}" y="{Y0 - 36 * S:.1f}" width="{30 * S:.1f}" height="{12 * S:.1f}" fill="#F2E3A0"/>'
+        f'<rect x="{X0 - 28 * S:.1f}" y="{Y0 - 40 * S:.1f}" width="{26 * S:.1f}" height="{4 * S:.1f}" fill="#E8D27C"/>')(X_M, Y_M, S_M)
+LUEUR2 = """(()=>{const a=0.85+0.15*Math.sin(t*2.4);return `<g opacity="${a.toFixed(2)}">%I%</g>`})()""".replace('%I%', INT2)
+PORTE2 = """(()=>{const F=(FIN||21);const th=(96+34*Math.min(1,t/F)+3*Math.sin(t*2.2))*Math.PI/180;const c=-Math.cos(th),s=Math.sin(th);const X=(x)=>(%X0%+%S%*x).toFixed(1);const Y=(y)=>(%Y0%+%S%*y).toFixed(1);
+const W=106,E=12;const xa=-56,xb=-56-W*c;const yt=-116-10*s*c*2,yb=-10+8*s*c*2;const xe=xb-E*s*0.5;
+let o=`<path d="M${X(xa)} ${Y(-116)}L${X(xb)} ${Y(yt)}V${Y(yb)}L${X(xa)} ${Y(-10)}Z" fill="#3E78A3"/>`;
+const m=(f,y0,y1)=>[xa+(xb-xa)*f,y0+(y1-y0)*f];const p1=m(0.14,-116,yt),p2=m(0.86,-116,yt),p3=m(0.86,-10,yb),p4=m(0.14,-10,yb);
+o+=`<path d="M${X(p1[0])} ${Y(p1[1]+12)}L${X(p2[0])} ${Y(p2[1]+12)}L${X(p3[0])} ${Y(p3[1]-12)}L${X(p4[0])} ${Y(p4[1]-12)}Z" fill="#35698F"/>`;
+o+=`<path d="M${X(xb)} ${Y(yt)}L${X(xe)} ${Y(yt+3)}V${Y(yb-3)}L${X(xb)} ${Y(yb)}Z" fill="#1F4563"/>`;
+for(const f of [0.25,0.5,0.75]){const a=m(0.2,-116+(106*f),yt+(yb-yt)*f),b2=m(0.92,-116+(106*f),yt+(yb-yt)*f);o+=`<path d="M${X(a[0])} ${Y(a[1])}L${X(b2[0])} ${Y(b2[1])}" stroke="#C9D6E0" stroke-width="${(%S%*5).toFixed(1)}" stroke-linecap="round"/>`}
+return o})()""".replace('%X0%', f'{X_M}').replace('%Y0%', f'{Y_M}').replace('%S%', f'{S_M}').replace('\n', '')
+W2 = Scene('b', fond=fond_m, sujet=coffre_v2(P['b']), x=X_M, y=Y_M, s=S_M, haut=128, bas='#E3F4FF', entree='grandit', mystere='ombre', vie='fixe',
+           vif=NUAGES + '+' + LUEUR2 + '+' + CARRES + '+' + PORTE2, fixe=NUAGES_FIXE + INT2, eclat=(), cx=300, sol=150, ysol=740, z1=1.3)
+
+
+# Le smile : éprouvettes plus hautes, trois niveaux de liquide différents, tous nettement au-dessus du portoir.
+def fiole_portoir_v2(q):
+    """fiole_portoir sans les éprouvettes ; portoir plus bas (barre du haut à y -34), éprouvettes dessinées derrière, dans `vif`."""
+    verre, ink = '#FFFFFF', q['ink']
+    b = D('M-12 -116H12V-112H8V-74L46 -8A6 6 0 0 1 41 0H-41A6 6 0 0 1 -46 -8L-8 -74V-112H-12Z M-36 -10H36L12 -48H-12Z', verre, 'fill-rule="evenodd" opacity=".95"')
+    b += L('M-4 -104V-80', '#FFF6C9', 2.4)
+    b += R(66, -34, 92, 8, ink, 2) + R(70, -8, 84, 8, ink, 2) + L('M72 -26V-8M152 -26V-8', ink, 3)
+    return b
+
+TUBES2 = """[[84,'#F2709C',0,-80],[110,'#3DBE8B',1,-58],[136,'#4FA9CF',2,-70]].map(([x,c,i,h])=>{const d=-8*Math.max(0,Math.sin(t*2.4-i*1.3));const X=%X0%+x;const Y=%Y0%+d;const w=1.2*Math.sin(t*3+i);
+return `<rect x="${(X-6.5).toFixed(1)}" y="${(Y-100).toFixed(1)}" width="13" height="90" rx="6.5" fill="#FFFFFF"/><rect x="${(X-8).toFixed(1)}" y="${(Y-102).toFixed(1)}" width="16" height="4" rx="2" fill="#FFFFFF"/>`
++`<path d="M${(X-4.8).toFixed(1)} ${(Y+h).toFixed(1)}Q${X.toFixed(1)} ${(Y+h+2+w).toFixed(1)} ${(X+4.8).toFixed(1)} ${(Y+h).toFixed(1)}V${(Y-16).toFixed(1)}A4.8 4.8 0 0 1 ${(X-4.8).toFixed(1)} ${(Y-16).toFixed(1)}Z" fill="${c}"/>`
++`<path d="M${(X-2.6).toFixed(1)} ${(Y-94).toFixed(1)}V${(Y-60).toFixed(1)}" stroke="#FFFBE6" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`}).join('')""".replace('%X0%', f'{X_S}').replace('%Y0%', f'{Y_S}').replace('\n', '')
+W3 = Scene('j', fond=fond_s, sujet=fiole_portoir_v2(P['j']), x=X_S, y=Y_S, s=S_S, haut=118, bas='#C99A5B', entree='grandit', mystere='ombre', vie='fixe',
+           vif=LIQ + '+' + BULLES + '+' + TUBES2, fixe=LIQ_FIXE + BULLES_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
+
+SCENES = [W1, W2, W3]
