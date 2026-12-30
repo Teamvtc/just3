@@ -1,0 +1,48 @@
+[
+ [
+  {
+   "media": "Service-public.fr",
+   "titre": "Ce que change l'arrêté du 25 novembre sur le prix du tabac en 2027",
+   "url": "https://www.service-public.gouv.fr/particuliers/actualites/A16993?lang=fr"
+  },
+  {
+   "media": "Économie Matin",
+   "titre": "Les prix de novembre et de janvier comparés, et ce que la hausse coûte par mois",
+   "url": "https://www.economiematin.fr/prix-tabac-janvier-2027-budget-mensuel"
+  }
+ ],
+ [
+  {
+   "media": "Google",
+   "titre": "Le compte rendu de Google sur l'intrusion dans son environnement de test",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "anglais": true
+  },
+  {
+   "media": "The Next Web",
+   "titre": "Code ou poids du modèle : pourquoi la nature de ce qui a été volé compte",
+   "url": "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach",
+   "anglais": true
+  },
+  {
+   "media": "ABC News (Australie)",
+   "titre": "Ce que l'on sait du vol, et ce que Google n'a pas encore dit",
+   "url": "https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416",
+   "anglais": true
+  }
+ ],
+ [
+  {
+   "media": "FDA",
+   "titre": "La liste officielle des nouveaux médicaments autorisés en 2026",
+   "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+   "anglais": true
+  },
+  {
+   "media": "Becker's Hospital Review",
+   "titre": "Le nouveau record d'autorisations, comparé à celui de 2018",
+   "url": "https://www.beckershospitalreview.com/pharmacy/fda-approves-record-number-of-new-drugs-in-2026/",
+   "anglais": true
+  }
+ ]
+]
