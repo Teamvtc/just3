@@ -245,3 +245,77 @@ W3 = Scene('j', fond=fond_s, sujet=fiole_portoir_v2(P['j']), x=X_S, y=Y_S, s=S_S
            vif=LIQ + '+' + BULLES + '+' + TUBES2, fixe=LIQ_FIXE + BULLES_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
 
 SCENES = [W1, W2, W3]
+
+
+# ===== v3 (Simon, 30/12 vers 10 h 15) : « le coffre est toujours mal fait avec la porte, on comprend pas très bien que c'est un coffre-fort »,
+# « fermé, avec la grosse molette » ; « la cigarette est extrêmement mal faite, au pire fais un paquet de cigarettes » ; « la table aussi », « les pièces aussi ».
+
+# France : un paquet de cigarettes neutre (brun olive, panneau blanc) posé sur un comptoir, couvercle ouvert ; une cigarette remonte peu à peu ;
+# à droite, une pile de pièces bicolores (anneau argent, cœur doré, tranche striée) qui grandit.
+SOL_F3 = '#5A2240'
+fond_f3 = D('M0 132Q150 122 300 128T540 124V176H0Z', '#9E4570') + R(0, 146, 540, 30, SOL_F3) + R(0, 142, 540, 6, '#E7B9CF') + R(0, 148, 540, 2, '#B25C86')
+
+def paquet_face(q):
+    """Paquet de cigarettes vu de trois quarts, sans couvercle (couvercle et cigarettes dans `vif`, derrière le bord du haut) : face 66 × 92, côté 14. Ancrage : sol, milieu de la face."""
+    face, cote, bande, panneau, ink = '#5E5142', '#463B2F', '#6F6151', '#F4EFE8', q['ink']
+    b = D('M33 0L47 -7V-99L33 -92Z', cote)
+    b += R(-33, -92, 66, 92, face, 2)
+    b += R(-33, -92, 66, 16, bande, 2) + L('M-33 -76H33', '#4A3F33', 1.4)          # haut du paquet (partie du couvercle restée en façade)
+    b += R(-25, -64, 50, 40, panneau, 2) + R(-25, -64, 50, 6, '#E2DACE', 2)       # panneau clair, sans texte
+    return b
+
+X_F3, Y_F3, S_F3 = 270, 146, 1.0
+PAQ = """(()=>{const F=(FIN||18.6);const X=(x)=>(%X0%+%S%*x).toFixed(1);const Y=(y)=>(%Y0%+%S%*y).toFixed(1);
+let o=`<path d="M${X(-33)} ${Y(-92)}L${X(-28)} ${Y(-128)}H${X(46)}L${X(47)} ${Y(-99)}L${X(33)} ${Y(-92)}Z" fill="#5E5142"/>`;
+o+=`<path d="M${X(-30)} ${Y(-94)}L${X(-26)} ${Y(-124)}H${X(42)}L${X(43)} ${Y(-98)}Z" fill="#EFE6D6"/>`;
+o+=`<path d="M${X(-33)} ${Y(-92)}L${X(-29)} ${Y(-98)}H${X(43)}L${X(47)} ${Y(-99)}L${X(33)} ${Y(-92)}Z" fill="#D9B45A"/>`;
+const u=Math.min(1,t/F);
+[[-21,0],[-7,1],[7,0],[21,0]].forEach(([x,m],i)=>{const top=-104-(m?26*u:0)-(i%2)*1.5;
+o+=`<rect x="${X(x-6.5)}" y="${Y(top)}" width="${(%S%*13).toFixed(1)}" height="${(%S%*(-92-top+20)).toFixed(1)}" rx="${(%S%*3).toFixed(1)}" fill="${m?'#FFFFFF':'#E39A3B'}"/>`;
+o+=`<rect x="${X(x-6.5)}" y="${Y(top)}" width="${(%S%*13).toFixed(1)}" height="${(%S%*12).toFixed(1)}" rx="${(%S%*3).toFixed(1)}" fill="#E39A3B"/>`;
+o+=`<ellipse cx="${X(x)}" cy="${Y(top+2.6)}" rx="${(%S%*6.5).toFixed(1)}" ry="${(%S%*2.6).toFixed(1)}" fill="#F3C27A"/><ellipse cx="${X(x)}" cy="${Y(top+2.6)}" rx="${(%S%*4.4).toFixed(1)}" ry="${(%S%*1.6).toFixed(1)}" fill="#FBE3B8"/><circle cx="${X(x-2.5)}" cy="${Y(top+7)}" r="${(%S%*1).toFixed(1)}" fill="#B8742A"/><circle cx="${X(x+2.5)}" cy="${Y(top+10)}" r="${(%S%*1).toFixed(1)}" fill="#B8742A"/>`;
+if(m)o+=`<rect x="${X(x-6.5)}" y="${Y(top+12)}" width="${(%S%*13).toFixed(1)}" height="${(%S%*2).toFixed(1)}" fill="#F2C14E"/>`;});
+return o})()""".replace('%X0%', f'{X_F3}').replace('%Y0%', f'{Y_F3}').replace('%S%', f'{S_F3}').replace('\n', '')
+PIECES3 = """(()=>{const F=(FIN||18.6);const cx0=%X0%+%S%*88,y0=%Y0%;const S=%S%;const R=19*S,RY=5.6*S,H=4*S;
+const piece=(y,dx)=>{const cx=cx0+dx;let p=`<rect x="${(cx-R).toFixed(1)}" y="${(y-H).toFixed(1)}" width="${(2*R).toFixed(1)}" height="${H.toFixed(1)}" fill="#B3B9C0"/><ellipse cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" rx="${R.toFixed(1)}" ry="${RY.toFixed(1)}" fill="#B3B9C0"/>`;
+for(let k=-14;k<=14;k+=3)p+=`<path d="M${(cx+k*S).toFixed(1)} ${(y-H+Math.sqrt(Math.max(0,1-(k*S/R)**2))*RY).toFixed(1)}v${(H*0.9).toFixed(1)}" stroke="#949BA3" stroke-width="0.9"/>`;
+p+=`<path d="M${(cx-R).toFixed(1)} ${y.toFixed(1)}A${R.toFixed(1)} ${RY.toFixed(1)} 0 0 0 ${(cx+R).toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#7E858D" stroke-width="1"/>`;
+p+=`<ellipse cx="${cx.toFixed(1)}" cy="${(y-H).toFixed(1)}" rx="${R.toFixed(1)}" ry="${RY.toFixed(1)}" fill="#DCDFE3"/><ellipse cx="${cx.toFixed(1)}" cy="${(y-H).toFixed(1)}" rx="${(R*0.62).toFixed(1)}" ry="${(RY*0.62).toFixed(1)}" fill="#E5B44A"/><ellipse cx="${(cx-1.5*S).toFixed(1)}" cy="${(y-H-0.6*S).toFixed(1)}" rx="${(R*0.3).toFixed(1)}" ry="${(RY*0.25).toFixed(1)}" fill="#F7D98A"/>`;return p};
+const J=[0,0.8,-0.6,0.5,-0.4,0.7,-0.5,0.3];
+const u=4*Math.min(t,F-0.01)/F;const n=2+Math.floor(u);const ph=u-Math.floor(u);let o='';
+for(let k=0;k<n;k++)o+=piece(y0-k*H,J[k]*S);
+if(t<F-0.4){const p=Math.min(1,ph/0.3);const yt=y0-n*H;let y=yt-70*S*(1-p*p);if(p>=1){const b=(ph-0.3)/0.15;if(b<1)y=yt-5*S*Math.sin(Math.PI*b);}o+=piece(y,J[n%8]*S);}
+return o})()""".replace('%X0%', f'{X_F3}').replace('%Y0%', f'{Y_F3}').replace('%S%', f'{S_F3}').replace('\n', '')
+F3 = Scene('r', fond=fond_f3, sujet=paquet_face(P['r']), x=X_F3, y=Y_F3, s=S_F3, haut=130, bas=SOL_F3, entree='grandit', mystere='ombre', vie='fixe',
+           vif=ETOILES + '+' + PAQ + '+' + PIECES3, fixe=ETOILES_FIXE, eclat=(), cx=300, sol=146, ysol=745, z1=1.3)
+
+
+# Monde : coffre-fort FERMÉ, en volume, avec sa grosse molette à chiffres qui tourne et son volant à trois branches ;
+# un filet de lumière sort de la fente de la porte, et des petits carrés lumineux s'en échappent.
+def coffre_ferme(q):
+    """Coffre-fort fermé en volume (dessus, côté, porte en relief, charnières, pieds), trous pour la molette (-12, -62, r 21), le volant (28, -62, r 15) et la fente de la porte (x 47 à 49), dessinés dans `vif`. 126 de large, 126 de haut. Ancrage : sol, milieu de la face."""
+    face, cote, dessus, porte, ink = '#2F5D80', '#1F4563', '#4A86B0', '#3E78A3', q['ink']
+    circ = lambda cx, cy, r: f'M{cx - r} {cy}A{r} {r} 0 1 0 {cx + r} {cy}A{r} {r} 0 1 0 {cx - r} {cy}Z'
+    b = D('M-56 -116L-44 -126H68L56 -116Z', dessus) + D('M56 -116L68 -126V-20L56 -10Z', cote)
+    b += D('M-50 -116H50A6 6 0 0 1 56 -110V-16A6 6 0 0 1 50 -10H-50A6 6 0 0 1 -56 -16V-110A6 6 0 0 1 -50 -116Z M47 -106H49V-20H47Z ' + circ(-12, -62, 21) + ' ' + circ(28, -62, 15), face, 'fill-rule="evenodd"')
+    b += D('M-44 -106H47V-20H-44Z ' + circ(-12, -62, 21) + ' ' + circ(28, -62, 15), porte, 'fill-rule="evenodd"')
+    b += L('M-44 -106H47', '#5B97C2', 2) + L('M-44 -106V-20', '#5B97C2', 2)                                      # arête éclairée de la porte
+    b += D('M-12 -88L-16 -94H-8Z', '#FFFFFF')                                                                     # repère de la molette
+    b += R(-60, -98, 6, 16, ink, 2) + R(-60, -44, 6, 16, ink, 2)                                                  # charnières
+    b += R(-48, -10, 16, 8, ink, 2) + R(32, -10, 16, 8, ink, 2) + D('M56 -10L68 -20V-14L62 -6Z', ink)              # pieds
+    return b
+
+MOLETTE = """(()=>{const X=%X0%,Y=%Y0%,S=%S%;const a=60*Math.sin(t*0.9)+25*Math.sin(t*2.3);const b=t*25;
+const mx=X-12*S,my=Y-62*S,vx=X+28*S,vy=Y-62*S;
+let o=`<rect x="${(X+46*S).toFixed(1)}" y="${(Y-107*S).toFixed(1)}" width="${(4*S).toFixed(1)}" height="${(88*S).toFixed(1)}" fill="#FFE27A" opacity="${(0.75+0.25*Math.sin(t*3)).toFixed(2)}"/>`;
+o+=`<circle cx="${mx}" cy="${my}" r="${(21*S).toFixed(1)}" fill="#1F4563"/><g transform="translate(${mx} ${my}) rotate(${a.toFixed(1)})"><circle r="${(18.5*S).toFixed(1)}" fill="#D6E3EC"/>`;
+for(let k=0;k<24;k++){const L=k%6==0?6:3;o+=`<path d="M0 ${(-18*S).toFixed(1)}v${(L*S).toFixed(1)}" stroke="#2F5D80" stroke-width="${k%6==0?1.8:1}" transform="rotate(${k*15})"/>`}
+o+=`<circle r="${(9*S).toFixed(1)}" fill="#9DB4C6"/><circle r="${(5*S).toFixed(1)}" fill="#5C7A90"/><path d="M0 ${(-9*S).toFixed(1)}V${(-4*S).toFixed(1)}" stroke="#FFFFFF" stroke-width="1.8"/></g>`;
+o+=`<circle cx="${vx}" cy="${vy}" r="${(15*S).toFixed(1)}" fill="#1F4563"/><g transform="translate(${vx} ${vy}) rotate(${b.toFixed(1)})">`;
+for(let k=0;k<3;k++){o+=`<g transform="rotate(${k*120})"><path d="M0 0V${(-11*S).toFixed(1)}" stroke="#C9D6E0" stroke-width="${(3.4*S).toFixed(1)}" stroke-linecap="round"/><circle cy="${(-12*S).toFixed(1)}" r="${(2.8*S).toFixed(1)}" fill="#E8EEF2"/></g>`}
+o+=`<circle r="${(4.5*S).toFixed(1)}" fill="#C9D6E0"/></g>`;return o})()""".replace('%X0%', f'{X_M}').replace('%Y0%', f'{Y_M}').replace('%S%', f'{S_M}').replace('\n', '')
+CARRES3 = """(()=>{let o='';for(let k=0;k<9;k++){const p=((t*0.2+k/9)%1);const x=%X%+p*150+Math.sin(k*2.3)*6;const y=%Y%-p*30+Math.sin(t*1.3+k)*5;const c=(k%3==0)?'#FFC93C':(k%3==1?'#FFFFFF':'#BFE6FF');const a=Math.min(1,p*6)*(1-p);o+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="6" height="6" rx="1.5" fill="${c}" opacity="${a.toFixed(2)}"/>`}return o})()""".replace('%X%', f'{X_M + 58 * S_M:.1f}').replace('%Y%', f'{Y_M - 70 * S_M:.1f}')
+M3 = Scene('b', fond=fond_m, sujet=coffre_ferme(P['b']), x=X_M, y=Y_M, s=S_M, haut=128, bas='#E3F4FF', entree='grandit', mystere='ombre', vie='fixe',
+           vif=NUAGES + '+' + MOLETTE + '+' + CARRES3, fixe=NUAGES_FIXE, eclat=(), cx=300, sol=150, ysol=740, z1=1.3)
+
+SCENES = [F3, M3, W3]
