@@ -956,6 +956,43 @@ def rangee_panneaux(q=None, cellule='#1F4E79'):
     return b
 
 
+def table_cendrier(q=None):
+    """Table ronde de terrasse à pied central, cendrier et cigarette posée sur le bord (sans chaise), 132 de large, 76 de haut. Ancrage : sol, milieu de la table."""
+    q = _q(q, 'r')
+    pale, soft, mid, ink = q['pale'], q['soft'], q['mid'], q['ink']
+    b = '<ellipse cx="0.0" cy="-2" rx="26" ry="5" fill="%s"/>' % ink + R(-4, -60, 8, 58, ink)
+    b += D('M-66 -62A66 13 0 0 0 66 -62V-56A66 13 0 0 1 -66 -56Z', mid)
+    b += '<ellipse cx="0.0" cy="-62" rx="66" ry="13" fill="%s"/>' % pale
+    b += '<ellipse cx="-8" cy="-66" rx="22" ry="6.5" fill="%s"/>' % soft + '<ellipse cx="-8" cy="-67" rx="15" ry="4" fill="%s"/>' % mid
+    b += R(-24, -76, 13, 7, '#E8A23A', 2) + R(-11, -76, 42, 7, '#FFFFFF', 1.5) + R(29, -76, 4, 7, '#9A9A9A', 1)
+    return b
+
+
+def coffre_ouvert(q=None):
+    """Coffre-fort carré à porte entrouverte (charnières à gauche, porte vue de biais avec molette et poignée), sur quatre pieds courts ; l'intérieur est un trou (poser une lueur derrière). 156 de large, 112 de haut. Ancrage : sol, milieu du coffre."""
+    q = _q(q, 'b')
+    corps, corps2, ink, mid = '#2F5D80', '#244B69', q['ink'], q['mid']
+    b = D('M-52 -112H52A6 6 0 0 1 58 -106V-12A6 6 0 0 1 52 -6H-52A6 6 0 0 1 -58 -12V-106A6 6 0 0 1 -52 -112Z M-44 -100V-18H44V-100Z', corps, 'fill-rule="evenodd"')
+    b += R(-58, -24, 116, 4, corps2) + R(-50, -6, 12, 6, ink, 2) + R(38, -6, 12, 6, ink, 2)
+    b += D('M-44 -100L-92 -110V-6L-44 -18Z', '#3E78A3') + D('M-92 -110L-98 -108V-8L-92 -6Z', corps2)
+    b += C(-68, -60, 11, '#D6EEFF') + C(-68, -60, 7, mid) + L('M-68 -71V-66M-68 -54V-49M-79 -60H-74M-62 -60H-57', ink, 1.6)
+    b += L('M-82 -36L-80 -24', '#D6EEFF', 3.2) + R(-46, -96, 4, 8, ink, 1) + R(-46, -30, 4, 8, ink, 1)
+    return b
+
+
+def fiole_portoir(q=None, liquide='#3DBE8B'):
+    """Fiole conique de laboratoire (erlenmeyer, verre blanc, liquide coloré) et portoir à trois éprouvettes colorées à droite, 204 de large, 116 de haut. Ancrage : sol, milieu de la fiole."""
+    q = _q(q, 'j')
+    verre, ink = '#FFFFFF', q['ink']
+    b = D('M-12 -116H12V-112H8V-74L46 -8A6 6 0 0 1 41 0H-41A6 6 0 0 1 -46 -8L-8 -74V-112H-12Z M-36 -10H36L12 -48H-12Z', verre, 'fill-rule="evenodd" opacity=".95"')
+    b += D('M-36 -10H36L12 -47H-12Z', liquide) + ''.join(C(dx, -dy, r, '#BFF2DA', 'opacity=".85"') for dx, dy, r in ((-8, 22, 2.6), (6, 30, 1.8), (-2, 38, 2.2)))
+    b += L('M-4 -104V-80', '#FFF6C9', 2.4)
+    b += R(66, -46, 92, 8, ink, 2) + R(70, -8, 84, 8, ink, 2) + L('M72 -38V-8M152 -38V-8', ink, 3)
+    for i, (x, c) in enumerate(((84, '#F2709C'), (110, '#3DBE8B'), (136, '#4FA9CF'))):
+        b += R(x - 6, -84, 12, 68, '#FFFFFF', 6) + R(x - 4.5, -46 + i * 4, 9, 28 - i * 4, c, 4.5)
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.

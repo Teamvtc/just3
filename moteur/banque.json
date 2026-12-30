@@ -730,6 +730,36 @@
     26
    ]
   },
+  "coffre_ouvert": {
+   "ancrage": "bas",
+   "tags": [
+    "coffre-fort",
+    "coffre",
+    "vol",
+    "sécurité",
+    "banque",
+    "cambriolage",
+    "piratage",
+    "secret"
+   ],
+   "origine": "édition du 2026-12-30, dessin « google »",
+   "utilisations": [
+    {
+     "date": "2026-12-30",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -98,
+    -112,
+    156,
+    112
+   ],
+   "taille": [
+    156,
+    112
+   ]
+  },
   "coyote": {
    "ancrage": "bas",
    "tags": [
@@ -981,6 +1011,37 @@
    "taille": [
     62,
     61
+   ]
+  },
+  "fiole_portoir": {
+   "ancrage": "bas",
+   "tags": [
+    "laboratoire",
+    "fiole",
+    "erlenmeyer",
+    "éprouvette",
+    "chimie",
+    "science",
+    "recherche",
+    "médicament",
+    "santé"
+   ],
+   "origine": "édition du 2026-12-30, dessin « médicaments »",
+   "utilisations": [
+    {
+     "date": "2026-12-30",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -46,
+    -116,
+    204,
+    116
+   ],
+   "taille": [
+    204,
+    116
    ]
   },
   "fleur": {
@@ -2514,6 +2575,36 @@
    "taille": [
     88,
     52
+   ]
+  },
+  "table_cendrier": {
+   "ancrage": "bas",
+   "tags": [
+    "table",
+    "terrasse",
+    "café",
+    "bistrot",
+    "cendrier",
+    "cigarette",
+    "tabac",
+    "fumeur"
+   ],
+   "origine": "édition du 2026-12-30, dessin « tabac »",
+   "utilisations": [
+    {
+     "date": "2026-12-30",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -66,
+    -76,
+    132,
+    79
+   ],
+   "taille": [
+    132,
+    79
    ]
   },
   "telephone_machine_a_sous": {
