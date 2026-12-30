@@ -1,0 +1,182 @@
+[
+ {
+  "sujet": "Hausse du prix de certains paquets de cigarettes au 1er janvier, jusqu'à 1,40 € (arrêté du 25/11, AFP du 29/12 17 h avec les prix par marque)",
+  "rubrique": "FRANCE",
+  "note": 58,
+  "retenu": true,
+  "sources": [
+   "Boursorama (AFP)",
+   "La Libre (AFP)",
+   "Service-public.fr (9/12)"
+  ]
+ },
+ {
+  "sujet": "Les administrations publiques ont subi trois fois plus de cyberattaques, attribution à l'Iran (France Inter)",
+  "rubrique": "FRANCE",
+  "note": 45,
+  "retenu": false,
+  "code": "F2",
+  "raison": "chiffre lu dans une seule synthèse de matinales, même thème que Monde (piratage)",
+  "sources": [
+   "Polyfact (matinales)",
+   "France Inter (cité)"
+  ]
+ },
+ {
+  "sujet": "Le gouvernement de Nouvelle-Calédonie victime d'une cyberattaque, données personnelles compromises",
+  "rubrique": "FRANCE",
+  "note": 42,
+  "retenu": false,
+  "code": "F3",
+  "raison": "page de la1ere refusée à la lecture, même thème que Monde",
+  "sources": [
+   "la1ere.franceinfo.fr (titre)"
+  ]
+ },
+ {
+  "sujet": "173 000 étudiants devront choisir entre APL et avantage fiscal des parents (budget 2027)",
+  "rubrique": "FRANCE",
+  "note": 38,
+  "retenu": false,
+  "raison": "mesure connue depuis octobre",
+  "sources": [
+   "Presse Évasion (franceinfo)",
+   "Kohen Avocats"
+  ]
+ },
+ {
+  "sujet": "Narcotrafiquant libéré après une erreur de procédure, inspection demandée par Darmanin",
+  "rubrique": "FRANCE",
+  "note": 40,
+  "retenu": false,
+  "raison": "fait divers nominatif",
+  "sources": [
+   "Sud Radio",
+   "Le Matin"
+  ]
+ },
+ {
+  "sujet": "Assurances habitation et auto : hausses de 8 à 9 % et 4,5 à 5 % en 2027 selon Assurland",
+  "rubrique": "FRANCE",
+  "note": 30,
+  "retenu": false,
+  "raison": "estimation d'un comparateur",
+  "sources": [
+   "Presse Évasion (BFM Business)"
+  ]
+ },
+ {
+  "sujet": "Google annonce qu'un pirate a volé le code de deux modèles Gemini 4 (24-25/12), blog et déclaration à la SEC du 29/12",
+  "rubrique": "MONDE",
+  "note": 64,
+  "retenu": true,
+  "sources": [
+   "Reuters (Investing.com)",
+   "La Libre (Belga)",
+   "ABC News Australie",
+   "blog de Google"
+  ]
+ },
+ {
+  "sujet": "Frappes sur Cuba : le Conseil de sécurité de l'ONU condamne presque unanimement (29/12) ; Trump affirme négocier avec La Havane",
+  "rubrique": "MONDE",
+  "note": 60,
+  "retenu": false,
+  "code": "M2",
+  "raison": "Cuba déjà hier ; réaction et déclaration d'une seule partie",
+  "sources": [
+   "Boursorama (AFP)",
+   "La Libre (AFP)",
+   "Havana Times"
+  ]
+ },
+ {
+  "sujet": "La Corée du Nord a volé 7 milliards de dollars en cryptomonnaies en 2026, selon Séoul",
+  "rubrique": "MONDE",
+  "note": 48,
+  "retenu": false,
+  "code": "M3",
+  "raison": "même thème que Google (piratage), chiffre d'une seule partie",
+  "sources": [
+   "La Libre (titre)",
+   "Cryptoticker"
+  ]
+ },
+ {
+  "sujet": "El Niño : morts en Amérique latine (Paraguay, Équateur, Pérou, Bolivie), OMM jusqu'en mars",
+  "rubrique": "MONDE",
+  "note": 46,
+  "retenu": false,
+  "raison": "bilan de la semaine, pas un fait nouveau",
+  "sources": [
+   "La Libre (AFP)"
+  ]
+ },
+ {
+  "sujet": "Kiev attaquée quelques heures avant la trêve du Nouvel An",
+  "rubrique": "MONDE",
+  "note": 44,
+  "retenu": false,
+  "raison": "en cours, bilan inconnu",
+  "sources": [
+   "La Libre (titre)"
+  ]
+ },
+ {
+  "sujet": "Record : 61 nouveaux médicaments autorisés par la FDA en 2026 (59 en 2018), bilan au 18/12",
+  "rubrique": "LE SMILE",
+  "note": 55,
+  "retenu": true,
+  "sources": [
+   "FDA (liste 2026)",
+   "GeneOnline (29/12)",
+   "Becker's Hospital Review (28/12)"
+  ]
+ },
+ {
+  "sujet": "Premier bébé requin-pyjama né en France (Seaquarium du Grau-du-Roi)",
+  "rubrique": "LE SMILE",
+  "note": 40,
+  "retenu": false,
+  "code": "S2",
+  "raison": "annonce du 21/12, source unique (l'aquarium, repris par Le Média Positif)",
+  "sources": [
+   "Le Média Positif",
+   "seaquarium.fr"
+  ]
+ },
+ {
+  "sujet": "Lymphome folliculaire : essai CELESTIMO (CHU de Lille), 64 % sans progression à trois ans",
+  "rubrique": "LE SMILE",
+  "note": 38,
+  "retenu": false,
+  "code": "S3",
+  "raison": "congrès de début décembre, effets indésirables plus fréquents",
+  "sources": [
+   "Le Média Positif",
+   "The Lancet (PubMed)"
+  ]
+ },
+ {
+  "sujet": "ISS : réparation réussie du circuit de refroidissement lors d'une sortie",
+  "rubrique": "LE SMILE",
+  "note": 36,
+  "retenu": false,
+  "raison": "réparation, pas un progrès",
+  "sources": [
+   "La Libre (AFP)",
+   "ABC7"
+  ]
+ },
+ {
+  "sujet": "Floride : record de nids de tortues caouannes (136 743)",
+  "rubrique": "LE SMILE",
+  "note": 30,
+  "retenu": false,
+  "raison": "chiffre connu depuis l'été et novembre",
+  "sources": [
+   "GSM Global News (FWC)",
+   "NPR"
+  ]
+ }
+]

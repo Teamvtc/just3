@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-30",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Tabac",
+   "ic": "smoking",
+   "s": "Au 1er janvier, certains paquets de cigarettes vont coûter jusqu'à 1,40 € de plus.",
+   "q": "Concrètement",
+   "d": "Par exemple, le paquet de cigarettes Marlboro Red passera à 14 €.",
+   "src": "AFP, La Libre"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Google",
+   "ic": "code",
+   "s": "Google dit qu'un pirate a volé une copie du code de deux IA Gemini, les 24 et 25 décembre.",
+   "q": "Comment ?",
+   "d": "Selon Google, le pirate a exploité une faille liée à l'identifiant d'un employé, dans un environnement de test.",
+   "src": "Reuters, La Libre"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Médicaments",
+   "ic": "pill",
+   "s": "Aux États-Unis, la FDA a déjà autorisé 61 nouveaux médicaments en 2026, un record.",
+   "q": "Et avant ?",
+   "d": "Le précédent record datait de 2018, avec deux nouveaux médicaments de moins.",
+   "src": "GeneOnline, Becker's"
+  }
+ ]
+}
