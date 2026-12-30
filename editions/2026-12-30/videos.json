@@ -1,0 +1,29 @@
+[
+ {
+  "type": "chiffre",
+  "ligne": "Au 1er janvier, des paquets de|cigarettes prendront jusqu'à :",
+  "geant": "1,40 €",
+  "fort": "1,40 €",
+  "mot2": "Concrètement",
+  "texte2": "Par exemple, le paquet de cigarettes Marlboro Red passera à 14 €.",
+  "fort2": "14 €"
+ },
+ {
+  "type": "affirmation",
+  "ligne": "Selon Google, un pirate a copié|le code de deux de ses IA.",
+  "geant": "Gemini",
+  "fort": "deux IA Gemini",
+  "mot2": "Comment ?",
+  "texte2": "Selon Google, le pirate a exploité une faille liée à l'identifiant d'un employé, dans un environnement de test.",
+  "fort2": "faille"
+ },
+ {
+  "type": "question",
+  "ligne": "Un record de nouveaux|médicaments aux États-Unis.",
+  "geant": "Combien ?",
+  "fort": "61",
+  "mot2": "Et avant ?",
+  "texte2": "Le précédent record datait de 2018, avec deux nouveaux médicaments de moins.",
+  "fort2": "2018"
+ }
+]

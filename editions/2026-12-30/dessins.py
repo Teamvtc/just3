@@ -93,3 +93,60 @@ SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)
 def f2(n): return S2.image(n)
 def f3(n): return S3.image(n)
+
+
+# ===== Vidéos du soir : mêmes scènes, avec une partie du sujet qui bouge (relecteur vidéo, 30/12). Les slides gardent S1 à S3.
+# France : la cigarette se consume peu à peu (la braise recule, la cendre s'allonge). Le bout de la cigarette est percé dans le plateau.
+def table_cendrier_v(q):
+    """Comme table_cendrier, mais le bout de la cigarette (x 15 à 34) est un trou dans le plateau, dessiné derrière dans `vif`."""
+    pale, soft, mid, ink = q['pale'], q['soft'], q['mid'], q['ink']
+    b = '<ellipse cx="0.0" cy="-2" rx="26" ry="5" fill="%s"/>' % ink + R(-4, -60, 8, 58, ink)
+    b += D('M-66 -62A66 13 0 0 0 66 -62V-56A66 13 0 0 1 -66 -56Z', mid)
+    b += D('M-66 -62A66 13 0 1 0 66 -62A66 13 0 1 0 -66 -62Z M15 -76.5H35V-68.5H15Z', pale, 'fill-rule="evenodd"')
+    b += '<ellipse cx="-8" cy="-66" rx="22" ry="6.5" fill="%s"/>' % soft + '<ellipse cx="-8" cy="-67" rx="15" ry="4" fill="%s"/>' % mid
+    b += R(-24, -76, 13, 7, '#E8A23A', 2) + R(-11, -76, 27, 7, '#FFFFFF', 1.5)
+    return b
+
+_X = lambda x: f'{X_F + S_F * x:.1f}'
+_Y = lambda y: f'{Y_F + S_F * y:.1f}'
+BRULE = """(()=>{const F=(FIN||18.6);const e=33-11*Math.min(1,t/F);const X=(x)=>(%X0%+%S%*x).toFixed(1);const a=0.55+0.45*Math.abs(Math.sin(t*2.1));
+let o=`<rect x="${X(15)}" y="%YT%" width="${(%S%*(e-15)).toFixed(1)}" height="%H%" fill="#FFFFFF"/>`;
+o+=`<rect x="${X(e)}" y="%YT%" width="${(%S%*(33.5-e)).toFixed(1)}" height="%H%" rx="2" fill="#9A9A9A"/>`;
+o+=`<circle cx="${X(e)}" cy="%YC%" r="7" fill="#FF6A3D" opacity="${(a*0.45).toFixed(2)}"/><circle cx="${X(e)}" cy="%YC%" r="3.4" fill="#FF8A4D" opacity="${a.toFixed(2)}"/>`;
+for(let k=0;k<6;k++){const p=((t*0.28+k/6)%1);const x=%X0%+%S%*e+2+p*26+Math.sin(t*1.6+k*1.9)*6*p;const y=%YC%-6-p*34;const r=2.5+p*6;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#FFE9F2" opacity="${(0.6*(1-p)).toFixed(2)}"/>`}
+return o})()""".replace('%X0%', f'{X_F}').replace('%S%', f'{S_F}').replace('%YT%', _Y(-76)).replace('%H%', f'{7 * S_F:.1f}').replace('%YC%', _Y(-72.5)).replace('\n', '')
+V1 = Scene('r', fond=fond_f, sujet=table_cendrier_v(P['r']), x=X_F, y=Y_F, s=S_F, haut=92, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe',
+           vif=ETOILES + '+' + BRULE, fixe=ETOILES_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.35)
+
+# Monde : la porte du coffre s'ouvre peu à peu, en battant légèrement.
+def coffre_sans_porte(q):
+    """coffre_ouvert sans sa porte (dessinée dans `vif`)."""
+    corps, corps2, ink = '#2F5D80', '#244B69', q['ink']
+    b = D('M-52 -112H52A6 6 0 0 1 58 -106V-12A6 6 0 0 1 52 -6H-52A6 6 0 0 1 -58 -12V-106A6 6 0 0 1 -52 -112Z M-44 -100V-18H44V-100Z', corps, 'fill-rule="evenodd"')
+    b += R(-58, -24, 116, 4, corps2) + R(-50, -6, 12, 6, ink, 2) + R(38, -6, 12, 6, ink, 2)
+    b += R(-46, -96, 4, 8, ink, 1) + R(-46, -30, 4, 8, ink, 1)
+    return b
+
+PORTE = """(()=>{const F=(FIN||21);const w=14+30*Math.min(1,t/F)+3*Math.sin(t*2.2);const k=w/48;const X=(x)=>(%X0%+%S%*x).toFixed(1);const Y=(y)=>(%Y0%+%S%*y).toFixed(1);
+const xa=-58,xb=-58-w;const yt=-112-8*k,yb=-6+6*k;
+let o=`<path d="M${X(xa)} ${Y(-112)}L${X(xb)} ${Y(yt)}V${Y(yb)}L${X(xa)} ${Y(-6)}Z" fill="#3E78A3"/>`;
+o+=`<path d="M${X(xb)} ${Y(yt)}L${X(xb-6*k)} ${Y(yt+2)}V${Y(yb-2)}L${X(xb)} ${Y(yb)}Z" fill="#244B69"/>`;
+const cx=-58-w*0.5;o+=`<ellipse cx="${X(cx)}" cy="${Y(-60)}" rx="${(%S%*11*k).toFixed(1)}" ry="${(%S%*11).toFixed(1)}" fill="#D6EEFF"/><ellipse cx="${X(cx)}" cy="${Y(-60)}" rx="${(%S%*7*k).toFixed(1)}" ry="${(%S%*7).toFixed(1)}" fill="#2F7FB3"/>`;
+return o})()""".replace('%X0%', f'{X_M}').replace('%Y0%', f'{Y_M}').replace('%S%', f'{S_M}').replace('\n', '')
+V2 = Scene('b', fond=fond_m, sujet=coffre_sans_porte(P['b']), x=X_M, y=Y_M, s=S_M, haut=114, bas='#E3F4FF', entree='grandit', mystere='ombre', vie='fixe',
+           vif=NUAGES + '+' + LUEUR + '+' + CARRES + '+' + PORTE, fixe=NUAGES_FIXE + INTERIEUR, eclat=(), cx=300, sol=150, ysol=740, z1=1.3)
+
+# Le smile : les trois éprouvettes montent et descendent tour à tour dans leur portoir.
+def fiole_portoir_v(q):
+    """fiole_portoir sans les éprouvettes (dessinées derrière le portoir, dans `vif`)."""
+    verre, ink = '#FFFFFF', q['ink']
+    b = D('M-12 -116H12V-112H8V-74L46 -8A6 6 0 0 1 41 0H-41A6 6 0 0 1 -46 -8L-8 -74V-112H-12Z M-36 -10H36L12 -48H-12Z', verre, 'fill-rule="evenodd" opacity=".95"')
+    b += L('M-4 -104V-80', '#FFF6C9', 2.4)
+    b += R(66, -46, 92, 8, ink, 2) + R(70, -8, 84, 8, ink, 2) + L('M72 -38V-8M152 -38V-8', ink, 3)
+    return b
+
+TUBES = """[[84,'#F2709C',0],[110,'#3DBE8B',1],[136,'#4FA9CF',2]].map(([x,c,i])=>{const d=-9*Math.max(0,Math.sin(t*2.4-i*1.3));const X=%X0%+x;const Y=%Y0%+d;return `<rect x="${(X-6).toFixed(1)}" y="${(Y-84).toFixed(1)}" width="12" height="68" rx="6" fill="#FFFFFF"/><rect x="${(X-4.5).toFixed(1)}" y="${(Y-46+i*4).toFixed(1)}" width="9" height="${28-i*4}" rx="4.5" fill="${c}"/>`}).join('')""".replace('%X0%', f'{X_S}').replace('%Y0%', f'{Y_S}')
+V3 = Scene('j', fond=fond_s, sujet=fiole_portoir_v(P['j']), x=X_S, y=Y_S, s=S_S, haut=118, bas='#C99A5B', entree='grandit', mystere='ombre', vie='fixe',
+           vif=LIQ + '+' + BULLES + '+' + TUBES, fixe=LIQ_FIXE + BULLES_FIXE, eclat=(), cx=300, sol=150, ysol=745, z1=1.3)
+
+SCENES = [V1, V2, V3]
