@@ -164,6 +164,8 @@ Comment ça marche :
 
 - 30/12, 10 h 15 (Simon) : le coffre ouvert ne se lisait pas comme un coffre-fort ; c'est la grosse molette, porte fermée, qui le rend reconnaissable. Un objet se montre d'abord sous sa forme la plus connue (coffre fermé avec molette, paquet de cigarettes plutôt qu'une cigarette seule) ; l'action se joue sur un détail (molette qui tourne, lumière dans la fente). Deuxième remarque du jour sur des dessins « mal faits » : regarder l'objet agrandi, comme un vrai dessin, avant de l'envoyer.
 
+- 30/12, 11 h 45 (Simon) : des pièces qui mettent plus d'une seconde à tomber « flottent dans l'air » : une chute se dessine en accélérant (0,3 à 0,4 s, y = 1 − p²), avec un petit rebond. Et le coffre fermé gagne à s'entrouvrir vers le milieu : l'objet reconnaissable d'abord, puis le geste de l'info.
+
 ## Ce qui marche auprès du public
 
 - Bilan du 27/12 (troisième semaine, 20 au 26/12, chiffres Buffer) : TikTok 2 471 vues pour 28 posts (1 530 pour 16 la semaine d'avant), portée cumulée 1 614, 0 partage ; Instagram 839 vues et portée 709 pour 28 posts (942 et 699 pour 17), 1 enregistrement, 0 abonné gagné par post. Par post, les vues baissent un peu (TikTok 88 contre 96). Carrousels TikTok : 81 à 126 vues, regardés 5 à 11 s, au-dessus des vidéos (73 à 105, 1,5 à 8 s) ; carrousels Instagram : 2 à 15 vues. Meilleur post : carrousel TikTok du 25/12 (126 vues) ; meilleurs Reels : Finlande (119, 19 h 30) et pancréas (116, 21 h). Sur Instagram, cette semaine, les 5 meilleurs Reels sont tous à 19 h 30 ou 21 h, et ceux de 18 h font 10 à 29 vues (l'inverse de la semaine d'avant) : rien à conclure avant le 31/12. Abonnés : non fournis par Buffer.

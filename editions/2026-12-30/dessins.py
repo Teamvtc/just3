@@ -319,3 +319,46 @@ M3 = Scene('b', fond=fond_m, sujet=coffre_ferme(P['b']), x=X_M, y=Y_M, s=S_M, ha
            vif=NUAGES + '+' + MOLETTE + '+' + CARRES3, fixe=NUAGES_FIXE, eclat=(), cx=300, sol=150, ysol=740, z1=1.3)
 
 SCENES = [F3, M3, W3]
+
+
+# ===== v4 (Simon, 30/12 vers 11 h 45) : « le coffre de Gemini, il faudrait qu'il s'entrouvre légèrement à la fin, ou vers le milieu » ;
+# « les pièces tombent trop lentement, elles flottent dans l'air ».
+# France : mêmes paquet et pièces, mais chaque pièce tombe de haut en 0,35 s (accélération), avec un petit rebond.
+PIECES4 = PIECES3.replace(
+    "if(t<F-0.4){const p=Math.min(1,ph/0.3);const yt=y0-n*H;let y=yt-70*S*(1-p*p);if(p>=1){const b=(ph-0.3)/0.15;if(b<1)y=yt-5*S*Math.sin(Math.PI*b);}o+=piece(y,J[n%8]*S);}",
+    "{const P=F/4;const tau=ph*P-(P-0.55);const yt=y0-n*H;if(tau>0&&t<F-0.6){let y;if(tau<0.35){const p=tau/0.35;y=yt-170*S*(1-p*p);}else{const b=(tau-0.35)/0.14;y=b<1?yt-4*S*Math.sin(Math.PI*b):yt;}o+=piece(y,J[n%8]*S);}}")
+assert PIECES4 != PIECES3
+F4 = Scene('r', fond=fond_f3, sujet=paquet_face(P['r']), x=X_F3, y=Y_F3, s=S_F3, haut=130, bas=SOL_F3, entree='grandit', mystere='ombre', vie='fixe',
+           vif=ETOILES + '+' + PAQ + '+' + PIECES4, fixe=ETOILES_FIXE, eclat=(), cx=300, sol=146, ysol=745, z1=1.3)
+
+# Monde : la porte entière est un trou dans le coffre ; elle est dessinée dans `vif` (molette et volant compris)
+# et s'entrouvre d'environ 35° juste après le début de la deuxième page, sur la lumière de l'intérieur.
+def coffre_ferme_v4(q):
+    """coffre_ferme, mais avec toute la porte (x -44 à 47, y -106 à -20) en trou, dessinée dans `vif`."""
+    face, cote, dessus, ink = '#2F5D80', '#1F4563', '#4A86B0', q['ink']
+    b = D('M-56 -116L-44 -126H68L56 -116Z', dessus) + D('M56 -116L68 -126V-20L56 -10Z', cote)
+    b += D('M-50 -116H50A6 6 0 0 1 56 -110V-16A6 6 0 0 1 50 -10H-50A6 6 0 0 1 -56 -16V-110A6 6 0 0 1 -50 -116Z M-44 -106H49V-20H-44Z', face, 'fill-rule="evenodd"')
+    b += R(-60, -98, 6, 16, ink, 2) + R(-60, -44, 6, 16, ink, 2)
+    b += R(-48, -10, 16, 8, ink, 2) + R(32, -10, 16, 8, ink, 2) + D('M56 -10L68 -20V-14L62 -6Z', ink)
+    return b
+
+PORTE4 = """(()=>{const X0=%X0%,Y0=%Y0%,S=%S%;const k=Math.min(1,Math.max(0,(t-(T2||9.6)-0.3)/1.3));const e=k*k*(3-2*k);const th=(40*e+(k>=1?1.5*Math.sin((t-(T2||9.6))*1.7):0))*Math.PI/180;const c=Math.cos(th),s=Math.sin(th);
+const a=60*Math.sin(t*0.9)+25*Math.sin(t*2.3);const b=t*25;
+let o=`<rect x="${(X0-44*S).toFixed(1)}" y="${(Y0-106*S).toFixed(1)}" width="${(93*S).toFixed(1)}" height="${(86*S).toFixed(1)}" fill="#FFF6C9"/>`;
+o+=`<rect x="${(X0-44*S).toFixed(1)}" y="${(Y0-66*S).toFixed(1)}" width="${(93*S).toFixed(1)}" height="${(3*S).toFixed(1)}" fill="#E3C94F"/><rect x="${(X0+8*S).toFixed(1)}" y="${(Y0-34*S).toFixed(1)}" width="${(30*S).toFixed(1)}" height="${(14*S).toFixed(1)}" fill="#F2E3A0"/>`;
+if(e<0.05)o+=`<rect x="${(X0+46*S).toFixed(1)}" y="${(Y0-107*S).toFixed(1)}" width="${(4*S).toFixed(1)}" height="${(88*S).toFixed(1)}" fill="#FFE27A" opacity="${(0.75+0.25*Math.sin(t*3)).toFixed(2)}"/>`;
+o+=`<g transform="translate(${(X0-44*S).toFixed(1)} ${Y0}) scale(${(S*c).toFixed(4)} ${S})">`;
+o+=`<rect x="0" y="-106" width="91" height="86" fill="#3E78A3"/><path d="M0 -106H91M0 -106V-20" stroke="#5B97C2" stroke-width="2" fill="none"/><path d="M32 -88L28 -94H36Z" fill="#FFFFFF"/>`;
+o+=`<circle cx="32" cy="-62" r="21" fill="#1F4563"/><g transform="translate(32 -62) rotate(${a.toFixed(1)})"><circle r="18.5" fill="#D6E3EC"/>`;
+for(let i=0;i<24;i++){const L=i%6==0?6:3;o+=`<path d="M0 -18v${L}" stroke="#2F5D80" stroke-width="${i%6==0?1.8:1}" transform="rotate(${i*15})"/>`}
+o+=`<circle r="9" fill="#9DB4C6"/><circle r="5" fill="#5C7A90"/><path d="M0 -9V-4" stroke="#FFFFFF" stroke-width="1.8"/></g>`;
+o+=`<circle cx="72" cy="-62" r="15" fill="#1F4563"/><g transform="translate(72 -62) rotate(${b.toFixed(1)})">`;
+for(let i=0;i<3;i++){o+=`<g transform="rotate(${i*120})"><path d="M0 0V-11" stroke="#C9D6E0" stroke-width="3.4" stroke-linecap="round"/><circle cy="-12" r="2.8" fill="#E8EEF2"/></g>`}
+o+=`<circle r="4.5" fill="#C9D6E0"/></g></g>`;
+if(e>0.02){const xf=X0+S*(-44+91*c);o+=`<rect x="${xf.toFixed(1)}" y="${(Y0-106*S).toFixed(1)}" width="${(S*10*s).toFixed(1)}" height="${(86*S).toFixed(1)}" fill="#1F4563"/>`;}
+return o})()""".replace('%X0%', f'{X_M}').replace('%Y0%', f'{Y_M}').replace('%S%', f'{S_M}').replace('\n', '')
+CARRES4 = """(()=>{const k=Math.min(1,Math.max(0,(t-(T2||9.6)-0.6)/1.2));let o='';const n=4+Math.round(8*k);for(let j=0;j<n;j++){const p=((t*0.22+j/n)%1);const x=%X%+p*150+Math.sin(j*2.3)*6;const y=%Y%-p*34+Math.sin(t*1.3+j)*5+(j%3)*8;const c=(j%3==0)?'#FFC93C':(j%3==1?'#FFFFFF':'#BFE6FF');const a=Math.min(1,p*6)*(1-p);o+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="6" height="6" rx="1.5" fill="${c}" opacity="${a.toFixed(2)}"/>`}return o})()""".replace('%X%', f'{X_M + 50 * S_M:.1f}').replace('%Y%', f'{Y_M - 74 * S_M:.1f}')
+M4 = Scene('b', fond=fond_m, sujet=coffre_ferme_v4(P['b']), x=X_M, y=Y_M, s=S_M, haut=128, bas='#E3F4FF', entree='grandit', mystere='ombre', vie='fixe',
+           vif=NUAGES + '+' + PORTE4 + '+' + CARRES4, fixe=NUAGES_FIXE, eclat=(), cx=300, sol=150, ysol=740, z1=1.3)
+
+SCENES = [F4, M4, W3]
