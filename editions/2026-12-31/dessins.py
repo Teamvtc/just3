@@ -84,7 +84,7 @@ def car_gauche(q):
 
 
 CAR2_FIXE = G(car_gauche(P['b']), 112, 146, 0.5)
-CAR2 = """(()=>{const x=760-((t*70)%1100);return `<g transform="translate(${x.toFixed(1)} 146) scale(0.5)">CAR_GAUCHE_ICI</g>`})()""".replace('CAR_GAUCHE_ICI', car_gauche(P['b']))
+CAR2 = """(()=>{const x=600-((t*42)%900);return `<g transform="translate(${x.toFixed(1)} 146) scale(0.5)">CAR_GAUCHE_ICI</g>`})()""".replace('CAR_GAUCHE_ICI', car_gauche(P['b']))
 fond_m += ''
 
 
@@ -130,3 +130,22 @@ SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)
 def f2(n): return S2.image(n)
 def f3(n): return S3.image(n)
+
+
+# ===== Scènes des vidéos (après la relecture des vidéos ; les slides gardent S1 à S3) =====
+# France : le signal est déjà là (pas de silhouette ni d'éclair blanc à la révélation) ; le feu vert clignote avant de passer au rouge
+FEUX_V = """(()=>{const rouge=t>=T1-0.2;const a=0.75+0.25*Math.abs(Math.sin(t*3));const v=(Math.sin(t*7)>-0.2)?1:0.25;return `<circle cx="%X%" cy="%Y1%" r="12" fill="${rouge?'#FF3B4E':'#5A1730'}" opacity="${rouge?a.toFixed(2):1}"/><circle cx="%X%" cy="%Y2%" r="12" fill="${rouge?'#2A3A2E':'#5BE08A'}" opacity="${rouge?1:v}"/>`+(rouge?`<circle cx="%X%" cy="%Y1%" r="24" fill="#FF3B4E" opacity="${(0.25*a).toFixed(2)}"/>`:`<circle cx="%X%" cy="%Y2%" r="22" fill="#5BE08A" opacity="${(0.22*v).toFixed(2)}"/>`)})()""".replace('%X%', f'{RX:.1f}').replace('%Y1%', f'{RY1:.1f}').replace('%Y2%', f'{RY2:.1f}')
+V1 = Scene('r', fond=fond_f, sujet=signal(P['r']), x=X_F, y=Y_F, s=S_F, haut=142, bas=SOL_F, entree='grandit', mystere='visible', vie='fixe', ambiance='pluie',
+           vif=ARBRES + '+' + FEUILLES + '+' + RAFALES + '+' + FEUX_V, fixe=ARBRE_FIXE + FEUILLES_FIXE + FEUX_FIXE, eclat=(), cx=300, sol=146, ysol=760, z1=1.25)
+
+# Monde : le second car, plus grand, arrive de la droite pendant l'ouverture et croise le premier pendant l'info
+CAR2_V = """(()=>{const x=680-t*40;return `<g transform="translate(${x.toFixed(1)} 142) scale(0.75)">CAR_GAUCHE_ICI</g>`})()""".replace('CAR_GAUCHE_ICI', car_gauche(P['b']))
+V2 = Scene('b', fond=fond_m, sujet=car(P['b']), x=X_M, y=Y_M, s=S_M, haut=74, bas='#8DA3B5', entree='gauche', mystere='visible', vie='roule', ambiance='route',
+           vif=CAR2_V + '+' + NEIGE + '+' + FUMEE_M, fixe=CAR2_FIXE + NEIGE_FIXE, eclat=(), cx=300, sol=148, ysol=720, z1=1.45)
+
+# Le smile : un film passe sur l'écran (collines qui défilent, soleil qui monte), le pot de pop-corn n'apparaît qu'à la révélation
+FILM = """(()=>{const d=(t*30)%120;let h='';for(let k=-1;k<4;k++){const x=200+k*120-d;h+=`<path d="M${x.toFixed(1)} 104Q${(x+30).toFixed(1)} 70 ${(x+60).toFixed(1)} 88T${(x+120).toFixed(1)} 80V104Z" fill="${k%2?'#E3C94F':'#C9A93A'}"/>`}const sy=86-Math.min(1,t/6)*40;const a=0.7+0.3*Math.sin(t*9)*Math.sin(t*5.3);return `<defs><clipPath id="ecran31"><rect x="200" y="30" width="200" height="74"/></clipPath></defs><g clip-path="url(#ecran31)" opacity="${a.toFixed(2)}"><rect x="200" y="30" width="200" height="74" fill="#FFF0B3"/><circle cx="340" cy="${sy.toFixed(1)}" r="13" fill="#FFC93C"/>${h}</g>`})()"""
+V3 = Scene('j', fond=fond_s, sujet=pot_popcorn(P['j']), x=X_S, y=Y_S, s=S_S, haut=96, bas='#8A6A14', entree='grandit', mystere='cache', vie='respire',
+           vif=FILM + '+' + GRAINS, fixe=LUMIERE_FIXE, eclat=('#FFF3C4', '#FFFFFF'), cx=300, sol=170, ysol=760, z1=1.3)
+
+SCENES = [V1, V2, V3]

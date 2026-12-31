@@ -1,0 +1,29 @@
+[
+ {
+  "type": "chiffre",
+  "ligne": "Vendredi, en Normandie, nombre|de trains qui rouleront :",
+  "geant": "Zéro",
+  "fort": "tous les trains",
+  "mot2": "Pourquoi ?",
+  "texte2": "Pour la sécurité : Météo-France prévoit des rafales de plus de 100 km/h, les plus fortes dans la Manche.",
+  "fort2": "100 km/h"
+ },
+ {
+  "type": "affirmation",
+  "ligne": "Russie et Ukraine ont échangé|des prisonniers de guerre :",
+  "geant": "350 chacune",
+  "fort": "350 prisonniers",
+  "mot2": "Et après ?",
+  "texte2": "Une trêve de 48 heures pour le Nouvel An, négociée par les États-Unis, débutait mercredi soir.",
+  "fort2": "48 heures"
+ },
+ {
+  "type": "devine",
+  "ligne": "Entrées au cinéma en France :|au plus haut depuis 2019.",
+  "geant": "Devine combien",
+  "fort": "190 millions",
+  "mot2": "Comment ?",
+  "texte2": "Grâce aux films français, à 40,5 % de part de marché, et aux superproductions comme « Avengers : Doomsday ».",
+  "fort2": "40,5 %"
+ }
+]
