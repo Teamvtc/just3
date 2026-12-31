@@ -315,3 +315,21 @@ X3 = Scene('j', fond=fond_w3, sujet=popcorn_grand(P['j']), x=X_X3, y=Y_X3, s=1.0
            vif=FILM + '+' + GRAINS_X3, fixe=FILM_FIXE, eclat=('#FFF3C4', '#FFFFFF'), cx=300, sol=170, ysol=800, z1=1.3)
 
 SCENES = [W1, X2, X3]
+
+
+# ===== Vidéos v4 (31/12, Simon vers 12 h 40, validées d'avance) =====
+# Monde : le car bleu roule au premier plan et cache la barrière quand il passe ; le poteau et le bras sont dessinés entre les deux cars
+CARS_Y2 = """(()=>{const k=1-eo(Math.min(1,t/2.0));const u=eio(Math.max(0,Math.min(1,(t-T1-0.7)/(T3-T1-0.9))));const xg=XG-190*k+300*u, xd=XD+190*k-300*u;const v=eo(Math.max(0,Math.min(1,(t-T1+0.1)/0.7)));return `<g transform="translate(${xd.toFixed(1)} 154)">CAR_D_ICI</g>`+`<g transform="translate(PX0 PY0)">POTEAU_ICI</g><g transform="translate(PX PY) rotate(${(80*v).toFixed(1)})">BRAS_ICI</g><circle cx="PX" cy="PY" r="4" fill="${v>0.5?'#7BE08A':'#FF4D5E'}"/>`+`<g transform="translate(${xg.toFixed(1)} YC)">CAR_G_ICI</g>`})()""".replace('XG', str(XG)).replace('XD', str(XD)).replace('YC', str(YC + 4)).replace('PX0', str(X_W2)).replace('PY0', str(Y_W2)).replace('PX', str(PIVOT[0])).replace('PY', str(PIVOT[1])).replace('POTEAU_ICI', POTEAU).replace('BRAS_ICI', BRAS).replace('CAR_G_ICI', CAR_G).replace('CAR_D_ICI', CAR_D.replace('scale(-%s %s)' % (S_CAR, S_CAR), 'scale(-%s %s)' % (S_CAR * 0.94, S_CAR * 0.94)))
+VIDE = R(-1, -1, 2, 1, '#8DA3B5', 0, 'opacity="0"')
+Y2 = Scene('b', fond=fond_w2, sujet=VIDE, x=X_W2, y=Y_W2, s=S_W2, haut=2, bas='#8DA3B5', entree='grandit', mystere='visible', vie='fixe',
+           vif=ARTIFICE + '+' + CARS_Y2 + '+' + NEIGE_W2, fixe=FIXE_W2, eclat=(), cx=300, sol=148, ysol=800, z1=1.45)
+
+# Le smile : trois paires de spectateurs trinquent avec leurs pots de pop-corn, comme avec du champagne (à partir de la révélation)
+POT_PETIT = G(pot_popcorn(P['j']), 0, 0, 0.6)
+TRINQUE = """(()=>{const e=eo(Math.max(0,Math.min(1,(t-T1+0.1)/0.45)));if(e<=0)return '';let o='';for(const [x,y,ph] of [[212,114,0.0],[322,116,1.1],[434,114,2.2]]){const s=0.5+0.5*Math.cos(t*3.6+ph);const d=10+11*s, lev=6*(1-s);const yy=y+ (1-e)*60;
+ for(const sg of [-1,1]){const bx=x+sg*d, by=yy+lev*0.4;o+=`<path d="M${x+sg*20} ${yy+38}L${bx.toFixed(1)} ${(by+2).toFixed(1)}" stroke="#3A2A20" stroke-width="6" stroke-linecap="round"/><circle cx="${bx.toFixed(1)}" cy="${(by+1).toFixed(1)}" r="4.5" fill="#C98B5A"/><g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${(-sg*(10+8*(1-s))).toFixed(1)})">POT_ICI</g>`}
+ if(s<0.18&&e>0.9){const a=1-s/0.18;for(let k=0;k<6;k++){const an=-Math.PI/2+(k-2.5)*0.45;o+=`<path d="M${(x+Math.cos(an)*8).toFixed(1)} ${(yy-58+Math.sin(an)*8).toFixed(1)}L${(x+Math.cos(an)*17).toFixed(1)} ${(yy-58+Math.sin(an)*17).toFixed(1)}" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="${a.toFixed(2)}"/>`}o+=`<circle cx="${x}" cy="${(yy-62).toFixed(1)}" r="3.5" fill="#FFF3C4" opacity="${a.toFixed(2)}"/>`}}return o})()""".replace('POT_ICI', POT_PETIT)
+Y3 = Scene('j', fond=fond_w3, sujet=R(-1, -1, 2, 1, SALLE, 0, 'opacity="0"'), x=300, y=170, s=1.0, haut=2, bas=SALLE, entree='grandit', mystere='visible', vie='fixe',
+           vif=FILM + '+' + TRINQUE, fixe=FILM_FIXE, eclat=(), cx=300, sol=170, ysol=800, z1=1.3)
+
+SCENES = [W1, Y2, Y3]
