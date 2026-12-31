@@ -290,3 +290,28 @@ W3 = Scene('j', fond=fond_w3, sujet=popcorn_main(P['j']), x=X_W3, y=Y_W3, s=1.0,
            vif=FILM + '+' + GRAINS_W3, fixe=FILM_FIXE, eclat=('#FFF3C4', '#FFFFFF'), cx=300, sol=170, ysol=800, z1=1.3)
 
 SCENES = [W1, W2, W3]
+
+
+# ===== Vidéos v3 (31/12, Simon vers 11 h 35) : barrière qui s'ouvre tôt, cars qui se croisent, petit feu d'artifice du Nouvel An ; pop-corn plus grand =====
+# Monde : les cars arrivent pendant l'ouverture, la barrière se lève à la révélation, puis chacun passe de l'autre côté (l'échange)
+CARS_X2 = """(()=>{const k=1-eo(Math.min(1,t/2.0));const u=eio(Math.max(0,Math.min(1,(t-T1-0.7)/(T3-T1-0.9))));const xg=XG-190*k+300*u, xd=XD+190*k-300*u;return `<g transform="translate(${xd.toFixed(1)} 154)">CAR_D_ICI</g><g transform="translate(${xg.toFixed(1)} YC)">CAR_G_ICI</g>`})()""".replace('XG', str(XG)).replace('XD', str(XD)).replace('YC', str(YC + 4)).replace('CAR_G_ICI', CAR_G).replace('CAR_D_ICI', CAR_D.replace('scale(-%s %s)' % (S_CAR, S_CAR), 'scale(-%s %s)' % (S_CAR * 0.94, S_CAR * 0.94)))
+BRAS_X2 = """(()=>{const u=eo(Math.max(0,Math.min(1,(t-T1+0.1)/0.7)));const a=80*u;return `<g transform="translate(%PX% %PY%) rotate(${a.toFixed(1)})">BRAS_ICI</g><circle cx="%PX%" cy="%PY%" r="4" fill="${u>0.5?'#7BE08A':'#FF4D5E'}"/>`})()""".replace('%PX%', str(PIVOT[0])).replace('%PY%', str(PIVOT[1])).replace('BRAS_ICI', BRAS)
+# petit feu d'artifice au fond du ciel, discret : des gerbes qui s'ouvrent et s'éteignent tour à tour
+ARTIFICE = """(()=>{const G=[[230,44,0.0,'#E2364C'],[352,30,0.9,'#FFC93C'],[296,62,1.7,'#2F7FB3'],[410,52,2.5,'#E8873C'],[190,72,3.2,'#FFC93C']];let o='';for(const [x,y,d,c] of G){const p=((t+d)%3.4)/1.3;if(p>1)continue;const r=4+20*eo(p),a=(1-p)*(1-p);for(let k=0;k<10;k++){const an=k*Math.PI/5;const x1=x+Math.cos(an)*r*0.45,y1=y+Math.sin(an)*r*0.45,x2=x+Math.cos(an)*r,y2=y+Math.sin(an)*r+3*p*p;o+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="2.2" stroke-linecap="round" opacity="${a.toFixed(2)}"/>`}if(p<0.15)o+=`<circle cx="${x}" cy="${y}" r="3" fill="#FFFFFF" opacity=".9"/>`}return o})()"""
+X2 = Scene('b', fond=fond_w2, sujet=POTEAU, x=X_W2, y=Y_W2, s=S_W2, haut=34, bas='#8DA3B5', entree='grandit', mystere='visible', vie='fixe',
+           vif=ARTIFICE + '+' + CARS_X2 + '+' + NEIGE_W2 + '+' + BRAS_X2, fixe=FIXE_W2, eclat=(), cx=300, sol=148, ysol=800, z1=1.45)
+
+
+# Le smile : le spectateur lève un pot de pop-corn bien visible, devant le bas de l'écran
+def popcorn_grand(q):
+    """Le bras d'un spectateur du premier rang lève un grand pot de pop-corn. Ancrage : épaule du spectateur."""
+    b = L('M-14 30L0.0 -12', '#3A2A20', 9) + C(0, -15, 8, '#C98B5A')
+    return b + G(pot_popcorn(q), 0, -19, 0.85)
+
+
+X_X3, Y_X3 = 418, 178
+GRAINS_X3 = GRAINS.replace('if(u>0)', 'if(u>0&&r)').replace(f'{X_S:.1f}', f'{X_X3:.1f}').replace(f'{Y_S:.1f}', f'{Y_X3 - 10:.1f}').replace('-9+k*4.5+(k-2)*6*u', '-14+k*7+(k-2)*12*u').replace('-46-34*', '-82-30*').replace('r="3" fill="#FFF3C4"', 'r="5" fill="#FFF3C4"').replace('r="1.3"', 'r="2.2"')
+X3 = Scene('j', fond=fond_w3, sujet=popcorn_grand(P['j']), x=X_X3, y=Y_X3, s=1.0, haut=110, bas=SALLE, entree='grandit', mystere='cache', vie='respire',
+           vif=FILM + '+' + GRAINS_X3, fixe=FILM_FIXE, eclat=('#FFF3C4', '#FFFFFF'), cx=300, sol=170, ysol=800, z1=1.3)
+
+SCENES = [W1, X2, X3]
