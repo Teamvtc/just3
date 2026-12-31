@@ -130,6 +130,7 @@ Comment ça marche :
 
 ## Goûts de Simon
 
+- 31/12, 11 h (Simon) : « il y a des soucis » sur les 3 illustrations que nos deux relecteurs avaient notées 8/8/8 et 8/6/7. Un évaluateur sans grille, à qui l'on dit seulement d'être exigeant, a trouvé l'essentiel : le dessin d'une info doit montrer ce dont elle parle (le train arrêté, pas seulement un feu), deux objets d'une même scène ne sont pas des copies en miroir, et un objet tenu doit l'être par quelqu'un. Regarder chaque dessin agrandi en se demandant « qu'est-ce qu'un inconnu y voit ? » avant de le valider.
 - 7/12 : sur son iPhone, TikTok cachait l'en-tête des slides sous la barre de recherche et le compteur « 1/5 ». Zone sûre recalée sur ses captures (contenu entre 368 et 1 552 px), traits de progression retirés sur TikTok. Il a choisi la piste B « centrée » parmi 3 (plus grand, centré, carte). → design du moteur (7/12)
 
 - 8/12 : « À chaque fois je veux les remplaçantes dans la conversation du jour. » Le bloc des remplaçantes doit être en entier dans la réponse finale, pas seulement dans le message. → règle (étape 9)
