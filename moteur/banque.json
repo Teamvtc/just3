@@ -58,6 +58,36 @@
     106
    ]
   },
+  "arbre_plie_vent": {
+   "ancrage": "bas",
+   "tags": [
+    "arbre",
+    "vent",
+    "tempête",
+    "rafale",
+    "météo",
+    "intempéries",
+    "campagne",
+    "orage"
+   ],
+   "origine": "édition du 2026-12-31, dessin « Tempête »",
+   "utilisations": [
+    {
+     "date": "2026-12-31",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -68,
+    -100,
+    84,
+    100
+   ],
+   "taille": [
+    84,
+    100
+   ]
+  },
   "arbre_ville": {
    "ancrage": "bas",
    "tags": [
@@ -147,6 +177,37 @@
    "taille": [
     224,
     52
+   ]
+  },
+  "autocar": {
+   "ancrage": "bas",
+   "tags": [
+    "car",
+    "autocar",
+    "bus",
+    "transport",
+    "voyage",
+    "route",
+    "échange",
+    "convoi",
+    "scolaire"
+   ],
+   "origine": "édition du 2026-12-31, dessin « Prisonniers »",
+   "utilisations": [
+    {
+     "date": "2026-12-31",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -108,
+    -72,
+    220,
+    74
+   ],
+   "taille": [
+    220,
+    74
    ]
   },
   "autocar_face": {
@@ -412,6 +473,37 @@
    "taille": [
     203,
     123
+   ]
+  },
+  "bouleau_neige": {
+   "ancrage": "bas",
+   "tags": [
+    "bouleau",
+    "arbre",
+    "hiver",
+    "neige",
+    "forêt",
+    "froid",
+    "russie",
+    "ukraine",
+    "nord"
+   ],
+   "origine": "édition du 2026-12-31, dessin « Prisonniers »",
+   "utilisations": [
+    {
+     "date": "2026-12-31",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -11,
+    -79,
+    22,
+    79
+   ],
+   "taille": [
+    22,
+    79
    ]
   },
   "brin_gui": {
@@ -2192,6 +2284,36 @@
     86
    ]
   },
+  "pot_popcorn_raye": {
+   "ancrage": "bas",
+   "tags": [
+    "pop-corn",
+    "cinéma",
+    "film",
+    "salle",
+    "spectateurs",
+    "loisir",
+    "sortie",
+    "box-office"
+   ],
+   "origine": "édition du 2026-12-31, dessin « Cinéma »",
+   "utilisations": [
+    {
+     "date": "2026-12-31",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -32,
+    -94,
+    64,
+    94
+   ],
+   "taille": [
+    64,
+    94
+   ]
+  },
   "puce_electronique": {
    "ancrage": "bas",
    "tags": [
@@ -2404,6 +2526,37 @@
    "taille": [
     44,
     64
+   ]
+  },
+  "signal_ferroviaire": {
+   "ancrage": "bas",
+   "tags": [
+    "signal",
+    "feu",
+    "train",
+    "voie ferrée",
+    "sncf",
+    "rail",
+    "arrêt",
+    "transport",
+    "gare"
+   ],
+   "origine": "édition du 2026-12-31, dessin « Tempête »",
+   "utilisations": [
+    {
+     "date": "2026-12-31",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -24,
+    -140,
+    48,
+    140
+   ],
+   "taille": [
+    48,
+    140
    ]
   },
   "smartphone": {

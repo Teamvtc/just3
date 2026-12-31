@@ -993,6 +993,53 @@ def fiole_portoir(q=None, liquide='#3DBE8B'):
     return b
 
 
+def signal_ferroviaire(q=None, haut='#5A1730', bas='#5BE08A'):
+    """Signal ferroviaire massif : mât épais, tête noire à deux feux (haut, bas), visières, socle. 48 de large sur 140 de haut. Ancrage : sol, pied du mât."""
+    q = _q(q, 'r')
+    ink = q['ink']
+    b = R(-5, -104, 10, 100, ink) + R(-16, -8, 32, 8, ink, 2) + R(-24, -140, 48, 78, ink, 3)
+    b += C(0, -120, 12, haut) + C(0, -84, 12, bas)
+    b += D('M-16 -134Q0 -140 16 -134V-131H-16Z', '#5B1A3C') + D('M-16 -98Q0 -104 16 -98V-95H-16Z', '#5B1A3C')
+    return b
+
+
+def arbre_plie_vent(tronc='#3A0A22', fonce='#B54A7C', clair='#D9739F'):
+    """Arbre plié par le vent vers la gauche (tronc courbe, houppier ovale en plusieurs masses), 92 de large sur 95 de haut. Ancrage : sol, pied du tronc."""
+    b = D('M-5 0Q-7 -28 -16 -52L-7 -55Q2 -30 5 0Z', tronc) + L('M-12 -40L-26 -46M-10 -30L-2 -40', tronc, 3)
+    b += '<ellipse cx="-30" cy="-62" rx="34" ry="21" fill="%s" transform="rotate(-14 -30 -62)"/><ellipse cx="-46" cy="-50" rx="18" ry="13" fill="%s"/>' % (fonce, fonce)
+    b += '<ellipse cx="-12" cy="-76" rx="24" ry="17" fill="%s" transform="rotate(-18 -12 -76)"/><ellipse cx="-34" cy="-70" rx="14" ry="9" fill="%s"/>' % (clair, clair)
+    return b
+
+
+def bouleau_neige(h=60, feuillage='#6AAFD9', marques='#0B2E4A'):
+    """Bouleau d'hiver : tronc blanc à marques sombres, houppier léger et transparent, `h` de haut (40 à 70). Ancrage : sol, pied du tronc."""
+    b = R(-2.5, -h, 5, h, '#FFFFFF') + ''.join(R(-2.5, -h + k * h / 5 + 4, 3, 2, marques) for k in range(5))
+    return b + '<ellipse cx="0.0" cy="%s" rx="11" ry="%s" fill="%s" opacity=".55"/>' % (-h - 2, h * 0.28, feuillage)
+
+
+def autocar(q=None, caisse='#EFF8FF', fenetres='#E6D9A8'):
+    """Autocar de profil vers la droite : caisse claire, six fenêtres, pare-brise, phare, deux roues. 220 de large sur 72 de haut. Ancrage : sol, milieu (miroir=True pour aller à gauche)."""
+    q = _q(q, 'b')
+    ink, mid = q['ink'], q['mid']
+    b = D('M-108 -12V-62Q-108 -72 -98 -72H92Q104 -72 108 -60L112 -30V-12Z', caisse)
+    b += R(-108, -30, 220, 10, mid) + R(-108, -20, 220, 6, '#2F5D80')
+    b += ''.join(R(-100 + i * 30, -64, 24, 22, fenetres, 3) for i in range(6))
+    b += D('M84 -64H96Q102 -64 104 -58L108 -40H84Z', '#2F5D80') + C(106, -24, 3.2, '#FFC93C')
+    for x in (-66, 66):
+        b += C(x, -12, 14, ink) + C(x, -12, 5.5, '#B9C7D2')
+    return b
+
+
+def pot_popcorn_raye(rouge='#E8473C'):
+    """Pot de pop-corn à rayures rouges et blanches, débordant de grains, 64 de large sur 94 de haut. Ancrage : sol, milieu du pot."""
+    b = D('M-30 -64H30L22 0H-22Z', '#FFFFFF')
+    b += ''.join(D(f'M{-30 + i * 12:.1f} -64H{-24 + i * 12:.1f}L{-17.6 + i * 8.8:.1f} 0H{-22 + i * 8.8:.1f}Z', rouge) for i in range(5))
+    b += R(-32, -68, 64, 6, rouge, 2)
+    for x, y, r in ((-22, -72, 9), (-8, -78, 10), (8, -76, 10), (22, -71, 9), (0, -86, 8), (-15, -84, 7), (15, -85, 7)):
+        b += C(x, y, r, '#FFF3C4') + C(x + 2, y - 2, r * 0.45, '#FFFFFF')
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.
