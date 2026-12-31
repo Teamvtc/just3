@@ -130,6 +130,7 @@ Comment ça marche :
 
 ## Goûts de Simon
 
+- 31/12, 11 h 35 (Simon) : une barrière qui ne se lève qu'à la deuxième page, c'est trop tard : le geste de l'info (l'échange) doit se jouer tôt et se voir (les cars qui passent chacun de l'autre côté). Un objet du smile (pop-corn) doit se voir du premier coup d'œil : au premier plan et grand, pas petit au milieu des rangs. Il aime qu'une date (Nouvel An) se lise par un petit détail du décor (feu d'artifice au fond).
 - 31/12, 11 h (Simon) : « il y a des soucis » sur les 3 illustrations que nos deux relecteurs avaient notées 8/8/8 et 8/6/7. Un évaluateur sans grille, à qui l'on dit seulement d'être exigeant, a trouvé l'essentiel : le dessin d'une info doit montrer ce dont elle parle (le train arrêté, pas seulement un feu), deux objets d'une même scène ne sont pas des copies en miroir, et un objet tenu doit l'être par quelqu'un. Regarder chaque dessin agrandi en se demandant « qu'est-ce qu'un inconnu y voit ? » avant de le valider.
 - 7/12 : sur son iPhone, TikTok cachait l'en-tête des slides sous la barre de recherche et le compteur « 1/5 ». Zone sûre recalée sur ses captures (contenu entre 368 et 1 552 px), traits de progression retirés sur TikTok. Il a choisi la piste B « centrée » parmi 3 (plus grand, centré, carte). → design du moteur (7/12)
 
