@@ -31,6 +31,7 @@ Comment ça marche :
 
 ## Faits
 
+- 31/12 : la réponse à « Comment ? » sur le cinéma ne gardait que les films français, alors que les deux sources citaient aussi les superproductions américaines ; et « 40,5 % des parts de marché » ne s'écrit pas « des entrées ». Une cause partielle déforme la source : reprendre toutes celles qu'elle donne.
 - 30/12 : « Selon les Douanes, le Marlboro Red passera à 14 € » : la dépêche ne rattachait aux Douanes que le prix du Sterling ; le Marlboro était dans le paragraphe sur Philip Morris. Une attribution (« selon X ») ne vaut que pour la phrase où la source la donne. Et une liste officielle (FDA) ne dit pas « record » : le média affiché doit le dire lui-même.
 - 29/12 : « contre des drones et des missiles cubains » laissait croire que des missiles avaient été visés : Trump parlait d'un programme. Et un « record » donné par le seul ministère qui publie le chiffre s'attribue (« selon New Delhi »). Une date annoncée par le gouvernement seul aussi (« selon Bercy »).
 - 28/12 : « Mistral les a chassés en quelques heures » : les sources disaient « accès contenu en quelques heures » (identifiants révoqués), et c'est la parole de Mistral seule. Ne pas transformer une mesure de l'entreprise en geste plus fort, et attribuer la durée.
@@ -90,6 +91,7 @@ Comment ça marche :
 
 ## Mise en page
 
+- 31/12 (vidéos) : `mystere='ombre'` laisse le sujet en silhouette pendant toute l'ouverture ; un petit sujet posé parmi des sièges se lit comme un défaut (pop-corn olive). Pour un petit sujet, `cache`. Et l'éclair blanc de la révélation (ombre) sur un objet sombre (feu) fait bug : `visible`, avec un détail qui bouge (feu qui clignote).
 - 30/12 (vidéos) : les trois sujets étaient presque figés (fumée, bulles et paillettes seules), 13 à 14/20. Faire bouger le sujet dès la première version : une partie percée dans le sujet et dessinée dans `vif` (bout de cigarette qui se consume), une porte retirée du sujet et dessinée dans `vif` à partir du bord extérieur, des éprouvettes dessinées derrière leur portoir (elles passent dedans). Scènes vidéo V1 à V3 à part, pour ne pas toucher aux slides.
 - 28/12 (vidéos) : les voyants des serveurs, dessinés dans `vif`, étaient cachés par le sujet (vif est dessiné derrière) : image presque figée, 13/20. Pour faire bouger une partie du sujet, percer le sujet (`fill-rule="evenodd"`) comme le dit VIDEOS.md (4 bis bis), puis vérifier sur deux images éloignées que ça bouge.
 - 27/12 (dessins) : une tente à murs droits avec deux fenêtres se lisait comme une maison blanche, trop proche des 25 et 26/12 (5/10). Vue de trois quarts, pignon triangulaire et pan de toit, elle se lit comme une tente (7/10). Pas de croix rouge (emblème protégé) : l'autre relecteur la jugeait de trop.

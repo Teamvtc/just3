@@ -59,6 +59,9 @@ Décidé par Simon le 16/12 au soir (VIDEOS.md). On ne fige plus un seul paramè
 | 2026-12-27 | France | 19:30 | Sunny Café Groove | question | Lesquelles ? | 108 | 3,57 | 17 % | 0 | 51 | Chiffres Buffer mis à jour le 29/12 (environ 51 h, pas 72 h). Instagram : 59 vues, 1 réaction, durée moy. 45,7 s (valeur de Buffer, sans doute fausse). TikTok : portée 92. Vidéo de 21 s. |
 | 2026-12-27 | Monde | 21:00 | Morning Light | chiffre | 7 000 morts | 78 | 2,56 | 13 % | 0 | 61 | Chiffres Buffer mis à jour le 29/12 (environ 50 h, pas 72 h). Instagram : 68 vues, 1 réaction, durée moy. 2,4 s. Vidéo de 19,8 s. |
 | 2026-12-27 | Le smile | 18:00 | Morning Fingerpicks | devine | Devine laquelle | 80 | 2,52 | 11 % | 0 | 31 | Chiffres Buffer mis à jour le 29/12 (environ 53 h, pas 72 h ; vidéo -v4, Turin). Instagram : 42 vues, 2 réactions, durée moy. 5,4 s. Vidéo de 22,2 s. Carrousels du 27/12 : TikTok 108 vues, 5 réactions, durée moy. 13,3 s ; Instagram 5 vues, portée 2. |
+| 2026-12-28 | France | 21:00 | Morning Briefing | affirmation | Mistral | 82 | 4,83 | 22 % | 0 | 11 | Chiffres Buffer mis à jour le 30/12 (environ 49 h, pas 72 h). Instagram : 18 vues, 1 réaction, durée moy. 6,75 s. TikTok : 1 réaction. Vidéo de 22,2 s. |
+| 2026-12-28 | Monde | 18:00 | A Fresh Start | question | Pourquoi ? | 89 | 4,86 | 23 % | 0 | 54 | Chiffres Buffer mis à jour le 30/12 (environ 52 h, pas 72 h). Instagram : 62 vues, 1 réaction, durée moy. 3,9 s. Vidéo de 21 s. |
+| 2026-12-28 | Le smile | 19:30 | Sunny Morning Pick 2 | devine | Devine lequel | 86 | 2,67 | 13 % | 0 | 1 | Chiffres Buffer mis à jour le 30/12 (environ 50 h, pas 72 h). Instagram : 5 vues, 1 réaction, 1 commentaire, durée moy. 66,25 s (valeur de Buffer, sans doute fausse). Vidéo de 19,8 s. Carrousels du 28/12 : TikTok 90 vues, durée moy. 9,7 s ; Instagram 10 vues, portée 3, 1 réaction. |
 
 ---
 
