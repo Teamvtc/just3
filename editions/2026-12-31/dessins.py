@@ -1,0 +1,132 @@
+"""Édition du 31/12/2026 : tempête Éric (un signal ferroviaire au bord de la voie, un arbre plié par le vent, la pluie),
+prisonniers (un car qui roule sur une route enneigée bordée de bouleaux), cinéma (une salle : écran, rideaux, fauteuils, un pot de pop-corn)."""
+from dessins import *
+from scenes import Scene
+
+# --- France : le signal au bord de la voie, dans la tempête
+SOL_F = '#5E2442'
+fond_f = D('M0 132Q140 122 300 130T540 124V176H0Z', '#9E4570') + R(0, 146, 540, 30, SOL_F) + \
+    ''.join(R(x, 149, 14, 6, '#3A0A22', 1.5) for x in range(-240, 780, 24)) + R(0, 146, 540, 3, '#F2A9C6') + R(0, 153, 540, 2.5, '#D9739F')
+
+
+def arbre_plie(x, y, k=0.0):
+    """Arbre plié par le vent vers la gauche (tronc courbe, houppier ovale)."""
+    b = D('M-4 0Q-6 -30 -18 -58L-11 -60Q0 -32 4 0Z', '#3A0A22')
+    b += '<ellipse cx="-30" cy="-70" rx="30" ry="17" fill="#B54A7C" transform="rotate(-16 -30 -70)"/>'
+    b += '<ellipse cx="-12" cy="-80" rx="20" ry="13" fill="#D9739F" transform="rotate(-20 -12 -80)"/>'
+    return G(b, x, y, 1, k)
+
+
+ARBRE_SVG = D('M-5 0Q-7 -28 -16 -52L-7 -55Q2 -30 5 0Z', '#3A0A22') + L('M-12 -40L-26 -46M-10 -30L-2 -40', '#3A0A22', 3) + '<ellipse cx="-30" cy="-62" rx="34" ry="21" fill="#B54A7C" transform="rotate(-14 -30 -62)"/><ellipse cx="-46" cy="-50" rx="18" ry="13" fill="#B54A7C"/><ellipse cx="-12" cy="-76" rx="24" ry="17" fill="#D9739F" transform="rotate(-18 -12 -76)"/><ellipse cx="-34" cy="-70" rx="14" ry="9" fill="#D9739F"/>'
+ARBRE_FIXE = G(ARBRE_SVG, 430, 146, 1, -4) + G(G(ARBRE_SVG, 0, 0, 1, -2), 96, 146, 0.7)
+ARBRES = """(()=>{const a=-4-5*Math.abs(Math.sin(t*2.3)), b=-2-4*Math.abs(Math.sin(t*2.3+0.8));return `<g transform="translate(430 146) rotate(${a.toFixed(2)})">ARBRE_SVG_ICI</g><g transform="translate(96 146) scale(0.7) rotate(${b.toFixed(2)})">ARBRE_SVG_ICI</g>`})()""".replace('ARBRE_SVG_ICI', ARBRE_SVG)
+FEUILLES = """(()=>{let o='';for(let k=0;k<9;k++){const p=((t*0.55+k/9)%1);const x=640-p*780;const y=40+((k*37)%90)+Math.sin(t*5+k*2)*10;o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="4.5" ry="2.2" fill="${k%2?'#F2A9C6':'#D9739F'}" transform="rotate(${(t*300+k*40)%360} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return o})()"""
+FEUILLES_FIXE = ''.join(f'<ellipse cx="{x}" cy="{y}" rx="4.5" ry="2.2" fill="{c}" transform="rotate({r} {x} {y})"/>' for x, y, c, r in ((360, 52, '#F2A9C6', 30), (230, 84, '#D9739F', -40), (500, 108, '#F2A9C6', 70)))
+# rafales : de longs traits clairs qui traversent de droite à gauche
+RAFALES = """(()=>{let o='';for(let k=0;k<4;k++){const p=((t*0.7+k/4)%1);const x=700-p*900;const y=30+k*26;o+=`<path d="M${x.toFixed(1)} ${y}q30 -8 60 0t60 0" fill="none" stroke="#FFE9F2" stroke-width="2.4" stroke-linecap="round" opacity="${(0.5*Math.sin(Math.PI*p)).toFixed(2)}"/>`}return o})()"""
+
+
+def signal(q):
+    """Signal ferroviaire massif : mât épais, grande tête noire à deux feux (trous à éclairer derrière), visières, socle. 48 de large, 140 de haut. Ancrage : sol, pied du mât."""
+    ink = q['ink']
+    b = R(-5, -104, 10, 100, ink) + R(-16, -8, 32, 8, ink, 2)                                                   # mât, socle
+    b += D('M-24 -140H24V-62H-24Z M-12 -120A12 12 0 1 0 12 -120A12 12 0 1 0 -12 -120Z M-12 -84A12 12 0 1 0 12 -84A12 12 0 1 0 -12 -84Z', ink, 'fill-rule="evenodd"')
+    b += D('M-16 -134Q0 -140 16 -134V-131H-16Z', '#5B1A3C') + D('M-16 -98Q0 -104 16 -98V-95H-16Z', '#5B1A3C')                          # visières
+    return b
+
+
+X_F, Y_F, S_F = 290, 148, 0.98
+RX, RY1, RY2 = X_F, Y_F - 120 * S_F, Y_F - 84 * S_F
+# feux : vert au début, puis passage au rouge à la révélation ; le rouge bat doucement
+FEUX = """(()=>{const rouge=t>=T1-0.2;const a=0.75+0.25*Math.abs(Math.sin(t*3));return `<circle cx="%X%" cy="%Y1%" r="12" fill="${rouge?'#FF3B4E':'#5A1730'}" opacity="${rouge?a.toFixed(2):1}"/><circle cx="%X%" cy="%Y2%" r="12" fill="${rouge?'#2A3A2E':'#5BE08A'}"/>`+(rouge?`<circle cx="%X%" cy="%Y1%" r="24" fill="#FF3B4E" opacity="${(0.25*a).toFixed(2)}"/>`:`<circle cx="%X%" cy="%Y2%" r="22" fill="#5BE08A" opacity=".22"/>`)})()""".replace('%X%', f'{RX:.1f}').replace('%Y1%', f'{RY1:.1f}').replace('%Y2%', f'{RY2:.1f}')
+FEUX_FIXE = C(RX, RY1, 24, '#FF3B4E', 'opacity=".25"') + C(RX, RY1, 12, '#FF3B4E') + C(RX, RY2, 12, '#2A3A2E')
+S1 = Scene('r', fond=fond_f, sujet=signal(P['r']), x=X_F, y=Y_F, s=S_F, haut=142, bas=SOL_F, entree='grandit', mystere='ombre', vie='fixe', ambiance='pluie',
+           vif=ARBRES + '+' + FEUILLES + '+' + RAFALES + '+' + FEUX, fixe=ARBRE_FIXE + FEUILLES_FIXE + FEUX_FIXE, eclat=(), cx=300, sol=146, ysol=760, z1=1.25)
+
+
+# --- Monde : le car sur la route enneigée
+NEIGE_SOL = '#F4FAFF'
+fond_m = D('M0 126Q120 112 270 122T540 116V176H0Z', '#FFFFFF') + D('M0 138Q160 130 320 136T540 132V176H0Z', '#E3F0FA') + \
+    R(0, 148, 540, 16, '#8DA3B5') + R(0, 164, 540, 12, NEIGE_SOL)
+
+
+def bouleau(x, y, h):
+    b = R(-2.5, -h, 5, h, '#FFFFFF') + ''.join(R(-2.5, -h + k * h / 5 + 4, 3, 2, '#0B2E4A') for k in range(5))
+    b += '<ellipse cx="0" cy="%s" rx="11" ry="%s" fill="#6AAFD9" opacity=".55"/>' % (-h - 2, h * 0.28)
+    return G(b, x, y)
+
+
+BOULEAUX = bouleau(20, 146, 36) + bouleau(205, 146, 40) + bouleau(470, 146, 58) + bouleau(500, 146, 70) + bouleau(532, 146, 50) + bouleau(-30, 146, 60) + bouleau(580, 146, 56)
+BOULEAUX = BOULEAUX.replace(bouleau(-30, 146, 60), '')
+fond_m += BOULEAUX
+
+
+def car(q):
+    """Car (autocar) de profil, vers la droite : caisse claire, bandeau de fenêtres, pare-brise, deux roues. 220 de large, 72 de haut. Ancrage : sol, milieu du car."""
+    ink, mid = q['ink'], q['mid']
+    b = D('M-108 -12V-62Q-108 -72 -98 -72H92Q104 -72 108 -60L112 -30V-12Z', '#EFF8FF')                      # caisse
+    b += R(-108, -30, 220, 10, mid) + R(-108, -20, 220, 6, '#2F5D80')                                       # bande, bas de caisse
+    b += ''.join(R(-100 + i * 30, -64, 24, 22, '#E6D9A8', 3) for i in range(6))                            # fenêtres éclairées
+    b += D('M84 -64H96Q102 -64 104 -58L108 -40H84Z', '#2F5D80')                                             # pare-brise
+    b += C(106, -24, 3.2, '#FFC93C')                                                                         # phare
+    for x in (-66, 66):
+        b += C(x, -12, 14, ink) + C(x, -12, 5.5, '#B9C7D2')
+    return b
+
+
+X_M, Y_M, S_M = 296, 160, 0.95
+NEIGE = """(()=>{let o='';for(let k=0;k<26;k++){const v=Math.sin(k*91.7)*43758.5,h=v-Math.floor(v);const y=((t*(18+10*h)+k*31)%190)-8;const x=-60+((k*53+Math.sin(t*1.2+k)*8)%660);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.6+1.6*h).toFixed(1)}" fill="#FFFFFF" opacity=".9"/>`}return o})()"""
+NEIGE_FIXE = ''.join(C(x, y, r, '#FFFFFF', 'opacity=".9"') for x, y, r in ((200, 30, 2.4), (250, 70, 1.8), (360, 40, 2.6), (430, 90, 2), (180, 110, 2.2), (520, 100, 1.8), (330, 108, 1.6), (60, 100, 2)))
+FUMEE_M = """(()=>{let o='';for(let k=0;k<5;k++){const p=((t*0.9+k/5)%1);o+=`<circle cx="${(%X%-p*40).toFixed(1)}" cy="${(%Y%-p*14).toFixed(1)}" r="${(3+p*7).toFixed(1)}" fill="#FFFFFF" opacity="${(0.7*(1-p)).toFixed(2)}"/>`}return o})()""".replace('%X%', f'{X_M - 112 * S_M:.1f}').replace('%Y%', f'{Y_M - 16 * S_M:.1f}')
+def car_gauche(q):
+    """Le même car, tourné vers la gauche, teintes plus pâles (plus loin). Ancrage : sol, milieu."""
+    return G(car(q), 0, 0, 1, 0, '').replace('translate(0 0) rotate(0) scale(1)', 'scale(-1 1)')
+
+
+CAR2_FIXE = G(car_gauche(P['b']), 112, 146, 0.5)
+CAR2 = """(()=>{const x=760-((t*70)%1100);return `<g transform="translate(${x.toFixed(1)} 146) scale(0.5)">CAR_GAUCHE_ICI</g>`})()""".replace('CAR_GAUCHE_ICI', car_gauche(P['b']))
+fond_m += ''
+
+
+S2 = Scene('b', fond=fond_m, sujet=car(P['b']), x=X_M, y=Y_M, s=S_M, haut=74, bas='#8DA3B5', entree='gauche', mystere='visible', vie='roule', ambiance='route',
+           vif=CAR2 + '+' + NEIGE + '+' + FUMEE_M, fixe=CAR2_FIXE + NEIGE_FIXE, eclat=(), cx=300, sol=148, ysol=720, z1=1.45)
+
+
+# --- Le smile : la salle de cinéma
+ROUGE, ROUGE2 = '#C8463C', '#9E3029'
+ECRAN = R(196, 26, 208, 82, '#FFFFFF', 3)
+fond_s = R(0, 112, 540, 64, '#8A6A14') + ECRAN
+fond_s += D('M166 14H202V112Q190 104 178 112Q170 104 166 112Z', ROUGE) + D('M398 14H434V112Q430 104 422 112Q410 104 398 112Z', ROUGE)  # rideaux
+fond_s += L('M178 16V108M190 16V106M410 16V106M422 16V108', ROUGE2, 2)
+fond_s += R(150, 8, 300, 9, ROUGE2, 2)                                                                      # cantonnière
+# deux rangées de fauteuils vus de dos, avec des spectateurs (têtes derrière les dossiers)
+ARRIERE = range(-236, 780, 52)
+fond_s += ''.join(C(x + 22, 128, 11, '#5A4310') for k, x in enumerate(ARRIERE) if k % 3 != 1)
+fond_s += ''.join(R(x, 128, 44, 30, ROUGE2, 9) for x in ARRIERE)
+fond_s += ''.join(C(x + 48, 147, 12, '#4A370C') for k, x in enumerate(ARRIERE) if k % 4 in (0, 2) and not 190 < x + 48 < 330)
+fond_s += ''.join(R(x + 26, 146, 48, 32, ROUGE, 10) for x in ARRIERE)
+# la lumière qui joue sur l'écran
+LUMIERE = """(()=>{const a=0.5+0.5*Math.sin(t*1.7);return `<rect x="200" y="30" width="200" height="74" fill="#FFF0B3" opacity="${(0.25+0.45*a).toFixed(2)}"/>`})()"""
+LUMIERE_FIXE = R(200, 30, 200, 74, '#FFF0B3', 0, 'opacity=".5"')
+
+
+def pot_popcorn(q):
+    """Pot de pop-corn à rayures rouges et blanches, débordant de grains. 64 de large, 86 de haut. Ancrage : sol, milieu du pot."""
+    b = D('M-30 -64H30L22 0H-22Z', '#FFFFFF')
+    b += ''.join(D(f'M{-30 + i * 12:.1f} -64H{-24 + i * 12:.1f}L{-17.6 + i * 8.8:.1f} 0H{-22 + i * 8.8:.1f}Z', '#E8473C') for i in range(5))
+    b += R(-32, -68, 64, 6, '#E8473C', 2)
+    for x, y, r in ((-22, -72, 9), (-8, -78, 10), (8, -76, 10), (22, -71, 9), (0, -86, 8), (-15, -84, 7), (15, -85, 7)):
+        b += C(x, y, r, '#FFF3C4') + C(x + 2, y - 2, r * 0.45, '#FFFFFF')
+    return b
+
+
+X_S, Y_S, S_S = 282, 168, 0.55
+GRAINS = """(()=>{let o='';for(let k=0;k<5;k++){const per=1.1+0.17*k,ph=((t+k*0.37)%per)/per;const u=ph<0.6?ph/0.6:0;const x=%X%-9+k*4.5+(k-2)*6*u;const y=%Y%-46-34*(4*u*(1-u));if(u>0) o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#FFF3C4"/><circle cx="${(x+0.6).toFixed(1)}" cy="${(y-0.6).toFixed(1)}" r="1.3" fill="#FFFFFF"/>`}return o})()""".replace('%X%', f'{X_S:.1f}').replace('%Y%', f'{Y_S:.1f}')
+GRAINS_FIXE = ''
+S3 = Scene('j', fond=fond_s, sujet=pot_popcorn(P['j']), x=X_S, y=Y_S, s=S_S, haut=96, bas='#8A6A14', entree='grandit', mystere='ombre', vie='respire',
+           vif=LUMIERE + '+' + GRAINS, fixe=LUMIERE_FIXE + GRAINS_FIXE, eclat=('#FFF3C4', '#FFFFFF'), cx=300, sol=170, ysol=760, z1=1.3)
+
+SCENES = [S1, S2, S3]
+def f1(n): return S1.image(n)
+def f2(n): return S2.image(n)
+def f3(n): return S3.image(n)

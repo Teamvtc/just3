@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2026-12-31",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Tempête",
+   "ic": "train",
+   "s": "Tempête Éric : SNCF Réseau arrête tous les trains de Normandie vendredi 1er janvier.",
+   "q": "Pourquoi ?",
+   "d": "Pour la sécurité : Météo-France prévoit des rafales de plus de 100 km/h, les plus fortes dans la Manche.",
+   "src": "Ouest-France, Tendance Ouest"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Prisonniers",
+   "ic": "arrows-exchange",
+   "s": "La Russie et l'Ukraine ont échangé mercredi 350 prisonniers de guerre chacune.",
+   "q": "Et après ?",
+   "d": "Une trêve de 48 heures pour le Nouvel An, négociée par les États-Unis, débutait mercredi soir.",
+   "src": "AFP, Euronews"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Cinéma",
+   "ic": "movie",
+   "s": "Les cinémas français ont fait près de 190 millions d'entrées en 2026, du jamais vu depuis 2019.",
+   "q": "Comment ?",
+   "d": "Grâce aux films français, à 40,5 % de part de marché, et aux superproductions comme « Avengers : Doomsday ».",
+   "src": "AFP, Puremédias"
+  }
+ ]
+}
