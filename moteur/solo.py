@@ -27,10 +27,10 @@ T1, T2, T3, FIN = BAR, 3 * BAR, 4.5 * BAR, 5.75 * BAR                 # ancien r
 def rythme(i, x):
     """Temps des changements de page pour une info. Simon, 19/12 : la durée dépend du nombre de signes, 16 par seconde à partir du 20/12.
     Chaque page dure signes / 16, arrondi à la demi-mesure (1,2 s) au-dessus, pour rester sur le temps de la musique.
-    Ouverture 3,6 s et fin 3 s, fixes. 22,2 s au plus avec les limites de texte ; la musique est prolongée si besoin (boucles-solo.json)."""
+    Ouverture 3,6 s et fin 4,8 s (depuis le 31/12), fixes. 24 s au plus avec les limites de texte ; la musique est prolongée si besoin (boucles-solo.json)."""
     duree = lambda n, mini: max(mini, math.ceil(round(n / SIGNES_S / (BAR / 2), 3)) * BAR / 2)
     t1 = 1.5 * BAR; t2 = t1 + duree(len(i['word']) + len(i['s']), 2.5 * BAR); t3 = t2 + duree(len(x['mot2']) + len(x['texte2']), 2 * BAR)
-    return round(t1, 3), round(t2, 3), round(t3, 3), round(t3 + 1.25 * BAR, 3)
+    return round(t1, 3), round(t2, 3), round(t3, 3), round(t3 + 2 * BAR, 3)   # fin de 4,8 s (2 mesures), page de fin validée par Simon le 31/12
 SIGNES_S = 16                                                        # vitesse de lecture choisie par Simon le 19/12
 NOMS = ['france', 'monde', 'smile']
 FORT = ['#FF9DC2', '#7FC6F7', '#FFC93C']                              # surlignage du passage fort, par rubrique
@@ -128,9 +128,37 @@ function seek(t){
     const ws=[...el.querySelectorAll('.w')], st=Math.min(0.075,1.25/ws.length); ws.forEach((w,j)=>{const p=eo((t-a-0.35-j*st)/0.2); op(w,p); w.style.transform=`translateY(${9*(1-p)}px)`;});
     const f=[...el.querySelectorAll('.fo')]; f.forEach((h,j)=>h.style.transform=`scaleX(${eo((t-a-1.5-0.12*j)/0.2)})`); };
   page($('#pg1'),T1+0.6,T2); page($('#pg2'),T2-0.04,T3+0.6);
-  const f=1-eo((t-T3)/0.38); $('#fin').style.transform=`translateX(${(f<0.02?0:f)*100}%)`; $('#fin').style.display=t>=T3?'block':'none';
-  $$('.rw').forEach((r,k)=>{const p=eb((t-T3-0.2-0.12*k)/0.3); op(r,eo((t-T3-0.2-0.12*k)/0.12)*(k===KLU?0.5:1)); const pu=k===KLU||t<T3+1.3?0:0.028*Math.max(0,Math.sin((t-T3-1.3)*Math.PI/0.6+(k===(KLU===0?1:0)?0:Math.PI))); r.style.transform=`translateX(${-14*(1-p)}px) scale(${1+pu})`;});   // les deux infos restantes battent en mesure
-  op($('#prof'),eo((t-T3-0.75)/0.25)); $('#pphl').style.transform=`scaleX(${eo((t-T3-1.2)/0.24)})`;
+  const f=1-eo((t-T3)/0.4); $('#fin').style.transform=`translateY(${(f<0.002?0:f)*100}%)`; $('#fin').style.display=t>=T3?'block':'none';   // la page monte du bas, comme les autres changements de page
+  const u=t-T3;
+  if(t>=T3){
+    const lerp=(a,b,p)=>a+(b-a)*p, mix=(A,B,p)=>A.map((a,i)=>lerp(a,B[i],p));
+    const box=(el,r)=>{el.style.left=r[0]+'px'; el.style.top=r[1]+'px'; el.style.width=r[2]+'px'; el.style.height=r[3]+'px'; el.style.borderRadius=r[4]+'px';};
+    const BARRE=n=>[BX[n],BY,BW,BH,BH/2], barres=$$('.barre');
+    const VUE=[L,396,340,110,22], SLOT=[[L,350,230,54,12],[L,426,230,54,12]];
+    // 1. la carte de l'info vue se pose, puis vole vers SA barre et s'y écrase
+    {const el=$('#mvue'), p=eio((u-0.65)/0.4); box(el, mix(VUE, BARRE(KLU), p)); op(el, u<1.05?1:0);
+     el.style.transform=`scale(${u<0.65?1+0.02*eo((u-0.4)/0.25):1})`;
+     el.querySelectorAll('.ct').forEach(c=>op(c,1-eo((u-0.65)/0.12))); op(el.querySelector('.fo'), eo((u-0.7)/0.2));
+     const sq=u>=1.05&&u<1.2?1.3-0.3*eo((u-1.05)/0.15):1; barres[KLU].querySelector('.plein').style.transform=`scaleX(${u<1.05?0:1})`; barres[KLU].style.transform=`scaleY(${sq})`;}
+    // 2. les 2 autres tombent de leur barre (celle du bas d'abord), puis l'étiquette
+    [['#m2',1,1.2],['#m1',0,1.35]].forEach(([id,s,a])=>{const el=$(id), p=eio((u-a)/0.3);
+      box(el, mix(BARRE(Number(el.dataset.n)), SLOT[s], p)); op(el, u>=a?1:0);
+      op(el.querySelector('.fo'), 1-eo((u-a)/0.18)); el.querySelectorAll('.ct').forEach(c=>op(c, eo((u-a-0.12)/0.08)));});
+    op($('#f2a'), eo((u-1.65)/0.15)); $('#f2a').style.transform=`translateY(${6*(1-eo((u-1.65)/0.15))}px)`;
+    // 3. « Abonne-toi » sur le coup de musique (un seul petit rebond), soulignement, raison
+    {const p=Math.min(1,Math.max(0,(u-1.8)/0.3)), q=1-Math.pow(1-p,3), ov=p<1?Math.sin(Math.PI*p)*0.04:0;
+     op($('#abo'), eo((u-1.8)/0.15)); $('#abo').style.transform=`translateY(${12*(1-q)}px) scale(${0.96+0.04*q+ov})`;}
+    $('#absl').style.transform=`scaleX(${eo((u-1.85)/0.2)})`; op($('#fraison'), eo((u-2.0)/0.2)); $('#fraison').style.transform=`translateY(${6*(1-eo((u-2.0)/0.2))}px)`;
+    // le sol monte du bas : on lit le nom du compte et « Suivre » de l'appli, en blanc
+    $('#fdeg').style.transform=`translateY(${193*(1-eo((u-1.95)/0.35))}px)`;
+    // 4. la flèche se trace (fin sur le coup le plus fort), la pointe suit la vraie tangente ; seule la flèche bat ensuite
+    {const fl=$('#fl1'), Lf=fl.getTotalLength(), v=eio((u-2.0)/0.4)*(Lf-12);
+     fl.style.strokeDasharray=`${Math.max(0.01,v)} ${Lf+20}`; op(fl, u>2.0?1:0);
+     const pb=fl.getPointAtLength(Lf-12), pa=fl.getPointAtLength(Lf-18), ang=Math.atan2(pb.y-pa.y,pb.x-pa.x);
+     const hs=u<2.32?0:0.6+0.4*eo((u-2.32)/0.08); op($('#fl2'), u>2.32?1:0);
+     $('#fl2').setAttribute('transform',`translate(${pb.x} ${pb.y}) rotate(${ang*180/Math.PI}) scale(${hs})`);
+     const c=(u-3.0)%0.9, pas=u>3.0&&c<0.5?0.5*(1-Math.cos(c/0.5*Math.PI*2)):0; $('#flg').style.transform=`translate(${-0.77*6*pas}px, ${0.64*6*pas}px)`;}
+  }
 }
 '''
 
@@ -205,12 +233,28 @@ def page(e, v, sc, k, dos):
 <div class="ph" style="position: absolute; left: {L}px; right: {W - R}px; top: {yt}px; {ID}; font-size: 35px; line-height: 1.17; text-wrap: balance">{spans(t, fort, k)}</div></div>'''
     rond = lambda n, ic: f'<div style="width: 64px; height: 64px; border-radius: 50%; background: {C[n][0]}; display: flex; align-items: center; justify-content: center; flex: none">{icon(ic, 37, C[n][1], 2.3)}</div>'
     st = min(fit(z['word'], (R - L) - 64 - 16 - 28, 80) for z in e['infos'])
+    ics = just3.COMPTES[e['compte']]['icones']; autres = [n for n in range(3) if n != k]
+    # --- page de fin (refaite le 31/12) : la carte vue devient sa barre de progression ; les 2 autres sortent de leur barre
+    BW, BH, BG = 62, 11, 8; BY = TOP + 17; BX = [W - L - 3 * BW - 2 * BG + n * (BW + BG) for n in range(3)]
+    tc = min(fit(e['infos'][n]['word'], 340 - 44, 48) for n in range(3))   # 48 au plus : l'accent d'une capitale (É, Ê) ne touche pas la rubrique
+    tp = min(31, min(fit(e['infos'][n]['word'], 230 - 40, 31) for n in autres))
+    def morph(n, ident):
+        z = e['infos'][n]
+        if ident == 'mvue':
+            ct = f'''<div class="ct" style="position: absolute; left: 22px; top: 14px; display: flex; align-items: center; gap: 7px; opacity: 0.8; white-space: nowrap">{icon(ics[n], 20, C[n][1], 2.2)}<div style="{LAB}; font-size: 12px">{z['rub']}</div></div>
+<div class="ct" style="position: absolute; left: 22px; bottom: 17px; font-family: {AN}; font-size: {tc}px; text-transform: uppercase; white-space: nowrap; {TRIM}">{z['word']}</div>'''
+        else:
+            ct = f'''<div class="ct" style="position: absolute; left: 20px; top: 0; bottom: 0; display: flex; align-items: center; white-space: nowrap"><div style="font-family: {AN}; font-size: {tp}px; text-transform: uppercase; {TRIM}">{z['word']}</div></div>'''
+        return f'''<div class="mv" id="{ident}" data-n="{n}" style="position: absolute; overflow: hidden; background: {C[n][0]}; color: {C[n][1]}; box-shadow: {'0 8px 16px -10px rgba(42,26,31,.45)' if ident == 'mvue' else '0 4px 10px rgba(43,26,32,.10)'}; opacity: 0"><div class="fo" style="position: absolute; inset: 0; background: {FORT[n]}; opacity: 0"></div>{ct}</div>'''
+    barres = ''.join(f'<div class="barre" style="position: absolute; left: {BX[n]}px; top: {BY}px; width: {BW}px; height: {BH}px; box-sizing: border-box; border-radius: {BH / 2}px; border: 1.5px solid {FORT[n]}; background: {HBG}; transform-origin: left center"><div class="plein" style="position: absolute; inset: -1.5px; border-radius: {BH / 2}px; background: {FORT[n]}; transform-origin: left center; transform: scaleX(0)"></div></div>' for n in range(3))
+    mvs = morph(autres[1], 'm2') + morph(autres[0], 'm1') + morph(k, 'mvue')
+    TETE = 'M104 790 L 128.5 766.4 L 137.2 797.2 Z'
     lignes = ''.join(f'''<div class="rw" style="transform-origin: left center; display: flex; align-items: center; gap: 16px">{rond(n, 'checkbox' if n == k else z['ic'])}
 <div style="padding: {HLP[0]}em 14px {HLP[1]}em; color: {C[n][1]}; background: {C[n][0]}; font-family: {AN}; font-size: {st}px; line-height: 1.08; text-transform: uppercase"><div style="{TRIM}">{z['word']}</div></div></div>''' for n, z in enumerate(e['infos']))
     logo = logo_hdr('', 32, enc).replace('border-radius: 50%; background: conic', f'border-radius: 50%; box-shadow: 0 0 0 3px {HBG}; background: conic')
     ic_rub = just3.COMPTES[e['compte']]['icones'][k]
     t1, t2, t3, fin = rythme(i, x)
-    const = dict(T1=t1, T2=t2, T3=t3, FIN=fin, BANDE=BANDE, KLU=k, S=S)
+    const = dict(T1=t1, T2=t2, T3=t3, FIN=fin, BANDE=BANDE, KLU=k, S=S, L=L, TOP=TOP, BX=BX, BY=BY, BW=BW, BH=BH)
     return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>body{{margin:0; font-family: Inter, sans-serif}}</style></head><body>
 <div id="stage" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; background: {bg}">
 <div id="riv" style="position: absolute; inset: 0"></div>
@@ -225,9 +269,13 @@ def page(e, v, sc, k, dos):
 <div id="src" style="position: absolute; left: {L}px; right: {W - R}px; bottom: {H - 738}px"><div style="height: 1px; background: {fg}; opacity: 0.3; margin-bottom: 12px"></div><div style="font-size: 18px; font-weight: 600; text-wrap: pretty"><span style="letter-spacing: 0.08em; font-weight: 700">SOURCES</span>{NB}{NB}{fr(i['src'])}</div></div></div>
 <div id="fin" style="position: absolute; z-index: 60; inset: 0; background: {HBG}; color: {HINK}">
 <div style="position: absolute; left: {L}px; top: {TOP}px">{logo_hdr('', 32)}</div>
-<div style="position: absolute; left: {L}px; top: {TOP + 62}px; {ID}; font-size: 34px; white-space: nowrap">3 infos par jour. <span style="position: relative; display: inline-block; margin-left: 4px"><span id="pphl" style="position: absolute; inset: -3px -7px -4px -6px; background: {C[1][0]}; transform-origin: left center"></span><span style="position: relative">Pas plus.</span></span></div>
-<div style="position: absolute; left: {L}px; top: 326px; display: flex; flex-direction: column; gap: 18px">{lignes}</div>
-<div id="prof" style="position: absolute; left: {L}px; top: 676px; {ID}; font-size: 29px; white-space: nowrap">Les 2 autres sont sur le profil.</div></div>
+{barres}
+<div id="f2a" style="position: absolute; left: {L}px; top: 320px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6F665F; opacity: 0">Les 2 autres infos du jour</div>
+{mvs}
+<div id="abo" style="position: absolute; left: {L}px; top: 564px; {ID}; font-size: 62px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; opacity: 0; transform-origin: left center"><span id="abt" style="position: relative; display: inline-block">Abonne-toi<span id="absl" style="position: absolute; left: 0; right: 0; bottom: -13px; height: 5px; border-radius: 2.5px; overflow: hidden; display: flex; transform-origin: left center; transform: scaleX(0)"><span style="flex: 1; background: #FF9DC4"></span><span style="flex: 1; background: #7FC5F6"></span><span style="flex: 1; background: #FECA38"></span></span></span></div>
+<div id="fraison" style="position: absolute; left: {L}px; top: 652px; font-size: 22px; font-weight: 600; color: #6B5A61; white-space: nowrap; opacity: 0">3 infos par jour. Pas plus.</div>
+<div id="fdeg" style="position: absolute; left: 0; right: 0; top: 767px; height: 193px; transform: translateY(193px)"><div style="height: 3px; display: flex"><div style="flex: 1; background: #FF9BC3"></div><div style="flex: 1; background: #7FC6F4"></div><div style="flex: 1; background: #FECA39"></div></div><div style="height: 190px; background: {C[k][1]}"></div></div>
+<svg id="fleche" style="position: absolute; left: 0; top: 0; overflow: visible" width="{W}" height="{H}"><g id="flg"><path id="fl1" d="M 386 660 C 391 686, 330 692, 262 698 C 222 702, 194 708, 178 722" fill="none" stroke="{HINK}" stroke-width="6.5" stroke-linecap="round" opacity="0"/><path id="fl2" d="M 21 0 L 0 -11.5 L 0 11.5 Z" fill="{HINK}" stroke="{HINK}" stroke-width="2.5" stroke-linejoin="round" opacity="0"/></g></svg></div>
 {GRAIN}</div>
 <script>const {', '.join(f'{a}={json.dumps(b, ensure_ascii=False)}' for a, b in const.items())};
 {JS}

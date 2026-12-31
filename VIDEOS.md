@@ -6,7 +6,7 @@ Validé par Simon le 16/12 au soir : ouverture B (« la scène ») et modèle «
 
 **But** : toucher des gens qui ne nous connaissent pas, puis les amener au profil. Le carrousel, lui, sert aux abonnés.
 
-## Le déroulé (22,2 s au plus, calé sur la musique)
+## Le déroulé (24 s au plus, calé sur la musique)
 
 **Durée au nombre de signes (Simon, 19/12, à partir du 20/12) : 16 signes par seconde.** Chaque page dure son nombre de signes (mot géant compris) divisé par 16, arrondi au-dessus à la demi-mesure (1,2 s). Le moteur s'en charge. Si la musique devient trop courte, il la prolonge en revenant quelques mesures en arrière (`musiques/boucles-solo.json`). Le tableau ci-dessous donne le cas le plus long ; toujours utiliser T1, T2, T3 et FIN dans les scènes.
 
@@ -18,7 +18,7 @@ Rythme ralenti le 18/12 au soir (Simon : « Les vidéos avec une seule info sont
 | 3,6 s | **La révélation** : le sujet entre en scène, pile sur le changement de la musique. |
 | 4,2 à 10,8 s (T2) | Le mot géant du jour et la phrase de la slide, mot pour mot, avec un passage surligné. |
 | 10,8 à 19,2 s (T3) | **Deuxième page** : « Pourquoi ? », « Et après ? », « Qui ? »… et une phrase tirée du détail déjà vérifié. |
-| 19,2 à 22,2 s (FIN) | Fin : les 3 mots du jour, celui qu'on vient de voir coché, « Les 2 autres sont sur le profil. » |
+| 19,2 à 24 s (FIN, 4,8 s) | **Page de fin** (validée par Simon le 31/12, à partir du 31/12) : la carte de l'info qu'on vient de voir file remplir sa barre en haut à droite ; les 2 autres infos du jour sortent de leurs barres en deux petites cartes (« Les 2 autres infos du jour ») ; puis « Abonne-toi », souligné aux 3 couleurs, « 3 infos par jour. Pas plus. », et une flèche fine qui pointe vers le bouton S'abonner, sur un bandeau à la couleur de la rubrique. Le moteur choisit seul la bonne carte et les 2 autres. |
 
 Plus court si les textes sont courts : au moins 6 s pour l'info et 4,8 s pour la deuxième page.
 
