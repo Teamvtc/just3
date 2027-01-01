@@ -18,7 +18,7 @@ Rythme ralenti le 18/12 au soir (Simon : « Les vidéos avec une seule info sont
 | 3,6 s | **La révélation** : le sujet entre en scène, pile sur le changement de la musique. |
 | 4,2 à 10,8 s (T2) | Le mot géant du jour et la phrase de la slide, mot pour mot, avec un passage surligné. |
 | 10,8 à 19,2 s (T3) | **Deuxième page** : « Pourquoi ? », « Et après ? », « Qui ? »… et une phrase tirée du détail déjà vérifié. |
-| 19,2 à 24 s (FIN, 4,8 s) | **Page de fin** (validée par Simon le 31/12, à partir du 31/12) : la carte de l'info qu'on vient de voir file remplir sa barre en haut à droite ; les 2 autres infos du jour sortent de leurs barres en deux petites cartes (« Les 2 autres infos du jour ») ; puis « Abonne-toi », souligné aux 3 couleurs, « 3 infos par jour. Pas plus. », et une flèche fine qui pointe vers le bouton S'abonner, sur un bandeau à la couleur de la rubrique. Le moteur choisit seul la bonne carte et les 2 autres. |
+| 19,2 à 24 s (FIN, 4,8 s) | **Page de fin** (validée par Simon le 31/12, à partir du 31/12) : la carte de l'info qu'on vient de voir file remplir sa barre en haut à droite ; les 2 autres infos du jour sortent de leurs barres en deux petites cartes (« Les 2 autres infos du jour ») ; puis « Abonne-toi », souligné aux 3 couleurs, « 3 infos par jour. Pas plus. », et une flèche fine qui pointe vers le bouton pour s'abonner, sur un bandeau à la couleur de la rubrique. Le moteur choisit seul la bonne carte et les 2 autres. **Une flèche par réseau** (Simon, 1/01) : sur Instagram, elle plonge dans le bandeau (en crème) vers « Suivre », à droite du nom du compte ; sur TikTok, elle monte vers le « + » sous la photo de profil, dans la colonne de droite. |
 
 Plus court si les textes sont courts : au moins 6 s pour l'info et 4,8 s pour la deuxième page.
 
@@ -65,7 +65,7 @@ Sans scène (pas de `SCENES` dans le fichier), le moteur anime simplement le des
 ## 3. Fabriquer et contrôler
 
 1. `python3 moteur/solo.py DATE --planche` (10 s) : regarder les 3 planches de `/tmp`, corriger les textes et les scènes.
-2. `python3 moteur/solo.py DATE` (environ 1 min 30) : écrit `reels/actu-DATE-france.mp4`, `-monde.mp4`, `-smile.mp4` et leurs planches. La **musique et l'heure** du jour sont choisies par le moteur (`python3 moteur/solo.py plan DATE`). `soucis` doit être vide.
+2. `python3 moteur/solo.py DATE` (environ 1 min 30) : écrit `reels/actu-DATE-france.mp4`, `-monde.mp4`, `-smile.mp4` (Instagram), leurs copies **TikTok** `reels/actu-DATE-france-tiktok.mp4`, `-monde-tiktok.mp4`, `-smile-tiktok.mp4` (seule la flèche de fin change) et leurs planches. La **musique et l'heure** du jour sont choisies par le moteur (`python3 moteur/solo.py plan DATE`). `soucis` doit être vide.
 3. **Un seul relecteur indépendant** (sous-agent) pour les 3 vidéos. Il reçoit les 3 fichiers, les planches, `actu.json`, `videos.json` et l'étalon. Il vérifie : accroches exactes et pas exagérées par rapport aux faits ; lisibilité ; textes qui se chevauchent, surtout aux changements de scène (donner au relecteur les temps exacts : `rythme()`, T1, T2, T3) ; temps de lecture suffisant ; dessins bizarres ; envie de rester. Réponse : note sur 20 et défauts `BLOQUANT` ou mineurs.
 4. **Une seule passe de correction**, vérifiée soi-même, sans nouveau relecteur (règle de Simon). Une vidéo sous 16/20 après correction : passer au dessin fixe, ou ne pas la publier et le dire.
 
@@ -73,7 +73,7 @@ Sans scène (pas de `SCENES` dans le fichier), le moteur anime simplement le des
 
 Commit et push des vidéos, attendre le déploiement de Pages, puis pour chaque vidéo, à l'heure donnée par `plan` (heure de Paris) :
 - **Instagram** (`create_post`) : `schedulingType: automatic`, `mode: customScheduled`, `assets: [{video: {url: "https://teamvtc.github.io/just3/reels/actu-DATE-smile.mp4", metadata: {thumbnailOffset: 1000}}}]`, `metadata.instagram: {type: reel, shouldShareToFeed: false, isAiGenerated: true}`. **Hors de la grille** (`false`) : choix de Simon, il veut une grille propre.
-- **TikTok** : la même vidéo, `metadata.tiktok: {title: <première ligne de la légende, 90 signes au plus>, isAiGenerated: true}`.
+- **TikTok** : la vidéo **`-tiktok.mp4`** (`…/reels/actu-DATE-smile-tiktok.mp4`), jamais celle d'Instagram : sa flèche vise le « + » de TikTok. `metadata.tiktok: {title: <première ligne de la légende, 90 signes au plus>, isAiGenerated: true}`.
 - Vérifier les 6 avec `list_posts` (statut `scheduled`, bonne heure). Au-delà de 10 posts programmés sur un canal, l'offre gratuite de Buffer refuse : signaler.
 - L'automate GitHub « Reel test » (dépôt just3-site) est en pause : c'est bien le connecteur qui programme les Reels. À **200 abonnés** Instagram : prévenir Simon. Les Reels test demandent l'API de Buffer (`trialReelGraduationStrategy`), donc il faudra adapter `reel_test.py` aux 3 vidéos.
 
@@ -96,7 +96,7 @@ Sources : Nation.Cymru, Nature World News
 
 Envoyer les **3 vidéos** (SendUserFile, sans planches : il ne les regarde pas) avec un message court : l'heure, la musique et l'accroche de chacune, et la note du relecteur. Finir par : « Elles partent ce soir sans réponse de ta part. Pour changer ou arrêter, dis-le-moi avant 17 h 30. » Si possible avant 9 h 30, pour qu'il ait la journée.
 
-S'il demande un changement : refaire la vidéo sous un nouveau nom (`…-smile-v2.mp4`), pousser, attendre Pages, puis `edit_post` sur les deux réseaux, et lui renvoyer la vidéo. S'il dit d'arrêter une vidéo : la repasser en brouillon (`edit_post`, `saveToDraft: true`), jamais la supprimer.
+S'il demande un changement : refaire la vidéo sous un nouveau nom (`…-smile-v2.mp4` pour Instagram, `…-smile-v2-tiktok.mp4` pour TikTok), pousser, attendre Pages, puis `edit_post` sur les deux réseaux (`assets: [{video: {url, metadata: {thumbnailOffset: 1000}}}]` suffit), et lui renvoyer la vidéo. S'il dit d'arrêter une vidéo : la repasser en brouillon (`edit_post`, `saveToDraft: true`), jamais la supprimer.
 
 ## Si ça coince
 

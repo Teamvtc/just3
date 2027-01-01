@@ -1,6 +1,7 @@
 """JUST 3 · les vidéos « une seule info » du soir (validées par Simon le 16/12/2026).
 
-    python3 moteur/solo.py DATE                  les 3 vidéos : reels/actu-DATE-france.mp4, -monde.mp4, -smile.mp4
+    python3 moteur/solo.py DATE                  les 3 vidéos : reels/actu-DATE-france.mp4, -monde.mp4, -smile.mp4 (Instagram)
+                                                 et reels/actu-DATE-france-tiktok.mp4, … (TikTok : seule la flèche de fin change)
     python3 moteur/solo.py DATE smile            une seule
     python3 moteur/solo.py DATE --planche        contrôle rapide : une planche de 12 images par vidéo dans /tmp, sans fabriquer les vidéos
     python3 moteur/solo.py plan DATE             heures de publication et musiques du jour (rotation automatique)
@@ -150,14 +151,17 @@ function seek(t){
      op($('#abo'), eo((u-1.8)/0.15)); $('#abo').style.transform=`translateY(${12*(1-q)}px) scale(${0.96+0.04*q+ov})`;}
     $('#absl').style.transform=`scaleX(${eo((u-1.85)/0.2)})`; op($('#fraison'), eo((u-2.0)/0.2)); $('#fraison').style.transform=`translateY(${6*(1-eo((u-2.0)/0.2))}px)`;
     // le sol monte du bas : on lit le nom du compte et « Suivre » de l'appli, en blanc
-    $('#fdeg').style.transform=`translateY(${193*(1-eo((u-1.95)/0.35))}px)`;
-    // 4. la flèche se trace (fin sur le coup le plus fort), la pointe suit la vraie tangente ; seule la flèche bat ensuite
-    {const fl=$('#fl1'), Lf=fl.getTotalLength(), v=eio((u-2.0)/0.4)*(Lf-12);
-     fl.style.strokeDasharray=`${Math.max(0.01,v)} ${Lf+20}`; op(fl, u>2.0?1:0);
+    {const ty=193*(1-eo((u-1.95)/0.35)); $('#fdeg').style.transform=`translateY(${ty}px)`;
+     $('#chr').setAttribute('height', 868.5+ty); $('#cbr').setAttribute('y', 768.5+ty);}
+    // 4. la flèche se trace (fin sur le coup le plus fort), la pointe suit la vraie tangente ; seule la flèche bat ensuite, dans sa direction
+    //    Instagram : vers « Suivre », à droite du nom du compte ; TikTok : vers le « + » sous la photo de profil, à droite
+    {const fl=$('.fl1'), Lf=fl.getTotalLength(), v=eio((u-2.0)/0.4)*(Lf-12);
      const pb=fl.getPointAtLength(Lf-12), pa=fl.getPointAtLength(Lf-18), ang=Math.atan2(pb.y-pa.y,pb.x-pa.x);
-     const hs=u<2.32?0:0.6+0.4*eo((u-2.32)/0.08); op($('#fl2'), u>2.32?1:0);
-     $('#fl2').setAttribute('transform',`translate(${pb.x} ${pb.y}) rotate(${ang*180/Math.PI}) scale(${hs})`);
-     const c=(u-3.0)%0.9, pas=u>3.0&&c<0.5?0.5*(1-Math.cos(c/0.5*Math.PI*2)):0; $('#flg').style.transform=`translate(${-0.77*6*pas}px, ${0.64*6*pas}px)`;}
+     const hs=u<2.32?0:0.6+0.4*eo((u-2.32)/0.08);
+     const c=(u-3.0)%0.9, pas=u>3.0&&c<0.5?0.5*(1-Math.cos(c/0.5*Math.PI*2)):0;
+     $$('.fl1').forEach(f=>{f.style.strokeDasharray=`${Math.max(0.01,v)} ${Lf+20}`; op(f, u>2.0?1:0);});
+     $$('.fl2').forEach(f=>{op(f, u>2.32?1:0); f.setAttribute('transform',`translate(${pb.x} ${pb.y}) rotate(${ang*180/Math.PI}) scale(${hs})`);});
+     $$('.flg').forEach(g=>g.style.transform=`translate(${Math.cos(ang)*6*pas}px, ${Math.sin(ang)*6*pas}px)`);}
   }
 }
 '''
@@ -254,7 +258,7 @@ def page(e, v, sc, k, dos):
     logo = logo_hdr('', 32, enc).replace('border-radius: 50%; background: conic', f'border-radius: 50%; box-shadow: 0 0 0 3px {HBG}; background: conic')
     ic_rub = just3.COMPTES[e['compte']]['icones'][k]
     t1, t2, t3, fin = rythme(i, x)
-    const = dict(T1=t1, T2=t2, T3=t3, FIN=fin, BANDE=BANDE, KLU=k, S=S, L=L, TOP=TOP, BX=BX, BY=BY, BW=BW, BH=BH)
+    const = dict(T1=t1, T2=t2, T3=t3, FIN=fin, BANDE=BANDE, KLU=k, S=S, L=L, TOP=TOP, BX=BX, BY=BY, BW=BW, BH=BH, FLECHES=FLECHES)
     return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>body{{margin:0; font-family: Inter, sans-serif}}</style></head><body>
 <div id="stage" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; background: {bg}">
 <div id="riv" style="position: absolute; inset: 0"></div>
@@ -275,13 +279,20 @@ def page(e, v, sc, k, dos):
 <div id="abo" style="position: absolute; left: {L}px; top: 564px; {ID}; font-size: 62px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; opacity: 0; transform-origin: left center"><span id="abt" style="position: relative; display: inline-block">Abonne-toi<span id="absl" style="position: absolute; left: 0; right: 0; bottom: -13px; height: 5px; border-radius: 2.5px; overflow: hidden; display: flex; transform-origin: left center; transform: scaleX(0)"><span style="flex: 1; background: #FF9DC4"></span><span style="flex: 1; background: #7FC5F6"></span><span style="flex: 1; background: #FECA38"></span></span></span></div>
 <div id="fraison" style="position: absolute; left: {L}px; top: 652px; font-size: 22px; font-weight: 600; color: #6B5A61; white-space: nowrap; opacity: 0">3 infos par jour. Pas plus.</div>
 <div id="fdeg" style="position: absolute; left: 0; right: 0; top: 767px; height: 193px; transform: translateY(193px)"><div style="height: 3px; display: flex"><div style="flex: 1; background: #FF9BC3"></div><div style="flex: 1; background: #7FC6F4"></div><div style="flex: 1; background: #FECA39"></div></div><div style="height: 190px; background: {C[k][1]}"></div></div>
-<svg id="fleche" style="position: absolute; left: 0; top: 0; overflow: visible" width="{W}" height="{H}"><g id="flg"><path id="fl1" d="M 386 660 C 391 686, 330 692, 262 698 C 222 702, 194 708, 178 722" fill="none" stroke="{HINK}" stroke-width="6.5" stroke-linecap="round" opacity="0"/><path id="fl2" d="M 21 0 L 0 -11.5 L 0 11.5 Z" fill="{HINK}" stroke="{HINK}" stroke-width="2.5" stroke-linejoin="round" opacity="0"/></g></svg></div>
+<svg id="fleche" style="position: absolute; left: 0; top: 0; overflow: visible" width="{W}" height="{H}"><defs><clipPath id="chaut" clipPathUnits="userSpaceOnUse"><rect id="chr" x="-100" y="-100" width="800" height="868.5"/></clipPath><clipPath id="cbas" clipPathUnits="userSpaceOnUse"><rect id="cbr" x="-100" y="768.5" width="800" height="400"/></clipPath></defs><g clip-path="url(#chaut)"><g class="flg"><path class="fl1" d="{FLECHES['instagram']}" fill="none" stroke="{HINK}" stroke-width="6.5" stroke-linecap="round" opacity="0"/><path class="fl2" d="M 21 0 L 0 -11.5 L 0 11.5 Z" fill="{HINK}" stroke="{HINK}" stroke-width="2.5" stroke-linejoin="round" opacity="0"/></g></g><g clip-path="url(#cbas)"><g class="flg"><path class="fl1" d="{FLECHES['instagram']}" fill="none" stroke="{HBG}" stroke-width="6.5" stroke-linecap="round" opacity="0"/><path class="fl2" d="M 21 0 L 0 -11.5 L 0 11.5 Z" fill="{HBG}" stroke="{HBG}" stroke-width="2.5" stroke-linejoin="round" opacity="0"/></g></g></svg></div>
 {GRAIN}</div>
 <script>const {', '.join(f'{a}={json.dumps(b, ensure_ascii=False)}' for a, b in const.items())};
 {JS}
+function reseau(r){{$$('.fl1').forEach(f=>f.setAttribute('d', FLECHES[r]));}}
 seek(0);</script></body></html>'''
 
-async def capturer(html, temps, dossier):
+# Flèche de la page de fin, une par réseau (Simon, 1/01) : repères relevés sur ses captures d'iPhone (1 px de page = 2,466 px d'écran).
+# Instagram : bouton « Suivre » à droite de « just3.actu », vers x 197-267, y 829-858 (dans le sol) : la flèche y plonge, crème dans le sol.
+# TikTok : « + » sous la photo de profil, colonne de droite, vers x 477, y 487 ; le cœur est juste dessous (y 529-565).
+FLECHES = {'instagram': 'M 352 668 C 362 712, 284 722, 258 756 C 244 774, 238 792, 236 806',
+           'tiktok': 'M 352 668 C 408 662, 402 566, 446 510'}
+
+async def capturer(html, temps, dossier, bascule=None, dossier2=None):
     from playwright.async_api import async_playwright
     soucis = []
     async with async_playwright() as p:
@@ -299,18 +310,24 @@ async def capturer(html, temps, dossier):
         for n, t in enumerate(temps):
             await pg.evaluate(f'seek({t:.4f})')
             await pg.screenshot(path=os.path.join(dossier, f'{n:05d}.jpg'), type='jpeg', quality=93)
+        if dossier2:   # version TikTok : mêmes images jusqu'à la flèche, puis la flèche de TikTok
+            await pg.evaluate("reseau('tiktok')")
+            for n, t in enumerate(temps):
+                if t < bascule: os.link(os.path.join(dossier, f'{n:05d}.jpg'), os.path.join(dossier2, f'{n:05d}.jpg')); continue
+                await pg.evaluate(f'seek({t:.4f})')
+                await pg.screenshot(path=os.path.join(dossier2, f'{n:05d}.jpg'), type='jpeg', quality=93)
         await b.close()
     return r, soucis
 
 def fabriquer(date, k, planche=False):
     dos, e, v, sc = charger(date); html = page(e, v, sc[k], k, dos); pl = plan(date)[k]
-    tmp = tempfile.mkdtemp(prefix='solo-')
+    tmp = tempfile.mkdtemp(prefix='solo-'); tmp2 = tempfile.mkdtemp(prefix='solo-tiktok-')
     from PIL import Image
     t1, t2, t3, fin = rythme(e['infos'][k], v[k])
     vues = [0, 0.6, 1.4, t1 - 0.3, t1 + 0.2, t1 + 0.7, t1 + 1.8, (t1 + t2) / 2 + 1, t2 - 0.4, t2 + 0.6, (t2 + t3) / 2 + 0.5, t3 - 0.4, t3 + 0.8, fin - 0.3]
     try:
         n = round(fin * FPS); temps = vues if planche else [f / FPS for f in range(n)]
-        r, soucis = asyncio.run(capturer(html, temps, tmp))
+        r, soucis = asyncio.run(capturer(html, temps, tmp, t3 + 1.95, None if planche else tmp2))
         idx = range(len(vues)) if planche else [min(n - 1, round(t * FPS)) for t in vues]
         ims = [Image.open(f'{tmp}/{f:05d}.jpg').resize((270, 480)) for f in idx]
         pc = Image.new('RGB', (278 * 7, 488 * 2), '#222')
@@ -321,13 +338,14 @@ def fabriquer(date, k, planche=False):
         if not planche:
             cal = json.load(open(f'{REPO}/musiques/calages-solo.json'))[pl['fichier']] + (t1 - BAR)   # calages faits pour une ouverture de 2,4 s
             reel.avec_musique([(0, t1), (t1, t2), (t2, t3), (t3, fin)], fin, tmp + '/son.wav', f"{REPO}/musiques/{pl['fichier']}", cal, boucle=json.load(open(f'{REPO}/musiques/boucles-solo.json')).get(pl['fichier']))
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', tmp + '/%05d.jpg', '-i', tmp + '/son.wav', '-af', 'volume=-0.8dB', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
-                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', base + '.mp4'], check=True)
-            res.update(fichier=base + '.mp4', musique=pl['musique'], heure=pl['heure'], duree_s=round(fin, 1))
+            for src, sortie in ((tmp, base + '.mp4'), (tmp2, base + '-tiktok.mp4')):   # Instagram, puis TikTok (seule la flèche de fin change)
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', src + '/%05d.jpg', '-i', tmp + '/son.wav', '-af', 'volume=-0.8dB', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
+                                '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', sortie], check=True)
+            res.update(fichier=base + '.mp4', fichier_tiktok=base + '-tiktok.mp4', musique=pl['musique'], heure=pl['heure'], duree_s=round(fin, 1))
         res['soucis'] = soucis
         return res
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.rmtree(tmp, ignore_errors=True); shutil.rmtree(tmp2, ignore_errors=True)
 
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]

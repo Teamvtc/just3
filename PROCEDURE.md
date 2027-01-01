@@ -248,7 +248,7 @@ La méthode du site promet : « chaque correction est signalée sous l'info conc
 Suivre **VIDEOS.md** de bout en bout :
 1. `editions/DATE/videos.json` (accroches, deuxième page) et les scènes manquantes dans `editions/DATE/dessins.py`.
 2. Planches, rendu, un relecteur, une passe de correction.
-3. Push, Pages, puis les 6 posts dans Buffer (3 Reels hors grille, 3 TikTok) aux heures de `python3 moteur/solo.py plan DATE`.
+3. Push, Pages, puis les 6 posts dans Buffer (3 Reels hors grille avec `reels/actu-DATE-RUB.mp4`, 3 TikTok avec `reels/actu-DATE-RUB-tiktok.mp4` : la flèche de fin n'est pas au même endroit) aux heures de `python3 moteur/solo.py plan DATE`.
 4. Envoi des 3 vidéos à Simon, si possible avant 9 h 30. Sans réponse de sa part, elles partent.
 5. Dans l'entrée du jour de JOURNAL.md, ajouter une ligne « Vidéos » : les 3 accroches et leur type, la note du relecteur, l'heure de début et de fin de cette étape (pour mesurer ce que ça coûte).
 
