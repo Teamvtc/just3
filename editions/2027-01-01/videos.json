@@ -1,0 +1,29 @@
+[
+ {
+  "type": "question",
+  "ligne": "Derniers vœux de président :|Macron a reconnu une chose.",
+  "geant": "Laquelle ?",
+  "fort": "pas tout réussi",
+  "mot2": "Et après ?",
+  "texte2": "Il veut interdire les réseaux sociaux aux moins de 15 ans. Son objectif : une entrée en vigueur ce printemps.",
+  "fort2": "moins de 15 ans"
+ },
+ {
+  "type": "affirmation",
+  "ligne": "Au Cachemire indien, une|avalanche a frappé un village :",
+  "geant": "31 morts",
+  "fort": "au moins 31 morts",
+  "mot2": "Pourquoi ?",
+  "texte2": "La neige s'accumule depuis une semaine. Coupé du réseau, le village n'a pu donner l'alerte que tard.",
+  "fort2": "une semaine"
+ },
+ {
+  "type": "chiffre",
+  "ligne": "L'UE bannit café, cacao et soja|issus de terres déboisées après",
+  "geant": "2020",
+  "fort": "après 2020",
+  "mot2": "Concrètement",
+  "texte2": "Les grandes et moyennes entreprises doivent prouver d'où viennent leurs produits, jusqu'à la parcelle.",
+  "fort2": "jusqu'à la parcelle"
+ }
+]

@@ -165,3 +165,30 @@ SCENES = [S1, S2, S3]
 def f1(n): return S1.image(n)
 def f2(n): return S2.image(n)
 def f3(n): return S3.image(n)
+
+
+# ===== Vidéos : scènes V1 à V3 (après le relecteur des vidéos ; les slides gardent S1 à S3) =====
+import copy
+from scenes import etendre
+# France : le micro du discours posé sur le bureau, qui « parle » après la révélation ; feu d'artifice dans la fenêtre à minuit ;
+# drapeaux qui ondulent franchement, rideaux qui bougent
+V1 = copy.deepcopy(S1)
+MICRO_X, MICRO_Y = X_F + 44, Y_F - 52
+MICRO_VIF = """(()=>{const e=eo(Math.max(0,Math.min(1,(t-T1+0.2)/0.5)));let o=`<g transform="translate(MX MY) scale(${(0.2+0.8*e).toFixed(2)})"><rect x="-9" y="-4" width="18" height="4" rx="2" fill="#B98424"/><path d="M0 -4Q-2 -14 4 -22" stroke="#B98424" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="0" y="-36" width="10" height="16" rx="5" fill="#3A0A22" transform="rotate(20 5 -28)"/></g>`;if(t>T1+0.4){for(let k=0;k<3;k++){const p=((t*1.1+k/3)%1);o+=`<path d="M${(MX+12+p*16).toFixed(1)} ${(MY-40-p*4).toFixed(1)}q${(6+p*6).toFixed(1)} ${(8+p*5).toFixed(1)} 0 ${(16+p*10).toFixed(1)}" stroke="#FFE9F2" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="${(0.9*(1-p)).toFixed(2)}"/>`}}return o})()""".replace('MX', str(MICRO_X)).replace('MY', str(MICRO_Y))
+ARTIFICE_F = """(()=>{if(t<T1-0.1)return '';let o='';const B=[[266,48,0],[318,40,0.7],[296,92,1.4]];B.forEach((b,k)=>{const p=((t-T1+b[2]+0.1)%2.1)/2.1;if(p<0||p>0.75)return;const r=3+15*Math.sqrt(p);const a=Math.max(0,1-p/0.75);for(let j=0;j<10;j++){const an=j*Math.PI/5;o+=`<circle cx="${(b[0]+Math.cos(an)*r).toFixed(1)}" cy="${(b[1]+Math.sin(an)*r).toFixed(1)}" r="1.9" fill="${k%2?'#FFD23C':'#F2A9C6'}" opacity="${a.toFixed(2)}"/>`}});return o})()"""
+DRAPEAUX_VIF2 = DRAPEAUX_VIF.replace('skewY(${(2.2*k).toFixed(2)})', 'skewY(${(6*k).toFixed(2)}) scale(${(1-0.08*Math.abs(k)).toFixed(3)} 1)').replace('skewY(${(-2.2*k2).toFixed(2)})', 'skewY(${(-6*k2).toFixed(2)}) scale(${(1-0.08*Math.abs(k2)).toFixed(3)} 1)')
+V1.d['vif'] = ETOILES_VIF + '+' + ARTIFICE_F + '+' + DRAPEAUX_VIF2 + '+' + PENDULE_VIF + '+' + MICRO_VIF
+
+# Monde : montagne plus sombre avec un sommet, deux maisons du village au fond à gauche, la coulée descend jusqu'à la révélation
+V2 = copy.deepcopy(S2)
+MONT_V = D('M60 150L170 112L260 80L330 46L390 22L420 14L452 26L520 40L640 30V176H60Z', '#A9BCCB') + D('M390 22L420 14L452 26L436 30L420 24L404 32Z', '#FFFFFF')
+MAISONS_V = ''.join(G(R(-16, -22, 32, 22, '#7A4E34') + D('M-21 -22L0 -36L21 -22Z', '#4E6A80') + D('M-23 -21L0 -38L23 -21Q14 -26 0 -32Q-14 -26 -23 -21Z', NEIGE_B) + R(-5, -15, 10, 8, '#3E5466'), x, 148, k) for x, k in ((120, 0.8), (160, 0.9)))
+V2.d['fond'] = etendre(MONT_V) + V2.d['fond'] + MAISONS_V
+V2.d['vif'] = COULEE_VIF.replace('t/(T1-0.2)', 't/T1').replace('fill="#FFFFFF"/>`;const fx', 'fill="#FFFFFF" stroke="#C3D4E2" stroke-width="2"/>`;const fx')
+
+# Le smile : une vraie lisière de forêt derrière le cacaoyer
+V3 = copy.deepcopy(S3)
+FORET_V = ''.join(C(x, 118 + (k % 3) * 6, 26 + (k % 2) * 6, (V1_, V2_, V3_)[k % 3]) for k, x in enumerate(range(-40, 660, 34))) + R(0, 118, 540, 30, V1_)
+V3.d['fond'] = etendre(FORET_V) + V3.d['fond']
+
+SCENES = [V1, V2, V3]
