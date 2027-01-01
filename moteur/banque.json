@@ -647,6 +647,68 @@
     90
    ]
   },
+  "bureau_palais": {
+   "ancrage": "bas",
+   "tags": [
+    "bureau",
+    "palais",
+    "élysée",
+    "président",
+    "vœux",
+    "discours",
+    "meuble",
+    "pouvoir",
+    "gouvernement"
+   ],
+   "origine": "édition du 2027-01-01, dessin « vœux »",
+   "utilisations": [
+    {
+     "date": "2027-01-01",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -88,
+    -52,
+    176,
+    55
+   ],
+   "taille": [
+    176,
+    55
+   ]
+  },
+  "cacaoyer_cabosses": {
+   "ancrage": "bas",
+   "tags": [
+    "cacao",
+    "cacaoyer",
+    "chocolat",
+    "arbre",
+    "forêt",
+    "tropiques",
+    "agriculture",
+    "déforestation",
+    "afrique"
+   ],
+   "origine": "édition du 2027-01-01, dessin « forêts »",
+   "utilisations": [
+    {
+     "date": "2027-01-01",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -109,
+    -168,
+    205,
+    168
+   ],
+   "taille": [
+    205,
+    168
+   ]
+  },
   "cactus_saguaro": {
    "ancrage": "bas",
    "tags": [
@@ -767,6 +829,37 @@
    "taille": [
     75,
     105
+   ]
+  },
+  "chalet_neige": {
+   "ancrage": "bas",
+   "tags": [
+    "chalet",
+    "maison",
+    "montagne",
+    "neige",
+    "hiver",
+    "village",
+    "avalanche",
+    "ski",
+    "alpes"
+   ],
+   "origine": "édition du 2027-01-01, dessin « avalanche »",
+   "utilisations": [
+    {
+     "date": "2027-01-01",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -38,
+    -67,
+    77,
+    67
+   ],
+   "taille": [
+    77,
+    67
    ]
   },
   "char": {
@@ -970,6 +1063,35 @@
    "taille": [
     102,
     96
+   ]
+  },
+  "drapeau_europe_pendu": {
+   "ancrage": "absolu",
+   "tags": [
+    "drapeau",
+    "europe",
+    "union européenne",
+    "ue",
+    "bruxelles",
+    "étoiles",
+    "institution"
+   ],
+   "origine": "édition du 2027-01-01, dessin « vœux »",
+   "utilisations": [
+    {
+     "date": "2027-01-01",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    0,
+    0,
+    34,
+    60
+   ],
+   "taille": [
+    34,
+    60
    ]
   },
   "drapeau_tricolore": {
@@ -2099,6 +2221,36 @@
    "taille": [
     312,
     154
+   ]
+  },
+  "pendule_doree": {
+   "ancrage": "bas",
+   "tags": [
+    "pendule",
+    "horloge",
+    "heure",
+    "minuit",
+    "nouvel an",
+    "temps",
+    "cheminée",
+    "salon"
+   ],
+   "origine": "édition du 2027-01-01, dessin « vœux »",
+   "utilisations": [
+    {
+     "date": "2027-01-01",
+     "role": "decor"
+    }
+   ],
+   "boite": [
+    -16,
+    -42,
+    32,
+    42
+   ],
+   "taille": [
+    32,
+    42
    ]
   },
   "phare_forteresse": {

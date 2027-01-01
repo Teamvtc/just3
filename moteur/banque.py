@@ -1040,6 +1040,58 @@ def pot_popcorn_raye(rouge='#E8473C'):
     return b
 
 
+def bureau_palais(q=None, dore='#E8B64A', dore2='#B98424'):
+    """Bureau plat de palais, de face : plateau doré, ceinture à deux tiroirs, pieds galbés. 176 de large sur 52 de haut. Ancrage : sol, milieu."""
+    q = _q(q, 'r')
+    bois, bois2 = '#6E1F44', '#8E3A64'
+    if q is not P['r']:
+        bois, bois2 = q['ink'], q['mid']
+    b = R(-88, -52, 176, 8, dore, 2) + R(-84, -44, 168, 18, bois) + R(-84, -44, 168, 2, dore2)
+    b += R(-74, -40, 64, 11, bois2, 2) + R(10, -40, 64, 11, bois2, 2) + C(-42, -34.5, 2.2, dore) + C(42, -34.5, 2.2, dore)
+    for sg in (-1, 1):
+        b += D(f'M{sg*84} -26Q{sg*72} -14 {sg*80} 0H{sg*74}Q{sg*66} -14 {sg*76} -26Z', bois) + C(sg * 78, 0, 3, dore)
+    return b
+
+
+def pendule_doree(minutes=0.0, heures=0.0, dore='#E8B64A', dore2='#B98424', encre='#3A0A22'):
+    """Petite pendule de cheminée dorée, cadran blanc, aiguilles (angles en degrés, 0 = midi/minuit). 32 de large sur 43 de haut. Ancrage : base, milieu."""
+    b = R(-16, -6, 32, 6, dore2, 2) + D('M-13 -6V-24Q-13 -38 0.0 -38Q13 -38 13 -24V-6Z', dore) + C(0, -23, 9, '#FFF6E0') + C(0, -40, 2.5, dore)
+    b += f'<path d="M0.0 -23L0 -30" stroke="{encre}" stroke-width="2" stroke-linecap="round" transform="rotate({heures:.1f} 0 -23)"/>'
+    b += f'<path d="M0.0 -23L0 -31.5" stroke="{encre}" stroke-width="1.3" stroke-linecap="round" transform="rotate({minutes:.1f} 0 -23)"/>'
+    return b
+
+
+def drapeau_europe_pendu(bleu='#2A4A9A', etoiles='#FFD23C', pli=0.3):
+    """Drapeau européen pendu à droite de sa hampe (sans la hampe), léger pli, cercle de 12 étoiles en points. 34 de large sur 60 de haut. Ancrage : absolu, attache en haut à gauche (0, 0)."""
+    import math
+    w = 3 * pli
+    b = D(f'M0.0 0Q17 {6-w} 34 {2+w}V{58+w}Q17 {62-w} 0 56Z', bleu)
+    b += ''.join(C(round(17 + 10 * math.cos(a * math.pi / 6), 1), round(29 + 10 * math.sin(a * math.pi / 6), 1), 1.7, etoiles) for a in range(12))
+    return b
+
+
+def chalet_neige(bois='#8A5A3C', toit='#4E6A80', neige='#F6FBFF', vitre='#3E5466'):
+    """Petit chalet de montagne en bois, toit à deux pans chargé de neige, une fenêtre. 76 de large sur 68 de haut. Ancrage : sol, milieu."""
+    b = R(-28, -40, 56, 40, bois) + R(-28, -40, 56, 3, '#6B4430') + R(-8, -28, 16, 14, vitre) + R(-1, -28, 2, 14, bois)
+    b += D('M-36 -40L0 -64L36 -40Z', toit)
+    b += D('M-38 -39Q-40 -44 -33 -46L-2 -66Q0 -68 2 -66L33 -46Q40 -44 38 -39Q32 -42 28 -44L0 -60L-28 -44Q-32 -42 -38 -39Z', neige)
+    return b
+
+
+def cacaoyer_cabosses(feuille1='#2F6B3A', feuille2='#3E8A47', feuille3='#5BAA52', cabosses=('#E8A23A', '#D9822B', '#C9C24A', '#E8A23A', '#E0B84A')):
+    """Cacaoyer : tronc tordu, deux grosses branches, bouquets de grandes feuilles, cabosses accrochées au tronc et aux branches. 170 de large sur 150 de haut. Ancrage : sol, pied du tronc."""
+    brun, brun2 = '#6B4A2A', '#4E331C'
+    b = D('M-8 0Q-12 -40 -6 -70Q-30 -96 -52 -104L-46 -110Q-22 -100 -2 -82Q8 -104 30 -116L36 -110Q14 -96 8 -72Q12 -40 9 0Z', brun)
+    b += L('M-2 -10Q-5 -40 0.0 -64', brun2, 2)
+    for cx, cy, k in ((-52, -112, 1.0), (34, -120, 1.05), (-10, -128, 0.95), (62, -104, 0.8), (-78, -98, 0.75)):
+        for a in (-70, -35, 0, 35, 70, 110, 145):
+            b += f'<ellipse cx="{cx}" cy="{cy - 20*k}" rx="{7*k:.1f}" ry="{22*k:.1f}" fill="{feuille1 if a % 2 else feuille2}" transform="rotate({a} {cx} {cy})"/>'
+        b += C(cx, cy, 10 * k, feuille3)
+    for (x, y, r), c in zip(((-11, -34, 12), (12, -50, -12), (-10, -64, 14), (-30, -92, 22), (26, -96, -20)), cabosses):
+        b += f'<g transform="translate({x} {y}) rotate({r})"><path d="M0.0 -2Q-8 6 -7 18Q-5 30 0 32Q5 30 7 18Q8 6 0 -2Z" fill="{c}"/><path d="M-3 2V28M3 2V28" stroke="#00000022" stroke-width="1.4"/><path d="M0.0 -5V0" stroke="#4E331C" stroke-width="2"/></g>'
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.
