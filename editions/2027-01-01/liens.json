@@ -1,0 +1,52 @@
+[
+ [
+  {
+   "media": "franceinfo",
+   "titre": "Les neuf précédents vœux de Macron : petites phrases et polémiques",
+   "url": "https://www.franceinfo.fr/politique/emmanuel-macron/entre-petites-phrases-et-polemiques-retour-sur-les-neuf-derniers-v-ux-aux-francais-d-emmanuel-macron_8351069.html"
+  },
+  {
+   "media": "Europe 1",
+   "titre": "Plein emploi, dette, retraites : que sont devenues ses promesses depuis 2017 ?",
+   "url": "https://www.europe1.fr/node/1266190"
+  },
+  {
+   "media": "AFP (Bourse Direct)",
+   "titre": "Réseaux sociaux, Constitution, Europe : ses derniers chantiers avant son départ",
+   "url": "https://www.boursedirect.fr/fr/actualites/categorie/politique/reseaux-sociaux-constitution-europe-les-derniers-chantiers-de-macron-afp-cd2ccc8a30c165c0436850d2da7db25ef00b567c"
+  }
+ ],
+ [
+  {
+   "media": "The Tribune",
+   "titre": "Gurez : un village coupé du monde, des secours bloqués par la neige",
+   "url": "https://www.tribuneindia.com/news/india/31-dead-30-feared-missing-as-massive-avalanche-buries-remote-gurez-village/",
+   "anglais": true
+  },
+  {
+   "media": "Greater Kashmir",
+   "titre": "Bilan de la police et estimations des élus : ce que l'on sait de l'avalanche",
+   "url": "https://www.greaterkashmir.com/kashmir/31-dead-25-missing-as-avalanche-buries-gurez-village-12974054",
+   "anglais": true
+  }
+ ],
+ [
+  {
+   "media": "Toute l'Europe",
+   "titre": "Le règlement européen contre la déforestation importée, expliqué",
+   "url": "https://www.touteleurope.eu/environnement/deforestation-apres-deux-reports-le-reglement-europeen-entrera-en-application-le-30-decembre/"
+  },
+  {
+   "media": "Reuters",
+   "titre": "Café et cacao : ce que change la loi européenne, ce que craignent les producteurs",
+   "url": "https://finance.yahoo.com/economy/policy/articles/explainer-europes-anti-deforestation-law-162702469.html",
+   "anglais": true
+  },
+  {
+   "media": "Comunicaffe",
+   "titre": "Café : le test de traçabilité qui attend les producteurs",
+   "url": "https://www.comunicaffe.com/eu-deforestation-rules-kick-in-after-two-year-delay-reshaping-global-coffee-trade/",
+   "anglais": true
+  }
+ ]
+]
