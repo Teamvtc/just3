@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2027-01-01",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Macron",
+   "ic": "device-tv",
+   "s": "Pour ses derniers vœux de président, Emmanuel Macron a reconnu n'avoir « pas tout réussi ».",
+   "q": "Et après ?",
+   "d": "Il veut interdire les réseaux sociaux aux moins de 15 ans. Son objectif : une mise en œuvre dès le 1er avril.",
+   "src": "RFI, BFMTV"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Avalanche",
+   "ic": "mountain",
+   "s": "Au Cachemire indien, une avalanche a fait au moins 31 morts et plus de 20 disparus.",
+   "q": "Pourquoi ?",
+   "d": "La neige s'accumule depuis une semaine. Coupé du réseau, le village n'a pu donner l'alerte que tard.",
+   "src": "PTI, The Tribune"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Forêts",
+   "ic": "trees",
+   "s": "Depuis mercredi, l'UE interdit café, cacao et soja issus de terres déboisées après 2020.",
+   "q": "Concrètement",
+   "d": "Les grandes et moyennes entreprises doivent prouver d'où viennent leurs produits, jusqu'à la parcelle.",
+   "src": "Toute l'Europe, Comunicaffe"
+  }
+ ]
+}
