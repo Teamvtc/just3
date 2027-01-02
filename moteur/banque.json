@@ -889,6 +889,38 @@
     86
    ]
   },
+  "chat_sauvage_assis": {
+   "ancrage": "bas",
+   "tags": [
+    "chat",
+    "chat sauvage",
+    "félin",
+    "chaton",
+    "animal",
+    "forêt",
+    "faune",
+    "angleterre",
+    "réintroduction",
+    "biodiversité"
+   ],
+   "origine": "édition du 2027-01-02, dessin « chatons »",
+   "utilisations": [
+    {
+     "date": "2027-01-02",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -42,
+    -114,
+    84,
+    124
+   ],
+   "taille": [
+    84,
+    124
+   ]
+  },
   "coeur": {
    "ancrage": "centre",
    "tags": [
@@ -3037,6 +3069,37 @@
     136
    ]
   },
+  "tour_porte_pierre": {
+   "ancrage": "bas",
+   "tags": [
+    "tour",
+    "monument",
+    "téhéran",
+    "iran",
+    "arche",
+    "porte",
+    "azadi",
+    "moyen-orient",
+    "capitale"
+   ],
+   "origine": "édition du 2027-01-02, dessin « Iran »",
+   "utilisations": [
+    {
+     "date": "2027-01-02",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -80,
+    -112,
+    160,
+    113
+   ],
+   "taille": [
+    160,
+    113
+   ]
+  },
   "urne_vote": {
    "ancrage": "bas",
    "tags": [
@@ -3152,6 +3215,37 @@
    "taille": [
     686,
     47
+   ]
+  },
+  "voiture_calcinee": {
+   "ancrage": "bas",
+   "tags": [
+    "voiture",
+    "incendie",
+    "brûlée",
+    "calcinée",
+    "nouvel an",
+    "violences urbaines",
+    "émeutes",
+    "feu",
+    "automobile"
+   ],
+   "origine": "édition du 2027-01-02, dessin « réveillon »",
+   "utilisations": [
+    {
+     "date": "2027-01-02",
+     "role": "principal"
+    }
+   ],
+   "boite": [
+    -84,
+    -72,
+    168,
+    72
+   ],
+   "taille": [
+    168,
+    72
    ]
   },
   "voiture_face": {

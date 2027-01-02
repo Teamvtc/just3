@@ -1092,6 +1092,63 @@ def cacaoyer_cabosses(feuille1='#2F6B3A', feuille2='#3E8A47', feuille3='#5BAA52'
     return b
 
 
+def voiture_calcinee(q=None):
+    """Voiture citadine vue de face, calcinée : caisse sombre, pare-brise ouvert (le feu de l'habitacle se voit au travers),
+    phares éteints. 150 de large sur 74 de haut. Ancrage : sol sous les roues."""
+    k, cl, mi, fo = '#1E0812', '#6A4456', '#4E2E3E', '#3A1E2C'
+    b = R(-64, -12, 22, 12, k, 4) + R(42, -12, 22, 12, k, 4)
+    b += D('M-52 -40Q-46 -70 -22 -72H22Q46 -70 52 -40ZM-42 -42Q-37 -64 -18 -65H18Q37 -64 42 -42Z', cl, 'fill-rule="evenodd"')
+    b += R(-75, -44, 150, 36, cl, 12) + R(-75, -20, 150, 12, mi, 6)
+    b += R(-66, -36, 24, 11, fo, 5) + R(42, -36, 24, 11, fo, 5)
+    b += R(-26, -34, 52, 14, fo, 4) + ''.join(R(-22 + 9 * i, -31, 5, 8, k, 1) for i in range(5))
+    b += R(-14, -18, 28, 7, '#8A6A78', 2)
+    b += R(-84, -44, 12, 7, cl, 3) + R(72, -44, 12, 7, cl, 3)
+    b += D('M-60 -44Q-40 -50 -20 -44L-30 -40Q-46 -44 -60 -40Z', '#2A1220', 'opacity=".6"') + D('M30 -44Q48 -48 66 -42L60 -38Q46 -42 34 -40Z', '#2A1220', 'opacity=".6"')   # traces de suie
+    return b
+
+
+def tour_porte_pierre(q=None, pierre='#EEE6D8', pierre2='#D3C6AE', pierre3='#B3A488'):
+    """Tour-porte monumentale de pierre claire, de face, plus large que haute : deux pieds très évasés, grande arche en ogive,
+    sommet resserré surmonté d'un bloc et d'une petite coupole. 150 de large sur 112 de haut. Ancrage : sol, milieu."""
+    b = D('M-75 0Q-62 -30 -38 -58Q-22 -78 -18 -96H18Q22 -78 38 -58Q62 -30 75 0H46Q38 -32 0 -60Q-38 -32 -46 0Z', pierre)
+    b += D('M-75 0Q-62 -30 -38 -58Q-22 -78 -18 -96H-8Q-12 -76 -28 -56Q-48 -30 -58 0Z', pierre2)
+    b += D('M-34 0Q-28 -26 0 -46Q28 -26 34 0H26Q20 -22 0 -36Q-20 -22 -26 0Z', pierre3, 'opacity=".5"')
+    b += L('M-60 -14Q-48 -40 -30 -62M60 -14Q48 -40 30 -62', pierre3, 1.6, 'opacity=".8"')
+    b += R(-22, -106, 44, 12, pierre, 2) + R(-22, -106, 14, 12, pierre2, 2) + D('M-12 -106Q0 -118 12 -106Z', pierre2)
+    b += ''.join(R(x, -103, 3, 6, pierre3, 1) for x in (-14, -7, 0, 7, 14))
+    b += R(-80, -3, 160, 4, pierre3, 2)
+    return b
+
+
+def chat_sauvage_assis(poil='#A68B64', poil2='#8A6F4C', rayure='#4E3B28', ventre='#D9C7A4'):
+    """Chatte sauvage assise de face : tête ronde à oreilles pointues sur un cou, poitrail clair, deux pattes avant bien visibles,
+    cuisses de part et d'autre, grosse queue annelée à bout noir qui entoure les pattes. 96 de large sur 104 de haut. Ancrage : sol, milieu."""
+    b = C(-26, -16, 16, poil2) + C(26, -16, 16, poil2)                                                        # cuisses
+    b += D('M-30 -4Q-38 -34 -22 -56Q-12 -66 0 -66Q12 -66 22 -56Q38 -34 30 -4Z', poil)                        # corps
+    b += ''.join(L(f'M{sg*x} {y}q{sg*5} 3 {sg*4} 9', rayure, 2.4) for sg in (-1, 1) for x, y in ((14, -54), (18, -42), (20, -30)))
+    b += D('M-12 -62Q0 -54 12 -62Q15 -36 7 -8H-7Q-15 -36 -12 -62Z', ventre)                                  # poitrail
+    for x in (-15, 4):                                                                                          # pattes avant
+        b += R(x, -40, 11, 38, poil, 5) + L(f'M{x+2} -30h7M{x+2} -22h7', rayure, 1.6, 'opacity=".7"') + R(x - 1, -7, 13, 8, '#C9B38C', 4)
+        b += L(f'M{x+3.5} -2v-4M{x+7.5} -2v-4', '#8A6F4C', 1)
+    # queue : part de la cuisse droite, court au sol devant les pattes, anneaux et bout noir
+    b += L('M36 -8Q44 4 20 4H-22', poil2, 11)
+    b += ''.join(R(x, -1, 4, 10, rayure, 1) for x in (22, 10, -2, -12))
+    b += D('M-22 -1.5Q-34 -1 -36 4Q-34 9 -22 9.5Z', '#2A1E12')
+    # tête
+    hx, hy = 0, -82
+    b += D(f'M{hx-22} {hy-8}L{hx-19} {hy-32}L{hx-5} {hy-18}Z', poil2) + D(f'M{hx+5} {hy-18}L{hx+19} {hy-32}L{hx+22} {hy-8}Z', poil2)
+    b += D(f'M{hx-19} {hy-12}L{hx-17} {hy-26}L{hx-9} {hy-17}Z', '#E8B9A0') + D(f'M{hx+9} {hy-17}L{hx+17} {hy-26}L{hx+19} {hy-12}Z', '#E8B9A0')
+    b += D(f'M{hx-24} {hy}Q{hx-26} {hy-20} {hx} {hy-22}Q{hx+26} {hy-20} {hx+24} {hy}Q{hx+20} {hy+16} {hx} {hy+18}Q{hx-20} {hy+16} {hx-24} {hy}Z', poil)
+    b += L(f'M{hx-6} {hy-20}l2 7M{hx:.1f} {hy-21}v8M{hx+6} {hy-20}l-2 7', rayure, 2.2) + L(f'M{hx-24} {hy+2}l6 -1M{hx+24} {hy+2}l-6 -1', rayure, 2)
+    b += D(f'M{hx-10} {hy+6}Q{hx} {hy+2} {hx+10} {hy+6}Q{hx+8} {hy+16} {hx} {hy+16}Q{hx-8} {hy+16} {hx-10} {hy+6}Z', ventre)
+    b += D(f'M{hx-3} {hy+5}H{hx+3}L{hx} {hy+9}Z', '#B5706A')
+    b += L(f'M{hx:.1f} {hy+9}v3M{hx:.1f} {hy+12}q-3 2 -5 0M{hx:.1f} {hy+12}q3 2 5 0', '#4E3B28', 1.2)
+    for sg in (-1, 1):
+        b += f'<g transform="translate({hx+sg*9} {hy-4}) scale(1 1)"><ellipse cx="0" cy="0" rx="5" ry="4.2" fill="#C9C23A"/><ellipse cx="0" cy="0" rx="1.5" ry="3.6" fill="#1E1608"/></g>'
+    b += L(f'M{hx-12} {hy+8}h-10M{hx-12} {hy+11}l-9 2M{hx+12} {hy+8}h10M{hx+12} {hy+11}l9 2', '#FFF6E0', 0.9, 'opacity=".8"')
+    return b
+
+
 # ================================================================ INDEX ET COMMANDES
 # Les nouveaux éléments s'ajoutent JUSTE AU-DESSUS de cette ligne. Les fonctions de commande commencent par « _ »
 # pour qu'aucun élément ne prenne leur nom.
