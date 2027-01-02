@@ -31,6 +31,7 @@ Comment ça marche :
 
 ## Faits
 
+- 02/01 : trois médias affichés n'avaient pas été lus en entier (franceinfo et The Guardian refusés à la lecture, AP qui ne disait pas la riposte). Quand un site refuse WebFetch, chercher tout de suite un autre média lisible qui dit la même chose, avant la rédaction. Et un lâcher d'animaux par une association privée s'écrit comme tel (« une association a relâché »), sans parler d'une réintroduction officielle.
 - 01/01 : le bilan de l'avalanche du Cachemire (AFP du 31/12 à 15 h 55 : 28 morts, 60 disparus ; Reuters : plus de 65 selon un ministre) avait changé dans la nuit (police : 31 morts, 25 à 30 disparus, PTI et The Tribune). Pour un bilan humain, le revérifier le matin même et prendre le dernier chiffre de la police ou des autorités ; les estimations d'un responsable politique s'attribuent ou se laissent de côté. Et un objectif de l'exécutif (« dès le 1er avril ») s'écrit comme un objectif quand le texte n'est pas voté.
 - 31/12 : la réponse à « Comment ? » sur le cinéma ne gardait que les films français, alors que les deux sources citaient aussi les superproductions américaines ; et « 40,5 % des parts de marché » ne s'écrit pas « des entrées ». Une cause partielle déforme la source : reprendre toutes celles qu'elle donne.
 - 30/12 : « Selon les Douanes, le Marlboro Red passera à 14 € » : la dépêche ne rattachait aux Douanes que le prix du Sterling ; le Marlboro était dans le paragraphe sur Philip Morris. Une attribution (« selon X ») ne vaut que pour la phrase où la source la donne. Et une liste officielle (FDA) ne dit pas « record » : le média affiché doit le dire lui-même.
@@ -74,6 +75,7 @@ Comment ça marche :
 
 ## Écriture
 
+- 02/01 (forme) : « Trump accuse l'Iran… Israël dit qu'il relance son programme nucléaire » : « il » pouvait être Israël. Même famille que le 7/12 (« Il vise… » après « Le gouvernement ») : deuxième fois → règle (étape 3) : quand deux acteurs sont dans la phrase, nommer le sujet au lieu d'un pronom.
 - 29/12 (vidéos) : l'accroche « ont frappé La Havane » étendait à toute la ville une frappe sur un chantier naval : pour une frappe militaire, l'accroche garde la cible exacte (« un site à La Havane »). Et « 51,7 GW d'énergies renouvelables » mélange puissance et énergie : écrire « GW de renouvelables » ou « de capacités ».
 - 23/12 (vidéos) : une accroche « Devine lequel » demande que la réponse soit écrite à l'écran juste après ; la slide disait « un gaz polluant » sans le nommer (dioxyde d'azote), le relecteur a bloqué. Si le mot à deviner n'est pas dans la phrase, prendre un autre type d'accroche.
 - 23/12 (faits) : « roughly halved » se traduit « environ de moitié », pas « presque » ; et un chiffre sur le NO2 du trafic ne vaut pas pour « la pollution » en général.
@@ -92,6 +94,7 @@ Comment ça marche :
 
 ## Mise en page
 
+- 02/01 (dessins) : un tracé écrit `f'M{hx} …'` avec hx = 0 donne `M0 -73`, prolongé en trait horizontal par `etendre()` (trait entre les chatons et la mère). Même piège que les 23 et 25/12 : dans une f-string, écrire `M{hx:.1f}`. Et une voiture seule sur une route de nuit refaisait le 27/12 : changer l'objet lui-même (voiture calcinée de face, sans lampadaire).
 - 01/01 (forme) : la couverture écrit « VENDREDI 1 JANVIER » : `date_longue` de moteur/just3.py n'écrit pas « 1er » (« 1ER ») le premier du mois. Signalé à Simon, non corrigé sans son accord (changement visible). Même chose le 1er de chaque mois.
 - 01/01 (dessins) : pour un drame (avalanche), trois chalets sous la neige au ciel bleu se lisent comme une station de ski (4/10) : montrer l'événement lui-même (la coulée vers un chalet seul). Une coulée tracée avec un contour net se lit comme une piste : bord irrégulier, pas de contour.
 - 01/01 (vidéos) : un bureau, une pendule et des drapeaux presque immobiles : 11/20 (« quasi figé »). Pour une scène d'intérieur, donner un geste au sujet (micro qui parle) et faire vivre la fenêtre (feu d'artifice).
