@@ -1,0 +1,33 @@
+{
+ "compte": "actu",
+ "date": "2027-01-02",
+ "infos": [
+  {
+   "rub": "FRANCE",
+   "word": "Réveillon",
+   "ic": "flame",
+   "s": "Nouvel An : 821 véhicules incendiés en France, 30 % de moins qu'il y a un an, dit l'Intérieur.",
+   "q": "Plus calme ?",
+   "d": "Pas pour les forces de l'ordre : 50 policiers et gendarmes blessés, presque le double d'il y a un an.",
+   "src": "20 Minutes, L'Appel"
+  },
+  {
+   "rub": "MONDE",
+   "word": "Iran",
+   "ic": "bomb",
+   "s": "Les États-Unis et Israël ont de nouveau frappé l'Iran. Téhéran a riposté par des missiles.",
+   "q": "Pourquoi ?",
+   "d": "Washington et Israël invoquent le programme nucléaire iranien, qu'Israël accuse Téhéran d'accélérer.",
+   "src": "Axios, Al Jazeera"
+  },
+  {
+   "rub": "LE SMILE",
+   "word": "Chatons",
+   "ic": "cat",
+   "s": "En Angleterre, des chats sauvages sont nés en liberté, une première depuis plus d'un siècle.",
+   "q": "Comment ?",
+   "d": "Une association a relâché 36 chats sauvages dans des bois du Somerset, avec l'accord de leurs propriétaires.",
+   "src": "The Telegraph, Good News Network"
+  }
+ ]
+}

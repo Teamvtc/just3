@@ -1,0 +1,135 @@
+[
+ {
+  "sujet": "Nuit du Nouvel An : 821 véhicules incendiés (-30 %), 552 interpellations, 50 policiers et gendarmes blessés (contre 26), bilan de l'Intérieur",
+  "rubrique": "FRANCE",
+  "note": 76,
+  "retenu": true,
+  "sources": [
+   "20 Minutes",
+   "franceinfo",
+   "L'Appel",
+   "HuffPost",
+   "La Provence"
+  ]
+ },
+ {
+  "sujet": "Explosion pendant un feu de la Saint-Sylvestre à Montataire (Oise) : 23 à 36 blessés dont 6 graves",
+  "rubrique": "FRANCE",
+  "note": 66,
+  "retenu": false,
+  "code": "F2",
+  "raison": "cause inconnue, bilan qui bouge, fait divers",
+  "sources": [
+   "TF1 Info",
+   "Ouest-France",
+   "Économie Matin"
+  ]
+ },
+ {
+  "sujet": "Territoires zéro chômeur de longue durée pérennisé depuis le 1er janvier (loi du 30/11/2026)",
+  "rubrique": "FRANCE",
+  "note": 58,
+  "retenu": false,
+  "code": "F3",
+  "raison": "loi votée en novembre, entrée en vigueur à minuit (avant la fenêtre) ; gardée aussi comme smile",
+  "sources": [
+   "Juritravail",
+   "Ouest-France",
+   "UNCCAS"
+  ]
+ },
+ {
+  "sujet": "Tempête Éric : vigilance orange dans 64 départements",
+  "rubrique": "FRANCE",
+  "note": 55,
+  "retenu": false,
+  "raison": "événement en cours, thème du 31/12",
+  "sources": [
+   "Anadolu"
+  ]
+ },
+ {
+  "sujet": "Les États-Unis et Israël reprennent des frappes massives sur l'Iran, Téhéran riposte par des missiles vers Israël",
+  "rubrique": "MONDE",
+  "note": 90,
+  "retenu": true,
+  "sources": [
+   "AP",
+   "Al Jazeera",
+   "Axios",
+   "Ouest-France",
+   "Anadolu"
+  ]
+ },
+ {
+  "sujet": "Trump porte à 35 % les droits de douane sur les voitures canadiennes ; Carney dénonce une mesure injustifiée",
+  "rubrique": "MONDE",
+  "note": 68,
+  "retenu": false,
+  "code": "M2",
+  "raison": "annonce du 31/12 (hors fenêtre), moins forte que l'Iran",
+  "sources": [
+   "Dainik Jagran",
+   "WHAV (AP)"
+  ]
+ },
+ {
+  "sujet": "Cachemire indien : le bilan des avalanches monte à 72 morts",
+  "rubrique": "MONDE",
+  "note": 62,
+  "retenu": false,
+  "code": "M3",
+  "raison": "sujet d'hier (mise à jour de bilan)",
+  "sources": [
+   "Anadolu"
+  ]
+ },
+ {
+  "sujet": "Gaza : au moins 20 morts dans des frappes israéliennes le jour de l'An",
+  "rubrique": "MONDE",
+  "note": 60,
+  "retenu": false,
+  "raison": "même thème que l'info Monde (frappes au Moyen-Orient)",
+  "sources": [
+   "Anadolu",
+   "WHAV (AP)"
+  ]
+ },
+ {
+  "sujet": "Angleterre : des chats sauvages se reproduisent dans la nature (Somerset), une première depuis plus d'un siècle",
+  "rubrique": "LE SMILE",
+  "note": 72,
+  "retenu": true,
+  "raison": "annonce du 31/12 (un jour avant la fenêtre), signalée",
+  "sources": [
+   "The Telegraph",
+   "Good News Network",
+   "The Guardian (non lu)",
+   "BBC (non lu)"
+  ]
+ },
+ {
+  "sujet": "Territoires zéro chômeur pérennisé au 1er janvier : environ 4 300 salariés",
+  "rubrique": "LE SMILE",
+  "note": 60,
+  "retenu": false,
+  "code": "S2",
+  "raison": "loi de novembre, sources spécialisées",
+  "sources": [
+   "Juritravail",
+   "We Demain"
+  ]
+ },
+ {
+  "sujet": "Les arbres absorbent 25 % de carbone de plus qu'il y a un siècle (étude sur les cernes)",
+  "rubrique": "LE SMILE",
+  "note": 55,
+  "retenu": false,
+  "code": "S3",
+  "raison": "date de l'étude à vérifier, sources peu nombreuses",
+  "sources": [
+   "Good News Network",
+   "Positron"
+  ]
+ }
+]
