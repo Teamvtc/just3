@@ -1,0 +1,29 @@
+[
+ {
+  "type": "chiffre",
+  "ligne": "Nouvel An : véhicules incendiés|en France, selon l'Intérieur :",
+  "geant": "821",
+  "fort": "30 % de moins",
+  "mot2": "Plus calme ?",
+  "texte2": "Pas pour les forces de l'ordre : 50 policiers et gendarmes blessés, presque le double d'il y a un an.",
+  "fort2": "presque le double"
+ },
+ {
+  "type": "affirmation",
+  "ligne": "Les États-Unis et Israël|ont de nouveau frappé",
+  "geant": "L'Iran",
+  "fort": "de nouveau frappé",
+  "mot2": "Pourquoi ?",
+  "texte2": "Washington et Israël invoquent le programme nucléaire iranien, qu'Israël accuse Téhéran d'accélérer.",
+  "fort2": "programme nucléaire"
+ },
+ {
+  "type": "devine",
+  "ligne": "Angleterre : des petits d'un|animal sauvage nés en liberté :",
+  "geant": "Devine lequel",
+  "fort": "chats sauvages",
+  "mot2": "Comment ?",
+  "texte2": "Une association a relâché 36 chats sauvages dans des bois du Somerset, avec l'accord de leurs propriétaires.",
+  "fort2": "36 chats sauvages"
+ }
+]

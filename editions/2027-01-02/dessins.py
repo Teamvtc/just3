@@ -173,7 +173,7 @@ S3 = Scene('j', fond=fond_s, sujet=chatte(), x=X_S, y=Y_S, s=S_S, haut=118, bas=
 # Vidéo : les deux chatons jouent (l'un bondit, l'autre tape un papillon), un papillon volette, la queue de la mère bat
 CHATON_A = mini(True).replace('"', "'")
 CHATON_B = mini(False).replace('"', "'")
-CHATONS_VIF = """(()=>{const b=Math.abs(Math.sin(t*2.6));const y1=154-12*b;const x2=392+5*Math.sin(t*1.6);const r2=6+7*Math.sin(t*3.2);return `<g transform="translate(234 ${y1.toFixed(1)}) scale(0.5)">CA</g><g transform="translate(${x2.toFixed(1)} 154) rotate(${r2.toFixed(1)}) scale(0.46)">CB</g>`})()""".replace('CA', CHATON_A).replace('CB', CHATON_B)
+CHATONS_VIF = """(()=>{const e=eo(Math.max(0,Math.min(1,(t-T1)/0.45)));if(e<=0)return '';const b=Math.abs(Math.sin(t*2.6));const y1=154-12*b*e;const x2=392+5*Math.sin(t*1.6);const r2=6+7*Math.sin(t*3.2);return `<g transform="translate(234 ${y1.toFixed(1)}) scale(${(0.5*e).toFixed(3)})">CA</g><g transform="translate(${x2.toFixed(1)} 154) rotate(${r2.toFixed(1)}) scale(${(0.46*e).toFixed(3)})">CB</g>`})()""".replace('CA', CHATON_A).replace('CB', CHATON_B)
 PAPILLON_VIF = """(()=>{const x=300+40*Math.sin(t*0.9),y=100+12*Math.sin(t*1.7);const a=Math.abs(Math.sin(t*12));return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="-5" cy="-2" rx="${(6*a+1).toFixed(1)}" ry="5" fill="#F2773A"/><ellipse cx="5" cy="-2" rx="${(6*a+1).toFixed(1)}" ry="5" fill="#F2773A"/><rect x="-1" y="-6" width="2" height="9" rx="1" fill="#3D3400"/></g>`})()"""
 S3.d['vif'] = CHATONS_VIF + '+' + PAPILLON_VIF
 
