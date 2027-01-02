@@ -226,7 +226,7 @@ V1 = copy.deepcopy(S1)
 V1.d['fond'] = etendre(fond_f + DECOR_F)
 V1.d['sujet'] = voiture2()
 V1.d['haut'] = 88
-FLAMME_VIF2 = FLAMME_VIF.replace('const h=1.15*g', 'const h=1.5*g').replace('const w=1.1*', 'const w=1.35*').replace('y=%d' % FLAMME_Y, 'y=%d' % (Y_F - 56))
+FLAMME_VIF2 = FLAMME_VIF.replace('const g=Math.min(1,0.35+0.65*t/T2)', 'const g=Math.min(1,0.7+0.3*t/T2)').replace('const h=1.15*g', 'const h=2.3*g').replace('const w=1.1*', 'const w=1.35*').replace('y=%d' % FLAMME_Y, 'y=%d' % (Y_F - 56))
 POUB_FUMEE = """(()=>{let o='';for(let k=0;k<3;k++){const p=((t*0.5+k/3)%1);o+=`<circle cx="${(168+p*14+3*Math.sin(t*2+k)).toFixed(1)}" cy="${(110-p*40).toFixed(1)}" r="${(4+p*8).toFixed(1)}" fill="#C9A0B6" opacity="${(0.55*(1-p)).toFixed(2)}"/>`}return o})()"""
 LUEUR2 = G(D('M-48 -46Q-44 -68 -24 -70H24Q44 -68 48 -46Z', '#8A2A1E'), 0, -6)
 V1.d['vif'] = ETOILES_VIF + '+' + ARTIFICE_VIF + '+' + POUB_FUMEE + '+' + FUMEE_VIF + '+`' + G(LUEUR2, X_F, Y_F) + '`+' + FLAMME_VIF2
