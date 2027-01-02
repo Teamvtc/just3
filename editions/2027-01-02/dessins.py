@@ -180,6 +180,89 @@ S3.d['vif'] = CHATONS_VIF + '+' + PAPILLON_VIF
 SCENES = [S1, S2, S3]
 
 
+# ===================== Vidéos v2 (Simon, 2/01, 15 h 20) : slides déjà publiées inchangées =====================
+import copy
+from scenes import etendre
+
+# France : une voiture moins plate (volumes, ombres, bas de caisse, jantes) et une rue autour (voitures garées, poubelle qui fume, barrière, toits au loin)
+def voiture2():
+    """Voiture calcinée de face, en volume : capot bombé, ailes, montants inclinés, pare-brise ouvert sur le feu, jantes, ombre au sol. 170 × 80. Ancrage : sol sous les roues."""
+    k, haut, cote, bas_, suie = '#1A0610', '#7E5A6C', '#5A3A4A', '#3A1E2C', '#2A1220'
+    b = f'<ellipse cx="0" cy="1" rx="92" ry="6" fill="#1A0610" opacity=".55"/>'
+    b += R(-72, -20, 28, 20, k, 6) + R(44, -20, 28, 20, k, 6) + R(-68, -8, 20, 3, '#3A2030', 1) + R(48, -8, 20, 3, '#3A2030', 1)   # pneus et bande de roulement
+    corps = D('M-58 -44Q-52 -74 -26 -78H26Q52 -74 58 -44L48 -46Q44 -68 24 -70H-24Q-44 -68 -48 -46Z', haut)                               # toit et montants (épaisseur)
+    corps += D('M-84 -20Q-86 -40 -70 -46H70Q86 -40 84 -20V-10Q84 -4 76 -4H-76Q-84 -4 -84 -10Z', cote)                                     # caisse
+    corps += D('M-70 -46Q-40 -54 0 -54Q40 -54 70 -46L62 -36Q30 -42 0 -42Q-30 -42 -62 -36Z', haut)                                         # capot bombé
+    corps += L('M-20 -52Q-24 -44 -26 -38M20 -52Q24 -44 26 -38', '#9A7488', 1.6, 'opacity=".7"')                                              # nervures du capot
+    corps += D('M-84 -20Q-86 -40 -70 -46L-62 -36Q-74 -32 -76 -20Z', '#4A2C3C') + D('M84 -20Q86 -40 70 -46L62 -36Q74 -32 76 -20Z', '#4A2C3C')   # ailes dans l'ombre
+    corps += D('M-74 -34L-50 -36Q-46 -28 -52 -26L-74 -26Q-78 -30 -74 -34Z', '#2A1220') + D('M74 -34L50 -36Q46 -28 52 -26L74 -26Q78 -30 74 -34Z', '#2A1220')   # phares crevés
+    corps += D('M-70 -32L-56 -33L-58 -29L-70 -29Z', '#6A4A5A', 'opacity=".8"') + D('M70 -32L56 -33L58 -29L70 -29Z', '#6A4A5A', 'opacity=".8"')
+    corps += R(-30, -34, 60, 12, bas_, 4) + ''.join(R(-26 + 11 * i, -31, 6, 6, k, 1) for i in range(5))                                   # calandre
+    corps += R(-86, -18, 172, 9, bas_, 4) + R(-16, -17, 32, 7, '#8A6A78', 2) + R(-80, -15, 12, 4, '#1A0610', 2) + R(68, -15, 12, 4, '#1A0610', 2)   # pare-chocs, plaque, antibrouillards
+    corps += D('M-58 -44L-68 -48L-74 -44L-66 -40Z', cote) + D('M58 -44L68 -48L74 -44L66 -40Z', cote)                                        # rétroviseurs
+    corps += D('M-60 -46Q-36 -52 -14 -46L-26 -40Q-44 -44 -60 -40Z', suie, 'opacity=".7"') + D('M14 -46Q40 -52 64 -44L58 -38Q40 -44 24 -40Z', suie, 'opacity=".7"')   # suie
+    b += G(corps, 0, -6)
+    return b
+
+
+def garee(c, c2):
+    """Voiture garée vue de trois quarts arrière, intacte, 96 × 46. Ancrage : sol sous les roues."""
+    b = '<ellipse cx="0" cy="1" rx="52" ry="4" fill="#1A0610" opacity=".5"/>' + R(-42, -12, 16, 12, '#1A0610', 4) + R(26, -12, 16, 12, '#1A0610', 4)
+    b += D('M-30 -28Q-24 -46 -8 -46H14Q28 -46 34 -28Z', c) + D('M-22 -30Q-18 -41 -8 -41H12Q22 -41 26 -30Z', '#3A0A22')
+    b += R(-48, -30, 96, 22, c, 8) + R(-48, -16, 96, 8, c2, 4) + R(-44, -26, 12, 6, '#E2364C', 2) + R(32, -26, 12, 6, '#E2364C', 2)
+    return b
+
+
+def poubelle():
+    """Poubelle de rue à roulettes, couvercle entrouvert, 30 × 44. Ancrage : sol."""
+    return R(-14, -36, 28, 34, '#3E5A3E', 3) + D('M-17 -36L17 -36L15 -42L-15 -42Z', '#2E462E') + C(-9, -2, 3, '#1A0610') + C(9, -2, 3, '#1A0610') + L('M-8 -30V-8M0 -30V-8M8 -30V-8', '#2E462E', 1.6)
+
+
+TOITS = D('M-60 146V118H-10V106H30V122H70V112H120V146Z', '#6E2A4E', 'opacity=".55"') + D('M430 146V114H470V102H510V118H560V108H620V146Z', '#6E2A4E', 'opacity=".55"')
+BARRIERE = ''.join(R(x, 120, 4, 28, '#C98AA8', 1) for x in range(96, 176, 16)) + R(92, 124, 88, 4, '#C98AA8', 2) + R(92, 136, 88, 4, '#C98AA8', 2)
+DECOR_F = TOITS + BARRIERE + G(garee('#B54A7C', '#8E3A64'), 454, 150, 1.0) + G(poubelle(), 166, 150, 1.0) + B.placer(B.lampadaire(q), 520, 147, 1.35)
+
+V1 = copy.deepcopy(S1)
+V1.d['fond'] = etendre(fond_f + DECOR_F)
+V1.d['sujet'] = voiture2()
+V1.d['haut'] = 88
+FLAMME_VIF2 = FLAMME_VIF.replace('const h=1.15*g', 'const h=1.5*g').replace('const w=1.1*', 'const w=1.35*').replace('y=%d' % FLAMME_Y, 'y=%d' % (Y_F - 56))
+POUB_FUMEE = """(()=>{let o='';for(let k=0;k<3;k++){const p=((t*0.5+k/3)%1);o+=`<circle cx="${(168+p*14+3*Math.sin(t*2+k)).toFixed(1)}" cy="${(110-p*40).toFixed(1)}" r="${(4+p*8).toFixed(1)}" fill="#C9A0B6" opacity="${(0.55*(1-p)).toFixed(2)}"/>`}return o})()"""
+LUEUR2 = G(D('M-48 -46Q-44 -68 -24 -70H24Q44 -68 48 -46Z', '#8A2A1E'), 0, -6)
+V1.d['vif'] = ETOILES_VIF + '+' + ARTIFICE_VIF + '+' + POUB_FUMEE + '+' + FUMEE_VIF + '+`' + G(LUEUR2, X_F, Y_F) + '`+' + FLAMME_VIF2
+# le pare-brise de voiture2 est ouvert : on perce le toit pour voir la lueur et la flamme
+
+
+# Monde : un drapeau américain et un drapeau israélien, de part et d'autre de la tour
+def drapeau_us():
+    """Drapeau des États-Unis, 48 × 26 (13 bandes, canton bleu étoilé), hampe à droite. Attache en (0, 0)."""
+    b = ''.join(R(-48, i * 2, 48, 2, '#B22234' if i % 2 == 0 else '#FFFFFF') for i in range(13))
+    b += R(-20, 0, 20, 14, '#3C3B6E') + ''.join(C(-17 + 4 * a, 2.5 + 3 * c, 0.7, '#FFFFFF') for a in range(5) for c in range(4))
+    return b
+
+
+def drapeau_il():
+    """Drapeau d'Israël, 48 × 34 : fond blanc, deux bandes bleues, étoile de David au centre, hampe à gauche. Attache en (0, 0)."""
+    bl = '#0038B8'
+    b = R(0, 0, 48, 34, '#FFFFFF') + R(0, 4, 48, 5, bl) + R(0, 25, 48, 5, bl)
+    b += L('M24 11L29.2 20H18.8ZM24 23L18.8 14H29.2Z', bl, 1.6)
+    return b
+
+
+def hampe_m(x, top):
+    return R(x - 1.5, top, 3, 148 - top, '#8A8A8A') + C(x, top - 2, 3, '#C9C9C9')
+
+
+HAMPES_M = hampe_m(196, 78) + hampe_m(398, 78)
+V2 = copy.deepcopy(S2)
+V2.d['fond'] = V2.d['fond'] + HAMPES_M
+DR_US = drapeau_us().replace('"', "'"); DR_IL = drapeau_il().replace('"', "'")
+DRAPEAUX_M = """(()=>{const k=Math.sin(t*2.6), k2=Math.sin(t*2.6+1.1);return `<g transform="translate(195 80) skewY(${(-4*k).toFixed(2)}) scale(${(1-0.06*Math.abs(k)).toFixed(3)} 1)">US_ICI</g><g transform="translate(399 80) skewY(${(4*k2).toFixed(2)}) scale(${(1-0.06*Math.abs(k2)).toFixed(3)} 1)">IL_ICI</g>`})()""".replace('US_ICI', DR_US).replace('IL_ICI', DR_IL)
+V2.d['vif'] = S2.d['vif'] + '+' + DRAPEAUX_M
+
+SCENES = [V1, V2, S3]
+
+
 def f1(n): return S1.image(n)
 def f2(n): return S2.image(n)
 def f3(n): return S3.image(n)

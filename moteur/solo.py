@@ -135,7 +135,7 @@ function seek(t){
     const lerp=(a,b,p)=>a+(b-a)*p, mix=(A,B,p)=>A.map((a,i)=>lerp(a,B[i],p));
     const box=(el,r)=>{el.style.left=r[0]+'px'; el.style.top=r[1]+'px'; el.style.width=r[2]+'px'; el.style.height=r[3]+'px'; el.style.borderRadius=r[4]+'px';};
     const BARRE=n=>[BX[n],BY,BW,BH,BH/2], barres=$$('.barre');
-    const VUE=[L,396,340,110,22], SLOT=[[L,350,230,54,12],[L,426,230,54,12]];
+    const VUE=[L,396,340,110,22], SLOT=[[L,348,262,62,13],[L,424,262,62,13]];   // cartes des 2 autres agrandies d'environ 14 % (Simon, 2/01)
     // 1. la carte de l'info vue se pose, puis vole vers SA barre et s'y écrase
     {const el=$('#mvue'), p=eio((u-0.65)/0.4); box(el, mix(VUE, BARRE(KLU), p)); op(el, u<1.05?1:0);
      el.style.transform=`scale(${u<0.65?1+0.02*eo((u-0.4)/0.25):1})`;
@@ -241,7 +241,7 @@ def page(e, v, sc, k, dos):
     # --- page de fin (refaite le 31/12) : la carte vue devient sa barre de progression ; les 2 autres sortent de leur barre
     BW, BH, BG = 62, 11, 8; BY = TOP + 17; BX = [W - L - 3 * BW - 2 * BG + n * (BW + BG) for n in range(3)]
     tc = min(fit(e['infos'][n]['word'], 340 - 44, 48) for n in range(3))   # 48 au plus : l'accent d'une capitale (É, Ê) ne touche pas la rubrique
-    tp = min(31, min(fit(e['infos'][n]['word'], 230 - 40, 31) for n in autres))
+    tp = min(35, min(fit(e['infos'][n]['word'], 262 - 44, 35) for n in autres))   # Simon, 2/01 : cartes un peu plus grandes
     def morph(n, ident):
         z = e['infos'][n]
         if ident == 'mvue':
